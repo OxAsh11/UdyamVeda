@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { factsForBusiness, type ScopedFactRow } from './fact-scope'
 
 export type BusinessWorkspace = {
   id: string
@@ -36,9 +37,32 @@ export async function getBusinessForUser(
   return { business: (business ?? null) as BusinessWorkspace | null, error: businessError }
 }
 
+/**
+ * One business's answers, plus this founder's person answers held against any
+ * of their businesses — their age and category do not change between shops.
+ * RLS still limits the rows to businesses they are a member of.
+ */
+export type BusinessFactRow = ScopedFactRow & {
+  fact_value: unknown
+  verified_at: string | null
+  answer_state: string | null
+  updated_at: string
+}
+
 export async function getBusinessFacts(supabase: SupabaseClient, businessId: string) {
-  return supabase
-    .from('business_facts')
-    .select('fact_key, fact_value, verified_at, answer_state, updated_at')
-    .eq('business_id', businessId)
+  const columns = 'fact_key, fact_value, verified_at, answer_state, updated_at, business_id, scope, answered_at'
+  const table = () => supabase.from('business_facts').select(columns)
+
+  // Two plain filters rather than one `or` string, so no id is pasted into a
+  // filter expression. RLS keeps the person rows to businesses this founder
+  // belongs to.
+  const [own, shared] = await Promise.all([
+    table().eq('business_id', businessId),
+    table().eq('scope', 'person'),
+  ])
+  const error = own.error ?? shared.error
+  if (error) return { data: null, error }
+
+  const rows = [...(own.data ?? []), ...(shared.data ?? [])] as unknown as BusinessFactRow[]
+  return { data: factsForBusiness(rows, businessId), error: null }
 }

@@ -3,6 +3,7 @@ import { getBusinessFacts, getBusinessForUser } from '@/lib/businesses/dal'
 import { founderFactsFromRows } from '@/lib/businesses/founder-facts'
 import { ensureBusiness } from '@/lib/businesses/workspace'
 import { withNonAnswers } from '@/lib/founder/answers'
+import { personScopedKeys } from '@/lib/businesses/fact-scope'
 import { consentRequestFor, mayStoreSensitive, sensitiveKeys, withholdSensitive } from '@/lib/founder/consent'
 import { cleanFacts } from '@/lib/opportunities/engine/facts'
 import { loadEngineCatalog } from '@/lib/opportunities/engine/load-catalog'
@@ -92,14 +93,22 @@ export async function PUT(request: Request) {
   if ('error' in workspace) return NextResponse.json({ error: 'save_failed' }, { status: 500 })
   const { businessId } = workspace
 
+  // Person and family answers describe the founder, so they are stored once and
+  // shared with their other businesses; the rest belong to this one.
+  const personKeys = personScopedKeys(bundle.facts)
+  const scopeFor = (key: string) => (personKeys.has(key) ? 'person' : 'business')
+  const answeredAt = new Date().toISOString()
+
   const answered = Object.entries(keptFacts.storable).map(([fact_key, value]) => ({
     business_id: businessId, fact_key, fact_value: { value }, source: 'user', confidence: 1, answer_state: 'answered',
+    scope: scopeFor(fact_key), answered_at: answeredAt,
   }))
   // "Prefer not to say" and "don't know" hold no personal detail, so they are
   // kept whatever the consent says. Dropping them would only make the flow ask
   // again for something the founder has already declined to answer.
   const unanswered = Object.entries(nonAnswers).map(([fact_key, answer_state]) => ({
     business_id: businessId, fact_key, fact_value: {}, source: 'user', confidence: 1, answer_state,
+    scope: scopeFor(fact_key), answered_at: answeredAt,
   }))
   const rows = [...answered, ...unanswered]
 

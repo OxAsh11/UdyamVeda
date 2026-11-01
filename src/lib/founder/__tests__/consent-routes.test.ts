@@ -124,10 +124,10 @@ vi.mock('@/lib/start/load-bundle', () => ({
     questions: [],
     activities: [],
     facts: {
-      gender: { key: 'gender', sensitive: true, label: { en: 'Gender', hi: '', mr: '' } },
-      social_category: { key: 'social_category', sensitive: true, label: { en: 'Social category', hi: '', mr: '' } },
-      state: { key: 'state', sensitive: false, label: { en: 'State', hi: '', mr: '' } },
-      workers_count: { key: 'workers_count', sensitive: false, label: { en: 'People working', hi: '', mr: '' } },
+      gender: { key: 'gender', sensitive: true, dimension: 'person', label: { en: 'Gender', hi: '', mr: '' } },
+      social_category: { key: 'social_category', sensitive: true, dimension: 'person', label: { en: 'Social category', hi: '', mr: '' } },
+      state: { key: 'state', sensitive: false, dimension: 'place', label: { en: 'State', hi: '', mr: '' } },
+      workers_count: { key: 'workers_count', sensitive: false, dimension: 'enterprise', label: { en: 'People working', hi: '', mr: '' } },
     },
   }),
 }))
@@ -198,6 +198,36 @@ describe('saving answers without consent', () => {
     expect(payload.saved).toBe(0)
     expect(payload.needsConsent.facts).toEqual(['gender'])
     expect(db.facts.map(fact => fact.fact_key)).toEqual(['state'])
+  })
+})
+
+describe('where a saved answer came from (M8)', () => {
+  beforeEach(() => {
+    db.consents = [liveGrant()]
+  })
+
+  it('records when the founder answered, not just when the row was written', () => {
+    const before = Date.now()
+    return save({ state: 'bihar' }).then(() => {
+      const saved = db.facts.find(fact => fact.fact_key === 'state') as Record<string, unknown>
+      expect(new Date(String(saved.answered_at)).getTime()).toBeGreaterThanOrEqual(before)
+    })
+  })
+
+  it('marks a person answer as the founder\'s, so their other business shares it', () => {
+    return save({ state: 'bihar', gender: 'woman' }).then(() => {
+      const byKey = Object.fromEntries(db.facts.map(fact => [fact.fact_key, fact as Record<string, unknown>]))
+      expect(byKey.gender.scope).toBe('person')
+      expect(byKey.state.scope).toBe('business')
+    })
+  })
+
+  it('marks a declined answer with the same scope as the answer would have had', () => {
+    return save({ state: 'bihar', social_category: 'prefer_not' }).then(() => {
+      const declined = db.facts.find(fact => fact.fact_key === 'social_category') as Record<string, unknown>
+      expect(declined.scope).toBe('person')
+      expect(declined.answered_at).toBeTruthy()
+    })
   })
 })
 

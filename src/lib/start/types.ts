@@ -9,6 +9,9 @@ export type FlowFact = {
   label: Text
   packIds: string[]
   sensitive: boolean
+  // Which of the seven dimensions the fact belongs to (PRD §2). Person and
+  // family answers are shared across a founder's businesses; the rest are not.
+  dimension: string | null
   options: FlowOption[]
 }
 

@@ -3,7 +3,7 @@ import { emptyDraft } from '../draft'
 import type { ScreenQuestion } from '../next-screen'
 import { answersMissing, applyAnswers, numberProblem, pickerState, withScreenAnswers } from '../screen'
 
-const fact = (key: string) => ({ key, type: 'boolean', label: { en: key, hi: key, mr: key }, packIds: [], sensitive: false, options: [] })
+const fact = (key: string) => ({ key, type: 'boolean', label: { en: key, hi: key, mr: key }, packIds: [], sensitive: false, dimension: null, options: [] })
 const question = (id: string, kind: string, keys: string[], dependsOn: unknown = null): ScreenQuestion => ({
   id, kind, stage: 3, sort: 1, prompt: { en: id, hi: id, mr: id }, help: null, why: null,
   optionsSource: 'static', canSkip: true, needsOwnerReview: false,

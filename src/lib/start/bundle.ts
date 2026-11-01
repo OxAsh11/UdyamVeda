@@ -26,6 +26,7 @@ export type BundleRows = {
     value_type: string
     allowed_values: { value: string; label_en: string; label_hi: string; label_mr: string }[] | null
     sensitive: boolean
+    dimension: string | null
     pack_ids: string[]
     label_en: string
     label_hi: string
@@ -51,6 +52,7 @@ export function bundleFromRows(rows: BundleRows): StartBundle {
       label: text(row.label_en, row.label_hi, row.label_mr),
       packIds: row.pack_ids,
       sensitive: row.sensitive,
+      dimension: row.dimension,
       options: (row.allowed_values ?? []).map(option => ({ value: option.value, label: text(option.label_en, option.label_hi, option.label_mr) })),
     }
   }

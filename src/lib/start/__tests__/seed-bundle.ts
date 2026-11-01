@@ -24,7 +24,7 @@ type SeedQuestion = {
   depends_on?: unknown
 }
 
-type SeedFactRow = { key: string; type: string; packs?: string[]; sensitive?: boolean; en: string; hi: string; mr: string; values?: unknown[][] }
+type SeedFactRow = { key: string; type: string; packs?: string[]; sensitive?: boolean; dimension?: string; en: string; hi: string; mr: string; values?: unknown[][] }
 type SeedActivity = { id: string; en: string; hi: string; mr: string; synonyms: string[]; icon?: string; packs: string[] }
 
 export const seedQuestions = seed<SeedQuestion[]>('questions.json')
@@ -58,6 +58,7 @@ export function seedRows(): BundleRows {
       value_type: fact.type,
       allowed_values: fact.values?.map(([value, label_en, label_hi, label_mr]) => ({ value: String(value), label_en: String(label_en), label_hi: String(label_hi), label_mr: String(label_mr) })) ?? null,
       sensitive: fact.sensitive ?? false,
+      dimension: fact.dimension ?? null,
       pack_ids: fact.packs ?? [],
       label_en: fact.en,
       label_hi: fact.hi,
