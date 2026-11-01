@@ -15,6 +15,12 @@ type SeedQuestion = {
   help_en?: string
   help_hi?: string
   help_mr?: string
+  why_en?: string
+  why_hi?: string
+  why_mr?: string
+  options_source?: string
+  can_skip?: boolean
+  needs_owner_review?: boolean
   depends_on?: unknown
 }
 
@@ -37,6 +43,13 @@ export function seedRows(): BundleRows {
       help_en: question.help_en ?? null,
       help_hi: question.help_hi ?? null,
       help_mr: question.help_mr ?? null,
+      why_en: question.why_en ?? null,
+      why_hi: question.why_hi ?? null,
+      why_mr: question.why_mr ?? null,
+      // The seed leaves the common case out, the same way the columns default.
+      options_source: question.options_source ?? 'static',
+      can_skip: question.can_skip ?? true,
+      needs_owner_review: question.needs_owner_review ?? false,
       depends_on: question.depends_on ?? null,
     })),
     questionFacts: seedQuestions.flatMap(question => question.facts.map(fact_key => ({ question_id: question.id, fact_key }))),

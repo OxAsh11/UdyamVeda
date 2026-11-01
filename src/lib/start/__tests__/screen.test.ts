@@ -5,7 +5,9 @@ import { answersMissing, applyAnswers, numberProblem, pickerState, withScreenAns
 
 const fact = (key: string) => ({ key, type: 'boolean', label: { en: key, hi: key, mr: key }, packIds: [], sensitive: false, options: [] })
 const question = (id: string, kind: string, keys: string[], dependsOn: unknown = null): ScreenQuestion => ({
-  id, kind, stage: 3, sort: 1, prompt: { en: id, hi: id, mr: id }, help: null, dependsOn, factKeys: keys, facts: keys.map(fact),
+  id, kind, stage: 3, sort: 1, prompt: { en: id, hi: id, mr: id }, help: null, why: null,
+  optionsSource: 'static', canSkip: true, needsOwnerReview: false,
+  dependsOn, factKeys: keys, facts: keys.map(fact),
 })
 
 const stage = question('q_stage', 'single', ['stage'])

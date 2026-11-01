@@ -11,7 +11,7 @@ async function fetchBundle(): Promise<StartBundle> {
   })
 
   const [questions, questionFacts, facts, activities, activityPacks] = await Promise.all([
-    supabase.from('questions').select('id, ask_stage, sort_order, answer_kind, prompt_en, prompt_hi, prompt_mr, help_en, help_hi, help_mr, depends_on').eq('active', true),
+    supabase.from('questions').select('id, ask_stage, sort_order, answer_kind, prompt_en, prompt_hi, prompt_mr, help_en, help_hi, help_mr, why_en, why_hi, why_mr, options_source, can_skip, needs_owner_review, depends_on').eq('active', true),
     supabase.from('question_facts').select('question_id, fact_key'),
     supabase.from('fact_definitions').select('key, value_type, allowed_values, sensitive, pack_ids, label_en, label_hi, label_mr').eq('active', true),
     supabase.from('activities').select('id, label_en, label_hi, label_mr, synonyms, icon').eq('active', true).order('sort_order'),

@@ -20,6 +20,16 @@ export type FlowQuestion = {
   kind: string
   prompt: Text
   help: Text | null
+  // What changes for the founder if they answer: "rural areas get a higher
+  // subsidy". Distinct from help, which says how to answer.
+  why: Text | null
+  // 'static' uses the fact's own allowed values; any other value names a
+  // reference dataset (M2), so a state's option list is not baked into copy.
+  optionsSource: string
+  // Only activity and state decide too much to pass over.
+  canSkip: boolean
+  // Copy awaiting the owner's reading, chiefly the Marathi.
+  needsOwnerReview: boolean
   // Rule tree over facts already answered; the question is asked only when true.
   dependsOn: unknown
   factKeys: string[]

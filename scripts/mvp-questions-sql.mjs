@@ -11,8 +11,15 @@ import path from 'node:path'
 const root = path.resolve(import.meta.dirname, '..')
 const read = name => JSON.parse(fs.readFileSync(path.join(root, 'supabase/seed/mvp', name), 'utf8'))
 const questions = read('questions.json')
-const factKeys = new Set(read('facts.json').facts.map(fact => fact.key))
+const facts = read('facts.json').facts
+const factKeys = new Set(facts.map(fact => fact.key))
+const sensitiveKeys = new Set(facts.filter(fact => fact.sensitive).map(fact => fact.key))
+const derivedOnly = new Set(facts.filter(fact => fact.asked_in === 'derived_only').map(fact => fact.key))
 const KINDS = new Set(['single', 'multi', 'number', 'band', 'yes_no', 'date', 'text', 'activity_search'])
+// Datasets a question's options may come from instead of the fact's own values.
+const OPTION_SOURCES = new Set(['static', 'districts', 'category_options_by_state', 'minority_communities'])
+// Only these decide too much to be skipped (PRD module M4).
+const CANNOT_SKIP = new Set(['q_activity', 'q_state'])
 
 const errors = []
 const seen = new Set()
@@ -25,7 +32,29 @@ for (const question of questions) {
   if (!(question.stage >= 1 && question.stage <= 9)) errors.push(`${label}: bad stage`)
   for (const lang of ['en', 'hi', 'mr']) if (!question[lang]?.trim()) errors.push(`${label}: no ${lang} prompt`)
   if (!question.facts?.length) errors.push(`${label}: writes no fact`)
-  for (const key of question.facts ?? []) if (!factKeys.has(key)) errors.push(`${label}: unknown fact ${key}`)
+  for (const key of question.facts ?? []) {
+    if (!factKeys.has(key)) errors.push(`${label}: unknown fact ${key}`)
+    // A derived-only fact is worked out from other answers, so asking for it
+    // would overwrite the derivation with a worse answer.
+    if (derivedOnly.has(key)) errors.push(`${label}: ${key} is derived_only and must not be asked`)
+  }
+
+  // Every question says what it changes, in all three languages or none, so a
+  // founder is never shown a reason in a language they did not choose.
+  const whys = ['why_en', 'why_hi', 'why_mr'].filter(key => question[key]?.trim())
+  if (whys.length !== 0 && whys.length !== 3) errors.push(`${label}: a why line in ${whys.length} of 3 languages`)
+  // Sensitive questions must earn the asking by saying why.
+  if ((question.facts ?? []).some(key => sensitiveKeys.has(key)) && whys.length !== 3) {
+    errors.push(`${label}: asks something sensitive without a why line in all three languages`)
+  }
+
+  if (question.options_source !== undefined && !OPTION_SOURCES.has(question.options_source)) {
+    errors.push(`${label}: unknown options_source ${question.options_source}`)
+  }
+  const canSkip = question.can_skip ?? true
+  if (canSkip === CANNOT_SKIP.has(question.id)) {
+    errors.push(`${label}: can_skip should be ${!CANNOT_SKIP.has(question.id)}`)
+  }
 }
 if (errors.length) {
   console.error(`Questions have ${errors.length} problem(s):\n- ${errors.join('\n- ')}`)
@@ -42,13 +71,15 @@ const sql = [
   `delete from public.question_facts where question_id in (${ids});`,
   `delete from public.questions where id not in (${ids});`,
   '',
-  'insert into public.questions (id, ask_stage, sort_order, answer_kind, prompt_en, prompt_hi, prompt_mr, help_en, help_hi, help_mr, depends_on) values',
+  'insert into public.questions (id, ask_stage, sort_order, answer_kind, prompt_en, prompt_hi, prompt_mr, help_en, help_hi, help_mr, why_en, why_hi, why_mr, options_source, can_skip, needs_owner_review, depends_on) values',
   questions.map(question => `  (${[
     q(question.id), question.stage, question.sort, q(question.kind), q(question.en), q(question.hi), q(question.mr),
     q(question.help_en), q(question.help_hi), q(question.help_mr),
+    q(question.why_en), q(question.why_hi), q(question.why_mr),
+    q(question.options_source ?? 'static'), question.can_skip ?? true, question.needs_owner_review ?? false,
     question.depends_on ? `${q(JSON.stringify(question.depends_on))}::jsonb` : 'null',
   ].join(', ')})`).join(',\n'),
-  'on conflict (id) do update set ask_stage = excluded.ask_stage, sort_order = excluded.sort_order, answer_kind = excluded.answer_kind, prompt_en = excluded.prompt_en, prompt_hi = excluded.prompt_hi, prompt_mr = excluded.prompt_mr, help_en = excluded.help_en, help_hi = excluded.help_hi, help_mr = excluded.help_mr, depends_on = excluded.depends_on;',
+  'on conflict (id) do update set ask_stage = excluded.ask_stage, sort_order = excluded.sort_order, answer_kind = excluded.answer_kind, prompt_en = excluded.prompt_en, prompt_hi = excluded.prompt_hi, prompt_mr = excluded.prompt_mr, help_en = excluded.help_en, help_hi = excluded.help_hi, help_mr = excluded.help_mr, why_en = excluded.why_en, why_hi = excluded.why_hi, why_mr = excluded.why_mr, options_source = excluded.options_source, can_skip = excluded.can_skip, needs_owner_review = excluded.needs_owner_review, depends_on = excluded.depends_on;',
   '',
   'insert into public.question_facts (question_id, fact_key) values',
   questions.flatMap(question => question.facts.map(key => `  (${q(question.id)}, ${q(key)})`)).join(',\n') + ';',

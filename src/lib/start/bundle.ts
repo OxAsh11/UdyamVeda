@@ -12,6 +12,12 @@ export type BundleRows = {
     help_en: string | null
     help_hi: string | null
     help_mr: string | null
+    why_en: string | null
+    why_hi: string | null
+    why_mr: string | null
+    options_source: string
+    can_skip: boolean
+    needs_owner_review: boolean
     depends_on: unknown
   }[]
   questionFacts: { question_id: string; fact_key: string }[]
@@ -64,6 +70,12 @@ export function bundleFromRows(rows: BundleRows): StartBundle {
         kind: row.answer_kind,
         prompt: text(row.prompt_en, row.prompt_hi, row.prompt_mr),
         help: row.help_en && row.help_hi && row.help_mr ? text(row.help_en, row.help_hi, row.help_mr) : null,
+        // A why line shows only when it exists in every language, so no founder
+        // is shown a reason in a language they did not choose.
+        why: row.why_en && row.why_hi && row.why_mr ? text(row.why_en, row.why_hi, row.why_mr) : null,
+        optionsSource: row.options_source,
+        canSkip: row.can_skip,
+        needsOwnerReview: row.needs_owner_review,
         dependsOn: row.depends_on,
         factKeys: factKeys.get(row.id) ?? [],
       }))

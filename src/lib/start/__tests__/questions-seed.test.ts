@@ -93,6 +93,48 @@ describe('the question set', () => {
   })
 })
 
+describe('what each question says it changes', () => {
+  it('tells every founder what turns on the answer, in all three languages', () => {
+    for (const question of seedQuestions) {
+      for (const lang of ['why_en', 'why_hi', 'why_mr'] as const) {
+        expect(question[lang]?.trim().length, `${question.id} ${lang}`).toBeGreaterThan(0)
+      }
+    }
+  })
+
+  it('keeps the reason separate from the guidance, rather than repeating it', () => {
+    // help says how to answer, why says what it changes. A question whose why
+    // only echoes its help has not earned its place on the screen.
+    for (const question of seedQuestions.filter(item => item.help_en)) {
+      expect(question.why_en, question.id).not.toBe(question.help_en)
+    }
+  })
+
+  it('lets a founder skip everything except what they do and where', () => {
+    const cannotSkip = seedQuestions.filter(question => question.can_skip === false).map(question => question.id)
+    expect(cannotSkip.sort()).toEqual(['q_activity', 'q_state'])
+  })
+
+  it('loads state-specific option lists from the reference data, not from copy', () => {
+    const byId = Object.fromEntries(seedQuestions.map(question => [question.id, question]))
+    expect(byId.q_category.options_source).toBe('category_options_by_state')
+    expect(byId.q_district.options_source).toBe('districts')
+  })
+
+  it('never asks for a fact that is worked out from other answers', () => {
+    const derived = new Set((factDefinitions as unknown as { key: string; asked_in?: string }[])
+      .filter(fact => fact.asked_in === 'derived_only').map(fact => fact.key))
+    for (const question of seedQuestions) {
+      for (const key of question.facts) expect(derived.has(key), `${question.id} asks ${key}`).toBe(false)
+    }
+  })
+
+  it('names more than one ODOP product, because most districts have several', () => {
+    const odop = seedQuestions.find(question => question.id === 'q_matches_odop')!
+    expect(odop.en).toMatch(/one of your district's ODOP products/)
+  })
+})
+
 describe('the money bands', () => {
   const bands = factDefinitions.filter(fact => fact.type === 'band')
 

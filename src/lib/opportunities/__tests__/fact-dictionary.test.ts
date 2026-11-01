@@ -134,8 +134,12 @@ describe('Table 6.1 changed facts keep every old value', () => {
     expect(codes('prior_schemes')).toEqual(['pmegp', 'cmegp', 'pmfme', 'mudra', 'pm_vishwakarma', 'cm_yuva', 'mukhyamantri_udyami', 'other'])
   })
 
-  it('area_type is worked out first, and the founder\'s own answer has its own fact', () => {
-    expect(fact('area_type').asked_in).toBe('derived_only')
+  it('keeps the founder\'s own village-or-town answer ready as its own fact', () => {
+    // The PRD has area_type derived from place data, with this as the fallback.
+    // There is no pincode or village dataset to derive from yet (M2), so a
+    // derived-only area_type could never be resolved and the question would
+    // have nothing to write. area_type stays the asked fact until that lands.
+    expect(fact('area_type').asked_in).toBe('onboarding')
     expect(codes('area_type_self_reported')).toEqual(codes('area_type'))
   })
 
