@@ -3,6 +3,7 @@ import { getBusinessFacts, getBusinessForUser } from '@/lib/businesses/dal'
 import { founderFactsFromRows } from '@/lib/businesses/founder-facts'
 import { ensureBusiness } from '@/lib/businesses/workspace'
 import { withNonAnswers } from '@/lib/founder/answers'
+import { consentRequestFor, mayStoreSensitive, sensitiveKeys, withholdSensitive } from '@/lib/founder/consent'
 import { cleanFacts } from '@/lib/opportunities/engine/facts'
 import { loadEngineCatalog } from '@/lib/opportunities/engine/load-catalog'
 import { loadStartBundle } from '@/lib/start/load-bundle'
@@ -64,8 +65,8 @@ export async function PUT(request: Request) {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: 'not_signed_in' }, { status: 401 })
 
-  const catalog = await loadEngineCatalog()
-  if (!catalog) return NextResponse.json({ error: 'unavailable' }, { status: 503 })
+  const [catalog, bundle] = await Promise.all([loadEngineCatalog(), loadStartBundle()])
+  if (!catalog || !bundle) return NextResponse.json({ error: 'unavailable' }, { status: 503 })
 
   const { facts, nonAnswers } = cleanFacts(parsed?.facts, catalog.definitions, catalog.activityIds)
   // This request replaces the saved answers, so an empty one would erase them all.
@@ -73,20 +74,47 @@ export async function PUT(request: Request) {
     return NextResponse.json({ error: 'nothing_to_save' }, { status: 400 })
   }
 
+  // Sensitive answers reach the server only once the founder has agreed to
+  // wording we can name. Without that they still decide this session's result;
+  // they are simply not written down.
+  const { data: consents, error: consentError } = await supabase
+    .from('consent_records')
+    .select('purpose, policy_version, granted, withdrawn_at')
+    .eq('user_id', user.id)
+  if (consentError) return NextResponse.json({ error: 'save_failed' }, { status: 500 })
+
+  const sensitive = sensitiveKeys(bundle.facts)
+  const allowed = mayStoreSensitive(consents ?? [])
+  const keptFacts = allowed ? { storable: facts, withheld: [] as string[] } : withholdSensitive(facts, sensitive)
+  const withheld = keptFacts.withheld
+
   const workspace = await ensureBusiness(supabase, user.id)
   if ('error' in workspace) return NextResponse.json({ error: 'save_failed' }, { status: 500 })
   const { businessId } = workspace
 
-  const answered = Object.entries(facts).map(([fact_key, value]) => ({
+  const answered = Object.entries(keptFacts.storable).map(([fact_key, value]) => ({
     business_id: businessId, fact_key, fact_value: { value }, source: 'user', confidence: 1, answer_state: 'answered',
   }))
+  // "Prefer not to say" and "don't know" hold no personal detail, so they are
+  // kept whatever the consent says. Dropping them would only make the flow ask
+  // again for something the founder has already declined to answer.
   const unanswered = Object.entries(nonAnswers).map(([fact_key, answer_state]) => ({
     business_id: businessId, fact_key, fact_value: {}, source: 'user', confidence: 1, answer_state,
   }))
   const rows = [...answered, ...unanswered]
+
+  // Everything the founder sent was sensitive and consent is missing, so there
+  // is nothing to write. Leaving early also keeps the replace below from
+  // reading an empty payload as "forget all my other answers".
+  if (!rows.length) {
+    return NextResponse.json({ saved: 0, needsConsent: consentRequestFor(withheld) })
+  }
+
   const { error } = await supabase.from('business_facts').upsert(rows, { onConflict: 'business_id,fact_key' })
   if (error) return NextResponse.json({ error: 'save_failed' }, { status: 500 })
 
+  // Whatever was not saved is taken back, which is also how a sensitive answer
+  // stops being stored once consent is missing or withdrawn.
   const kept = new Set(rows.map(row => row.fact_key))
   const takenBack = catalog.definitions.map(definition => definition.key).filter(key => !kept.has(key))
   if (takenBack.length) {
@@ -95,8 +123,46 @@ export async function PUT(request: Request) {
   }
 
   // Older screens still read these from the workspace itself.
-  const workspaceFields = Object.fromEntries(Object.entries({ state: facts.state, district: facts.district, lifecycle_stage: facts.stage }).filter(([, value]) => value !== undefined))
+  const { storable } = keptFacts
+  const workspaceFields = Object.fromEntries(Object.entries({ state: storable.state, district: storable.district, lifecycle_stage: storable.stage }).filter(([, value]) => value !== undefined))
   if (Object.keys(workspaceFields).length) await supabase.from('businesses').update(workspaceFields).eq('id', businessId)
 
-  return NextResponse.json({ saved: rows.length })
+  return NextResponse.json({ saved: rows.length, needsConsent: consentRequestFor(withheld) })
+}
+
+/**
+ * Forgets every answer for the founder's business, and the results derived from
+ * them, keeping the account itself. A second call finds nothing and says so.
+ */
+export async function DELETE() {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return NextResponse.json({ error: 'not_signed_in' }, { status: 401, headers: NO_STORE })
+
+  const { business, error } = await getBusinessForUser(supabase, user.id)
+  if (error) return NextResponse.json({ error: 'unavailable' }, { status: 503, headers: NO_STORE })
+  if (!business) return NextResponse.json({ deleted: 0 }, { headers: NO_STORE })
+
+  const { data: removed, error: deleteError } = await supabase
+    .from('business_facts')
+    .delete()
+    .eq('business_id', business.id)
+    .select('fact_key')
+  if (deleteError) return NextResponse.json({ error: 'delete_failed' }, { status: 500, headers: NO_STORE })
+
+  // Saved results were computed from those answers, so they go too.
+  const { error: runsError } = await supabase.from('recommendation_runs').delete().eq('business_id', business.id)
+  if (runsError) return NextResponse.json({ error: 'delete_failed' }, { status: 500, headers: NO_STORE })
+
+  const deleted = removed?.length ?? 0
+  // The audit row records that a deletion happened, never what was deleted.
+  await supabase.from('audit_logs').insert({
+    actor_id: user.id,
+    business_id: business.id,
+    entity_type: 'business_facts',
+    action: 'founder_facts_deleted',
+    metadata: { fact_count: deleted },
+  })
+
+  return NextResponse.json({ deleted }, { headers: NO_STORE })
 }
