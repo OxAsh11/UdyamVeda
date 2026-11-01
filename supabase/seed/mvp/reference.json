@@ -133,7 +133,7 @@
 
   "place_classification_rules": {
     "complete": false,
-    "pending": "Only the default rule is resolved. PMEGP's and CMEGP's own rural definitions are unread: kviconline.gov.in did not resolve (DNS) and msme.gov.in refused automated reads (HTTP 403), so the PMEGP guidelines PDF was never fetched. Until each is resolved, classifyPlace returns unknown for that scheme rather than quietly applying the looser default.",
+    "pending": "Only the default rule is resolved. PMEGP's and CMEGP's own rural definitions are still unread, so classifyPlace returns unknown for those schemes rather than quietly applying the looser default. PMEGP itself is confirmed live (see the pmegp row); it is only the guideline wording that is missing.",
     "rows": [
       {
         "scheme": "default",
@@ -147,9 +147,10 @@
         "scheme": "pmegp",
         "rule": "Village as per revenue records, or a town whose population is not above 20,000. UNVERIFIED: the population threshold is from the PRD's own working note, not from the PMEGP guidelines, so this rule must not be applied until the guideline wording is read.",
         "resolved": false,
-        "source_url": "https://www.kviconline.gov.in/pmegpeportal/pmegphome/docs/PMEGP_Guidelines.pdf",
+        "source_url": "https://pmegp.msme.gov.in/Home/HomePage",
         "checked_on": "2026-11-01",
-        "source_note": "Fetch failed: getaddrinfo EAI_AGAIN for www.kviconline.gov.in on two attempts; msme.gov.in returned HTTP 403. A Bank of Maharashtra PMEGP page was readable but states no rural definition. The PRD also flags this for verification in its section 12."
+        "quote": "The sanction and release of MM Subsidy shall be subject to the availability of funds allocated for the specific financial year and applicable guidelines.",
+        "source_note": "PMEGP is live: this portal serves 'Application For New Unit' and 'Application For Existing Units(2nd Loan)'. The scheme moved here from kviconline.gov.in, whose DNS now returns SERVFAIL (kvic.gov.in resolves normally, so the host is gone rather than blocking us). The rural definition is still unread: this portal's Scheme Guidelines pages are javascript stubs or empty, and pib.gov.in, niti.gov.in and msme.gov.in all refuse automated reads (HTTP 403). The portal does state the Class VIII rule verbatim ('For setting up of project costing above Rs. 10 lakh in the manufacturing sector and above Rs. 5 lakh in the business/service sector, the beneficiaries should possess at least VIII standard pass educational qualification.') and that 'There will be no income ceiling for assistance for setting up projects under PMEGP.'"
       },
       {
         "scheme": "cmegp",
