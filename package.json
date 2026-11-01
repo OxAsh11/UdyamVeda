@@ -186,6 +186,7 @@
     "catalog:registration-journeys": "node scripts/catalog-registration-journeys-check.mjs",
     "catalog:operations": "node scripts/catalog-operations-check.mjs",
     "application:check": "node scripts/application-workspace-check.mjs",
+    "reference:check": "node scripts/mvp-reference-check.mjs",
     "dev:vinext": "vinext dev --port 3001",
     "build:vinext": "vinext build",
     "start:vinext": "wrangler dev --config dist/server/wrangler.json",

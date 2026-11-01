@@ -8,7 +8,12 @@
 //   bank_check  → a condition only the bank/DIC/department can confirm; it
 //                 never decides the founder's result and is shown as a note
 // Fields with no mapping stay unknown, exactly as before.
+import type { DistrictFlags } from '@/lib/reference/types'
 import type { AnyOf, NumberRange, RuleFactMap } from './rules'
+
+// Special-area flags on a district are defined by the reference data (M2) that
+// supplies them; a missing flag is unknown, not false.
+export type { DistrictFlags }
 
 export type RuleFieldMapping = {
   legacy_field: string
@@ -21,16 +26,6 @@ export type RuleFieldMapping = {
 }
 
 export type CanonicalFacts = Record<string, unknown>
-
-// Special-area flags on a district, from the M2 reference data. A missing flag
-// is unknown, not false: PMEGP's special category can turn on any of them.
-export type DistrictFlags = {
-  aspirational?: boolean
-  north_east?: boolean
-  hill?: boolean
-  border?: boolean
-  coastal?: boolean
-}
 
 // Reference data (Area 1 PRD module M2). Absent until it is seeded, so every
 // derivation that reads it returns undefined rather than guessing.

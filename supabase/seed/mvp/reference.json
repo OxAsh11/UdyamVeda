@@ -1,0 +1,164 @@
+{
+  "_note": "Area 1 PRD v2 module M2: geography, categories and special areas. Every row carries source_url and checked_on, the same as catalog records. A dataset with complete:false is NOT the whole picture and its pending note says what would finish it. Validated by scripts/mvp-reference-check.mjs.",
+
+  "districts": {
+    "complete": false,
+    "pending": "No rows. The Local Government Directory publishes district codes only through a CAPTCHA-gated form at https://lgdirectory.gov.in/downloadDirectory.do (choose 'All Districts of a State', XLS), so a person has to download Maharashtra, Uttar Pradesh, Bihar, Jharkhand and Delhi by hand. Hindi and Marathi district names are not on the LGD pages either. Seeding a partial list would be worse than none: a district picker built on it would silently exclude founders whose district is missing, while looking like it works.",
+    "rows": []
+  },
+
+  "district_flags": {
+    "complete": false,
+    "pending": "No rows. niti.gov.in refused automated reads (HTTP 403) and the only list found was Wikipedia, a secondary source, so nothing here is seeded. The candidate list to verify against the NITI Aayog notification is: Maharashtra (Nandurbar, Washim, Gadchiroli, Osmanabad); Uttar Pradesh (Chitrakoot, Fatehpur, Bahraich, Shrawasti, Balrampur, Siddharthnagar, Chandauli, Sonebhadra); Bihar (Sitamarhi, Araria, Purnia, Katihar, Muzaffarpur, Begusarai, Khagaria, Banka, Sheikhpura, Aurangabad, Gaya, Nawada, Jamui); Jharkhand (Garhwa, Chatra, Giridih, Godda, Sahibganj, Pakur, Bokaro, Lohardaga, Purbi Singhbhum, Palamu, Latehar, Hazaribagh, Ramgarh, Dumka, Ranchi, Khunti, Gumla, Simdega, Pashchimi Singhbhum); Delhi (none listed). Hill and border areas need their own central or state notification. Until this lands, special_category_pmegp stays unknown for a founder who qualifies only on place.",
+    "rows": []
+  },
+
+  "district_odop": {
+    "complete": false,
+    "needs_owner_review": true,
+    "pending": "46 of Uttar Pradesh's 75 districts. The official portal's district list truncates after Kushinagar when fetched, so the 29 districts alphabetically after it (including Lucknow, Varanasi, Prayagraj, Meerut, Mathura, Siddharthnagar) still need reading from https://odopup.in/en/districts in a browser. Rows are keyed to district codes that the districts dataset does not hold yet, so getOdop returns nothing until that lands. Note the portal lists several products for many districts, so ODOP is not one product per district as the name suggests. activity_codes is our reading of the product names, not the portal's words, and needs owner review.",
+    "rows": [
+      {"code": "up_agra", "district_en": "Agra", "products": ["Stone/Marble Engraving Handicrafts", "Leather Products & Footwear", "Petha Industry"], "activity_codes": ["leather_footwear", "sweets_mithai"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_aligarh", "district_en": "Aligarh", "products": ["Locks & Hardware", "Metal Craft"], "activity_codes": ["metal_fabrication"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_ambedkar_nagar", "district_en": "Ambedkar Nagar", "products": ["Textile Products"], "activity_codes": ["tailoring_garments"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_amethi", "district_en": "Amethi", "products": ["Moonj Products", "Food Processing"], "activity_codes": [], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01", "source_note": "Moonj grass craft has no activity in our catalogue; 'Food Processing' is too broad to map."},
+      {"code": "up_amroha", "district_en": "Amroha", "products": ["Dholak (Musical Instruments)", "Readymade Garments", "Metal & Wooden Handicrafts"], "activity_codes": ["tailoring_garments", "metal_fabrication", "carpentry_furniture"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_auraiya", "district_en": "Auraiya", "products": ["Dairy Processing (Desi Ghee)", "Dairy Products"], "activity_codes": ["dairy_products"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_ayodhya", "district_en": "Ayodhya", "products": ["Jaggery Products"], "activity_codes": ["fruit_vegetable_processing"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_azamgarh", "district_en": "Azamgarh", "products": ["Black Pottery", "Silk Products"], "activity_codes": ["pottery", "handloom_weaving", "sericulture"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_baghpat", "district_en": "Baghpat", "products": ["Home Decor Products", "Agricultural Implements & related accessories"], "activity_codes": ["metal_fabrication"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_bahraich", "district_en": "Bahraich", "products": ["Wheat Stalk Handicrafts", "Food Processing"], "activity_codes": [], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01", "source_note": "Wheat stalk craft has no activity in our catalogue; 'Food Processing' is too broad to map."},
+      {"code": "up_ballia", "district_en": "Ballia", "products": ["Bindi", "Sattu Products"], "activity_codes": ["flour_dal_mill"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_balrampur", "district_en": "Balrampur", "products": ["Food Processing (Pulses)"], "activity_codes": ["flour_dal_mill"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_banda", "district_en": "Banda", "products": ["Shazar Stone Craft"], "activity_codes": [], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01", "source_note": "Stone craft has no activity in our catalogue."},
+      {"code": "up_barabanki", "district_en": "Barabanki", "products": ["Handloom Products", "Textile Products"], "activity_codes": ["handloom_weaving", "tailoring_garments"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_bareilly", "district_en": "Bareilly", "products": ["Zari Zardozi", "Bamboo Products", "Wooden Products", "Goldsmith Work"], "activity_codes": ["embroidery_printing", "bamboo", "carpentry_furniture", "jewellery"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_basti", "district_en": "Basti", "products": ["Wood Craft", "Vinegar Products (sirka)"], "activity_codes": ["carpentry_furniture"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_bhadohi", "district_en": "Bhadohi", "products": ["Carpets"], "activity_codes": ["handloom_weaving"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_bijnor", "district_en": "Bijnor", "products": ["Wood Craft", "Brushes & Related Products"], "activity_codes": ["carpentry_furniture"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_budaun", "district_en": "Budaun", "products": ["Zari Zardozi"], "activity_codes": ["embroidery_printing"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_bulandshahr", "district_en": "Bulandshahr", "products": ["Ceramic Products"], "activity_codes": ["pottery"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_chandauli", "district_en": "Chandauli", "products": ["Zari Zardozi", "Black Rice"], "activity_codes": ["embroidery_printing"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_chitrakoot", "district_en": "Chitrakoot", "products": ["Wooden Toys", "Woodcraft Products"], "activity_codes": ["carpentry_furniture"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_deoria", "district_en": "Deoria", "products": ["Decorative Products", "Embroidery Weaving Related Products", "Readymade Garments"], "activity_codes": ["embroidery_printing", "tailoring_garments"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_etah", "district_en": "Etah", "products": ["Ghungroo Bells", "Chicory Products", "Brass Products"], "activity_codes": ["metal_fabrication"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_etawah", "district_en": "Etawah", "products": ["Textile Embroidery", "Textile Products", "Tailoring"], "activity_codes": ["embroidery_printing", "tailoring_garments"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_farrukhabad", "district_en": "Farrukhabad", "products": ["Textile Printing", "Zari Zardozi"], "activity_codes": ["embroidery_printing"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_fatehpur", "district_en": "Fatehpur", "products": ["Bed Sheet", "Iron Fabrication"], "activity_codes": ["tailoring_garments", "metal_fabrication"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_firozabad", "district_en": "Firozabad", "products": ["Glass Products", "Food Processing"], "activity_codes": [], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01", "source_note": "Glassware has no activity in our catalogue; 'Food Processing' is too broad to map."},
+      {"code": "up_gautam_buddha_nagar", "district_en": "Gautam Buddha Nagar", "products": ["Readymade Garments", "Textile Products"], "activity_codes": ["tailoring_garments"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_ghaziabad", "district_en": "Ghaziabad", "products": ["Engineering Products", "Metal Products", "Textile & Apparel"], "activity_codes": ["metal_fabrication", "tailoring_garments"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_ghazipur", "district_en": "Ghazipur", "products": ["Jute Wall Hangings"], "activity_codes": [], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01", "source_note": "Jute craft has no activity in our catalogue."},
+      {"code": "up_gonda", "district_en": "Gonda", "products": ["Food Processing (Pulses)"], "activity_codes": ["flour_dal_mill"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_gorakhpur", "district_en": "Gorakhpur", "products": ["Terracotta", "Readymade Garments"], "activity_codes": ["pottery", "tailoring_garments"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_hamirpur", "district_en": "Hamirpur", "products": ["Footwear", "Metal Products"], "activity_codes": ["leather_footwear", "metal_fabrication"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_hapur", "district_en": "Hapur", "products": ["Home Decor Products"], "activity_codes": [], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01", "source_note": "'Home Decor Products' is too broad to map to one activity."},
+      {"code": "up_hardoi", "district_en": "Hardoi", "products": ["Handloom Products", "Textile Products"], "activity_codes": ["handloom_weaving", "tailoring_garments"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_hathras", "district_en": "Hathras", "products": ["Heeng Processing", "Readymade Garments"], "activity_codes": ["spices_masala", "tailoring_garments"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_jalaun", "district_en": "Jalaun", "products": ["Handmade Paper", "Pea Processing"], "activity_codes": ["paper_packaging"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_jaunpur", "district_en": "Jaunpur", "products": ["Woolen Durrie"], "activity_codes": ["handloom_weaving"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_jhansi", "district_en": "Jhansi", "products": ["Soft Toys", "Textile Products"], "activity_codes": ["tailoring_garments"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_kannauj", "district_en": "Kannauj", "products": ["Itra (Scents), Perfume Products", "Incense Sticks & Dhoopbatti Products"], "activity_codes": ["soap_cosmetics", "agarbatti_candles"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_kanpur_dehat", "district_en": "Kanpur Dehat", "products": ["Aluminium utensils", "Plastic Products"], "activity_codes": ["metal_fabrication", "plastic_products"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_kanpur_nagar", "district_en": "Kanpur Nagar", "products": ["Leather Products", "Textile Products", "Hosiery & Textile products"], "activity_codes": ["leather_footwear", "tailoring_garments"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_kasganj", "district_en": "Kasganj", "products": ["Zari Zardozi"], "activity_codes": ["embroidery_printing"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_kaushambi", "district_en": "Kaushambi", "products": ["Food Processing (Guava)", "Food Processing (Banana)"], "activity_codes": ["fruit_vegetable_processing"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"},
+      {"code": "up_kushinagar", "district_en": "Kushinagar", "products": ["Banana Products", "Banana Fibre Products"], "activity_codes": ["fruit_vegetable_processing"], "source_url": "https://odopup.in/en/districts", "checked_on": "2026-11-01"}
+    ]
+  },
+
+  "category_options_by_state": {
+    "complete": false,
+    "pending": "Maharashtra's state groups (the PRD lists SEBC, VJNT and SBC) are not seeded: bjs.maharashtra.gov.in does not resolve and the state portal carries no classification list, so Maharashtra falls back to the central options. Bihar is missing 'bc' (Backward Class, Annexure II) as an option distinct from 'ebc': both Bihar BC/EBC department URLs failed (TLS error and DNS failure), so the annexure naming is unverified. Needs the state notifications or gazette.",
+    "rows": [
+      {
+        "state": "default",
+        "options": [
+          {"code": "general", "en": "General", "hi": "सामान्य", "mr": "खुला", "maps_to_central": "general"},
+          {"code": "ews", "en": "EWS", "hi": "आर्थिक रूप से कमज़ोर वर्ग (EWS)", "mr": "आर्थिक दुर्बल घटक (EWS)", "maps_to_central": "ews"},
+          {"code": "obc", "en": "OBC", "hi": "OBC", "mr": "OBC", "maps_to_central": "obc"},
+          {"code": "sc", "en": "SC", "hi": "अनुसूचित जाति (SC)", "mr": "अनुसूचित जाती (SC)", "maps_to_central": "sc"},
+          {"code": "st", "en": "ST", "hi": "अनुसूचित जनजाति (ST)", "mr": "अनुसूचित जमाती (ST)", "maps_to_central": "st"},
+          {"code": "prefer_not", "en": "Prefer not to say", "hi": "बताना नहीं चाहते", "mr": "सांगू इच्छित नाही", "maps_to_central": null}
+        ],
+        "source_url": "https://github.com/OxAsh11/UdyamVeda/blob/main/supabase/seed/mvp/facts.json",
+        "checked_on": "2026-11-01",
+        "source_note": "The central list already reviewed and seeded as the social_category fact's allowed values in this repo. The founder answers as per their own certificate, because a state's OBC list can differ from the central one."
+      },
+      {
+        "state": "uttar_pradesh",
+        "options": [
+          {"code": "general", "en": "General", "hi": "सामान्य", "mr": "खुला", "maps_to_central": "general"},
+          {"code": "ews", "en": "EWS", "hi": "आर्थिक रूप से कमज़ोर वर्ग (EWS)", "mr": "आर्थिक दुर्बल घटक (EWS)", "maps_to_central": "ews"},
+          {"code": "obc", "en": "OBC", "hi": "OBC", "mr": "OBC", "maps_to_central": "obc"},
+          {"code": "sc", "en": "SC", "hi": "अनुसूचित जाति (SC)", "mr": "अनुसूचित जाती (SC)", "maps_to_central": "sc"},
+          {"code": "st", "en": "ST", "hi": "अनुसूचित जनजाति (ST)", "mr": "अनुसूचित जमाती (ST)", "maps_to_central": "st"},
+          {"code": "prefer_not", "en": "Prefer not to say", "hi": "बताना नहीं चाहते", "mr": "सांगू इच्छित नाही", "maps_to_central": null}
+        ],
+        "source_url": "https://github.com/OxAsh11/UdyamVeda/blob/main/docs/product/udyamveda-area-01-onboarding-prd.md",
+        "checked_on": "2026-11-01",
+        "source_note": "Area 1 PRD v2 Table 6.3 states Uttar Pradesh shows the central list with no extra state group."
+      },
+      {
+        "state": "bihar",
+        "options": [
+          {"code": "general", "en": "General", "hi": "सामान्य", "mr": "खुला", "maps_to_central": "general"},
+          {"code": "ews", "en": "EWS", "hi": "आर्थिक रूप से कमज़ोर वर्ग (EWS)", "mr": "आर्थिक दुर्बल घटक (EWS)", "maps_to_central": "ews"},
+          {"code": "obc", "en": "OBC", "hi": "OBC", "mr": "OBC", "maps_to_central": "obc"},
+          {"code": "ebc", "en": "EBC (Extremely Backward Class)", "hi": "अति पिछड़ा वर्ग (EBC)", "mr": "अतिमागास (EBC)", "maps_to_central": "obc"},
+          {"code": "sc", "en": "SC", "hi": "अनुसूचित जाति (SC)", "mr": "अनुसूचित जाती (SC)", "maps_to_central": "sc"},
+          {"code": "st", "en": "ST", "hi": "अनुसूचित जनजाति (ST)", "mr": "अनुसूचित जमाती (ST)", "maps_to_central": "st"},
+          {"code": "prefer_not", "en": "Prefer not to say", "hi": "बताना नहीं चाहते", "mr": "सांगू इच्छित नाही", "maps_to_central": null}
+        ],
+        "source_url": "https://github.com/OxAsh11/UdyamVeda/blob/main/supabase/seed/mvp/facts.json",
+        "checked_on": "2026-11-01",
+        "source_note": "EBC is already a reviewed option on the social_category fact in this repo, where it is labelled 'EBC (Bihar)'. Bihar Mukhyamantri Udyami Yojana treats EBC as its own group. The ebc -> obc central mapping follows the PRD's Table 6.3; it is not quoted from a Bihar notification, which could not be reached."
+      }
+    ]
+  },
+
+  "minority_communities": {
+    "complete": true,
+    "needs_owner_review": true,
+    "pending": "Seeded from the owner's PRD, which names the six communities in the q_minority wording. Still wants the Ministry of Minority Affairs notification URL as the primary source, and an owner check of the Marathi.",
+    "rows": [
+      {"code": "muslim", "en": "Muslim", "hi": "मुस्लिम", "mr": "मुस्लिम", "source_url": "https://github.com/OxAsh11/UdyamVeda/blob/main/docs/product/udyamveda-area-01-onboarding-prd.md", "checked_on": "2026-11-01", "quote": "Do you belong to a notified minority community (Muslim, Christian, Sikh, Buddhist, Jain or Parsi)?"},
+      {"code": "christian", "en": "Christian", "hi": "ईसाई", "mr": "ख्रिश्चन", "source_url": "https://github.com/OxAsh11/UdyamVeda/blob/main/docs/product/udyamveda-area-01-onboarding-prd.md", "checked_on": "2026-11-01", "quote": "Do you belong to a notified minority community (Muslim, Christian, Sikh, Buddhist, Jain or Parsi)?"},
+      {"code": "sikh", "en": "Sikh", "hi": "सिख", "mr": "शीख", "source_url": "https://github.com/OxAsh11/UdyamVeda/blob/main/docs/product/udyamveda-area-01-onboarding-prd.md", "checked_on": "2026-11-01", "quote": "Do you belong to a notified minority community (Muslim, Christian, Sikh, Buddhist, Jain or Parsi)?"},
+      {"code": "buddhist", "en": "Buddhist", "hi": "बौद्ध", "mr": "बौद्ध", "source_url": "https://github.com/OxAsh11/UdyamVeda/blob/main/docs/product/udyamveda-area-01-onboarding-prd.md", "checked_on": "2026-11-01", "quote": "Do you belong to a notified minority community (Muslim, Christian, Sikh, Buddhist, Jain or Parsi)?"},
+      {"code": "jain", "en": "Jain", "hi": "जैन", "mr": "जैन", "source_url": "https://github.com/OxAsh11/UdyamVeda/blob/main/docs/product/udyamveda-area-01-onboarding-prd.md", "checked_on": "2026-11-01", "quote": "Do you belong to a notified minority community (Muslim, Christian, Sikh, Buddhist, Jain or Parsi)?"},
+      {"code": "parsi", "en": "Parsi", "hi": "पारसी", "mr": "पारशी", "source_url": "https://github.com/OxAsh11/UdyamVeda/blob/main/docs/product/udyamveda-area-01-onboarding-prd.md", "checked_on": "2026-11-01", "quote": "Do you belong to a notified minority community (Muslim, Christian, Sikh, Buddhist, Jain or Parsi)?"}
+    ]
+  },
+
+  "place_classification_rules": {
+    "complete": false,
+    "pending": "Only the default rule is resolved. PMEGP's and CMEGP's own rural definitions are unread: kviconline.gov.in did not resolve (DNS) and msme.gov.in refused automated reads (HTTP 403), so the PMEGP guidelines PDF was never fetched. Until each is resolved, classifyPlace returns unknown for that scheme rather than quietly applying the looser default.",
+    "rows": [
+      {
+        "scheme": "default",
+        "rule": "Rural when the resolved area_type is rural; otherwise the founder's own village-or-town answer. Unknown when neither is present.",
+        "resolved": true,
+        "source_url": "https://github.com/OxAsh11/UdyamVeda/blob/main/docs/product/udyamveda-area-01-onboarding-prd.md",
+        "checked_on": "2026-11-01",
+        "quote": "area_rural_default | area_type from place data, else self-reported | place facts | Both unknown | All other rural/urban rates"
+      },
+      {
+        "scheme": "pmegp",
+        "rule": "Village as per revenue records, or a town whose population is not above 20,000. UNVERIFIED: the population threshold is from the PRD's own working note, not from the PMEGP guidelines, so this rule must not be applied until the guideline wording is read.",
+        "resolved": false,
+        "source_url": "https://www.kviconline.gov.in/pmegpeportal/pmegphome/docs/PMEGP_Guidelines.pdf",
+        "checked_on": "2026-11-01",
+        "source_note": "Fetch failed: getaddrinfo EAI_AGAIN for www.kviconline.gov.in on two attempts; msme.gov.in returned HTTP 403. A Bank of Maharashtra PMEGP page was readable but states no rural definition. The PRD also flags this for verification in its section 12."
+      },
+      {
+        "scheme": "cmegp",
+        "rule": "Not read. CMEGP sets its own rural and urban rates, so it needs its own classification rule from the Maharashtra Government Resolution.",
+        "resolved": false,
+        "source_url": "https://bankofmaharashtra.bank.in/cmegp",
+        "checked_on": "2026-11-01",
+        "source_note": "Listed as a required dataset row by the Area 1 PRD module M2 table. The scheme's own GR has not been read for a rural definition."
+      }
+    ]
+  }
+}
