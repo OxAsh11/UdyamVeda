@@ -1830,13 +1830,17 @@
  },
  {
   "legacy_field": "is_greenfield",
-  "treatment": "bank_check",
-  "check_note_en": "The bank or department will check: is greenfield"
+  "treatment": "derived",
+  "derive": "is_new_unit"
  },
  {
   "legacy_field": "bank_default",
-  "treatment": "bank_check",
-  "check_note_en": "No loan default on your record (the bank checks your credit history)"
+  "treatment": "fact",
+  "fact_key": "existing_loan_overdue",
+  "value_map": {
+   "no": false,
+   "yes": true
+  }
  },
  {
   "legacy_field": "enterprise_activity",
@@ -2664,8 +2668,12 @@
  },
  {
   "legacy_field": "lending_default",
-  "treatment": "bank_check",
-  "check_note_en": "No loan default on your record (the bank checks your credit history)"
+  "treatment": "fact",
+  "fact_key": "existing_loan_overdue",
+  "value_map": {
+   "no": false,
+   "yes": true
+  }
  },
  {
   "legacy_field": "npa_classification",

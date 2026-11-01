@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { factKeysForRuleField } from '../../fact-mapping'
+import { factKeysForRuleField, type RuleFieldMapping } from '../../fact-mapping'
 import { catalogVersion, hydrateCatalog } from '../catalog'
 import { classifyRecord } from '../classify'
 import { cleanFacts } from '../facts'
 import { buildResults, type ResultsPayload } from '../results'
 import type { Bucket, EngineRecord } from '../types'
-import { seed } from './seeds'
+import { factDefinitions, seed } from './seeds'
 import { snapshotCatalog, snapshotData } from './snapshot'
 
 const now = new Date('2026-10-31T00:00:00Z')
@@ -346,6 +346,55 @@ describe('Stand-Up India and declined answers', () => {
 
   it('a general-category man is', () => {
     expect(bucketOf(resultsFor({ gender: 'man', social_category: 'general', applicant_age_years: 30 }), STAND_UP)).toBe('D')
+  })
+
+  // Promoted from bank checks: the founder can answer both of these, so they
+  // decide the result instead of being left to the bank.
+  //
+  // The snapshot is exported from the database, so it carries neither the
+  // promoted mappings nor the facts added since. These run the real catalog
+  // records against the seed, which is what the migrations will apply.
+  const seededData = {
+    ...snapshotData(),
+    mappings: seed<RuleFieldMapping[]>('rule-field-map.json'),
+    definitions: factDefinitions.map(fact => ({
+      key: fact.key,
+      type: fact.type,
+      fixable: fact.fixable,
+      ...(fact.values ? { values: fact.values.map(option => String((option as unknown[])[0])) } : {}),
+    })),
+  }
+  const promoted = hydrateCatalog({ ...seededData, version: catalogVersion(seededData) })
+  const kavita = { gender: 'woman', social_category: 'st', applicant_age_years: 34, entity_type: 'proprietorship' }
+  const promotedBucket = (facts: Record<string, unknown>) => bucketOf(resultsFor(facts, promoted), STAND_UP)
+  const againstThem = (facts: Record<string, unknown>) => find(resultsFor(facts, promoted), STAND_UP).failedFacts
+
+  it('no longer rules out a running business that is opening a new unit', () => {
+    // Stand-Up India funds greenfield ventures. Reading "already running" as
+    // "not new" hid it from a shop opening its second unit (persona P13).
+    expect(againstThem({ ...kavita, stage: 'running', project_kind: 'new_unit' })).toEqual([])
+  })
+
+  it('rules out a project that only grows the business it already has', () => {
+    expect(promotedBucket({ ...kavita, stage: 'running', project_kind: 'expand_existing' })).toBe('D')
+  })
+
+  it('holds an overdue loan against the founder, instead of leaving it to the bank', () => {
+    // Not a flat "no": an overdue loan is fixable, so the founder is blocked
+    // until they clear it rather than shut out for good.
+    const overdue = { ...kavita, stage: 'setting_up', existing_loan_overdue: 'yes' }
+    expect(againstThem(overdue)).toContain('existing_loan_overdue')
+    expect(promotedBucket(overdue)).not.toBe('A')
+  })
+
+  it('holds nothing against a founder who says no loan is overdue', () => {
+    expect(againstThem({ ...kavita, stage: 'setting_up', existing_loan_overdue: 'no' })).toEqual([])
+  })
+
+  it('holds nothing against a founder who does not know, or was never asked', () => {
+    // "Don't know" must never read as "yes".
+    expect(againstThem({ ...kavita, stage: 'setting_up', existing_loan_overdue: 'dont_know' })).toEqual([])
+    expect(againstThem({ ...kavita, stage: 'setting_up' })).toEqual([])
   })
 })
 
