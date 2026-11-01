@@ -22,10 +22,28 @@ export type RuleFieldMapping = {
 
 export type CanonicalFacts = Record<string, unknown>
 
+// Special-area flags on a district, from the M2 reference data. A missing flag
+// is unknown, not false: PMEGP's special category can turn on any of them.
+export type DistrictFlags = {
+  aspirational?: boolean
+  north_east?: boolean
+  hill?: boolean
+  border?: boolean
+  coastal?: boolean
+}
+
+// Reference data (Area 1 PRD module M2). Absent until it is seeded, so every
+// derivation that reads it returns undefined rather than guessing.
+export type ReferenceData = {
+  districtFlags?: (districtCode: string) => DistrictFlags | undefined
+  districtOdop?: (districtCode: string) => readonly string[]
+}
+
 export type DerivationContext = {
   now: Date
   // activity id → pack ids, from public.activity_packs
   activityPacks: Readonly<Record<string, readonly string[]>>
+  reference?: ReferenceData
 }
 
 // A derivation returns undefined when the founder has not answered the facts
@@ -125,6 +143,139 @@ function knownBoolean(value: unknown): boolean | undefined {
   return typeof value === 'boolean' ? value : undefined
 }
 
+// MSME limits from 1 April 2025, as [micro, small, medium] ceilings.
+const INVESTMENT_LIMITS = [2.5 * CRORE, 25 * CRORE, 125 * CRORE] as const
+const TURNOVER_LIMITS = [10 * CRORE, 100 * CRORE, 500 * CRORE] as const
+const SIZE_CLASSES = ['micro', 'small', 'medium', 'large'] as const
+
+/**
+ * Which MSME class a band falls in, as an index into SIZE_CLASSES, or undefined
+ * when the band spans a limit and so cannot say.
+ */
+function sizeClassOf(range: NumberRange, limits: readonly number[]): number | undefined {
+  for (let index = 0; index < limits.length; index += 1) {
+    if (range.max <= limits[index]) return index
+    if (range.min < limits[index]) return undefined
+  }
+  return limits.length
+}
+
+// A multi-owner share band as a percentage the rules can compare against 51%.
+const OWNERSHIP_SHARE: Record<string, number | NumberRange> = {
+  none: 0,
+  under_half: { min: 0, max: 49 },
+  half_or_more_with_control: { min: 51, max: 100 },
+  all: 100,
+}
+
+const SINGLE_OWNER_FORMS = ['proprietorship', 'not_registered']
+
+/** The schemes PM Vishwakarma counts as a similar loan. */
+const SIMILAR_LOAN_SCHEMES = ['pmegp', 'mudra', 'pm_vishwakarma', 'cmegp', 'pmfme']
+
+/**
+ * The schemes the founder has taken: an empty list when they said they have
+ * taken none, so "which ones" never has to be asked to reach a clear no.
+ */
+function priorSchemesOf(facts: CanonicalFacts): string[] | undefined {
+  if (Array.isArray(facts.prior_schemes)) return facts.prior_schemes.filter((item): item is string => typeof item === 'string')
+  return facts.received_govt_subsidy_before === false ? [] : undefined
+}
+
+function familyPriorSchemesOf(facts: CanonicalFacts): string[] | undefined {
+  return Array.isArray(facts.family_prior_schemes)
+    ? facts.family_prior_schemes.filter((item): item is string => typeof item === 'string')
+    : undefined
+}
+
+/** Rural by the place data when it resolved, else by what the founder said. */
+function ruralFromPlace(facts: CanonicalFacts): boolean | undefined {
+  const resolved = facts.area_type ?? facts.area_type_self_reported
+  return resolved === 'rural' ? true : resolved === 'urban' ? false : undefined
+}
+
+// One condition that can make a derived flag true by itself: the fact behind it,
+// and whether it qualifies (true), is answered but does not (false), or is
+// unanswered (undefined). Declaring them this way lets the value and the reason
+// shown to the founder come from the same place.
+type Qualifier = {
+  fact: string
+  when: (facts: CanonicalFacts, context: DerivationContext) => boolean | undefined
+}
+
+const answerIn = (fact: string, qualifying: readonly string[]): Qualifier => ({
+  fact,
+  when: facts => (facts[fact] === undefined ? undefined : qualifying.includes(String(facts[fact]))),
+})
+
+const answerIsTrue = (fact: string): Qualifier => ({ fact, when: facts => knownBoolean(facts[fact]) })
+
+const listIncludes = (fact: string, scheme: string, read: (facts: CanonicalFacts) => string[] | undefined): Qualifier => ({
+  fact,
+  when: facts => {
+    const taken = read(facts)
+    return taken ? taken.includes(scheme) : undefined
+  },
+})
+
+const inSpecialAreaDistrict: Qualifier = {
+  fact: 'district_code',
+  when: (facts, context) => {
+    const district = typeof facts.district_code === 'string' ? facts.district_code : undefined
+    const flags = district ? context.reference?.districtFlags?.(district) : undefined
+    return flags ? Boolean(flags.aspirational || flags.north_east || flags.hill || flags.border) : undefined
+  },
+}
+
+/**
+ * True as soon as one condition qualifies, naming the facts that did it. False
+ * only once every condition is answered and none qualified, so an unanswered
+ * question never turns into a "no".
+ */
+function anyQualifies(qualifiers: readonly Qualifier[], facts: CanonicalFacts, context: DerivationContext) {
+  const because: string[] = []
+  let anyUnanswered = false
+  for (const qualifier of qualifiers) {
+    const outcome = qualifier.when(facts, context)
+    if (outcome === true) because.push(qualifier.fact)
+    else if (outcome === undefined) anyUnanswered = true
+  }
+  if (because.length) return { value: true, because }
+  return { value: anyUnanswered ? undefined : false, because: [] }
+}
+
+// PMEGP counts category, minority, gender, service, disability, and the district
+// itself, so a general-category man can qualify on where he lives.
+const PMEGP_SPECIAL_CATEGORY: readonly Qualifier[] = [
+  answerIn('social_category', ['sc', 'st', 'obc', 'ebc']),
+  answerIn('minority_community', ['yes']),
+  answerIn('gender', ['woman', 'transgender']),
+  answerIsTrue('ex_serviceman'),
+  answerIsTrue('has_disability'),
+  inSpecialAreaDistrict,
+]
+
+// CMEGP's shorter list: it leaves out OBC and minorities that PMEGP includes.
+const CMEGP_SPECIAL_CATEGORY: readonly Qualifier[] = [
+  answerIn('gender', ['woman']),
+  answerIn('social_category', ['sc', 'st']),
+  answerIsTrue('ex_serviceman'),
+  answerIsTrue('has_disability'),
+]
+
+const GOVT_EMPLOYEE_HOUSEHOLD: readonly Qualifier[] = [
+  answerIn('current_work', ['govt_employee']),
+  answerIn('family_govt_employee', ['yes']),
+]
+
+const onePerFamily = (scheme: string): readonly Qualifier[] => [
+  listIncludes('prior_schemes', scheme, priorSchemesOf),
+  listIncludes('family_prior_schemes', scheme, familyPriorSchemesOf),
+]
+
+const PMEGP_ONE_PER_FAMILY = onePerFamily('pmegp')
+const CMEGP_ONE_PER_FAMILY = onePerFamily('cmegp')
+
 // Legacy rule vocabularies for the canonical entity_type answers.
 const ENTITY_SYNONYMS: Record<string, string[]> = {
   not_registered: ['individual'],
@@ -178,14 +329,27 @@ export const DERIVATIONS: Record<string, Derivation> = {
   is_woman: facts => (facts.gender === 'woman' ? true : facts.gender === 'man' || facts.gender === 'transgender' ? false : undefined),
   is_sc_st: facts => (facts.social_category === 'sc' || facts.social_category === 'st' ? true
     : typeof facts.social_category === 'string' && facts.social_category !== 'prefer_not' ? false : undefined),
-  // Ownership percentages are only clear for a one-person business.
-  sc_st_ownership_percent: facts => {
-    if (!['proprietorship', 'not_registered'].includes(String(facts.entity_type))) return undefined
-    const sc = DERIVATIONS.is_sc_st(facts, { now: new Date(), activityPacks: {} })
-    return sc === undefined ? undefined : sc ? 100 : 0
+  // A one-person business takes the owner's own category; anything with more
+  // owners reads the share band, which is why it is asked at all.
+  sc_st_ownership_percent: (facts, context) => {
+    if (facts.entity_type === undefined) return undefined
+    if (SINGLE_OWNER_FORMS.includes(String(facts.entity_type))) {
+      const scSt = DERIVATIONS.is_sc_st(facts, context)
+      return scSt === undefined ? undefined : scSt ? 100 : 0
+    }
+    return OWNERSHIP_SHARE[String(facts.sc_st_ownership_band)]
   },
+  women_ownership_percent: (facts, context) => {
+    if (facts.entity_type === undefined) return undefined
+    if (SINGLE_OWNER_FORMS.includes(String(facts.entity_type))) {
+      const woman = DERIVATIONS.is_woman(facts, context)
+      return woman === undefined ? undefined : woman ? 100 : 0
+    }
+    return OWNERSHIP_SHARE[String(facts.women_ownership_band)]
+  },
+  // The share band groups SC with ST, so it cannot settle an SC-only rule.
   sc_ownership_percent: facts => {
-    if (!['proprietorship', 'not_registered'].includes(String(facts.entity_type))) return undefined
+    if (!SINGLE_OWNER_FORMS.includes(String(facts.entity_type))) return undefined
     if (facts.social_category === 'sc') return 100
     return typeof facts.social_category === 'string' && facts.social_category !== 'prefer_not' ? 0 : undefined
   },
@@ -267,8 +431,83 @@ export const DERIVATIONS: Record<string, Derivation> = {
     if (!packs.has('tech_lite')) return false
     return knownBoolean(facts.has_innovative_product)
   },
-  is_new_unit: facts => (facts.stage === 'idea' || facts.stage === 'setting_up' ? true : facts.stage === 'running' ? false : undefined),
+  // A running business can still be opening a new unit, so the project decides
+  // this whenever it was asked; the stage is only the fallback.
+  is_new_unit: facts => {
+    if (facts.project_kind === 'new_unit') return true
+    if (['expand_existing', 'modernise', 'take_over'].includes(String(facts.project_kind))) return false
+    return facts.stage === 'idea' || facts.stage === 'setting_up' ? true : facts.stage === 'running' ? false : undefined
+  },
   is_existing_business: facts => (facts.stage === 'running' || facts.stage === 'setting_up' ? true : facts.stage === 'idea' ? false : undefined),
+
+  special_category_pmegp: (facts, context) => anyQualifies(PMEGP_SPECIAL_CATEGORY, facts, context).value,
+  special_category_cmegp: (facts, context) => anyQualifies(CMEGP_SPECIAL_CATEGORY, facts, context).value,
+  // 18–45, stretched to 50 for CMEGP's special category.
+  age_limit_cmegp_ok: (facts, context) => {
+    const age = typeof facts.applicant_age_years === 'number' ? facts.applicant_age_years : undefined
+    if (age === undefined) return undefined
+    if (age < 18) return false
+    if (age <= 45) return true
+    if (age > 50) return false
+    return DERIVATIONS.special_category_cmegp(facts, context) as boolean | undefined
+  },
+  // PMEGP writes its own rural test (village, or a town up to 20,000 people).
+  // Until M2 can resolve the place, it falls back to the shared answer.
+  area_rural_pmegp: facts => ruralFromPlace(facts),
+  area_rural_default: facts => ruralFromPlace(facts),
+  // MSME class from investment and turnover together; the higher of the two
+  // classes wins, and a band spanning a limit decides nothing.
+  enterprise_size: facts => {
+    const investment = bandRange(facts, 'investment_plant_machinery_band')
+    const turnover = bandRange(facts, 'annual_turnover_band')
+    if (!investment && !turnover) return undefined
+
+    const byInvestment = investment ? sizeClassOf(investment, INVESTMENT_LIMITS) : undefined
+    const byTurnover = turnover ? sizeClassOf(turnover, TURNOVER_LIMITS) : undefined
+    if (investment && byInvestment === undefined) return undefined
+    if (turnover && byTurnover === undefined) return undefined
+
+    const resolved = byInvestment !== undefined && byTurnover !== undefined
+      ? Math.max(byInvestment, byTurnover)
+      : (byInvestment ?? byTurnover)!
+    return SIZE_CLASSES[resolved]
+  },
+  // A woman applicant does not make a partnership women-owned; the share does.
+  women_owned_enterprise: (facts, context) => {
+    if (facts.entity_type === undefined) return undefined
+    if (SINGLE_OWNER_FORMS.includes(String(facts.entity_type))) return DERIVATIONS.is_woman(facts, context) as boolean | undefined
+    const band = facts.women_ownership_band
+    if (band === 'half_or_more_with_control' || band === 'all') return true
+    return band === 'none' || band === 'under_half' ? false : undefined
+  },
+  sc_st_owned_enterprise: (facts, context) => {
+    if (facts.entity_type === undefined) return undefined
+    if (SINGLE_OWNER_FORMS.includes(String(facts.entity_type))) return DERIVATIONS.is_sc_st(facts, context) as boolean | undefined
+    const band = facts.sc_st_ownership_band
+    if (band === 'half_or_more_with_control' || band === 'all') return true
+    return band === 'none' || band === 'under_half' ? false : undefined
+  },
+  // PM Vishwakarma excludes government employees and their families alike.
+  govt_employee_household: (facts, context) => anyQualifies(GOVT_EMPLOYEE_HOUSEHOLD, facts, context).value,
+  // PMEGP and CMEGP both allow one person per family, self and spouse together.
+  pmegp_one_per_family: (facts, context) => anyQualifies(PMEGP_ONE_PER_FAMILY, facts, context).value,
+  cmegp_one_per_family: (facts, context) => anyQualifies(CMEGP_ONE_PER_FAMILY, facts, context).value,
+  // PM Vishwakarma: no similar loan in the past five years.
+  similar_loan_last_5y: facts => {
+    const own = priorSchemesOf(facts)
+    if (!own) return undefined
+    if (!own.some(scheme => SIMILAR_LOAN_SCHEMES.includes(scheme))) return false
+    return knownBoolean(facts.prior_scheme_within_5_years)
+  },
+  is_state_resident: facts => knownBoolean(facts.permanent_resident_of_state),
+  // Founders cannot name their district's ODOP product, so it is looked up.
+  district_odop_match: (facts, context) => {
+    const district = typeof facts.district_code === 'string' ? facts.district_code : undefined
+    const chosen = activities(facts)
+    if (!district || !chosen || !context.reference?.districtOdop) return undefined
+    const products = context.reference.districtOdop(district)
+    return products.length ? chosen.some(id => products.includes(id)) : undefined
+  },
 }
 
 // The founder facts each derivation reads, so an unknown rule field can be
@@ -288,7 +527,8 @@ export const DERIVATION_INPUTS: Record<string, readonly string[]> = {
   is_registered_entity: ['entity_type'],
   is_woman: ['gender'],
   is_sc_st: ['social_category'],
-  sc_st_ownership_percent: ['entity_type', 'social_category'],
+  sc_st_ownership_percent: ['entity_type', 'social_category', 'sc_st_ownership_band'],
+  women_ownership_percent: ['entity_type', 'gender', 'women_ownership_band'],
   sc_ownership_percent: ['entity_type', 'social_category'],
   founder_category_legacy: ['gender', 'social_category'],
   is_minority: ['minority_community'],
@@ -305,8 +545,60 @@ export const DERIVATION_INPUTS: Record<string, readonly string[]> = {
   applicant_type: ['dpiit_recognized', 'udyam_registered', 'entity_type'],
   is_startup_or_msme: ['dpiit_recognized', 'udyam_registered'],
   is_tech_startup: ['activity_codes', 'has_innovative_product'],
-  is_new_unit: ['stage'],
+  is_new_unit: ['project_kind', 'stage'],
   is_existing_business: ['stage'],
+  special_category_pmegp: ['social_category', 'minority_community', 'gender', 'ex_serviceman', 'has_disability', 'district_code'],
+  special_category_cmegp: ['gender', 'social_category', 'ex_serviceman', 'has_disability'],
+  age_limit_cmegp_ok: ['applicant_age_years', 'gender', 'social_category', 'ex_serviceman', 'has_disability'],
+  area_rural_pmegp: ['area_type', 'area_type_self_reported'],
+  area_rural_default: ['area_type', 'area_type_self_reported'],
+  enterprise_size: ['investment_plant_machinery_band', 'annual_turnover_band'],
+  women_owned_enterprise: ['entity_type', 'gender', 'women_ownership_band'],
+  sc_st_owned_enterprise: ['entity_type', 'social_category', 'sc_st_ownership_band'],
+  govt_employee_household: ['current_work', 'family_govt_employee'],
+  pmegp_one_per_family: ['prior_schemes', 'family_prior_schemes', 'received_govt_subsidy_before'],
+  cmegp_one_per_family: ['prior_schemes', 'family_prior_schemes', 'received_govt_subsidy_before'],
+  similar_loan_last_5y: ['prior_schemes', 'received_govt_subsidy_before', 'prior_scheme_within_5_years'],
+  is_state_resident: ['permanent_resident_of_state'],
+  district_odop_match: ['activity_codes', 'district_code'],
+}
+
+// The derivations whose result the founder is shown a reason for. Anything not
+// listed reports the inputs it read instead.
+const DERIVATION_QUALIFIERS: Record<string, readonly Qualifier[]> = {
+  special_category_pmegp: PMEGP_SPECIAL_CATEGORY,
+  special_category_cmegp: CMEGP_SPECIAL_CATEGORY,
+  govt_employee_household: GOVT_EMPLOYEE_HOUSEHOLD,
+  pmegp_one_per_family: PMEGP_ONE_PER_FAMILY,
+  cmegp_one_per_family: CMEGP_ONE_PER_FAMILY,
+}
+
+export type DerivedFacts = {
+  // Only the derivations that reached an answer; an unknown one is left out.
+  values: Record<string, unknown>
+  // Derived key → the founder facts behind it, so a result can say why.
+  because: Record<string, string[]>
+}
+
+/**
+ * Every derived fact the founder's answers support, with the facts behind each
+ * one ("you get the special rate because you are a woman"). Area 1 PRD M3.
+ */
+export function deriveFacts(facts: CanonicalFacts, context: DerivationContext): DerivedFacts {
+  const values: Record<string, unknown> = {}
+  const because: Record<string, string[]> = {}
+  for (const [name, derive] of Object.entries(DERIVATIONS)) {
+    const value = derive(facts, context)
+    if (value === undefined) continue
+    values[name] = value
+
+    const qualifiers = DERIVATION_QUALIFIERS[name]
+    const reasons = qualifiers
+      ? anyQualifies(qualifiers, facts, context).because
+      : (DERIVATION_INPUTS[name] ?? []).filter(key => facts[key] !== undefined)
+    if (reasons.length) because[name] = reasons
+  }
+  return { values, because }
 }
 
 /** The founder facts that decide a rule field; empty for bank checks and unmapped fields. */
