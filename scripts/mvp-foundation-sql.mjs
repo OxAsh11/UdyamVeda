@@ -43,11 +43,18 @@ for (const p of packIds) if (!activities.some(a => a.packs.includes(p))) errors.
 
 unique(facts.map(f => f.key), 'fact')
 const TYPES = new Set(['boolean', 'enum', 'multi_enum', 'number', 'band', 'date', 'text', 'activity_list'])
+const DIMENSIONS = new Set(['person', 'family', 'ownership', 'place', 'activity', 'enterprise', 'money', 'intent', 'production'])
+const ASKED_IN = new Set(['onboarding', 'after_results', 'derived_only'])
+const ID_NUMBER = /aadhaar_number|pan_number|account_number|certificate_number/i
 const valuesFor = f => (f.values === '$states' ? states : f.values)
 for (const f of facts) {
   const label = `fact ${f.key}`
   if (!ID.test(f.key)) errors.push(`bad ${label}`)
   if (!TYPES.has(f.type)) errors.push(`${label}: bad type ${f.type}`)
+  if (!DIMENSIONS.has(f.dimension)) errors.push(`${label}: bad dimension ${f.dimension}`)
+  if (!ASKED_IN.has(f.asked_in)) errors.push(`${label}: bad asked_in ${f.asked_in}`)
+  if (f.refresh_after_days !== undefined && !(Number.isInteger(f.refresh_after_days) && f.refresh_after_days > 0)) errors.push(`${label}: bad refresh_after_days`)
+  if (ID_NUMBER.test(JSON.stringify([f.key, f.en, f.hi, f.mr, valuesFor(f) ?? []]))) errors.push(`${label}: must not hold an ID number`)
   filled(f, ['en', 'hi', 'mr'], label)
   if (typeof f.fixable !== 'boolean') errors.push(`${label}: fixable must be true/false`)
   if (!(f.stage >= 1 && f.stage <= 9)) errors.push(`${label}: bad stage`)
@@ -88,12 +95,12 @@ const sql = [
   'insert into public.activity_packs (activity_id, pack_id) values',
   activities.flatMap(a => a.packs.map(p => `  (${q(a.id)}, ${q(p)})`)).join(',\n') + ';',
   '',
-  'insert into public.fact_definitions (key, value_type, allowed_values, unit, fixable, sensitive, ask_stage, pack_ids, label_en, label_hi, label_mr, why_en) values',
+  'insert into public.fact_definitions (key, value_type, dimension, asked_in, refresh_after_days, allowed_values, unit, fixable, sensitive, ask_stage, pack_ids, label_en, label_hi, label_mr, why_en) values',
   facts.map(f => {
     const values = valuesFor(f)?.map(([value, en, hi, mr]) => ({ value, label_en: en, label_hi: hi, label_mr: mr })) ?? null
-    return `  (${q(f.key)}, ${q(f.type)}, ${json(values)}, ${q(f.unit ?? null)}, ${f.fixable}, ${Boolean(f.sensitive)}, ${f.stage}, ${arr(f.packs)}, ${q(f.en)}, ${q(f.hi)}, ${q(f.mr)}, ${q(f.why ?? null)})`
+    return `  (${q(f.key)}, ${q(f.type)}, ${q(f.dimension)}, ${q(f.asked_in)}, ${f.refresh_after_days ?? 'null'}, ${json(values)}, ${q(f.unit ?? null)}, ${f.fixable}, ${Boolean(f.sensitive)}, ${f.stage}, ${arr(f.packs)}, ${q(f.en)}, ${q(f.hi)}, ${q(f.mr)}, ${q(f.why ?? null)})`
   }).join(',\n'),
-  'on conflict (key) do update set value_type = excluded.value_type, allowed_values = excluded.allowed_values, unit = excluded.unit, fixable = excluded.fixable, sensitive = excluded.sensitive, ask_stage = excluded.ask_stage, pack_ids = excluded.pack_ids, label_en = excluded.label_en, label_hi = excluded.label_hi, label_mr = excluded.label_mr, why_en = excluded.why_en;',
+  'on conflict (key) do update set value_type = excluded.value_type, dimension = excluded.dimension, asked_in = excluded.asked_in, refresh_after_days = excluded.refresh_after_days, allowed_values = excluded.allowed_values, unit = excluded.unit, fixable = excluded.fixable, sensitive = excluded.sensitive, ask_stage = excluded.ask_stage, pack_ids = excluded.pack_ids, label_en = excluded.label_en, label_hi = excluded.label_hi, label_mr = excluded.label_mr, why_en = excluded.why_en;',
   '',
 ].join('\n')
 

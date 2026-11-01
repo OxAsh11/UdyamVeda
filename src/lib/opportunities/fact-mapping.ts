@@ -67,6 +67,12 @@ export const BAND_RANGES: Record<string, Record<string, NumberRange>> = {
     '5l_10l': { min: 5 * LAKH, max: 10 * LAKH },
     above_10l: { min: 10 * LAKH, max: Number.POSITIVE_INFINITY },
   },
+  investment_plant_machinery_band: {
+    up_to_2_5cr: { min: 0, max: 2.5 * CRORE },
+    '2_5cr_25cr': { min: 2.5 * CRORE, max: 25 * CRORE },
+    '25cr_125cr': { min: 25 * CRORE, max: 125 * CRORE },
+    above_125cr: { min: 125 * CRORE, max: Number.POSITIVE_INFINITY },
+  },
   annual_family_income_band: {
     up_to_72k: { min: 0, max: 72_000 },
     // Income limits are "up to and including", so each band starts just above the
