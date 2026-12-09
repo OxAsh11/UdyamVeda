@@ -60,3 +60,9 @@ Twitter OAuth Dashboard.txt
 
 # Keep the template of required settings (values stay empty).
 !.env.example
+
+# Local myScheme scrape database (129 MB sqlite exceeds GitHub limits);
+# the versioned export lives in data/myscheme-export/ instead.
+/data/myscheme.db
+data/myscheme_progress.json
+data/myscheme_fetch.log

@@ -151,3 +151,10 @@ M2 reference data (districts, flags, ODOP, category options, place classificatio
 - 4 new bank-check mappings added to `rule-field-map.json`.
 - Generated, pending SQL Editor apply (in order): `20261209153000_rule_field_mappings_v3.sql`, then `20261209154000_batch1_catalog_expansion.sql`. Generator: `scripts/mvp-batch-sql.mjs`.
 - Personas: `batch1-personas.test.ts` (20 cases). Assessed and deferred: Handloom Marketing Assistance + Jute Diversification (agency/institution routes), I-CARE (farmer-input, weak enterprise fit).
+
+## 17. myScheme dataset: GitHub export + Supabase staging (2026-12-09)
+
+- Decision: the 129 MB local sqlite (`data/myscheme.db`, git-ignored) is exported, not committed raw — `scripts/export_myscheme_dataset.py` writes `data/myscheme-export/schemes.jsonl.gz` (4.0 MB, 4,772 curated schemes; raw API blobs excluded as they duplicate the *_md fields) + `faqs.jsonl.gz` (3.6 MB, 52,712 FAQs) + `manifest.json`. Committed to git alongside the export/import tooling.
+- Supabase staging: `20261209160000_myscheme_staging.sql` creates `myscheme_schemes_raw` + `myscheme_faqs_raw` (reviewer-only RLS). Import via `scripts/mvp-myscheme-import.mjs` (batched PostgREST upserts from the exported files; idempotent). **Pending: apply DDL in SQL Editor, then run the import.**
+- Engine visibility path: staging is NOT recommendations. Schemes become user-visible only through the expansion pipeline (verify → normalize → publish into `opportunities`), in batches — Batch 1 joined Table 3 pending apply (§16). A future "discovered, unverified" browse surface over staging is possible but must never carry eligibility verdicts.
+- Goal: holistic coverage — 187 today vs 4,772 scraped (711 central / 793 state / 3,264 state-UT / 4 unlabelled). Expansion proceeds ministry/state batch by batch (§15 pools: 179 central priority + 113 target-state candidates, matcher floor).

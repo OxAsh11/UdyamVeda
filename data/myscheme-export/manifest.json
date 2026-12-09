@@ -1,0 +1,60 @@
+{
+  "source": "myScheme public API via scripts/fetch_myscheme.py (api.myscheme.gov.in search/v6 + detail endpoints)",
+  "fetched_at_range": [
+    "2026-11-28T12:17:04Z",
+    "2026-11-28T14:17:54Z"
+  ],
+  "counts": {
+    "schemes": 4772,
+    "faqs": 52712
+  },
+  "levels": {
+    "State/ UT": 3264,
+    "State": 793,
+    "Central": 711,
+    "(none)": 4
+  },
+  "files": {
+    "schemes.jsonl.gz": {
+      "sha256_of_uncompressed": "5154225ef5951351183464f7fa3bafb4504cae073e0628d3cb6f0e3bb034318a",
+      "bytes": 4027227
+    },
+    "faqs.jsonl.gz": {
+      "sha256_of_uncompressed": "ecda3afc3b6ab9fcf290aa27e3501c2f32ad1a33082b0da8ad2f21d3a9c69f09",
+      "bytes": 3586461
+    }
+  },
+  "excluded_from_export": [
+    "raw_detail",
+    "raw_documents",
+    "raw_faqs",
+    "raw_application_channels (kept only in the local sqlite; curated *_md fields carry the same content)"
+  ],
+  "scheme_columns": [
+    "id",
+    "slug",
+    "status",
+    "scheme_name",
+    "scheme_short_title",
+    "level",
+    "scheme_for",
+    "nodal_ministry_name",
+    "nodal_department_name",
+    "scheme_category",
+    "scheme_sub_category",
+    "scheme_open_date",
+    "scheme_close_date",
+    "target_beneficiaries",
+    "tags",
+    "benefit_types",
+    "brief_description",
+    "detailed_description_md",
+    "benefits_md",
+    "exclusions_md",
+    "eligibility_description_md",
+    "documents_md",
+    "fetched_at"
+  ],
+  "export_script": "scripts/export_myscheme_dataset.py",
+  "note": "Staging mirror for catalog expansion; not user-facing until verified and published into Table 3 (opportunities)."
+}
