@@ -67,3 +67,7 @@ Twitter OAuth Dashboard.txt
 /data/*
 !/data/myscheme-export/
 !/data/india_districts.json
+
+# Fundraising workspace (investor list, outreach drafts, deck, financial
+# model). Private by design: this repo is public, never commit seed/.
+/seed/
