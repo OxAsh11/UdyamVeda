@@ -13,15 +13,15 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 ## Catalog totals
 
-- Schemes: **258** — by status: active 210, paused 18, closed 22, pending_renewal 8.
-- Freshness at generation: fresh ≤30d **100**, amber 31–60d **53**, stale >60d **105**, never checked **0**.
-- Machine criteria (distinct scheme×field): **979**. Decidable from Stage 1–8 facts alone: **398 (41%)**.
-- Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **48**.
+- Schemes: **272** — by status: active 224, paused 18, closed 22, pending_renewal 8.
+- Freshness at generation: fresh ≤30d **114**, amber 31–60d **53**, stale >60d **105**, never checked **0**.
+- Machine criteria (distinct scheme×field): **1040**. Decidable from Stage 1–8 facts alone: **447 (43%)**.
+- Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **50**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
 
 ### Findings
 
-- Most central-scheme criteria are **bank/department checks (560 of 979)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
+- Most central-scheme criteria are **bank/department checks (572 of 1040)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
 - **105 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
@@ -131,14 +131,17 @@ None.
 | Antariksh Venture Capital Fund (AVCF) (`antariksh-venture-capital-fund`) | Indian National Space Promotion and Authorisation Centre (IN-SPACe) | central (India) | active | amber (52d) | 5 / 1 / 0 / 4 / 0 | — |
 | APEDA BHARATI Export Enablement Acceleration (`apeda-bharati-export-enablement-acceleration`) | Agricultural and Processed Food Products Export Development Authority (APEDA) | central (India) | closed | amber (52d) | 7 / 0 / 0 / 7 / 0 | — |
 | Artificial Limbs / Assistive Equipments Scheme, Uttar Pradesh (`artificial-limbs-assistive-equipments-up`) | Empowerment of Persons with Disabilities Department, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
+| Ambedkar Social Innovation and Incubation Mission (ASIIM) (`asiim-ambedkar-social-innovation-incubation-mission`) | Department of Social Justice and Empowerment (VCF-SC / IFCI Venture Capital Funds) | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | A Scheme for Promoting Innovation, Rural Industry and Entrepreneurship (ASPIRE) (`aspire-innovation-rural-industry-entrepreneurship`) | Ministry of Micro, Small and Medium Enterprises - ASPIRE | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | Assistance to Training Institutions (ATI) (`assistance-to-training-institutions-ati`) | Ministry of Micro, Small and Medium Enterprises - ATI | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | Atal Incubation Centres (AIC) (`atal-incubation-centres`) | Atal Innovation Mission - NITI Aayog | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | AYUSH Super-Speciality Hospital and Day-Care Centre Infrastructure Support (`ayush-super-speciality-hospital-day-care-infrastructure`) | Ministry of AYUSH | central (India) | closed | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Ayushman Sahakar - Cooperative Healthcare and Health-Education Support (`ayushman-sahakar-cooperative-healthcare-support`) | National Cooperative Development Corporation - Ayushman Sahakar | central (India) | active | fresh (0d) | 5 / 2 / 0 / 3 / 0 | — |
+| Bakri Palan Yojana (Goat Rearing), Uttarakhand (`bakri-palan-yojana-uttarakhand`) | Animal Husbandry Department, Government of Uttarakhand | state (uttarakhand) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Beej Masaale Ki Yojana, Bihar (`beej-masaale-ki-yojana`) | Horticulture Department, Government of Bihar | state (bihar) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Bharat Startup Grand Challenge (`bharat-startup-grand-challenge`) | DPIIT - Startup India | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
 | Bhausaheb Fundkar Falbag Lagvad Yojana, Maharashtra (`bhausaheb-fundkar-falbag-lagvad-yojana`) | Agriculture Department, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
+| Bhed Palan Yojana (Sheep Rearing), Uttarakhand (`bhed-palan-yojana-uttarakhand`) | Animal Husbandry Department, Government of Uttarakhand | state (uttarakhand) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Bihar Laghu Udyami Yojana (`bihar-laghu-udyami-yojana`) | Industries Department, Government of Bihar | state (bihar) | paused | fresh (0d) | 5 / 5 / 0 / 0 / 0 | — |
 | Bihar Rajya Fasal Sahayata Yojna (`bihar-rajya-fasal-sahayata-yojana`) | Co-operative Department, Government of Bihar | state (bihar) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Biotechnology Ignition Grant (BIG) (`biotechnology-ignition-grant-big`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
@@ -154,7 +157,9 @@ None.
 | BIS Compulsory Registration Scheme (CRS) for Electronics and IT Products (`bis-crs-electronics-it-registration`) | Bureau of Indian Standards - Compulsory Registration Scheme | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIS Foreign Manufacturers Certification Scheme (FMCS) (`bis-fmcs-foreign-manufacturer-licence`) | Bureau of Indian Standards - Foreign Manufacturers Certification Scheme | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIS Registration of Jewellers for Sale of Hallmarked Gold and Silver Articles (`bis-hallmarking-jeweller-registration`) | Bureau of Indian Standards - Hallmarking | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
+| Buffalo Entrepreneurship Development Scheme, Odisha (`buffalo-entrepreneurship-development-odisha`) | Fisheries and Animal Resources Development Department, Government of Odisha | state (odisha) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Assistance for Cattleshed, Gaman, Water Tank and Bucket (SC), Gujarat (`cattleshed-assistance-sc-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
+| Charmashilpa Scheme (LIDKAR), Karnataka (`charmashilpa-scheme-karnataka`) | Karnataka Leather Industries Development Corporation (LIDKAR), Government of Karnataka | state (karnataka) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
 | Chemicals Promotion and Development Scheme (`chemicals-promotion-development-scheme`) | Department of Chemicals and Petrochemicals | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Chief Minister Divyangjan Empowerment Scheme (Sambal), Bihar (`chief-minister-divyangjan-empowerment-scheme-sambal`) | Social Welfare Department, Government of Bihar | state (bihar) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Chips to Startup (C2S) Programme (`chips-to-startup-c2s`) | Ministry of Electronics and Information Technology (MeitY) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
@@ -172,10 +177,12 @@ None.
 | Credit Guarantee Scheme for Startups (`credit-guarantee-scheme-for-startups`) | Department for Promotion of Industry and Internal Trade - Startup India | central (India) | active | STALE (91d) | 4 / 2 / 0 / 2 / 0 | — |
 | Cultural Function and Production Grant (CFPG) (`cultural-function-and-production-grant-cfpg`) | Ministry of Culture - Cultural Function and Production Grant | central (India) | active | STALE (91d) | 5 / 1 / 0 / 4 / 0 | — |
 | Cycle Sahayata Yojana, Jharkhand (JBOCWW) (`cycle-sahayata-yojana-jharkhand`) | Jharkhand Building and Other Construction Workers Welfare Board | state (jharkhand) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
+| Dairy Farming Scheme (HSFDC), Haryana (`dairy-farming-scheme-hsfdc-haryana`) | Haryana Scheduled Castes Finance and Development Corporation, Government of Haryana | state (haryana) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Dairy Sahakar - Cooperative Dairy Business and Infrastructure Support (`dairy-sahakar-cooperative-dairy-business-support`) | National Cooperative Development Corporation - Dairy Sahakar | central (India) | active | fresh (0d) | 5 / 1 / 0 / 4 / 0 | — |
 | Design Linked Incentive (DLI) Scheme (`design-linked-incentive-semiconductor-design`) | Ministry of Electronics and Information Technology (MeitY) | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Export Promotion Capital Goods (EPCG) Scheme (`dgft-export-promotion-capital-goods-epcg`) | Directorate General of Foreign Trade - EPCG | central (India) | active | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
 | Digital Communication Innovation Square (DCIS) (`digital-communication-innovation-square-dcis`) | Department of Telecommunications | central (India) | closed | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
+| Direct Loan Scheme (LIDKAR), Karnataka (`direct-loan-scheme-lidkar-karnataka`) | Karnataka Leather Industries Development Corporation (LIDKAR), Government of Karnataka | state (karnataka) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
 | Reimbursement of Testing and Certification Charges for Telecom Start-ups and MSEs (`dot-telecom-testing-certification-reimbursement-startups-mses`) | Department of Telecommunications - Telecom Engineering Centre | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | DPIIT Startup Recognition (`dpiit-startup-recognition`) | Department for Promotion of Industry and Internal Trade (DPIIT) | central (India) | active | STALE (91d) | 6 / 2 / 1 / 3 / 0 | Date of incorporation; Running since |
 | Assistance for Cultivation of Lotus Fruit (Dragon Fruit), Gujarat (`dragon-fruit-cultivation-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
@@ -185,6 +192,7 @@ None.
 | NIDHI Entrepreneur-in-Residence (EIR) Fellowship (`dst-nidhi-entrepreneur-in-residence-fellowship`) | Department of Science and Technology (DST) | central (India) | active | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
 | NIDHI Seed Support Program (NIDHI-SSP) (`dst-nidhi-seed-support-program`) | Department of Science and Technology - NIDHI | central (India) | active | STALE (91d) | 3 / 0 / 1 / 2 / 0 | What you will do; Builds a new or improved product or process |
 | DST Technology Business Incubator (TBI) (`dst-technology-business-incubator`) | Department of Science and Technology - Technology Business Incubator | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
+| E-Rickshaw Sahayata Yojana, Chhattisgarh (`e-rickshaw-sahayata-chhattisgarh`) | Chhattisgarh Unorganized Workers State Social Security Board (Labour Department), Government of Chhattisgarh | state (chhattisgarh) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Entrepreneurship and Skill Development Programme (ESDP) (`entrepreneurship-and-skill-development-programme-esdp`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | EPFO Establishment Registration and Employer Compliance (`epfo-establishment-registration`) | Employees' Provident Fund Organisation (EPFO) | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
 | ESIC Employer Registration (`esic-employer-registration`) | Employees' State Insurance Corporation (ESIC) | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
@@ -195,11 +203,15 @@ None.
 | Financial Assistance to Disabled Persons for Self-Employment, Maharashtra (`financial-assistance-disabled-self-employment-maharashtra`) | Social Justice and Special Assistance Department, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 5 / 5 / 0 / 0 / 0 | — |
 | Financial Assistance for Tagore Cultural Complexes (TCC) (`financial-assistance-tagore-cultural-complexes`) | Ministry of Culture - Tagore Cultural Complexes | central (India) | active | STALE (91d) | 7 / 0 / 0 / 7 / 0 | — |
 | Financial Assistance to Trained Disabled Persons for Self-Employment, Maharashtra (`financial-assistance-trained-disabled-self-employment-maharashtra`) | Social Justice and Special Assistance Department, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
+| Input Assistance for Fish Farming in Farm Ponds (MMKY), Odisha (`fish-farming-farm-ponds-input-assistance-odisha`) | Fisheries and Animal Resources Development Department, Government of Odisha | state (odisha) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Assistance Program for Planting in Floriculture, Gujarat (`floriculture-planting-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Free Motorized Tricycle Scheme for Persons with Disabilities, Uttar Pradesh (`free-motorized-tricycle-pwd-up`) | Empowerment of Persons with Disabilities Department, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 5 / 5 / 0 / 0 / 0 | — |
 | Assistance Program for Expansion of Fruit Crop Cultivation, Gujarat (`fruit-crop-expansion-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | FSSAI Food Business Registration or Licence (`fssai-food-business-registration-licensing`) | Food Safety and Standards Authority of India (FSSAI) | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
+| Gadiya Lohar Raw Material Purchase Grant, Rajasthan (`gadiya-lohar-raw-material-grant-rajasthan`) | Social Justice and Empowerment Department, Government of Rajasthan | state (rajasthan) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
 | GeM Startup Runway (`gem-startup-runway-public-procurement`) | Government e-Marketplace (GeM) | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
+| 25% Subsidy for Self-Employed, Goa (`goa-25-percent-subsidy-self-employed`) | Commercial Taxes Department, Government of Goa | state (goa) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
+| Goa Tribal Employment Generation Programme (GTEGP) (`goa-tribal-employment-generation-programme`) | Goa State Scheduled Tribe Finance and Development Corporation, Government of Goa | state (goa) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Grant for Purchase of Tools (BBOCWWB), Bihar (`grant-for-purchase-of-tools-bbocwwb`) | Bihar Building and Other Construction Workers Welfare Board | state (bihar) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
 | GREAT - Grant for Research and Entrepreneurship across Aspiring Innovators in Technical Textiles (`great-technical-textiles-startup-grant`) | Ministry of Textiles (MoT) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | Green Business Scheme (NSKDC) (`green-business-scheme`) | National Safai Karamcharis Finance and Development Corporation (NSKDC) | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
@@ -370,10 +382,12 @@ None.
 | Trade Infrastructure for Export Scheme (TIES) (`trade-infrastructure-for-export-scheme-ties`) | Department of Commerce - Trade Infrastructure for Export Scheme | central (India) | closed | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
 | Udyam Registration (`udyam-registration`) | Office of the Development Commissioner (MSME) | central (India) | active | amber (52d) | 2 / 2 / 0 / 0 / 0 | — |
 | Uttar Poorva Transformative Industrialization Scheme (UNNATI), 2024 (`uttar-poorva-transformative-industrialization-scheme`) | Department for Promotion of Industry and Internal Trade (DPIIT) | central (arunachal_pradesh, assam, manipur, meghalaya, mizoram, nagaland, sikkim, tripura) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
+| Bee Keeping Assistance, Uttarakhand (`uttarakhand-bee-keeping`) | Horticulture Department, Government of Uttarakhand | state (uttarakhand) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Venture Capital Fund for Scheduled Tribes (VCF-ST) (`vcf-st-tribal-startups`) | Ministry of Tribal Affairs - VCF-ST | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Assistance for Area Expansion of Vegetable Crops through Hybrid Seed, Gujarat (`vegetable-hybrid-seed-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Assistance for Planting Vegetable Crops on Mandap, Gujarat (`vegetable-mandap-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | 6% Interest Subsidy on Vehicle-Purchase Loans, Gujarat (ST) (`vehicle-loan-interest-subsidy-st-gujarat`) | Tribal Development Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
+| Vermicompost Unit Assistance, Uttarakhand (`vermicompost-unit-assistance-uttarakhand`) | Horticulture Department, Government of Uttarakhand | state (uttarakhand) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Women Entrepreneurship Platform (WEP) (`women-entrepreneurship-platform-wep`) | Women Entrepreneurship Platform (WEP) | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | Yuva Sahakar - Cooperative Enterprise Support and Innovation Scheme (`yuva-sahakar-cooperative-enterprise-support-innovation`) | National Cooperative Development Corporation - Yuva Sahakar | central (India) | active | fresh (0d) | 5 / 2 / 0 / 3 / 0 | — |
 
@@ -567,6 +581,28 @@ None.
   - `current_work` → stage18: What you do now (`current_work`, stage 1)
   - `cattle_breeder_verified` → bank (The bank or department will check: progressive cattle breeder/trained cattle-helper status and willingness to maintain and breed the bull)
 
+### Animal Husbandry Department, Government of Uttarakhand
+
+#### Bakri Palan Yojana (Goat Rearing), Uttarakhand (`bakri-palan-yojana-uttarakhand`) — active, state, uttarakhand, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Resident of Uttarakhand belonging to general, SC or ST category, included in the SECC list, interested in goat rearing
+- **Machine criteria:** 5 total — Stage 1–8: 4, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `social_category` → stage18: Social category (`social_category`, stage 1)
+  - `activity_codes` → stage18: What you will do (`activity_codes`, stage 2)
+  - `secc_listed_verified` → bank (The bank or department will check: inclusion in the SECC (Socio-Economic and Caste Census) list)
+
+#### Bhed Palan Yojana (Sheep Rearing), Uttarakhand (`bhed-palan-yojana-uttarakhand`) — active, state, uttarakhand, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Resident of Uttarakhand belonging to SC or ST category, included in the SECC list, interested in sheep rearing
+- **Machine criteria:** 5 total — Stage 1–8: 4, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `social_category` → stage18: Social category (`social_category`, stage 1)
+  - `activity_codes` → stage18: What you will do (`activity_codes`, stage 2)
+  - `secc_listed_verified` → bank (The bank or department will check: inclusion in the SECC (Socio-Economic and Caste Census) list)
+
 ### Atal Innovation Mission - NITI Aayog
 
 #### Atal Incubation Centres (AIC) (`atal-incubation-centres`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
@@ -737,6 +773,18 @@ None.
   - `applicable_state_or_ut_identified` → bank (The bank or department will check: applicable state or ut)
   - `cpcb_epr_portal_route_available` → bank (The bank or department will check: cpcb epr portal route)
 
+### Chhattisgarh Unorganized Workers State Social Security Board (Labour Department), Government of Chhattisgarh
+
+#### E-Rickshaw Sahayata Yojana, Chhattisgarh (`e-rickshaw-sahayata-chhattisgarh`) — active, state, chhattisgarh, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Auto/cycle rickshaw driver registered with the Chhattisgarh Unorganized Workers State Social Security Board for at least 90 days, aged 18-50; RTO-registered with a commercial vehicle driver's licence; benefit once; no equivalent benefit from another scheme
+- **Exclusions:** Beneficiaries who have already received benefits under an equivalent scheme
+- **Machine criteria:** 4 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `cg_unorganized_worker_registered` → bank (The bank or department will check: active registration (at least 90 days) with the Chhattisgarh Unorganized Workers State Social Security Board, RTO registration and commercial driver licence)
+
 ### Co-operative Department, Government of Bihar
 
 #### Bihar Rajya Fasal Sahayata Yojna (`bihar-rajya-fasal-sahayata-yojana`) — active, state, bihar, checked 2026-12-09 (fresh (0d)), packs: —
@@ -771,6 +819,18 @@ None.
   - `project_cost_band` → stage18: Total project cost (`project_cost_band`, stage 5)
   - `entity_type` → stage18: Business form (`entity_type`, stage 8) (Derived from entity_type)
   - `training_certificate` → stage18: Has a training / EDP certificate (`training_certificate`, stage 8)
+
+### Commercial Taxes Department, Government of Goa
+
+#### 25% Subsidy for Self-Employed, Goa (`goa-25-percent-subsidy-self-employed`) — active, state, goa, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Individual, group of individuals or partnership firm who has availed self-employment finance under CMRY/VKRY or from nationalised/scheduled/co-operative banks or registered credit societies; Applicant with spouse income not exceeding Rs 3,00,000 per annum, minimum 7th-grade pass, below 42 years of age
+- **Machine criteria:** 5 total — Stage 1–8: 4, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
+  - `goa_rozgar_loan_verified` → bank (The bank or department will check: existing self-employment loan under CMRY/VKRY or from a nationalised/scheduled/co-operative bank or registered credit society)
 
 ### Credit Enhancement Guarantee Scheme for Scheduled Castes (SCs)
 
@@ -1454,6 +1514,16 @@ None.
   - `social_category` → stage18: Social category (`social_category`, stage 1)
   - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
 
+### Department of Social Justice and Empowerment (VCF-SC / IFCI Venture Capital Funds)
+
+#### Ambedkar Social Innovation and Incubation Mission (ASIIM) (`asiim-ambedkar-social-innovation-incubation-mission`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** SC/SC-Divyang youth identified for incubation by a TBI/AIC/STPI/other government-supported incubator, a reputed private TBI, or Smart India Hackathon awardees, with an innovative idea focused on socio-economic development
+- **Exclusions:** Investments in RBI negative-sector activities
+- **Machine criteria:** 2 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `social_category` → stage18: Social category (`social_category`, stage 1)
+  - `asiim_tbi_identified_verified` → bank (The bank or department will check: identification for incubation by a Technology Business Incubator / Atal Incubation Centre / STPI or reputed private TBI, or Smart India Hackathon award)
+
 ### Department of Telecommunications
 
 #### Digital Communication Innovation Square (DCIS) (`digital-communication-innovation-square-dcis`) — closed, central, India, checked 2026-09-09 (STALE (91d)), packs: —
@@ -1562,6 +1632,28 @@ None.
   - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
   - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
 
+### Fisheries and Animal Resources Development Department, Government of Odisha
+
+#### Buffalo Entrepreneurship Development Scheme, Odisha (`buffalo-entrepreneurship-development-odisha`) — active, state, odisha, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Farmer, entrepreneur or SHG member resident of Odisha (general, SC, ST, SHG members, PwD above 40% disability, women and transgender applicants); Purchase two graded Murrah she-buffaloes, preferably in 1st/2nd lactation yielding at least 8 litres/day, with insurance; assistance once per family
+- **Machine criteria:** 5 total — Stage 1–8: 4, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `entity_type` → stage18: Business form (`entity_type`, stage 8) (Derived from entity_type)
+  - `murrah_buffalo_unit_verified` → bank (The bank or department will check: purchase of two graded Murrah she-buffaloes (preferably 1st/2nd lactation, minimum 8 litres/day) with insurance)
+
+#### Input Assistance for Fish Farming in Farm Ponds (MMKY), Odisha (`fish-farming-farm-ponds-input-assistance-odisha`) — active, state, odisha, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Resident farmer of Odisha with a bank account in Odisha; Farm pond excavated by the applicant (including under government schemes/MGNREGA) with minimum 5 feet depth and 5 months water retention
+- **Exclusions:** Multiple benefits under the same scheme, or a family subsidy under the scheme in the last two years
+- **Machine criteria:** 4 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `farm_pond_fishpond_verified` → bank (The bank or department will check: farm pond excavated (including under government schemes/MGNREGA) with minimum 5 feet depth and 5 months water retention)
+
 ### Food Safety and Standards Authority of India (FSSAI)
 
 #### FSSAI Food Business Registration or Licence (`fssai-food-business-registration-licensing`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: food, livestock_fisheries, agri
@@ -1584,6 +1676,18 @@ None.
   - `education_level` → stage18: Education (`education_level`, stage 1)
   - `employment_exchange_registered` → bank (The bank or department will check: registration in the Employment Exchange)
 
+### Goa State Scheduled Tribe Finance and Development Corporation, Government of Goa
+
+#### Goa Tribal Employment Generation Programme (GTEGP) (`goa-tribal-employment-generation-programme`) — active, state, goa, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Unemployed member of a Goa-notified tribal community, aged 18-45, minimum Class 4 pass (relaxable), permanent resident of Goa for at least 15 years, not a bank defaulter; Eligible activities: micro/small manufacturing, service and trade enterprises (farming, tobacco and red-category activities excluded)
+- **Exclusions:** Bank/financial-institution defaulters; Farming activities, tobacco products and red-category activities
+- **Machine criteria:** 4 total — Stage 1–8: 4, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `social_category` → stage18: Social category (`social_category`, stage 1)
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+
 ### Goods and Services Tax Network (GSTN)
 
 #### GST Registration (`gst-registration`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: food, livestock_fisheries, agri, manufacturing, services_retail, tech_lite
@@ -1603,6 +1707,18 @@ None.
   - `government_sales_intent` → bank (The bank or department will check: government sales intent)
   - `gem_seller_route_available` → bank (The bank or department will check: gem seller route)
   - `innovative_product_or_service_ready` → bank (The bank or department will check: innovative product or service)
+
+### Haryana Scheduled Castes Finance and Development Corporation, Government of Haryana
+
+#### Dairy Farming Scheme (HSFDC), Haryana (`dairy-farming-scheme-hsfdc-haryana`) — active, state, haryana, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Resident of Haryana belonging to the Scheduled Caste category and a BPL family (name in the BPL Survey List); Annual family income not exceeding Rs 1,80,000 and within the BPL limit; eligibility verified by field staff before bank sponsorship
+- **Machine criteria:** 5 total — Stage 1–8: 4, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `social_category` → stage18: Social category (`social_category`, stage 1)
+  - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
+  - `haryana_bpl_verified` → bank (The bank or department will check: BPL family status included in the BPL Survey List and annual family income limit (Rs 1,80,000))
 
 ### Horticulture Department, Government of Bihar
 
@@ -1640,6 +1756,25 @@ None.
   - `state` → stage18: State (`state`, stage 3)
   - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
   - `current_work` → stage18: What you do now (`current_work`, stage 1)
+
+### Horticulture Department, Government of Uttarakhand
+
+#### Bee Keeping Assistance, Uttarakhand (`uttarakhand-bee-keeping`) — active, state, uttarakhand, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Resident farmer of Uttarakhand interested in beekeeping
+- **Machine criteria:** 3 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `activity_codes` → stage18: What you will do (`activity_codes`, stage 2)
+
+#### Vermicompost Unit Assistance, Uttarakhand (`vermicompost-unit-assistance-uttarakhand`) — active, state, uttarakhand, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Resident farmer of Uttarakhand with a valid Udhyan Card and own or leased land; women members of self-help groups also eligible
+- **Machine criteria:** 4 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `udhyan_card_verified` → bank (The bank or department will check: valid Udhyan Card and land ownership or lease for the vermicompost unit)
 
 ### Income Tax Department and Ministry of Corporate Affairs
 
@@ -1753,6 +1888,30 @@ None.
   - `existing_loan_overdue` → stage18: Overdue loan (`existing_loan_overdue`, stage 8)
   - `current_work` → stage18: What you do now (`current_work`, stage 1)
   - `family_govt_employee` → stage18: Family member in government service (`family_govt_employee`, stage 8)
+
+### Karnataka Leather Industries Development Corporation (LIDKAR), Government of Karnataka
+
+#### Charmashilpa Scheme (LIDKAR), Karnataka (`charmashilpa-scheme-karnataka`) — active, state, karnataka, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Leather artisan, artisan SHG or co-operative society from notified SC sub-castes (Arundathiyar, Chamar, Madiga, Mochi, Rohidas groups etc.), age 18+; Annual family income not exceeding Rs 30,000 (rural) / Rs 25,000 (urban); not previously benefited under the scheme
+- **Machine criteria:** 6 total — Stage 1–8: 5, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `social_category` → stage18: Social category (`social_category`, stage 1)
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `activity_codes` → stage18: What you will do (`activity_codes`, stage 2)
+  - `lidkar_eligibility_verified` → bank (The bank or department will check: leather-artisan sub-caste membership (LIDKAR notified list) and annual family income limit (Rs 30,000 rural / Rs 25,000 urban))
+
+#### Direct Loan Scheme (LIDKAR), Karnataka (`direct-loan-scheme-lidkar-karnataka`) — active, state, karnataka, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Leather artisan from notified SC sub-castes (Arundathiyar, Chamar, Madiga, Mochi, Rohidas groups etc.), age 18+; Annual family income not exceeding Rs 30,000 (rural) / Rs 25,000 (urban)
+- **Machine criteria:** 6 total — Stage 1–8: 5, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `social_category` → stage18: Social category (`social_category`, stage 1)
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `activity_codes` → stage18: What you will do (`activity_codes`, stage 2)
+  - `lidkar_eligibility_verified` → bank (The bank or department will check: leather-artisan sub-caste membership (LIDKAR notified list) and annual family income limit (Rs 30,000 rural / Rs 25,000 urban))
 
 ### Kerala State Minorities Development Finance Corporation (KSMDFC)
 
@@ -2953,6 +3112,16 @@ None.
   - `state` → stage18: State (`state`, stage 3)
   - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
   - `has_disability` → stage18: Person with disability (`has_disability`, stage 1)
+
+### Social Justice and Empowerment Department, Government of Rajasthan
+
+#### Gadiya Lohar Raw Material Purchase Grant, Rajasthan (`gadiya-lohar-raw-material-grant-rajasthan`) — active, state, rajasthan, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Native of Rajasthan belonging to the Gadiya Lohar community
+- **Machine criteria:** 3 total — Stage 1–8: 2, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `gadiya_lohar_community_verified` → bank (The bank or department will check: Gadiya Lohar community membership/native status of Rajasthan)
 
 ### Social Justice and Special Assistance Department, Government of Maharashtra
 
