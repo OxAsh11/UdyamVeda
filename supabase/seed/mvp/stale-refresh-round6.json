@@ -1,0 +1,74 @@
+{
+  "_note": "Stale-queue refresh round 6 (2026-12-09): Culture family verified on culture.gov.in (pages last updated 09.12.2026). Allied Cultural Activities, CFPG (open throughout the year via NCZCC; 75% up to Rs 5 lakh, exceptional Rs 20 lakh) and Building Grants including Studio Theatres (60% up to Rs 50 lakh metro / Rs 25 lakh elsewhere, WZCC nodal agency, open throughout the year) are note-only refreshes. Three catalogued-closed records are in fact inviting applications: International Cooperation Scheme (ic.msme.gov.in invites applications for international trade fairs/conferences during 01.11.2026-31.12.2026), SCLCSS (sclcss.msme.gov.in live; disbursement table through FY2024-25: 608 beneficiaries, Rs 68.25 crore), Cultural Organizations with National Presence (culture.gov.in lists 'Inviting Application for Grant-in-Aid 2026-27'; assistance normally Rs 1 crore, cap Rs 2 crore, exceptional Rs 5 crore, max 67% of approved cost), and National SC-ST Hub (scsthub.in page last updated 09.12.2026; 2,02,569 beneficiaries as on 31.10.2026; FY2026-27 Business Accelerator Programme applications open; revised guidelines published) — these four carry status corrections closed -> active. DCIS closure confirmed: dcis.dot.gov.in lists application rounds only for 2021, 2022 and 2023 and a banner that all pending beneficiary tranches have been cleared — status stays closed, note-only. Deferred: Tagore Cultural Complexes (404 at both ministry URL patterns — moved or discontinued, not guessed), AYUSH super-speciality infrastructure (portal transport error), IITF 2026 PMS (portal shell only), DSIR PRISM (403).",
+  "_reason": "claude-code:stale-refresh-round6-2026-12-09",
+  "corrections": [
+    {
+      "slug": "financial-assistance-allied-cultural-activities",
+      "changes": {
+        "application": {
+          "window_note": "Scheme page live on culture.gov.in with guidelines, application proforma and grantee instructions (page last updated 09.12.2026). Grants run through Ministry of Culture notified calls — download the current guidelines/proforma from the scheme page before applying."
+        }
+      }
+    },
+    {
+      "slug": "cultural-function-and-production-grant-cfpg",
+      "changes": {
+        "application": {
+          "window_note": "CFPG is open throughout the year (culture.gov.in, checked Dec 2026): applications in the prescribed proforma go to the Director, North Central Zone Cultural Centre (NCZCC), Prayagraj, recommended by a National Akademie/State Government. Grant is restricted to 75% of expenditure up to Rs 5,00,000 per project (exceptionally Rs 20 lakh with Minister approval); applicants need NGO Darpan Unique ID, PAN and at least 25% matching resources."
+        }
+      }
+    },
+    {
+      "slug": "financial-assistance-building-grants-studio-theatres",
+      "changes": {
+        "application": {
+          "window_note": "Building Grants including Studio Theatres is open throughout the year through the West Zone Cultural Centre (WZCC), Udaipur, the nodal agency since FY2023-24 (culture.gov.in, checked Dec 2026). Assistance is up to 60% of approved project cost, capped at Rs 50 lakh for new construction/purchase in the six metros and Rs 25 lakh for other projects/places (90% ceiling in the North East within the same caps); the balance is the organisation's matching share."
+        }
+      }
+    },
+    {
+      "slug": "msme-international-cooperation-scheme",
+      "changes": {
+        "status": "active",
+        "application": {
+          "window_note": "Status corrected from closed: ic.msme.gov.in is inviting online applications from registered industry associations/EPCs/government organisations for participation in international trade fairs abroad and international conferences to be held during 01 November 2026 to 31 December 2026 (Components: MDA and CBFTE). Confirm the current event list on the portal."
+        }
+      }
+    },
+    {
+      "slug": "special-credit-linked-capital-subsidy-scheme-sclcss",
+      "changes": {
+        "status": "active",
+        "application": {
+          "window_note": "Status corrected from closed: the SCLCSS portal is live and its beneficiary table runs through FY2024-25 (608 SC/ST beneficiaries, Rs 68.25 crore released in 2024-25; checked Dec 2026). SCLCSS provides 25% subsidy (ceiling Rs 25 lakh) to SC/ST MSEs for plant & machinery/equipment bought through bank term loans, claimed via the lending PLI."
+        }
+      }
+    },
+    {
+      "slug": "financial-assistance-cultural-organizations-national-presence",
+      "changes": {
+        "status": "active",
+        "application": {
+          "window_note": "Status corrected from closed: culture.gov.in lists 'Inviting Application for Grant-in-Aid under the Scheme of National Presence 2026-27' (checked Dec 2026). Assistance is normally Rs 1 crore (cap Rs 2 crore, exceptionally Rs 5 crore), restricted to 67% of approved cost with 33% matching share, for all-India cultural organisations with 20+ events a year routed through akademies/zonal cultural centres."
+        }
+      }
+    },
+    {
+      "slug": "national-scheduled-caste-scheduled-tribe-hub",
+      "changes": {
+        "status": "active",
+        "application": {
+          "window_note": "Status corrected from closed: scsthub.in was last updated 09.12.2026, reports 2,02,569 SC/ST beneficiaries assisted as on 31.10.2026, revised NSSH guidelines, and FY2026-27 Business Accelerator Programme applications. Components include SCLCSS, SPRS, SMAS and fee reimbursements — check the current component guidelines on the portal."
+        }
+      }
+    },
+    {
+      "slug": "digital-communication-innovation-square-dcis",
+      "changes": {
+        "application": {
+          "window_note": "Closure confirmed Dec 2026: dcis.dot.gov.in lists application rounds only for 2021, 2022 and 2023 and carries a banner that all pending tranches of DCIS beneficiaries have been cleared. No new application round is open; this record is retained closed for reference."
+        }
+      }
+    }
+  ]
+}
