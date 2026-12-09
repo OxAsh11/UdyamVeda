@@ -7,18 +7,77 @@
       "changes": {
         "rules": {
           "all": [
-            { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
-            { "field": "stage", "operator": "in", "value": ["idea", "setting_up"] },
-            { "field": "received_govt_subsidy_before", "operator": "equals", "value": false },
-            { "field": "prior_schemes", "operator": "not_contains", "value": "pmegp" },
-            { "field": "project_cost_band", "operator": "in", "value": ["up_to_1l", "1l_2l", "2l_5l", "5l_10l", "10l_25l", "25l_50l", "50l_1cr"] },
+            {
+              "field": "age_years",
+              "operator": "greater_than_or_equal",
+              "value": 18
+            },
+            {
+              "field": "stage",
+              "operator": "in",
+              "value": [
+                "idea",
+                "setting_up"
+              ]
+            },
+            {
+              "field": "received_govt_subsidy_before",
+              "operator": "equals",
+              "value": false
+            },
+            {
+              "field": "prior_schemes",
+              "operator": "not_contains",
+              "value": "pmegp"
+            },
+            {
+              "field": "project_cost_band",
+              "operator": "in",
+              "value": [
+                "up_to_1l",
+                "1l_2l",
+                "2l_5l",
+                "5l_10l",
+                "10l_25l",
+                "25l_50l",
+                "50l_1cr"
+              ]
+            },
             {
               "any": [
-                { "field": "project_cost_band", "operator": "in", "value": ["up_to_1l", "1l_2l", "2l_5l"] },
+                {
+                  "field": "project_cost_band",
+                  "operator": "in",
+                  "value": [
+                    "up_to_1l",
+                    "1l_2l",
+                    "2l_5l"
+                  ]
+                },
                 {
                   "all": [
-                    { "field": "project_cost_band", "operator": "in", "value": ["5l_10l", "10l_25l", "25l_50l", "50l_1cr"] },
-                    { "field": "education_level", "operator": "in", "value": ["class_8", "class_10", "class_12", "iti_diploma", "graduate", "postgraduate"] }
+                    {
+                      "field": "project_cost_band",
+                      "operator": "in",
+                      "value": [
+                        "5l_10l",
+                        "10l_25l",
+                        "25l_50l",
+                        "50l_1cr"
+                      ]
+                    },
+                    {
+                      "field": "education_level",
+                      "operator": "in",
+                      "value": [
+                        "class_8",
+                        "class_10",
+                        "class_12",
+                        "iti_diploma",
+                        "graduate",
+                        "postgraduate"
+                      ]
+                    }
                   ]
                 }
               ]
@@ -33,19 +92,71 @@
       "changes": {
         "rules": {
           "all": [
-            { "field": "sector", "operator": "equals", "value": "food_processing" },
-            { "field": "enterprise_status", "operator": "equals", "value": "micro" },
-            { "field": "employees", "operator": "less_than", "value": 10 },
+            {
+              "field": "sector",
+              "operator": "equals",
+              "value": "food_processing"
+            },
+            {
+              "field": "enterprise_status",
+              "operator": "equals",
+              "value": "micro"
+            },
+            {
+              "field": "employees",
+              "operator": "less_than",
+              "value": 10
+            },
             {
               "any": [
-                { "field": "stage", "operator": "equals", "value": "running" },
-                { "field": "matches_district_odop", "operator": "equals", "value": true }
+                {
+                  "field": "stage",
+                  "operator": "equals",
+                  "value": "running"
+                },
+                {
+                  "field": "matches_district_odop",
+                  "operator": "equals",
+                  "value": true
+                }
               ]
             },
-            { "field": "entity_type", "operator": "in", "value": ["not_registered", "proprietorship", "partnership", "shg"] },
-            { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
-            { "field": "education_level", "operator": "in", "value": ["class_8", "class_10", "class_12", "iti_diploma", "graduate", "postgraduate"] },
-            { "field": "family_prior_schemes", "operator": "not_contains", "value": "pmfme" }
+            {
+              "field": "entity_type",
+              "operator": "in",
+              "value": [
+                "individual",
+                "proprietorship",
+                "sole_proprietorship",
+                "partnership",
+                "partnership_firm",
+                "registered_partnership_firm",
+                "shg",
+                "self_help_group"
+              ]
+            },
+            {
+              "field": "age_years",
+              "operator": "greater_than_or_equal",
+              "value": 18
+            },
+            {
+              "field": "education_level",
+              "operator": "in",
+              "value": [
+                "class_8",
+                "class_10",
+                "class_12",
+                "iti_diploma",
+                "graduate",
+                "postgraduate"
+              ]
+            },
+            {
+              "field": "family_prior_schemes",
+              "operator": "not_contains",
+              "value": "pmfme"
+            }
           ],
           "unknown_handling": "needs_information"
         }
@@ -56,9 +167,27 @@
       "changes": {
         "rules": {
           "all": [
-            { "field": "country", "operator": "equals", "value": "India" },
-            { "field": "business_plan_present", "operator": "equals", "value": true },
-            { "field": "activity", "operator": "in", "value": ["manufacturing", "processing", "trading", "services", "activities allied to agriculture"] }
+            {
+              "field": "country",
+              "operator": "equals",
+              "value": "India"
+            },
+            {
+              "field": "business_plan_present",
+              "operator": "equals",
+              "value": true
+            },
+            {
+              "field": "activity",
+              "operator": "in",
+              "value": [
+                "manufacturing",
+                "processing",
+                "trading",
+                "services",
+                "activities allied to agriculture"
+              ]
+            }
           ],
           "unknown_handling": "needs_information"
         }
@@ -69,11 +198,38 @@
       "changes": {
         "rules": {
           "all": [
-            { "field": "enterprise_size", "operator": "in", "value": ["micro", "small"] },
-            { "field": "activity", "operator": "in", "value": ["manufacturing", "service", "trading"] },
-            { "field": "udyam_registered", "operator": "equals", "value": true },
-            { "field": "has_pan", "operator": "equals", "value": true },
-            { "field": "eligible_lending_institution", "operator": "equals", "value": true }
+            {
+              "field": "enterprise_size",
+              "operator": "in",
+              "value": [
+                "micro",
+                "small"
+              ]
+            },
+            {
+              "field": "activity",
+              "operator": "in",
+              "value": [
+                "manufacturing",
+                "service",
+                "trading"
+              ]
+            },
+            {
+              "field": "udyam_registered",
+              "operator": "equals",
+              "value": true
+            },
+            {
+              "field": "has_pan",
+              "operator": "equals",
+              "value": true
+            },
+            {
+              "field": "eligible_lending_institution",
+              "operator": "equals",
+              "value": true
+            }
           ],
           "unknown_handling": "needs_information"
         }
@@ -89,24 +245,88 @@
           "all": [
             {
               "any": [
-                { "field": "activity_codes", "operator": "contains", "value": "flour_dal_mill" },
-                { "field": "activity_codes", "operator": "contains", "value": "oil_expeller" },
-                { "field": "activity_codes", "operator": "contains", "value": "fruit_vegetable_processing" },
-                { "field": "activity_codes", "operator": "contains", "value": "plant_nursery" },
-                { "field": "activity_codes", "operator": "contains", "value": "mushroom" },
-                { "field": "activity_codes", "operator": "contains", "value": "protected_cultivation" },
-                { "field": "activity_codes", "operator": "contains", "value": "custom_hiring_centre" },
-                { "field": "activity_codes", "operator": "contains", "value": "cold_storage" },
-                { "field": "activity_codes", "operator": "contains", "value": "warehouse_godown" },
-                { "field": "activity_codes", "operator": "contains", "value": "sorting_grading" },
-                { "field": "activity_codes", "operator": "contains", "value": "beekeeping" },
-                { "field": "activity_codes", "operator": "contains", "value": "sericulture" },
-                { "field": "activity_codes", "operator": "contains", "value": "bamboo" },
-                { "field": "activity_codes", "operator": "contains", "value": "organic_vegetables" }
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "flour_dal_mill"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "oil_expeller"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "fruit_vegetable_processing"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "plant_nursery"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "mushroom"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "protected_cultivation"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "custom_hiring_centre"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "cold_storage"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "warehouse_godown"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "sorting_grading"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "beekeeping"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "sericulture"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "bamboo"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "organic_vegetables"
+                }
               ]
             },
-            { "field": "project_category_in_aif_guidelines", "operator": "equals", "value": true },
-            { "field": "eligible_lending_institution_available", "operator": "equals", "value": true }
+            {
+              "field": "project_category_in_aif_guidelines",
+              "operator": "equals",
+              "value": true
+            },
+            {
+              "field": "eligible_lending_institution_available",
+              "operator": "equals",
+              "value": true
+            }
           ],
           "unknown_handling": "needs_information"
         }
@@ -119,21 +339,73 @@
           "all": [
             {
               "any": [
-                { "field": "activity_codes", "operator": "contains", "value": "dairy_farm" },
-                { "field": "activity_codes", "operator": "contains", "value": "poultry_broiler" },
-                { "field": "activity_codes", "operator": "contains", "value": "poultry_layer" },
-                { "field": "activity_codes", "operator": "contains", "value": "poultry_backyard" },
-                { "field": "activity_codes", "operator": "contains", "value": "poultry_breeding_hatchery" },
-                { "field": "activity_codes", "operator": "contains", "value": "goat_sheep" },
-                { "field": "activity_codes", "operator": "contains", "value": "piggery" },
-                { "field": "activity_codes", "operator": "contains", "value": "pond_fish" },
-                { "field": "activity_codes", "operator": "contains", "value": "biofloc_ras" },
-                { "field": "activity_codes", "operator": "contains", "value": "fish_seed_hatchery" },
-                { "field": "activity_codes", "operator": "contains", "value": "shrimp_coastal" }
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "dairy_farm"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "poultry_broiler"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "poultry_layer"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "poultry_backyard"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "poultry_breeding_hatchery"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "goat_sheep"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "piggery"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "pond_fish"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "biofloc_ras"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "fish_seed_hatchery"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "shrimp_coastal"
+                }
               ]
             },
-            { "field": "viable_project_ready", "operator": "equals", "value": true },
-            { "field": "lender_appraisal_ready", "operator": "equals", "value": true }
+            {
+              "field": "viable_project_ready",
+              "operator": "equals",
+              "value": true
+            },
+            {
+              "field": "lender_appraisal_ready",
+              "operator": "equals",
+              "value": true
+            }
           ],
           "unknown_handling": "needs_information"
         }
@@ -144,12 +416,37 @@
       "changes": {
         "rules": {
           "all": [
-            { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
-            { "field": "traditional_trade", "operator": "exists" },
-            { "field": "self_employed_artisan", "operator": "equals", "value": true },
-            { "field": "prior_scheme_within_5_years", "operator": "equals", "value": false },
-            { "field": "current_work", "operator": "not_in", "value": ["govt_employee"] },
-            { "field": "family_govt_employee", "operator": "not_equals", "value": "yes" }
+            {
+              "field": "age_years",
+              "operator": "greater_than_or_equal",
+              "value": 18
+            },
+            {
+              "field": "traditional_trade",
+              "operator": "exists"
+            },
+            {
+              "field": "self_employed_artisan",
+              "operator": "equals",
+              "value": true
+            },
+            {
+              "field": "prior_scheme_within_5_years",
+              "operator": "equals",
+              "value": false
+            },
+            {
+              "field": "current_work",
+              "operator": "not_in",
+              "value": [
+                "govt_employee"
+              ]
+            },
+            {
+              "field": "family_govt_employee",
+              "operator": "not_equals",
+              "value": "yes"
+            }
           ],
           "unknown_handling": "needs_information"
         }
@@ -160,17 +457,45 @@
       "changes": {
         "rules": {
           "all": [
-            { "field": "entity_type", "operator": "equals", "value": "cooperative" },
+            {
+              "field": "entity_type",
+              "operator": "equals",
+              "value": "cooperative"
+            },
             {
               "any": [
-                { "field": "activity_codes", "operator": "contains", "value": "clinic_lab" },
-                { "field": "activity_codes", "operator": "contains", "value": "daycare" },
-                { "field": "activity_codes", "operator": "contains", "value": "healthcare_services" }
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "clinic_lab"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "daycare"
+                },
+                {
+                  "field": "activity_codes",
+                  "operator": "contains",
+                  "value": "healthcare_services"
+                }
               ]
             },
-            { "field": "healthcare_or_health_education_bye_law_provision", "operator": "equals", "value": true },
-            { "field": "required_statutory_permissions_ready", "operator": "equals", "value": true },
-            { "field": "viable_business_plan", "operator": "equals", "value": true }
+            {
+              "field": "healthcare_or_health_education_bye_law_provision",
+              "operator": "equals",
+              "value": true
+            },
+            {
+              "field": "required_statutory_permissions_ready",
+              "operator": "equals",
+              "value": true
+            },
+            {
+              "field": "viable_business_plan",
+              "operator": "equals",
+              "value": true
+            }
           ],
           "unknown_handling": "needs_information"
         }
@@ -181,11 +506,31 @@
       "changes": {
         "rules": {
           "all": [
-            { "field": "entity_type", "operator": "equals", "value": "cooperative" },
-            { "field": "registration_age_years", "operator": "greater_than_or_equal", "value": 0.25 },
-            { "field": "positive_net_worth", "operator": "equals", "value": true },
-            { "field": "new_innovative_or_value_chain_project", "operator": "equals", "value": true },
-            { "field": "viable_business_plan", "operator": "equals", "value": true }
+            {
+              "field": "entity_type",
+              "operator": "equals",
+              "value": "cooperative"
+            },
+            {
+              "field": "registration_age_years",
+              "operator": "greater_than_or_equal",
+              "value": 0.25
+            },
+            {
+              "field": "positive_net_worth",
+              "operator": "equals",
+              "value": true
+            },
+            {
+              "field": "new_innovative_or_value_chain_project",
+              "operator": "equals",
+              "value": true
+            },
+            {
+              "field": "viable_business_plan",
+              "operator": "equals",
+              "value": true
+            }
           ],
           "unknown_handling": "needs_information"
         }

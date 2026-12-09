@@ -702,9 +702,14 @@
             "operator": "in",
             "value": [
               "proprietorship",
+              "sole_proprietorship",
               "partnership",
+              "partnership_firm",
+              "registered_partnership_firm",
               "llp",
-              "private_limited"
+              "private_limited_company",
+              "private_company",
+              "company"
             ]
           },
           {
