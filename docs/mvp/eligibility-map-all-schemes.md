@@ -13,15 +13,15 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 ## Catalog totals
 
-- Schemes: **249** — by status: active 201, paused 18, closed 22, pending_renewal 8.
-- Freshness at generation: fresh ≤30d **91**, amber 31–60d **53**, stale >60d **105**, never checked **0**.
-- Machine criteria (distinct scheme×field): **947**. Decidable from Stage 1–8 facts alone: **373 (39%)**.
-- Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **46**.
+- Schemes: **258** — by status: active 210, paused 18, closed 22, pending_renewal 8.
+- Freshness at generation: fresh ≤30d **100**, amber 31–60d **53**, stale >60d **105**, never checked **0**.
+- Machine criteria (distinct scheme×field): **979**. Decidable from Stage 1–8 facts alone: **398 (41%)**.
+- Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **48**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
 
 ### Findings
 
-- Most central-scheme criteria are **bank/department checks (553 of 947)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
+- Most central-scheme criteria are **bank/department checks (560 of 979)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
 - **105 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
@@ -29,7 +29,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 | Field | Schemes |
 |---|---:|
-| `land_record_verified` | 9 |
+| `land_record_verified` | 16 |
 | `viable_business_plan` | 4 |
 | `matching_share_plan_verified` | 4 |
 | `current_smdi_call_confirmed` | 4 |
@@ -140,6 +140,7 @@ None.
 | Bharat Startup Grand Challenge (`bharat-startup-grand-challenge`) | DPIIT - Startup India | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
 | Bhausaheb Fundkar Falbag Lagvad Yojana, Maharashtra (`bhausaheb-fundkar-falbag-lagvad-yojana`) | Agriculture Department, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
 | Bihar Laghu Udyami Yojana (`bihar-laghu-udyami-yojana`) | Industries Department, Government of Bihar | state (bihar) | paused | fresh (0d) | 5 / 5 / 0 / 0 / 0 | — |
+| Bihar Rajya Fasal Sahayata Yojna (`bihar-rajya-fasal-sahayata-yojana`) | Co-operative Department, Government of Bihar | state (bihar) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Biotechnology Ignition Grant (BIG) (`biotechnology-ignition-grant-big`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIRAC AcE Fund (Accelerating Entrepreneurs) (`birac-ace-fund-biotech-fund-of-funds`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (46d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIRAC BioNEST Incubation Support (`birac-bionest-incubation-support`) | Biotechnology Industry Research Assistance Council - BioNEST | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
@@ -177,6 +178,7 @@ None.
 | Digital Communication Innovation Square (DCIS) (`digital-communication-innovation-square-dcis`) | Department of Telecommunications | central (India) | closed | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | Reimbursement of Testing and Certification Charges for Telecom Start-ups and MSEs (`dot-telecom-testing-certification-reimbursement-startups-mses`) | Department of Telecommunications - Telecom Engineering Centre | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | DPIIT Startup Recognition (`dpiit-startup-recognition`) | Department for Promotion of Industry and Internal Trade (DPIIT) | central (India) | active | STALE (91d) | 6 / 2 / 1 / 3 / 0 | Date of incorporation; Running since |
+| Assistance for Cultivation of Lotus Fruit (Dragon Fruit), Gujarat (`dragon-fruit-cultivation-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | DRDO Technology Development Fund (TDF) for Startups and MSMEs (`drdo-technology-development-fund-startup-msme`) | Defence Research and Development Organisation - Technology Development Fund | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | DSIR PRISM Innovation Support for Individuals, Start-ups and MSMEs (`dsir-prism-innovation-support`) | Department of Scientific and Industrial Research | central (India) | closed | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | NIDHI Centres of Excellence (NIDHI-CoE) (`dst-nidhi-centres-of-excellence`) | Department of Science and Technology - NIDHI | central (India) | active | STALE (91d) | 3 / 0 / 1 / 2 / 0 | What you will do; Builds a new or improved product or process |
@@ -215,9 +217,11 @@ None.
 | India Post Postal Agent (`india-post-postal-agent`) | Department of Posts - India Post Franchise Scheme | central (India) | active | fresh (0d) | 5 / 1 / 0 / 4 / 0 | — |
 | Jharkhand State Migrant Labourers Survey and Rehabilitation Scheme (`jharkhand-migrant-labourers-rehabilitation-scheme`) | Labour, Employment, Training and Skill Development Department, Government of Jharkhand | state (jharkhand) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Jharkhand Mukhyamantri Gram Gadi Yojana (`jharkhand-mukhyamantri-gram-gadi-yojana`) | Transport Department, Government of Jharkhand | state (jharkhand) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
+| Jharkhand Rajya Fasal Rahat Yojana (`jharkhand-rajya-fasal-rahat-yojana`) | Agriculture, Animal Husbandry and Co-operative Department, Government of Jharkhand | state (jharkhand) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Jute Design Resource Centre Scheme (`jute-design-resource-centre-scheme`) | National Jute Board | central (India) | active | fresh (0d) | 1 / 1 / 0 / 0 / 0 | — |
 | Jute Diversification Scheme (`jute-diversification-scheme`) | National Jute Board | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | Khadi Gramodyog Vikas Yojana (KGVY) (`khadi-gramodyog-vikas-yojana`) | Ministry of Micro, Small and Medium Enterprises - Khadi and Village Industries Commission | central (India) | active | fresh (0d) | 5 / 2 / 0 / 3 / 0 | — |
+| Kisan Credit Card (crop and general) (`kisan-credit-card`) | National Bank for Agriculture and Rural Development (NABARD) | central (India) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Kisan Credit Card for animal husbandry and fisheries (`kisan-credit-card-animal-husbandry-fisheries`) | Department of Financial Services | central (India) | active | fresh (0d) | 2 / 2 / 0 / 0 / 0 | — |
 | Kisan Samriddhi Yojana, Jharkhand (`kisan-samriddhi-yojana-jharkhand`) | Department of Agriculture, Animal Husbandry and Co-operative, Government of Jharkhand | state (jharkhand) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
 | Kufri Chipsona-1 Potato Seed Assistance, Bihar (`kufri-chipsona-potato-seed-assistance-bihar`) | Horticulture Department, Government of Bihar | state (bihar) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
@@ -231,6 +235,7 @@ None.
 | Mission on Advanced and High-Impact Research (MAHIR) (`mahir-advanced-high-impact-research-power-startup-support`) | Ministry of Power | central (India) | closed | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | Makhana Beej Vitaran Yojana, Bihar (`makhana-beej-vitaran-bihar`) | Horticulture Department, Government of Bihar | state (bihar) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Market Access Initiative (MAI) (`market-access-initiative-mai`) | Department of Commerce - Market Access Initiative | central (India) | closed | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
+| Assistance for Cultivation of Medicinal/Aromatic Crops, Gujarat (`medicinal-aromatic-crops-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | GEN-NEXT Support for Innovative Startups (GENESIS) (`meity-genesis-gen-next-support-for-innovative-startups`) | Ministry of Electronics and Information Technology - GENESIS | central (India) | active | STALE (91d) | 3 / 0 / 1 / 2 / 0 | What you will do; Builds a new or improved product or process |
 | MeitY TIDE 2.0 Incubation Centres (`meity-tide-2-incubation-centres`) | Ministry of Electronics and Information Technology - TIDE 2.0 | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | PM E-DRIVE: EV Public Charging Station deployment support (`mhi-pm-e-drive-ev-public-charging-stations`) | Ministry of Heavy Industries (MoHI) | central (India) | active | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
@@ -270,6 +275,7 @@ None.
 | Advanced Animal Breeding Scheme — Murrah Bull on Subsidy, Madhya Pradesh (`murrah-bull-subsidy-madhya-pradesh`) | Animal Husbandry Department, Government of Madhya Pradesh | state (madhya_pradesh) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Mushroom Kit Vitaran Yojana, Bihar (`mushroom-kit-vitaran-bihar`) | Horticulture Department, Government of Bihar | state (bihar) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Namo Shetkari Mahasanman Nidhi Yojana, Maharashtra (`namo-shetkari-mahasanman-nidhi-yojana`) | Agriculture Department, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
+| Nanaji Deshmukh Krishi Sanjivani Prakalp (POCRA), Maharashtra (`nanaji-deshmukh-krishi-sanjivani-pocra`) | Agriculture Department, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Nandini Sahakar - Women Cooperative Enterprise and Credit Support (`nandini-sahakar-women-cooperative-enterprise-support`) | National Cooperative Development Corporation - Nandini Sahakar | central (India) | active | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
 | National Agriculture Market (e-NAM) (`national-agriculture-market-enam`) | Department of Agriculture and Cooperation, Government of India | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | National Livestock Mission (NLM) - Entrepreneurship Development (`national-livestock-mission-entrepreneurship-development`) | Department of Animal Husbandry and Dairying - National Livestock Mission | central (India) | active | fresh (0d) | 9 / 1 / 6 / 2 / 0 | Type of poultry unit; Number of birds; Breeding female goats or sheep; Breeding male goats or sheep; Breeding sows; Breeding boars |
@@ -289,17 +295,20 @@ None.
 | NSTFDC Term Loan Scheme for Scheduled Tribe Entrepreneurs (`nstfdc-term-loan-st-entrepreneurs`) | National Scheduled Tribes Finance and Development Corporation - Term Loan Scheme | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | NSTFDC Assistance for TRIFED-empanelled Tribal Artisans (`nstfdc-trifed-empanelled-artisan-credit`) | National Scheduled Tribes Finance and Development Corporation - TRIFED Empanelled Artisan Assistance | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | ODOP Financial Assistance (Margin Money) Scheme, Uttar Pradesh (`odop-margin-money-uttar-pradesh`) | Department of MSME and Export Promotion, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 2 / 1 / 1 / 0 / 0 | Product is the district's ODOP product |
+| On-Farm Storage for Sorting-Grading Assistance, Gujarat (`on-farm-storage-sorting-grading-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | PAN and TAN Allocation Readiness (`pan-tan-allocation-readiness`) | Income Tax Department and Ministry of Corporate Affairs | central (India) | active | STALE (91d) | 1 / 0 / 0 / 1 / 0 | — |
 | Performance and Credit Rating Scheme for Micro and Small Enterprises (`performance-and-credit-rating-scheme-for-micro-and-small-enterprises`) | National Small Industries Corporation - Ministry of Micro, Small and Medium Enterprises | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | 90% Assistance for Planting Material of Horticultural Fruit Crops, Gujarat (`planting-material-assistance-horticulture-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Pradhan Mantri Dakshta Aur Kushalta Sampann Hitgrahi (PM-DAKSH) (`pm-daksh`) | Department of Social Justice and Empowerment | central (India) | pending_renewal | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Pradhan Mantri Formalisation of Micro Food Processing Enterprises (PMFME) (`pm-formalisation-micro-food-processing-enterprises`) | Ministry of Food Processing Industries - PMFME | central (India) | pending_renewal | fresh (0d) | 9 / 8 / 1 / 0 / 0 | Product is the district's ODOP product |
+| Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) (`pm-kisan`) | Department of Agriculture and Farmers Welfare | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | RKVY-RAFTAAR NAVODAYA Agripreneurship Orientation (`pm-rkvy-raftaar-navodaya-agripreneurship-orientation`) | Department of Agricultural Research and Education (DARE) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | RKVY-RAFTAAR SAMRIDDHI Startup Agribusiness Incubation (`pm-rkvy-raftaar-samriddhi-startup-incubation`) | Department of Agricultural Research and Education (DARE) | central (India) | paused | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
 | Prime Minister Street Vendors AtmaNirbhar Nidhi (PM SVANidhi) (`pm-street-vendors-atmanirbhar-nidhi-pm-svanidhi`) | Ministry of Housing and Urban Affairs - PM SVANidhi | central (India) | active | fresh (0d) | 5 / 3 / 0 / 2 / 0 | — |
 | Pradhan Mantri Viksit Bharat Rozgar Yojana - Part A First-Time Employees (`pm-viksit-bharat-rozgar-yojana-part-a-first-timers`) | Ministry of Labour and Employment | central (India) | active | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
 | Pradhan Mantri Viksit Bharat Rozgar Yojana - Part B Employer Incentive (`pm-viksit-bharat-rozgar-yojana-part-b-employer-incentive`) | Ministry of Labour and Employment | central (India) | active | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
 | PM Vishwakarma (`pm-vishwakarma`) | Ministry of Micro, Small and Medium Enterprises - PM Vishwakarma | central (India) | active | fresh (0d) | 6 / 4 / 2 / 0 / 0 | Your traditional trade |
+| Pradhan Mantri Fasal Bima Yojana (PMFBY) (`pmfby`) | Department of Agriculture and Farmers Welfare | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | Pradhan Mantri Janjatiya Vikas Mission (PMJVM) (`pmjvm-tribal-value-chain`) | Ministry of Tribal Affairs - PMJVM | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Pradhan Mantri Matsya Sampada Yojana (PMMSY): beneficiary-oriented projects (`pmmsy-beneficiary-oriented-subsidy`) | Department of Fisheries - PMMSY | central (India) | pending_renewal | fresh (0d) | 2 / 2 / 0 / 0 / 0 | — |
 | Power Driven Chaff Cutter Assistance, Gujarat (`power-driven-chaff-cutter-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
@@ -406,6 +415,27 @@ None.
   - `current_work` → stage18: What you do now (`current_work`, stage 1)
   - `land_record_verified` → bank (The bank or department will check: land record (khasra/7-12 or equivalent) and possession for the proposed activity)
 
+#### Nanaji Deshmukh Krishi Sanjivani Prakalp (POCRA), Maharashtra (`nanaji-deshmukh-krishi-sanjivani-pocra`) — active, state, maharashtra, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Farmer producer companies (minimum 100 farmer members from the district) for agribusiness components; registered farmer groups/SHGs in project villages; Eligible groups of interested/qualified farmers, women or landless individuals registered with a government department (ATMA/MAVIM/MSRLM etc.) selected in the village
+- **Machine criteria:** 4 total — Stage 1–8: 4, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `entity_type` → stage18: Business form (`entity_type`, stage 8) (Derived from entity_type)
+
+### Agriculture, Animal Husbandry and Co-operative Department, Government of Jharkhand
+
+#### Jharkhand Rajya Fasal Rahat Yojana (`jharkhand-rajya-fasal-rahat-yojana`) — active, state, jharkhand, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Permanent resident small/marginal farmer (Raiyat or Bataidaar/sharecropper), aged 18+, with Aadhaar; Agricultural land between 10 decimals and 5 acres with requisite land papers (LPC/land receipts); government/non-majurua land with lease/settlement documents also eligible
+- **Machine criteria:** 5 total — Stage 1–8: 4, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `land_record_verified` → bank (The bank or department will check: land record (khasra/7-12 or equivalent) and possession for the proposed activity)
+
 ### Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat
 
 #### AGR-2 Farm Mechanization Scheme, Gujarat (non-SC/ST) (`agr-2-farm-mechanization-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
@@ -436,6 +466,15 @@ None.
   - `current_work` → stage18: What you do now (`current_work`, stage 1)
   - `land_record_verified` → bank (The bank or department will check: land record (khasra/7-12 or equivalent) and possession for the proposed activity)
 
+#### Assistance for Cultivation of Lotus Fruit (Dragon Fruit), Gujarat (`dragon-fruit-cultivation-assistance-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Farmer resident of Gujarat with minimum land between 0.20 ha and 1 ha; Quality planting material procured from a nursery and plantation started (preference to small-scale and women farmers)
+- **Machine criteria:** 4 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `land_record_verified` → bank (The bank or department will check: land record (khasra/7-12 or equivalent) and possession for the proposed activity)
+
 #### Assistance Program for Planting in Floriculture, Gujarat (`floriculture-planting-assistance-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** Farmer resident of Gujarat engaged in floriculture farming (loose, cut or tuberous flowers)
@@ -447,6 +486,23 @@ None.
 #### Assistance Program for Expansion of Fruit Crop Cultivation, Gujarat (`fruit-crop-expansion-assistance-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** Farmer and resident of Gujarat engaged in horticultural/fruit-crop cultivation; Assistance capped at 4 hectares per beneficiary
+- **Machine criteria:** 3 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+
+#### Assistance for Cultivation of Medicinal/Aromatic Crops, Gujarat (`medicinal-aromatic-crops-assistance-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Farmer resident of Gujarat with cultivable land between 0.20 and 4 hectares
+- **Machine criteria:** 4 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `land_record_verified` → bank (The bank or department will check: land record (khasra/7-12 or equivalent) and possession for the proposed activity)
+
+#### On-Farm Storage for Sorting-Grading Assistance, Gujarat (`on-farm-storage-sorting-grading-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Resident farmer of Gujarat
 - **Machine criteria:** 3 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
   - `state` → stage18: State (`state`, stage 3)
   - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
@@ -681,6 +737,17 @@ None.
   - `applicable_state_or_ut_identified` → bank (The bank or department will check: applicable state or ut)
   - `cpcb_epr_portal_route_available` → bank (The bank or department will check: cpcb epr portal route)
 
+### Co-operative Department, Government of Bihar
+
+#### Bihar Rajya Fasal Sahayata Yojna (`bihar-rajya-fasal-sahayata-yojana`) — active, state, bihar, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Farmer cultivating own land, others' land, or both; DBT-portal registration with land/tenancy documentation as applicable
+- **Machine criteria:** 4 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `land_record_verified` → bank (The bank or department will check: land record (khasra/7-12 or equivalent) and possession for the proposed activity)
+
 ### Coir Board - Ministry of Micro, Small and Medium Enterprises
 
 #### Coir Vikas Yojana (CVY) (`coir-vikas-yojana`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
@@ -908,6 +975,24 @@ None.
 - **Machine criteria:** 2 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
   - `activity_codes` → stage18: What you will do (`activity_codes`, stage 2)
   - `mandi_registration_verified` → bank (The bank or department will check: registration/trading licence with an e-NAM APMC mandi or farmer registration)
+
+### Department of Agriculture and Farmers Welfare
+
+#### Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) (`pm-kisan`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** All landholding farmers' families with cultivable land holding in their names (as on the notified cut-off)
+- **Exclusions:** Institutional landholders and farmer families with members in higher economic status categories (income-tax payers, constitutional post holders, government employees (excluding MTS/Group D/multi-tasking staff), professionals such as doctors/engineers/lawyers/chartered accountants, and pensioners drawing more than Rs 10,000/month) as per PM-KISAN guidelines
+- **Machine criteria:** 2 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `land_record_verified` → bank (The bank or department will check: land record (khasra/7-12 or equivalent) and possession for the proposed activity)
+
+#### Pradhan Mantri Fasal Bima Yojana (PMFBY) (`pmfby`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** All farmers including tenant farmers and sharecroppers growing notified crops in notified areas, with an insurable interest in the crop; Valid/authenticated land ownership certificate or land tenure agreement; apply within the prescribed window (usually within 2 weeks of sowing-season start)
+- **Exclusions:** Crop losses in non-notified areas and losses outside the crop cycle generally not covered; no duplicate compensation for the same loss
+- **Machine criteria:** 2 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `land_record_verified` → bank (The bank or department will check: land record (khasra/7-12 or equivalent) and possession for the proposed activity)
 
 ### Department of Agriculture and Farmers Welfare - Agriculture Infrastructure Fund
 
@@ -2562,6 +2647,17 @@ None.
   - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
   - `social_category` → stage18: Social category (`social_category`, stage 1)
   - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
+
+### National Bank for Agriculture and Rural Development (NABARD)
+
+#### Kisan Credit Card (crop and general) (`kisan-credit-card`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Individual/joint borrower farmer who is an owner cultivator; Tenant farmers, oral lessees and sharecroppers; Self-help groups or joint liability groups of farmers including tenant farmers and sharecroppers
+- **Machine criteria:** 4 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `entity_type` → stage18: Business form (`entity_type`, stage 8) (Derived from entity_type)
+  - `land_record_verified` → bank (The bank or department will check: land record (khasra/7-12 or equivalent) and possession for the proposed activity)
 
 ### National Cooperative Development Corporation - Ayushman Sahakar
 

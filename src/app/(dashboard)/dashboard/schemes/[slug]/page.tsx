@@ -200,9 +200,9 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
       </Card>
 
       {showStale ? (
-        <div role="alert" className="flex flex-col gap-1 rounded-2xl border border-amber-200 bg-amber-50 p-4">
-          <h2 className="text-base font-bold text-amber-950">{ft('staleTitle')}</h2>
-          <p className="text-sm text-amber-900">{ft('staleBody', { date: checkedOn ?? '' })}</p>
+        <div role="alert" className={cn('flex flex-col gap-1 rounded-2xl border p-4', toneClasses('wait').line, toneClasses('wait').soft)}>
+          <h2 className={cn('text-base font-bold', toneClasses('wait').ink)}>{ft('staleTitle')}</h2>
+          <p className={cn('text-sm', toneClasses('wait').ink)}>{ft('staleBody', { date: checkedOn ?? '' })}</p>
         </div>
       ) : null}
 
