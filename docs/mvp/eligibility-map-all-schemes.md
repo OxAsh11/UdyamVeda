@@ -13,15 +13,15 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 ## Catalog totals
 
-- Schemes: **201** — by status: active 157, paused 18, closed 22, pending_renewal 4.
-- Freshness at generation: fresh ≤30d **36**, amber 31–60d **53**, stale >60d **112**, never checked **0**.
-- Machine criteria (distinct scheme×field): **765**. Decidable from Stage 1–8 facts alone: **216 (28%)**.
-- Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **23**.
+- Schemes: **205** — by status: active 160, paused 18, closed 22, pending_renewal 5.
+- Freshness at generation: fresh ≤30d **40**, amber 31–60d **53**, stale >60d **112**, never checked **0**.
+- Machine criteria (distinct scheme×field): **774**. Decidable from Stage 1–8 facts alone: **223 (29%)**.
+- Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **25**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
 
 ### Findings
 
-- Most central-scheme criteria are **bank/department checks (528 of 765)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
+- Most central-scheme criteria are **bank/department checks (530 of 774)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
 - **112 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
@@ -195,6 +195,7 @@ None.
 | India Post Franchise Outlet (`india-post-franchise-outlet`) | Department of Posts - India Post Franchise Scheme | central (India) | active | STALE (91d) | 6 / 1 / 0 / 5 / 0 | — |
 | India Post Postal Agent (`india-post-postal-agent`) | Department of Posts - India Post Franchise Scheme | central (India) | active | STALE (91d) | 5 / 1 / 0 / 4 / 0 | — |
 | Jharkhand Mukhyamantri Gram Gadi Yojana (`jharkhand-mukhyamantri-gram-gadi-yojana`) | Transport Department, Government of Jharkhand | state (jharkhand) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
+| Jute Design Resource Centre Scheme (`jute-design-resource-centre-scheme`) | National Jute Board | central (India) | active | fresh (0d) | 1 / 1 / 0 / 0 / 0 | — |
 | Khadi Gramodyog Vikas Yojana (KGVY) (`khadi-gramodyog-vikas-yojana`) | Ministry of Micro, Small and Medium Enterprises - Khadi and Village Industries Commission | central (India) | active | fresh (0d) | 5 / 2 / 0 / 3 / 0 | — |
 | Kisan Credit Card for animal husbandry and fisheries (`kisan-credit-card-animal-husbandry-fisheries`) | Department of Financial Services | central (India) | active | fresh (0d) | 2 / 2 / 0 / 0 / 0 | — |
 | Legal Metrology Importer Registration for Weights and Measures (Section 19) (`legal-metrology-importer-registration-weights-measures-section-19`) | Department of Consumer Affairs - Legal Metrology | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
@@ -239,6 +240,7 @@ None.
 | Mukhyamantri Svadeshi Gau Samvardhan Yojana, Uttar Pradesh (`mukhyamantri-svadeshi-gau-samvardhan-yojana`) | Dairy Development Department, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Mukhyamantri Udyami Yojana, Bihar (`mukhyamantri-udyami-yojana-bihar`) | Industries Department, Government of Bihar | state (bihar) | paused | fresh (0d) | 7 / 7 / 0 / 0 / 0 | — |
 | Nandini Sahakar - Women Cooperative Enterprise and Credit Support (`nandini-sahakar-women-cooperative-enterprise-support`) | National Cooperative Development Corporation - Nandini Sahakar | central (India) | active | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
+| National Agriculture Market (e-NAM) (`national-agriculture-market-enam`) | Department of Agriculture and Cooperation, Government of India | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | National Livestock Mission (NLM) - Entrepreneurship Development (`national-livestock-mission-entrepreneurship-development`) | Department of Animal Husbandry and Dairying - National Livestock Mission | central (India) | active | fresh (0d) | 9 / 1 / 6 / 2 / 0 | Type of poultry unit; Number of birds; Breeding female goats or sheep; Breeding male goats or sheep; Breeding sows; Breeding boars |
 | National Quantum Mission Startup Support (`national-quantum-mission-startup-support`) | Department of Science and Technology - National Quantum Mission | central (India) | active | amber (51d) | 5 / 1 / 0 / 4 / 0 | — |
 | National Scheduled Caste and Scheduled Tribe Hub (NSSH) (`national-scheduled-caste-scheduled-tribe-hub`) | Ministry of Micro, Small and Medium Enterprises - National SC-ST Hub | central (India) | closed | STALE (91d) | 3 / 2 / 0 / 1 / 0 | — |
@@ -266,6 +268,7 @@ None.
 | PM Vishwakarma (`pm-vishwakarma`) | Ministry of Micro, Small and Medium Enterprises - PM Vishwakarma | central (India) | active | fresh (0d) | 6 / 4 / 2 / 0 / 0 | Your traditional trade |
 | Pradhan Mantri Janjatiya Vikas Mission (PMJVM) (`pmjvm-tribal-value-chain`) | Ministry of Tribal Affairs - PMJVM | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Pradhan Mantri Matsya Sampada Yojana (PMMSY): beneficiary-oriented projects (`pmmsy-beneficiary-oriented-subsidy`) | Department of Fisheries - PMMSY | central (India) | pending_renewal | fresh (0d) | 2 / 2 / 0 / 0 / 0 | — |
+| Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP) (`pradhan-mantri-bhartiya-janaushadhi-pariyojana`) | Pharmaceuticals and Medical Devices Bureau of India (PMBI) | central (India) | pending_renewal | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyaan (PM-KUSUM) (`pradhan-mantri-kisan-urja-suraksha-evam-utthaan-mahabhiyaan-pm-kusum`) | Ministry of New and Renewable Energy - PM-KUSUM | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | Pradhan Mantri Matsya Kisan Samridhi Sah-Yojana (PM-MKSSY) (`pradhan-mantri-matsya-kisan-samridhi-sah-yojana`) | Department of Fisheries - PM-MKSSY | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | Pradhan Mantri MUDRA Yojana (`pradhan-mantri-mudra-yojana`) | Department of Financial Services | central (India) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
@@ -316,6 +319,7 @@ None.
 | Technology Incubation and Development of Entrepreneurs (TIDE 2.0) (`technology-incubation-and-development-of-entrepreneurs-tide-2`) | Ministry of Electronics and Information Technology - TIDE | central (India) | active | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
 | Trade Infrastructure for Export Scheme (TIES) (`trade-infrastructure-for-export-scheme-ties`) | Department of Commerce - Trade Infrastructure for Export Scheme | central (India) | closed | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
 | Udyam Registration (`udyam-registration`) | Office of the Development Commissioner (MSME) | central (India) | active | amber (51d) | 2 / 2 / 0 / 0 / 0 | — |
+| Uttar Poorva Transformative Industrialization Scheme (UNNATI), 2024 (`uttar-poorva-transformative-industrialization-scheme`) | Department for Promotion of Industry and Internal Trade (DPIIT) | central (arunachal_pradesh, assam, manipur, meghalaya, mizoram, nagaland, sikkim, tripura) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Venture Capital Fund for Scheduled Tribes (VCF-ST) (`vcf-st-tribal-startups`) | Ministry of Tribal Affairs - VCF-ST | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Women Entrepreneurship Platform (WEP) (`women-entrepreneurship-platform-wep`) | Women Entrepreneurship Platform (WEP) | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | Yuva Sahakar - Cooperative Enterprise Support and Innovation Scheme (`yuva-sahakar-cooperative-enterprise-support-innovation`) | National Cooperative Development Corporation - Yuva Sahakar | central (India) | active | fresh (0d) | 5 / 2 / 0 / 3 / 0 | — |
@@ -644,6 +648,16 @@ None.
   - `government_support_received_inr` → bank (The bank or department will check: government support received (₹))
   - `indian_promoter_shareholding_percent` → bank (Indian promoters hold the required share of the business)
 
+#### Uttar Poorva Transformative Industrialization Scheme (UNNATI), 2024 (`uttar-poorva-transformative-industrialization-scheme`) — active, central, arunachal_pradesh, assam, manipur, meghalaya, mizoram, nagaland, sikkim, tripura, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Unit located in one of the eight North-Eastern states (Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura) and GST-registered there; Minimum investment: Rs 1 crore in plant & machinery (manufacturing), Rs 50 lakh in building/durable assets (services), Rs 50 lakh for micro industries (both sectors); New unit (registered on/after 09.03.2024, commercial production/operation within 4 years of registration) or substantial expansion (additional investment ≥25% of existing investment); Product/service not on the scheme negative/positive lists; not formed by splitting, reconstruction, relocation or reopening of an existing unit
+- **Exclusions:** Units manufacturing products on the Negative List (Annexure I); services outside the Positive List (Annexure II); Units with more than 50% government stake/shareholding; Same incentives on the same investment cannot be claimed under another Government of India scheme
+- **Machine criteria:** 4 total — Stage 1–8: 4, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `gst_registered` → stage18: Has GST registration (`gst_registered`, stage 8)
+  - `project_cost_band` → stage18: Total project cost (`project_cost_band`, stage 5)
+  - `entity_type` → stage18: Business form (`entity_type`, stage 8) (Derived from entity_type)
+
 ### Department for Promotion of Industry and Internal Trade - Startup India
 
 #### Credit Guarantee Scheme for Startups (`credit-guarantee-scheme-for-startups`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: tech_lite
@@ -705,6 +719,15 @@ None.
   - `mvp_ready_for_commercialisation_verified` → bank (The bank or department will check: mvp ready for commercialisation)
   - `participating_r_abi_current_route_verified` → bank (The bank or department will check: participating r abi current route)
   - `current_cohort_window_verified` → bank (The bank or department will check: current cohort window)
+
+### Department of Agriculture and Cooperation, Government of India
+
+#### National Agriculture Market (e-NAM) (`national-agriculture-market-enam`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Farmers selling produce through e-NAM-linked APMC mandis (registration with the mandi); Traders holding a valid trade licence for the mandi/state as applicable
+- **Machine criteria:** 2 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `activity_codes` → stage18: What you will do (`activity_codes`, stage 2)
+  - `mandi_registration_verified` → bank (The bank or department will check: registration/trading licence with an e-NAM APMC mandi or farmer registration)
 
 ### Department of Agriculture and Farmers Welfare - Agriculture Infrastructure Fund
 
@@ -2218,6 +2241,15 @@ None.
   - `new_innovative_or_value_chain_project` → bank (The bank or department will check: new innovative or value chain project)
   - `viable_business_plan` → bank (The bank or department will check: viable business plan)
 
+### National Jute Board
+
+#### Jute Design Resource Centre Scheme (`jute-design-resource-centre-scheme`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Applicant is a jute artisan, an MSME unit, an exporter, a women SHG, or a Jute Raw Material Centre & Production Centre trained beneficiary; Formal request for sharing of jute bag designs developed/stored by the Jute Design Resource Centre
+- **Exclusions:** Design specifications for trademarked products must be kept confidential; trademark registration costs are borne by the applicant
+- **Machine criteria:** 1 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `entity_type` → stage18: Business form (`entity_type`, stage 8) (Derived from entity_type)
+
 ### National Minorities Development and Finance Corporation - Micro-Finance Scheme
 
 #### NMDFC Micro-Finance Scheme for Minority SHGs (`nmdfc-micro-finance-shg`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
@@ -2395,6 +2427,15 @@ None.
 - **Machine criteria:** 2 total — Stage 1–8: 2, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
   - `enterprise_activity` → stage18: What you will do (`activity_codes`, stage 2) (Derived from activity_codes)
   - `udyam_registered` → stage18: Has Udyam registration (`udyam_registered`, stage 8)
+
+### Pharmaceuticals and Medical Devices Bureau of India (PMBI)
+
+#### Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP) (`pradhan-mantri-bhartiya-janaushadhi-pariyojana`) — pending_renewal, central, India, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Applicant holds D.Pharmacy/B.Pharmacy, or employs a D.Pharmacy/B.Pharmacy holder (registered pharmacist) — individuals, entrepreneurs, pharmacists, trusts, societies, companies and charitable organisations; Minimum space and drug licence (Forms 20/21) for the outlet; in government hospital premises reputed NGOs/charitable organisations are preferred though individuals are eligible
+- **Machine criteria:** 2 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `education_level` → stage18: Education (`education_level`, stage 1)
+  - `pharmacist_qualification_verified` → bank (The bank or department will check: D. Pharma/B. Pharma qualification or employment of a registered pharmacist)
 
 ### Social Justice and Special Assistance Department, Government of Maharashtra
 
