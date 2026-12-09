@@ -13,8 +13,8 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 ## Catalog totals
 
-- Schemes: **272** — by status: active 241, paused 11, closed 12, pending_renewal 8.
-- Freshness at generation: fresh ≤30d **200**, amber 31–60d **35**, stale >60d **37**, never checked **0**.
+- Schemes: **272** — by status: active 243, paused 9, closed 12, pending_renewal 8.
+- Freshness at generation: fresh ≤30d **202**, amber 31–60d **33**, stale >60d **37**, never checked **0**.
 - Machine criteria (distinct scheme×field): **1040**. Decidable from Stage 1–8 facts alone: **447 (43%)**.
 - Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **50**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
@@ -144,7 +144,7 @@ None.
 | BIRAC BioNEST Incubation Support (`birac-bionest-incubation-support`) | Biotechnology Industry Research Assistance Council - BioNEST | central (India) | active | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
 | BIRAC Biotechnology Industry Partnership Programme (BIPP) (`birac-bipp-biotechnology-industry-partnership-programme`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | E-YUVA - Empowering Youth for Undertaking Value Added Innovative Translational Research (`birac-eyuva-student-research-innovation`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
-| LEAP Fund - Launching Entrepreneurial Driven Affordable Products Fund (`birac-leap-fund-biotech-startup-equity`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
+| LEAP Fund - Launching Entrepreneurial Driven Affordable Products Fund (`birac-leap-fund-biotech-startup-equity`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | fresh (0d) | 5 / 0 / 0 / 5 / 0 | — |
 | PACE - Promoting Academic Research Conversion to Enterprise (`birac-pace-academic-research-conversion-to-enterprise`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIRAC Small Business Innovation Research Initiative (SBIRI) (`birac-sbiri-small-business-innovation-research-initiative`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | SEED Fund - Sustainable Entrepreneurship and Enterprise Development Fund (`birac-seed-fund-biotech-startup-equity`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
@@ -157,7 +157,7 @@ None.
 | Charmashilpa Scheme (LIDKAR), Karnataka (`charmashilpa-scheme-karnataka`) | Karnataka Leather Industries Development Corporation (LIDKAR), Government of Karnataka | state (karnataka) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
 | Chemicals Promotion and Development Scheme (`chemicals-promotion-development-scheme`) | Department of Chemicals and Petrochemicals | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | Chief Minister Divyangjan Empowerment Scheme (Sambal), Bihar (`chief-minister-divyangjan-empowerment-scheme-sambal`) | Social Welfare Department, Government of Bihar | state (bihar) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
-| Chips to Startup (C2S) Programme (`chips-to-startup-c2s`) | Ministry of Electronics and Information Technology (MeitY) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
+| Chips to Startup (C2S) Programme (`chips-to-startup-c2s`) | Ministry of Electronics and Information Technology (MeitY) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | Mukhyamantri Yuva Udyami Vikas Abhiyan (CM-YUVA), Uttar Pradesh (`cm-yuva-uttar-pradesh`) | Department of MSME and Export Promotion, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 7 / 7 / 0 / 0 / 0 | — |
 | Chief Minister Employment Generation Programme (CMEGP), Maharashtra (`cmegp-maharashtra`) | Directorate of Industries, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 9 / 9 / 0 / 0 / 0 | — |
 | Coir Udyami Yojana (`coir-udyami-yojana`) | Coir Board, Ministry of Micro, Small and Medium Enterprises | central (India) | active | fresh (0d) | 7 / 7 / 0 / 0 / 0 | — |
@@ -657,7 +657,7 @@ None.
   - `eligible_eyuva_component_verified` → bank (The bank or department will check: eligible eyuva component)
   - `institution_mentor_or_ecell_support_verified` → bank (The bank or department will check: institution mentor or ecell support)
 
-#### LEAP Fund - Launching Entrepreneurial Driven Affordable Products Fund (`birac-leap-fund-biotech-startup-equity`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### LEAP Fund - Launching Entrepreneurial Driven Affordable Products Fund (`birac-leap-fund-biotech-startup-equity`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the startup must be identified and selected through a BIRAC LEAP Fund partner incubator; the startup must be registered under the Companies Act, 2013; at least 51% of shareholders must be Indian citizens; OCI and PIO holdings do not satisfy this mandatory condition; the startup should have a post-PoC product or technology with pilot or commercialization potential; the startup must satisfy the selected incubator's screening, diligence, investment and milestone process; the startup must execute a legally binding funding and investment agreement with the incubator; SEED funding must have completed and must not have been foreclosed or terminated before LEAP support; a startup suitable for up to INR 30 lakh investment support belongs under SEED, not LEAP; SEED, LEAP and AcE support are mutually exclusive instruments and SEED/LEAP support must not be concurrent
 - **Exclusions:** individual applicants without an eligible startup entity are not the beneficiary route; a startup may not receive BIRAC LEAP funding if its SEED funding duration has not completed or its SEED funding was foreclosed or terminated; a startup suitable for up to INR 30 lakh investment support must not be matched to LEAP; the INR 1 crore figure is a maximum investment ceiling, not a guaranteed grant or entitlement; support is equity or equity-linked investment, not a non-repayable startup grant; current partner availability, valuation, dilution, instrument, milestones and investment approval remain incubator-controlled; the selected incubator must address conflicts of interest before final recommendation
@@ -2158,7 +2158,7 @@ None.
 
 ### Ministry of Electronics and Information Technology (MeitY)
 
-#### Chips to Startup (C2S) Programme (`chips-to-startup-c2s`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### Chips to Startup (C2S) Programme (`chips-to-startup-c2s`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** applicant must fit the current C2S project category and notified call; startup/MSME status is determined under the extant DPIIT or Ministry of MSME norms; project must state technical novelty, deliverables, targeted TRL, fabrication/testing or prototype plan and commercialization or technology-transfer roadmap as applicable; collaborative proposals must define nodal institution, roles, financial requirements, timelines and applicable MoUs; academic institutions must meet the infrastructure, faculty, accreditation and student-project conditions applicable to their category; the applicant must submit through the current official C2S route and proposal format
 - **Exclusions:** the umbrella programme is not a universal direct grant for every startup or MSME; programme-level manpower or institution counts are not applicant benefits; EDA access, fabrication support, training, grant-in-aid and project funding are separate benefit buckets; Past call deadlines, including the closed BLDC call, are not open calls; apply only when a new C2S call is announced.; the RSC call is institution-led and its 22 July 2026 deadline has passed; no generic C2S grant ceiling may be inferred from the portal without the controlling call and category terms
