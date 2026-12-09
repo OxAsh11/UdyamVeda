@@ -2929,5 +2929,10 @@
   "legacy_field": "jbocww_registered",
   "treatment": "bank_check",
   "check_note_en": "The bank or department will check: active registration with the Jharkhand Building and Other Construction Workers Welfare Board"
+ },
+ {
+  "legacy_field": "migrant_worker_registered",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: migrant worker registration/survey enrolment with the Labour Department"
  }
 ]
