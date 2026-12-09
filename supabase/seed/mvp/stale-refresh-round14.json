@@ -1,0 +1,30 @@
+{
+  "_note": "Stale-queue refresh round 14 (2026-12-09): Firecrawl-assisted family tranche, all note-only (statuses unchanged), all targets from the 91-day stale cohort. Shipbuilding family (4 records): Cabinet approved SBFAS + Shipbuilding Development Scheme on 24.09.2025; the DG Shipping portal (shipbuilding.dgshipping.gov.in, (c) 2026) runs registrations for SBFAS (contracts signed 24.09.2025-31.03.2036), greenfield SPV registration and shipowner credit notes, with brownfield/greenfield capacity objectives stated; SbDS risk-coverage guidelines listed on shipmin.gov.in dated 26.12.2025. MSE GIFT: RAMP interest-subvention page shows application counters and states the sub-scheme was launched at Rs 478 crore over 4 years for green-technology adoption by MSEs. GST registration: gst.gov.in registration links live (new/multi-state registration). Deferred: ESIC employer registration (502 gateway), Coir Vikas Yojana (tunnel failure), EPFO employer registration (not attempted this round), plus the standing blocked list (CEG-SC, Railways-DPIIT, NMDFC Virasat, SAMRIDH, NSTFDC-TRIFED, CPCB EPR, APC, NER Promotion, PAN/TAN, SPICe+, TIDE 2.0, GENESIS, IN-SPACe, Investor Connect, ATI, ESDP, SRI Fund, Nandini Sahakar, MSE-ODR, MSE-SPICE, Startup Awards paused, Grand Challenge, FOF 2.0, WEP, DPIIT recognition, CGSS).",
+  "_reason": "claude-code:stale-refresh-round14-2026-12-09",
+  "corrections": [
+    {
+      "slug": "shipbuilding-financial-assistance-scheme-sbfas",
+      "changes": { "application": { "window_note": "SBFAS is current: the DG Shipping portal (shipbuilding.dgshipping.gov.in, (c) 2026) accepts shipyard registrations and in-principle-approval applications for eligible contracts signed between 24.09.2025 and 31.03.2036 under the scheme approved by Government of India in September 2025. Apply through the Shipbuilding Financial Assistance Management System." } }
+    },
+    {
+      "slug": "shipbuilding-development-scheme-brownfield-capacity-expansion",
+      "changes": { "application": { "window_note": "Brownfield expansion support is current under the Shipbuilding Development Scheme approved 24.09.2025: the DG Shipping portal states the objective of brownfield capacity expansion of existing shipyards (Maritime India Vision 2030 / Amrit Kaal Vision 2047) alongside greenfield clusters. Confirm the current assistance pattern (capital assistance for critical infrastructure such as dry docks) in the notified SbDS guidelines on shipmin.gov.in." } }
+    },
+    {
+      "slug": "shipbuilding-development-scheme-greenfield-cluster",
+      "changes": { "application": { "window_note": "Greenfield cluster support is current: the DG Shipping portal carries a dedicated SPV User Registration for Greenfield under the Shipbuilding Development Scheme (approved 24.09.2025), for establishing new greenfield shipbuilding clusters. Register the SPV on the portal and follow the notified SbDS guidelines." } }
+    },
+    {
+      "slug": "shipbuilding-development-scheme-risk-coverage",
+      "changes": { "application": { "window_note": "Shipbuilding risk coverage is current under the Shipbuilding Development Scheme: shipmin.gov.in lists 'Guidelines for Shipbuilding Risk Coverage under Shipbuilding Development Scheme (SbDS)' dated 26.12.2025, within the September 2025 approvals (SBFAS + SbDS). Confirm the current coverage window and guarantee terms in the notified guidelines." } }
+    },
+    {
+      "slug": "mse-green-investment-and-financing-for-transformation",
+      "changes": { "application": { "window_note": "MSE GIFT is current on ramp.msme.gov.in: the Interest Subvention page shows application counters (received/approved/disbursed) and states the sub-scheme was launched under RAMP at an outlay of Rs 478 crore over 4 years to promote green technologies and clean energy adoption by MSEs, alongside a Risk Sharing Facility component. Apply through the RAMP portal links." } }
+    },
+    {
+      "slug": "gst-registration",
+      "changes": { "application": { "window_note": "GST registration remains the live route on gst.gov.in (checked Dec 2026): New Registration and Multi-State Registration links are active on the portal. Businesses crossing the prescribed turnover thresholds (or with inter-state taxable supplies) register on the GST portal and receive a GSTIN." } }
+    }
+  ]
+}
