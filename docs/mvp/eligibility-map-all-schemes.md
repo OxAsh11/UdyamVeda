@@ -13,8 +13,8 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 ## Catalog totals
 
-- Schemes: **272** — by status: active 243, paused 9, closed 12, pending_renewal 8.
-- Freshness at generation: fresh ≤30d **202**, amber 31–60d **33**, stale >60d **37**, never checked **0**.
+- Schemes: **272** — by status: active 246, closed 12, paused 6, pending_renewal 8.
+- Freshness at generation: fresh ≤30d **206**, amber 31–60d **31**, stale >60d **35**, never checked **0**.
 - Machine criteria (distinct scheme×field): **1040**. Decidable from Stage 1–8 facts alone: **447 (43%)**.
 - Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **50**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
@@ -23,7 +23,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 - Most central-scheme criteria are **bank/department checks (572 of 1040)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
-- **37 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
+- **35 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
 ### Most frequent bank-check fields (conversion candidates)
 
@@ -81,13 +81,11 @@ None.
 | Legal Metrology Model Approval for Weights and Measures (Section 22) (`legal-metrology-model-approval-weights-measures-section-22`) | Department of Consumer Affairs - Legal Metrology | active | 2026-09-09 | [source](https://lm.doca.gov.in/model/) |
 | NSIC Consortia & Tender Marketing Scheme (`nsic-consortia-and-tender-marketing-scheme`) | National Small Industries Corporation - Ministry of Micro, Small and Medium Enterprises | active | 2026-09-09 | [source](https://www.msme.gov.in/offerings) |
 | GEN-NEXT Support for Innovative Startups (GENESIS) (`meity-genesis-gen-next-support-for-innovative-startups`) | Ministry of Electronics and Information Technology - GENESIS | active | 2026-09-09 | [source](https://msh.meity.gov.in/schemes/genesis) |
-| Financial Assistance to CBG Producers for Biomass Aggregation Machinery (BAM) (`mopng-cbg-biomass-aggregation-machinery`) | Ministry of Petroleum and Natural Gas - CBG/BAM | paused | 2026-09-09 | [source](https://mopng.gov.in/files/natural-gas/policies-and-guidelines/Revised-scheme-guideline.pdf) |
 | Promotion of MSMEs in North Eastern Region and Sikkim (`msme-promotion-north-eastern-region-sikkim-infrastructure`) | Ministry of Micro, Small and Medium Enterprises - Promotion of MSMEs in NER and Sikkim | active | 2026-09-09 | [source](https://ner-promotion.msme.gov.in/NERegion/NERLoginNew.aspx) |
 | Nandini Sahakar - Women Cooperative Enterprise and Credit Support (`nandini-sahakar-women-cooperative-enterprise-support`) | National Cooperative Development Corporation - Nandini Sahakar | active | 2026-09-09 | [source](https://ncdc.in/documents/other/Nandini-Sahakar-Scheme-Eng-01.11.2021.pdf) |
 | MSE Scheme on Online Dispute Resolution (MSE-ODR) (`mse-online-dispute-resolution-scheme`) | Ministry of Micro, Small and Medium Enterprises - RAMP | active | 2026-09-09 | [source](https://ramp.msme.gov.in/ramp/index.php/RAMP-initiative/mse-odr/mse-odr-scheme) |
 | MSE Scheme for Promotion and Investment in Circular Economy (MSE SPICE) (`mse-scheme-for-promotion-and-investment-in-circular-economy`) | Ministry of Micro, Small and Medium Enterprises - RAMP | active | 2026-09-09 | [source](https://ramp.msme.gov.in/ramp/RAMP-initiative/mse-spice/mse-spice) |
 | DPIIT Startup Recognition (`dpiit-startup-recognition`) | Department for Promotion of Industry and Internal Trade (DPIIT) | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/startupgov/startup_recognition_page.html) |
-| RKVY-RAFTAAR SAMRIDDHI Startup Agribusiness Incubation (`pm-rkvy-raftaar-samriddhi-startup-incubation`) | Department of Agricultural Research and Education (DARE) | paused | 2026-09-09 | [source](https://www.ivri.nic.in/Rabi/samridhi.aspx) |
 | EPFO Establishment Registration and Employer Compliance (`epfo-establishment-registration`) | Employees' Provident Fund Organisation (EPFO) | active | 2026-09-09 | [source](https://www.epfindia.gov.in/site_en/EODB.php) |
 | ESIC Employer Registration (`esic-employer-registration`) | Employees' State Insurance Corporation (ESIC) | active | 2026-09-09 | [source](https://esic.gov.in/) |
 | Self-Reliant India (SRI) Fund (`self-reliant-india-sri-fund-msme-growth-capital`) | Ministry of Micro, Small and Medium Enterprises - SRI Fund / NVCFL | active | 2026-09-09 | [source](https://www.nvcfl.co.in/Scheme) |
@@ -148,7 +146,7 @@ None.
 | PACE - Promoting Academic Research Conversion to Enterprise (`birac-pace-academic-research-conversion-to-enterprise`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIRAC Small Business Innovation Research Initiative (SBIRI) (`birac-sbiri-small-business-innovation-research-initiative`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | SEED Fund - Sustainable Entrepreneurship and Enterprise Development Fund (`birac-seed-fund-biotech-startup-equity`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
-| SITARE — Students Innovations for Translation and Advancement of Research Explorations (`birac-sitare-student-innovation`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
+| SITARE — Students Innovations for Translation and Advancement of Research Explorations (`birac-sitare-student-innovation`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIS Compulsory Registration Scheme (CRS) for Electronics and IT Products (`bis-crs-electronics-it-registration`) | Bureau of Indian Standards - Compulsory Registration Scheme | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIS Foreign Manufacturers Certification Scheme (FMCS) (`bis-fmcs-foreign-manufacturer-licence`) | Bureau of Indian Standards - Foreign Manufacturers Certification Scheme | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIS Registration of Jewellers for Sale of Hallmarked Gold and Silver Articles (`bis-hallmarking-jeweller-registration`) | Bureau of Indian Standards - Hallmarking | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
@@ -257,7 +255,7 @@ None.
 | Integrated Cold Chain and Value Addition Infrastructure (PMKSY) (`mofpi-integrated-cold-chain-value-addition-pmksy`) | Ministry of Food Processing Industries - PMKSY | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | PM-eBus Sewa: PPP Urban Electric Bus and Mobility Procurement Access (`mohua-pm-ebus-sewa-ppp-urban-transport-access`) | Ministry of Housing and Urban Affairs (MoHUA) | central (India) | active | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
 | ADEETIE - Assistance for Deployment of Energy Efficient Technologies in MSMEs (`mop-adeetie-energy-efficiency-msme`) | Ministry of Power - Bureau of Energy Efficiency (ADEETIE) | central (India) | active | amber (52d) | 7 / 1 / 0 / 6 / 0 | — |
-| Financial Assistance to CBG Producers for Biomass Aggregation Machinery (BAM) (`mopng-cbg-biomass-aggregation-machinery`) | Ministry of Petroleum and Natural Gas - CBG/BAM | central (India) | paused | STALE (91d) | 6 / 0 / 0 / 6 / 0 | — |
+| Financial Assistance to CBG Producers for Biomass Aggregation Machinery (BAM) (`mopng-cbg-biomass-aggregation-machinery`) | Ministry of Petroleum and Natural Gas - CBG/BAM | central (India) | active | fresh (0d) | 6 / 0 / 0 / 6 / 0 | — |
 | Pradhan Mantri National Apprenticeship Promotion Scheme (PM-NAPS / NAPS-2) (`msde-national-apprenticeship-promotion-scheme-2`) | Ministry of Skill Development and Entrepreneurship - PM-NAPS | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
 | Pradhan Mantri Kaushal Vikas Yojana 4.0 (PMKVY 4.0) (`msde-pradhan-mantri-kaushal-vikas-yojana-4`) | Ministry of Skill Development and Entrepreneurship - PMKVY | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
 | MSE Green Investment and Financing for Transformation (MSE GIFT) (`mse-green-investment-and-financing-for-transformation`) | Ministry of Micro, Small and Medium Enterprises - RAMP | central (India) | active | fresh (0d) | 4 / 2 / 0 / 2 / 0 | — |
@@ -309,8 +307,8 @@ None.
 | Pradhan Mantri Dakshta Aur Kushalta Sampann Hitgrahi (PM-DAKSH) (`pm-daksh`) | Department of Social Justice and Empowerment | central (India) | pending_renewal | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Pradhan Mantri Formalisation of Micro Food Processing Enterprises (PMFME) (`pm-formalisation-micro-food-processing-enterprises`) | Ministry of Food Processing Industries - PMFME | central (India) | pending_renewal | fresh (0d) | 9 / 8 / 1 / 0 / 0 | Product is the district's ODOP product |
 | Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) (`pm-kisan`) | Department of Agriculture and Farmers Welfare | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
-| RKVY-RAFTAAR NAVODAYA Agripreneurship Orientation (`pm-rkvy-raftaar-navodaya-agripreneurship-orientation`) | Department of Agricultural Research and Education (DARE) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
-| RKVY-RAFTAAR SAMRIDDHI Startup Agribusiness Incubation (`pm-rkvy-raftaar-samriddhi-startup-incubation`) | Department of Agricultural Research and Education (DARE) | central (India) | paused | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
+| RKVY-RAFTAAR NAVODAYA Agripreneurship Orientation (`pm-rkvy-raftaar-navodaya-agripreneurship-orientation`) | Department of Agricultural Research and Education (DARE) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
+| RKVY-RAFTAAR SAMRIDDHI Startup Agribusiness Incubation (`pm-rkvy-raftaar-samriddhi-startup-incubation`) | Department of Agricultural Research and Education (DARE) | central (India) | active | fresh (0d) | 5 / 0 / 0 / 5 / 0 | — |
 | Prime Minister Street Vendors AtmaNirbhar Nidhi (PM SVANidhi) (`pm-street-vendors-atmanirbhar-nidhi-pm-svanidhi`) | Ministry of Housing and Urban Affairs - PM SVANidhi | central (India) | active | fresh (0d) | 5 / 3 / 0 / 2 / 0 | — |
 | Pradhan Mantri Viksit Bharat Rozgar Yojana - Part A First-Time Employees (`pm-viksit-bharat-rozgar-yojana-part-a-first-timers`) | Ministry of Labour and Employment | central (India) | active | fresh (0d) | 5 / 0 / 0 / 5 / 0 | — |
 | Pradhan Mantri Viksit Bharat Rozgar Yojana - Part B Employer Incentive (`pm-viksit-bharat-rozgar-yojana-part-b-employer-incentive`) | Ministry of Labour and Employment | central (India) | active | fresh (0d) | 5 / 0 / 0 / 5 / 0 | — |
@@ -697,7 +695,7 @@ None.
   - `indian_citizen_shareholding_percent` → bank (Indian citizens hold the required share of the business)
   - `selected_seed_partner_route_verified` → bank (The bank or department will check: selected seed partner route)
 
-#### SITARE — Students Innovations for Translation and Advancement of Research Explorations (`birac-sitare-student-innovation`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### SITARE — Students Innovations for Translation and Advancement of Research Explorations (`birac-sitare-student-innovation`) — paused, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** SITARE-GYTI applicant must be an Indian student pursuing PhD or Masters with a valid institution or university ID and prescribed No Objection Certificate, subject to the current call; GYTI proposal must be translational research with potential to develop an innovative product or technology and lead toward a biotech startup; BIIS participant must be an eligible undergraduate student with valid institution or university ID under the applicable workshop route; SITARE-Appreciation support is selected from BIIS work and is not a separate open founder grant; application must be submitted online during an active BIRAC/SITARE call or notified BIIS route
 - **Exclusions:** SITARE is not a general grant for an incorporated company, ordinary MSME or established startup applying without the student route; GYTI, BIIS training and SITARE-Appreciation grants are separate components and cannot be merged; the INR 15 lakh and INR 1 lakh figures are component maxima, not guaranteed awards or a combined entitlement; Previously supported projects are not open calls; apply only when BIRAC announces a new SITARE call.; a student cannot receive GYTI more than once and BIIS participation has its own one-opportunity rule subject to the stated exception
@@ -1003,7 +1001,7 @@ None.
 
 ### Department of Agricultural Research and Education (DARE)
 
-#### RKVY-RAFTAAR NAVODAYA Agripreneurship Orientation (`pm-rkvy-raftaar-navodaya-agripreneurship-orientation`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: agri
+#### RKVY-RAFTAAR NAVODAYA Agripreneurship Orientation (`pm-rkvy-raftaar-navodaya-agripreneurship-orientation`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: agri
 
 - **Conditions:** applicant must propose one innovative technology, service, business-platform or business-model idea that improves agriculture or an allied sector; applicant must intend to pursue the entrepreneurial activity and follow the participating R-ABI programme; pre-seed incubatees must have market fit, proof of concept or prototype evidence before funds are recommended and the MoU is signed; before release of funds, the incubatee must satisfy the applicable current startup-definition and R-ABI conditions; selection is made by the R-ABI incubation or selection committee and is not automatic from submission
 - **Machine criteria:** 4 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
@@ -1012,7 +1010,7 @@ None.
   - `applicant_and_startup_conditions_verified` → bank (The bank or department will check: applicant and startup conditions)
   - `current_cohort_window_verified` → bank (The bank or department will check: current cohort window)
 
-#### RKVY-RAFTAAR SAMRIDDHI Startup Agribusiness Incubation (`pm-rkvy-raftaar-samriddhi-startup-incubation`) — paused, central, India, checked 2026-09-09 (STALE (91d)), packs: agri
+#### RKVY-RAFTAAR SAMRIDDHI Startup Agribusiness Incubation (`pm-rkvy-raftaar-samriddhi-startup-incubation`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: agri
 
 - **Conditions:** the applicant must be a registered legal entity in India; the applicant must meet the current Indian start-up definition referenced by the programme; the product, service, business process or model must be an innovative agriculture/allied solution with an MVP ready for commercialisation; the start-up must be admitted to or supported by the relevant R-ABI and satisfy the incubation committee’s performance evaluation; a start-up supported once is not eligible for a subsequent round of seed support through any R-ABI under the stated programme condition
 - **Machine criteria:** 5 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 5, unmapped: 0.
@@ -2552,7 +2550,7 @@ None.
 
 ### Ministry of Petroleum and Natural Gas - CBG/BAM
 
-#### Financial Assistance to CBG Producers for Biomass Aggregation Machinery (BAM) (`mopng-cbg-biomass-aggregation-machinery`) — paused, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Financial Assistance to CBG Producers for Biomass Aggregation Machinery (BAM) (`mopng-cbg-biomass-aggregation-machinery`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the CBG project must use at least 50% agricultural-residue biomass as feedstock according to the DPR; installed or proposed CBG capacity must be at least 2 TPD; the CBG project must be registered on the GOBARdhan portal; an under-construction project must have at least 50% physical progress as per the DPR; the applicant must apply before procuring the biomass aggregation machinery; the same machinery must not receive another Central or State subsidy/assistance
 - **Machine criteria:** 6 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 6, unmapped: 0.
