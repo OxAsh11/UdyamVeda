@@ -46,7 +46,7 @@
         },
         "completeness": 0.96
       },
-      "benefits": [{ "benefit_type": "training_support", "label": "Free-of-cost skill training (100% grant) with monthly stipend during training (Rs 1,000–1,500/month by category)" }],
+      "benefits": [{ "benefit_type": "training", "label": "Free-of-cost skill training (100% grant) with monthly stipend during training (Rs 1,000–1,500/month by category)" }],
       "requirements": [
         { "requirement_type": "identity", "name": "Aadhaar with Aadhaar-linked bank account", "required": true },
         { "requirement_type": "document", "name": "Caste/income certificate (SC no income limit; OBC/EWS below Rs 3 lakh) or Safai Mitra occupation certificate", "required": true },

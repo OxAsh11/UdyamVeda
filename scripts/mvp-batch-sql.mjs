@@ -20,6 +20,26 @@ const reason = data._reason ?? 'claude-code:catalog-batch-2026-12-09'
 // here instead of in SQL Editor: completeness >= 0.95, and every new record
 // needs a primary source with an allowlisted kind, an https URL and an anchor.
 const SOURCE_KINDS = new Set(['gazette', 'guideline', 'ministry', 'agency'])
+
+// Mirrors opportunity_benefits_benefit_type_check. opportunities.opportunity_type
+// has its own, wider allowlist, so a value valid there can still be rejected
+// here -- batch 5 failed on benefit_type "training_support" for that reason.
+const BENEFIT_TYPES = new Set([
+  'accelerator', 'advanced_research_grant', 'agency_project_assistance', 'association_grant',
+  'business_support', 'capital_assistance', 'capital_subsidy', 'certification',
+  'clinical_studies_grant', 'cluster_infrastructure_grant', 'compliance', 'compliance_registration',
+  'component_specific_semiconductor_design_support', 'component_specific_startup_support',
+  'component_subsidy', 'credit_risk_coverage', 'duty_remission', 'enterprise_support', 'equity',
+  'equity_investment', 'event_support', 'export_finance_and_market_access', 'financial_assistance',
+  'grant', 'grant_in_aid', 'guarantee', 'incubation_support', 'industry_promotion_support',
+  'interest_subsidy', 'interest_subvention_and_credit_guarantee', 'loan', 'market_access',
+  'matching_funding', 'mentorship', 'non_financial_support', 'performance_incentive', 'policy',
+  'production_linked_incentive', 'prototype_grant', 'recognition', 'registration',
+  'regulatory_approval', 'reimbursement', 'research_grant', 'research_infrastructure_support',
+  'sector_support', 'skill_development_support', 'stipend_support', 'subsidy', 'tax',
+  'technology_finance', 'technology_support', 'training', 'venture_capital',
+])
+
 const problems = []
 for (const record of data.new_records ?? []) {
   const completeness = record.version?.completeness ?? 1
@@ -30,6 +50,11 @@ for (const record of data.new_records ?? []) {
     if (!SOURCE_KINDS.has(source.kind)) problems.push(`${record.slug}: primary kind "${source.kind}" not in gazette/guideline/ministry/agency`)
     if (!String(source.url ?? '').startsWith('https://')) problems.push(`${record.slug}: primary url is not https: ${source.url}`)
     if (!String(source.anchor ?? '').trim()) problems.push(`${record.slug}: primary source has no anchor`)
+  }
+  for (const benefit of record.benefits ?? []) {
+    if (!BENEFIT_TYPES.has(benefit.benefit_type)) {
+      problems.push(`${record.slug}: benefit_type "${benefit.benefit_type}" is not in opportunity_benefits_benefit_type_check`)
+    }
   }
 }
 
