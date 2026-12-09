@@ -1,0 +1,55 @@
+{
+  "_note": "Stale-queue refresh round 11 (2026-12-09): Firecrawl-assisted completion of the closed-record audit. AYUSH CSSS hospital scheme: the old ngo.ayush.gov.in domain is dead, but anudan.ayush.gov.in (Ministry grants portal) lists the Central Sector Scheme for Establishment of Ayush Super Specialty Hospitals / Day Care Centres under medical-value-travel CSSS — status corrected closed -> active. SISFS: seedfund.startupindia.gov.in banner records the final extended deadline — last date for startups 31.05.2026, incubators to complete selection by 30.06.2026 — closed confirmed note-only with precise dates. Telecom PLI: dot.gov.in scheme page lists guideline amendments through 16.10.2025 (reconciliation-certificate deadline) with disbursement administration ongoing and no new application window evidenced — closed confirmed note-only. Drone PLI: MoCA PLI page hosts only the April 2024 guidelines PDF with no application window listed — closed confirmed note-only. FSSAI registration page current (licensing/registration regulations, FoSCoS) and TCC scheme page live at its correct URL (culture.gov.in ...-tcc; application forms, DPR guidelines, sanctions) — note-only stale refreshes. IITF-2026 PMS remains deferred (events portal renders accessibility chrome only, no event content retrievable). Remaining unaudited closed records after this round: IITF-2026 PMS (events portal JS-only) and DSIR PRISM (page exists at dsir.gov.in but renders JS-only with no body content retrievable) — both statuses unchanged, neither guessed.",
+  "_reason": "claude-code:stale-refresh-round11-2026-12-09",
+  "corrections": [
+    {
+      "slug": "ayush-super-speciality-hospital-day-care-infrastructure",
+      "changes": {
+        "status": "active",
+        "application": {
+          "window_note": "Status corrected from closed: the scheme is listed on the Ministry of AYUSH grants portal anudan.ayush.gov.in under Medical Schemes ('Central Sector Scheme for Establishment of Ayush Super Specialty Hospitals' — financial assistance for establishing hospitals/day care centres of Indian systems of medicine) (scraped Dec 2026). Note the older ngo.ayush.gov.in portal domain no longer resolves; apply/confirm the current window via anudan.ayush.gov.in."
+        }
+      }
+    },
+    {
+      "slug": "startup-india-seed-fund-scheme",
+      "changes": {
+        "application": {
+          "window_note": "Closed status confirmed with dates Dec 2026: seedfund.startupindia.gov.in carries the Final Notice (Extended) — last date for startups to apply under SISFS was 31 May 2026, with incubators to complete 100% startup selection by 30 June 2026. No new application window is evidenced; this record stays closed to new applicants."
+        }
+      }
+    },
+    {
+      "slug": "production-linked-incentive-telecom-networking-products",
+      "changes": {
+        "application": {
+          "window_note": "Closed-to-new-applications status confirmed Dec 2026: dot.gov.in's PLI scheme page lists guideline amendments through 16.10.2025 (reconciliation-certificate deadline; earlier quarterly-disbursement amendment Jun 2024), i.e. disbursement administration for selected beneficiaries is ongoing, with no new application window evidenced. This record stays closed to new applicants (checked 52 days prior in the amber band; refreshed today)."
+        }
+      }
+    },
+    {
+      "slug": "moca-production-linked-incentive-drones-components-closed",
+      "changes": {
+        "application": {
+          "window_note": "Closed status confirmed Dec 2026: the Ministry of Civil Aviation PLI page hosts only the scheme guidelines PDF (April 2024) and lists no application window. Incentives under the drone PLI were disbursed to selected applicants in earlier rounds; no new window is evidenced, so this record stays closed."
+        }
+      }
+    },
+    {
+      "slug": "fssai-food-business-registration-licensing",
+      "changes": {
+        "application": {
+          "window_note": "FSSAI's registration page is current (fssai.gov.in/business/registration, scraped Dec 2026): every food business operator must be licensed/registered under the FSS Act 2006 (Section 31), with registration for petty businesses up to Rs 12 lakh annual turnover and licensing above that, via the FoSCoS system. Renewals/modifications follow the Licensing & Registration Regulations on the portal."
+        }
+      }
+    },
+    {
+      "slug": "financial-assistance-tagore-cultural-complexes",
+      "changes": {
+        "application": {
+          "window_note": "TCC scheme page is live at its correct ministry URL (culture.gov.in/offering/schemes-services/financial-assistance-tagore-cultural-complexes-tcc, scraped Dec 2026) with application forms, DPR guidelines, grantee instructions and sanction lists. Grants support Tagore Cultural Complexes (multi-purpose cultural complexes); confirm the current application window from the scheme page documents."
+        }
+      }
+    }
+  ]
+}
