@@ -40,6 +40,15 @@ const BENEFIT_TYPES = new Set([
   'technology_finance', 'technology_support', 'training', 'venture_capital',
 ])
 
+// Mirrors opportunity_windows_window_type_check. Batch 10 failed on
+// window_type "seasonal", which reads as a perfectly sensible value but is not
+// in the allowlist -- the house convention for kharif/rabi and plantation
+// seasons is "rolling".
+const WINDOW_TYPES = new Set([
+  'annual', 'call_for_applications', 'call_for_proposals', 'closed', 'closed_or_claim_only',
+  'event', 'fixed', 'partner_intake', 'programme_route', 'recurring', 'rolling', 'static',
+])
+
 const problems = []
 for (const record of data.new_records ?? []) {
   const completeness = record.version?.completeness ?? 1
@@ -54,6 +63,11 @@ for (const record of data.new_records ?? []) {
   for (const benefit of record.benefits ?? []) {
     if (!BENEFIT_TYPES.has(benefit.benefit_type)) {
       problems.push(`${record.slug}: benefit_type "${benefit.benefit_type}" is not in opportunity_benefits_benefit_type_check`)
+    }
+  }
+  for (const window of record.windows ?? []) {
+    if (!WINDOW_TYPES.has(window.window_type)) {
+      problems.push(`${record.slug}: window_type "${window.window_type}" is not in opportunity_windows_window_type_check`)
     }
   }
 }

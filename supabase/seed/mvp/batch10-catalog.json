@@ -100,7 +100,7 @@
         { "step_number": 2, "title": "Pay the capped farmer premium share" },
         { "step_number": 3, "title": "Claim assessed on yield loss in notified areas" }
       ],
-      "windows": [{ "window_type": "seasonal", "label": "Seasonal enrolment windows notified by states (kharif/rabi)." }],
+      "windows": [{ "window_type": "rolling", "label": "Seasonal enrolment windows notified by states (kharif/rabi)." }],
       "sources": [
         { "url": "https://pmfby.gov.in/", "kind": "agency", "title": "PMFBY portal (Department of Agriculture and Farmers Welfare)", "anchor": "Maximum premium payable by the farmer will be 2% for Kharif food and oilseed crops, 1.5% for rabi food and oilseeds and 5% for yearly commercial or horticultural crops; remaining premium subsidized by government", "is_primary": true }
       ],
@@ -269,7 +269,7 @@
         { "step_number": 2, "title": "Apply with land/tenancy documents for the season" },
         { "step_number": 3, "title": "Assistance paid by DBT after yield-loss assessment" }
       ],
-      "windows": [{ "window_type": "seasonal", "label": "Seasonal applications through the DBT agriculture portal." }],
+      "windows": [{ "window_type": "rolling", "label": "Seasonal applications through the DBT agriculture portal." }],
       "sources": [
         { "url": "https://dbtagriculture.bihar.gov.in/", "kind": "agency", "title": "Bihar Agriculture DBT: Rajya Fasal Sahayata Yojana", "anchor": "20% reduction in actual yield rate: total assistance Rs 15,000 at Rs 7,500 per hectare up to maximum two hectares; above 20% reduction: Rs 20,000 at Rs 10,000 per hectare", "is_primary": true }
       ],
@@ -323,7 +323,7 @@
         { "step_number": 2, "title": "Crop-loss assessment for the season" },
         { "step_number": 3, "title": "Assistance paid per acre by loss band" }
       ],
-      "windows": [{ "window_type": "seasonal", "label": "Seasonal applications on the JRFY portal (kharif and rabi)." }],
+      "windows": [{ "window_type": "rolling", "label": "Seasonal applications on the JRFY portal (kharif and rabi)." }],
       "sources": [
         { "url": "https://jrfry.jharkhand.gov.in/", "kind": "agency", "title": "Jharkhand Fasal Rahat Yojana portal", "anchor": "30-50% loss: Rs 3,000/- per acre maximum up to 5 acres; above 50% loss: Rs 4,000/- per acre maximum up to 5 acres", "is_primary": true }
       ],
