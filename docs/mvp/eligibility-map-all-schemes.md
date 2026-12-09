@@ -14,7 +14,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 ## Catalog totals
 
 - Schemes: **272** — by status: active 234, paused 18, closed 12, pending_renewal 8.
-- Freshness at generation: fresh ≤30d **187**, amber 31–60d **44**, stale >60d **41**, never checked **0**.
+- Freshness at generation: fresh ≤30d **191**, amber 31–60d **41**, stale >60d **40**, never checked **0**.
 - Machine criteria (distinct scheme×field): **1040**. Decidable from Stage 1–8 facts alone: **447 (43%)**.
 - Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **50**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
@@ -23,7 +23,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 - Most central-scheme criteria are **bank/department checks (572 of 1040)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
-- **41 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
+- **40 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
 ### Most frequent bank-check fields (conversion candidates)
 
@@ -65,7 +65,6 @@ None.
 |---|---|---|---|---|
 | Indian Railways Procurement Access for DPIIT-Recognized Startups (`railways-dpiit-startup-procurement-access`) | Ministry of Railways - Railway Board Procurement | active | 2026-09-08 | [source](https://www.ireps.gov.in/) |
 | Credit Enhancement Guarantee Scheme for Scheduled Castes (`credit-enhancement-guarantee-sc`) | Credit Enhancement Guarantee Scheme for Scheduled Castes (SCs) | active | 2026-09-08 | [source](https://socialjustice.gov.in/schemes/32) |
-| NMDFC Virasat Credit Scheme for Craftpersons (`nmdfc-virasat-artisan-credit`) | National Minorities Development and Finance Corporation - Virasat Scheme | active | 2026-09-09 | [source](https://www.nmdfc.org/nmdfcschemes) |
 | NSTFDC Assistance for TRIFED-empanelled Tribal Artisans (`nstfdc-trifed-empanelled-artisan-credit`) | National Scheduled Tribes Finance and Development Corporation - TRIFED Empanelled Artisan Assistance | active | 2026-09-09 | [source](https://trifed.tribal.gov.in/en/node/950) |
 | IITF 2026 under Procurement and Marketing Support Scheme (`iitf-2026-pms-domestic-trade-fair`) | Office of the Development Commissioner (MSME) - PMS | closed | 2026-09-09 | [source](https://pms.dcmsme.gov.in/view-all-event) |
 | DSIR PRISM Innovation Support for Individuals, Start-ups and MSMEs (`dsir-prism-innovation-support`) | Department of Scientific and Industrial Research | closed | 2026-09-09 | [source](https://www.dsir.gov.in/promoting-innovations-individuals-start-ups-and-msmes-prism) |
@@ -103,8 +102,7 @@ None.
 | Incredible India Bed & Breakfast / Homestay Classification (`incredible-india-bed-breakfast-homestay-classification`) | Ministry of Tourism - NIDHI+ | active | 2026-09-09 | [source](https://nidhi.tourism.gov.in/index.html) |
 | Assistance to Training Institutions (ATI) (`assistance-to-training-institutions-ati`) | Ministry of Micro, Small and Medium Enterprises - ATI | active | 2026-09-09 | [source](https://ati.msme.gov.in/ATI/home.aspx) |
 | Entrepreneurship and Skill Development Programme (ESDP) (`entrepreneurship-and-skill-development-programme-esdp`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | active | 2026-09-09 | [source](https://msme.gov.in/sites/default/files/Approved_ESDP_Guidelines.pdf) |
-
-…and 1 more stale schemes (see the full table below).
+| Women Entrepreneurship Platform (WEP) (`women-entrepreneurship-platform-wep`) | Women Entrepreneurship Platform (WEP) | active | 2026-09-09 | [source](https://wep.gov.in/) |
 
 ## Web spot-checks (2026-12-09)
 
@@ -151,7 +149,7 @@ None.
 | E-YUVA - Empowering Youth for Undertaking Value Added Innovative Translational Research (`birac-eyuva-student-research-innovation`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | LEAP Fund - Launching Entrepreneurial Driven Affordable Products Fund (`birac-leap-fund-biotech-startup-equity`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
 | PACE - Promoting Academic Research Conversion to Enterprise (`birac-pace-academic-research-conversion-to-enterprise`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
-| BIRAC Small Business Innovation Research Initiative (SBIRI) (`birac-sbiri-small-business-innovation-research-initiative`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
+| BIRAC Small Business Innovation Research Initiative (SBIRI) (`birac-sbiri-small-business-innovation-research-initiative`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | SEED Fund - Sustainable Entrepreneurship and Enterprise Development Fund (`birac-seed-fund-biotech-startup-equity`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | SITARE — Students Innovations for Translation and Advancement of Research Explorations (`birac-sitare-student-innovation`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIS Compulsory Registration Scheme (CRS) for Electronics and IT Products (`bis-crs-electronics-it-registration`) | Bureau of Indian Standards - Compulsory Registration Scheme | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
@@ -301,7 +299,7 @@ None.
 | NIDHI PRAYAS 2.0 (`nidhi-prayas-2-0`) | Department of Science and Technology - NIDHI PRAYAS | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | NMDFC Micro-Finance Scheme for Minority SHGs (`nmdfc-micro-finance-shg`) | National Minorities Development and Finance Corporation - Micro-Finance Scheme | central (India) | active | amber (52d) | 4 / 2 / 0 / 2 / 0 | — |
 | NMDFC Term Loan Scheme for Employment-Generating Ventures (`nmdfc-term-loan-employment-venture`) | National Minorities Development and Finance Corporation - Term Loan Scheme | central (India) | active | amber (52d) | 4 / 2 / 0 / 2 / 0 | — |
-| NMDFC Virasat Credit Scheme for Craftpersons (`nmdfc-virasat-artisan-credit`) | National Minorities Development and Finance Corporation - Virasat Scheme | central (India) | active | STALE (91d) | 4 / 3 / 0 / 1 / 0 | — |
+| NMDFC Virasat Credit Scheme for Craftpersons (`nmdfc-virasat-artisan-credit`) | National Minorities Development and Finance Corporation - Virasat Scheme | central (India) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | NSFDC Income-Generating Credit Schemes (`nsfdc-income-generating-credit`) | National Scheduled Castes Finance and Development Corporation | central (India) | active | amber (52d) | 4 / 1 / 0 / 3 / 0 | — |
 | NSIC Consortia & Tender Marketing Scheme (`nsic-consortia-and-tender-marketing-scheme`) | National Small Industries Corporation - Ministry of Micro, Small and Medium Enterprises | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | NSTFDC Term Loan Scheme for Scheduled Tribe Entrepreneurs (`nstfdc-term-loan-st-entrepreneurs`) | National Scheduled Tribes Finance and Development Corporation - Term Loan Scheme | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
@@ -330,13 +328,13 @@ None.
 | Pradhan Mantri MUDRA Yojana (`pradhan-mantri-mudra-yojana`) | Department of Financial Services | central (India) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
 | Prime Minister's Employment Generation Programme (`prime-ministers-employment-generation-programme`) | Khadi and Village Industries Commission (KVIC) | central (India) | pending_renewal | fresh (0d) | 6 / 6 / 0 / 0 / 0 | — |
 | PRIP Component A - NIPER Centres of Excellence (`prip-component-a-niper-centres-of-excellence`) | Department of Pharmaceuticals | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
-| PRIP Component B - Industry, Startup and MSME Pharma-MedTech R&D Projects (`prip-component-b-industry-startup-rd-projects`) | Department of Pharmaceuticals | central (India) | active | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
+| PRIP Component B - Industry, Startup and MSME Pharma-MedTech R&D Projects (`prip-component-b-industry-startup-rd-projects`) | Department of Pharmaceuticals | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | Procurement and Marketing Support (PMS) Scheme (`procurement-and-marketing-support-pms`) | Office of the Development Commissioner (MSME) - PMS | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | Production Linked Incentive Scheme 2.0 for IT Hardware (`production-linked-incentive-2-it-hardware`) | Ministry of Electronics and Information Technology - IPHW Division | central (India) | active | fresh (0d) | 5 / 2 / 0 / 3 / 0 | — |
 | Production Linked Incentive Scheme for Automobile and Auto Component Industry (`production-linked-incentive-automobile-auto-components`) | Ministry of Heavy Industries | central (India) | closed | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | Production Linked Incentive Scheme for Bulk Drugs (KSMs, DIs and APIs) (`production-linked-incentive-bulk-drugs-ksm-di-api`) | Department of Pharmaceuticals | central (India) | active | fresh (0d) | 5 / 0 / 0 / 5 / 0 | — |
 | Production Linked Incentive Scheme for Promoting Domestic Manufacturing of Medical Devices (`production-linked-incentive-medical-devices`) | Department of Pharmaceuticals | central (India) | active | fresh (0d) | 4 / 1 / 0 / 3 / 0 | — |
-| Production Linked Incentive Scheme for Pharmaceuticals (`production-linked-incentive-pharmaceuticals`) | Department of Pharmaceuticals | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
+| Production Linked Incentive Scheme for Pharmaceuticals (`production-linked-incentive-pharmaceuticals`) | Department of Pharmaceuticals | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | Production Linked Incentive Scheme for Specialty Steel (`production-linked-incentive-specialty-steel`) | Ministry of Steel | central (India) | closed | fresh (0d) | 5 / 0 / 0 / 5 / 0 | — |
 | Production Linked Incentive Scheme for Telecom and Networking Products (`production-linked-incentive-telecom-networking-products`) | Department of Telecommunications | central (India) | closed | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
 | Production Linked Incentive (PLI) Scheme for Textiles - Existing Participant Added-Product Track (`production-linked-incentive-textiles-existing-participants-added-products`) | Ministry of Textiles - PLI Textiles | central (India) | active | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
@@ -683,7 +681,7 @@ None.
   - `air_or_crs_component_verified` → bank (The bank or department will check: air or crs component)
   - `proof_of_principle_or_poc_evidence_available` → bank (The bank or department will check: proof of principle or poc evidence)
 
-#### BIRAC Small Business Innovation Research Initiative (SBIRI) (`birac-sbiri-small-business-innovation-research-initiative`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### BIRAC Small Business Innovation Research Initiative (SBIRI) (`birac-sbiri-small-business-innovation-research-initiative`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** a Company or LLP incorporated in India is the applicant or collaborator; the startup is less than 10 years old at call closure for the startup-specific first-time-BIRAC route; the applicant satisfies the Indian ownership and partner conditions; the applicant has adequate in-house project capability or is incubated at a recognised facility; the project is eligible biotechnology R&D and the required proposal and regulatory evidence is prepared
 - **Machine criteria:** 4 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
@@ -1310,7 +1308,7 @@ None.
   - `priority_area_research_project_identified` → bank (The bank or department will check: priority area research project)
   - `approved_collaboration_route_confirmed` → bank (The bank or department will check: approved collaboration route)
 
-#### PRIP Component B - Industry, Startup and MSME Pharma-MedTech R&D Projects (`prip-component-b-industry-startup-rd-projects`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### PRIP Component B - Industry, Startup and MSME Pharma-MedTech R&D Projects (`prip-component-b-industry-startup-rd-projects`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the project fits a PRIP priority area: new medicines, complex generics/biosimilars, precision medicine, medical devices, orphan drugs or antimicrobial resistance; the applicant and project satisfy the current early-stage or later-stage TRL route; the applicant can meet co-funding and financial-closure conditions where applicable; the proposal has milestones within the scheme period even if the longer R&D journey extends beyond it; the application is submitted through the official PRIP portal and any academic collaboration is documented
 - **Machine criteria:** 4 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
@@ -1338,7 +1336,7 @@ None.
   - `greenfield_project_confirmed` → bank (The bank or department will check: greenfield project)
   - `current_pma_or_claim_route_confirmed` → bank (The bank or department will check: current pma or claim route)
 
-#### Production Linked Incentive Scheme for Pharmaceuticals (`production-linked-incentive-pharmaceuticals`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### Production Linked Incentive Scheme for Pharmaceuticals (`production-linked-incentive-pharmaceuticals`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** applicant must be a manufacturer of eligible pharmaceutical goods registered in India; product must fall within an eligible target category and satisfy the applicable scheme definition; applicant group and baseline financial criteria must be demonstrated using the current guidelines; investment, production, sales and other performance conditions apply before any incentive is claimed; the official application, approval and claim process and any current implementing-agency route must be followed
 - **Exclusions:** businesses that do not manufacture eligible target products; claims that scheme outlay is an individual applicant entitlement; applications or claims that ignore current guidelines, selection decisions, milestones or verification
@@ -2918,7 +2916,7 @@ None.
 
 ### National Minorities Development and Finance Corporation - Virasat Scheme
 
-#### NMDFC Virasat Credit Scheme for Craftpersons (`nmdfc-virasat-artisan-credit`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### NMDFC Virasat Credit Scheme for Craftpersons (`nmdfc-virasat-artisan-credit`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** applicant must belong to a notified minority community and be engaged in an eligible craft/artisan occupation; credit may support working capital and fixed capital for equipment, tools, machinery or raw material; Credit Line 1 and Credit Line 2 income and interest conditions apply; application is routed through the relevant SCA/partner and requires current artisan/activity evidence; female artisan rate concession is subject to current scheme terms
 - **Machine criteria:** 4 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
