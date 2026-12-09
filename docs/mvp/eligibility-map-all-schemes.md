@@ -13,15 +13,15 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 ## Catalog totals
 
-- Schemes: **226** — by status: active 180, paused 18, closed 22, pending_renewal 6.
-- Freshness at generation: fresh ≤30d **61**, amber 31–60d **53**, stale >60d **112**, never checked **0**.
-- Machine criteria (distinct scheme×field): **858**. Decidable from Stage 1–8 facts alone: **292 (34%)**.
-- Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **31**.
+- Schemes: **234** — by status: active 188, paused 18, closed 22, pending_renewal 6.
+- Freshness at generation: fresh ≤30d **69**, amber 31–60d **53**, stale >60d **112**, never checked **0**.
+- Machine criteria (distinct scheme×field): **892**. Decidable from Stage 1–8 facts alone: **323 (36%)**.
+- Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **36**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
 
 ### Findings
 
-- Most central-scheme criteria are **bank/department checks (545 of 858)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
+- Most central-scheme criteria are **bank/department checks (548 of 892)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
 - **112 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
@@ -29,7 +29,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 | Field | Schemes |
 |---|---:|
-| `land_record_verified` | 5 |
+| `land_record_verified` | 7 |
 | `viable_business_plan` | 4 |
 | `matching_share_plan_verified` | 4 |
 | `current_smdi_call_confirmed` | 4 |
@@ -120,6 +120,8 @@ None.
 |---|---|---|---|---|---|---|
 | Aamar Dukan On Wheels, Assam (`aamar-dukan-on-wheels-assam`) | Food, Civil Supplies and Consumer Affairs Department, Government of Assam | state (assam) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | AASRA Scheme, Jammu and Kashmir (`aasra-jammu-kashmir`) | Social Welfare Department, Government of Jammu and Kashmir | state (jammu_kashmir) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
+| AGR-2 Farm Mechanization Scheme, Gujarat (non-SC/ST) (`agr-2-farm-mechanization-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
+| AGR-50 Tractor Assistance Scheme, Gujarat (`agr-50-tractor-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Agri-Clinics and Agri-Business Centres Scheme (`agri-clinics-agri-business-centres`) | Department of Agriculture and Farmers Welfare, Government of India | central (India) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
 | Agriculture Infrastructure Fund (AIF) (`agriculture-infrastructure-fund`) | Department of Agriculture and Farmers Welfare - Agriculture Infrastructure Fund | central (India) | active | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
 | AgriSURE - Agri Fund for Start-ups & Rural Enterprises (`agrisure-agri-fund-startups-rural-enterprises`) | NABVENTURES Limited / NABARD - AgriSURE Fund | central (India) | active | amber (51d) | 7 / 0 / 0 / 7 / 0 | — |
@@ -160,6 +162,7 @@ None.
 | Company Incorporation through SPICe+ (`company-incorporation-spice-plus`) | Ministry of Corporate Affairs (MCA) | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | CPCB E-Waste Extended Producer Responsibility Registration (`cpcb-e-waste-epr-producer-registration`) | Central Pollution Control Board - E-Waste EPR | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | CPCB Plastic Packaging Extended Producer Responsibility Registration (`cpcb-plastic-packaging-epr-registration`) | Central Pollution Control Board - Plastic Packaging EPR | central (India) | active | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
+| Craftsman Training Scheme, Maharashtra (ITI stipend) (`craftsman-training-scheme-maharashtra`) | Skill Development and Entrepreneurship Department, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Credit Enhancement Guarantee Scheme for Scheduled Castes (`credit-enhancement-guarantee-sc`) | Credit Enhancement Guarantee Scheme for Scheduled Castes (SCs) | central (India) | active | STALE (91d) | 5 / 1 / 0 / 4 / 0 | — |
 | Credit Guarantee Scheme for Micro and Small Enterprises (`credit-guarantee-scheme-cgtmse`) | Credit Guarantee Fund Trust for Micro and Small Enterprises (CGTMSE) | central (India) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Credit Guarantee Scheme for Startups (`credit-guarantee-scheme-for-startups`) | Department for Promotion of Industry and Internal Trade - Startup India | central (India) | active | STALE (91d) | 4 / 2 / 0 / 2 / 0 | — |
@@ -205,6 +208,7 @@ None.
 | Incredible India Bed & Breakfast / Homestay Classification (`incredible-india-bed-breakfast-homestay-classification`) | Ministry of Tourism - NIDHI+ | central (India) | active | STALE (91d) | 5 / 1 / 1 / 3 / 0 | Rooms for guests |
 | India Post Franchise Outlet (`india-post-franchise-outlet`) | Department of Posts - India Post Franchise Scheme | central (India) | active | STALE (91d) | 6 / 1 / 0 / 5 / 0 | — |
 | India Post Postal Agent (`india-post-postal-agent`) | Department of Posts - India Post Franchise Scheme | central (India) | active | STALE (91d) | 5 / 1 / 0 / 4 / 0 | — |
+| Jharkhand State Migrant Labourers Survey and Rehabilitation Scheme (`jharkhand-migrant-labourers-rehabilitation-scheme`) | Labour, Employment, Training and Skill Development Department, Government of Jharkhand | state (jharkhand) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Jharkhand Mukhyamantri Gram Gadi Yojana (`jharkhand-mukhyamantri-gram-gadi-yojana`) | Transport Department, Government of Jharkhand | state (jharkhand) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Jute Design Resource Centre Scheme (`jute-design-resource-centre-scheme`) | National Jute Board | central (India) | active | fresh (0d) | 1 / 1 / 0 / 0 / 0 | — |
 | Jute Diversification Scheme (`jute-diversification-scheme`) | National Jute Board | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
@@ -251,6 +255,8 @@ None.
 | MSME Tool Rooms and Technology Centres (`msme-tool-rooms-and-technology-centres`) | Ministry of Micro, Small and Medium Enterprises - Tool Rooms and Technology Centres | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | MSME Trade Enablement and Marketing (TEAM) Initiative (`msme-trade-enablement-and-marketing-team-initiative`) | Ministry of Micro, Small and Medium Enterprises - RAMP | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | Mukhyamantri Gram Parivahan Yojana, Bihar (`mukhyamantri-gram-parivahan-yojana`) | Transport Department, Government of Bihar | state (bihar) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
+| Mukhyamantri Jan-Van Scheme, Jharkhand (`mukhyamantri-jan-van-scheme-jharkhand`) | Department of Forest, Environment and Climate Change, Government of Jharkhand | state (jharkhand) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
+| Mukhyamantri Nijee Nalkup Yojana, Bihar (`mukhyamantri-nijee-nalkup-yojana-bihar`) | Minor Water Resources Department, Government of Bihar | state (bihar) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Mukhyamantri Prakhand Parivahan Yojana, Bihar (`mukhyamantri-prakhand-parivahan-yojana`) | Transport Department, Government of Bihar | state (bihar) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Mukhyamantri Rojgar Srijan Yojana, Jharkhand (`mukhyamantri-rojgar-srijan-yojana-jharkhand`) | Jharkhand State Tribal Cooperative Development Corporation | state (jharkhand) | active | fresh (0d) | 10 / 10 / 0 / 0 / 0 | — |
 | Mukhyamantri Svadeshi Gau Samvardhan Yojana, Uttar Pradesh (`mukhyamantri-svadeshi-gau-samvardhan-yojana`) | Dairy Development Department, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
@@ -310,6 +316,7 @@ None.
 | Indian Railways Procurement Access for DPIIT-Recognized Startups (`railways-dpiit-startup-procurement-access`) | Ministry of Railways - Railway Board Procurement | central (India) | active | STALE (91d) | 6 / 2 / 1 / 3 / 0 | Date of incorporation; Running since |
 | Remission of Duties and Taxes on Exported Products (RoDTEP) (`remission-of-duties-and-taxes-on-exported-products-rodtep`) | Department of Commerce - RoDTEP | central (India) | active | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
 | Revamped Pharmaceutical Technology Upgradation Assistance Scheme (RPTUAS) (`revamped-pharmaceutical-technology-upgradation-assistance-scheme`) | Department of Pharmaceuticals - RPTUAS | central (India) | paused | amber (51d) | 5 / 1 / 0 / 4 / 0 | — |
+| Saksham Jharkhand Kaushal Vikas Yojana (`saksham-jharkhand-kaushal-vikas-yojana`) | Jharkhand Skill Development Mission Society | state (jharkhand) | active | fresh (0d) | 6 / 6 / 0 / 0 / 0 | — |
 | Scheme of Fund for Regeneration of Traditional Industries (SFURTI) (`scheme-for-fund-for-regeneration-of-traditional-industries-sfurti`) | Ministry of Micro, Small and Medium Enterprises - SFURTI | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | Scheme for Promotion of MSMEs in Defence (`scheme-for-promotion-of-msmes-in-defence`) | Department of Defence Production (DDP) | central (India) | active | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
 | Self-Employment Loan Scheme for Minority Widows, Divorcees / Abandoned Women (Kerala) (`self-employment-loan-minority-widows-kerala`) | Kerala State Minorities Development Finance Corporation (KSMDFC) | state (kerala) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
@@ -338,6 +345,7 @@ None.
 | Start-up Village Entrepreneurship Programme (SVEP) (`startup-village-entrepreneurship-programme`) | DAY-NRLM - Start-up Village Entrepreneurship Programme | central (India) | active | amber (51d) | 3 / 1 / 0 / 2 / 0 | — |
 | Technology Development Board Technology Commercialisation Finance (`technology-development-board-technology-commercialisation-finance`) | Technology Development Board | central (India) | active | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
 | Technology Incubation and Development of Entrepreneurs (TIDE 2.0) (`technology-incubation-and-development-of-entrepreneurs-tide-2`) | Ministry of Electronics and Information Technology - TIDE | central (India) | active | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
+| Tin Stall Assistance to Gatai Kamgars, Maharashtra (LIDCOM) (`tin-stall-gatai-kamgar-maharashtra`) | Leather Industries Development Corporation (LIDCOM), Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 5 / 5 / 0 / 0 / 0 | — |
 | Trade Infrastructure for Export Scheme (TIES) (`trade-infrastructure-for-export-scheme-ties`) | Department of Commerce - Trade Infrastructure for Export Scheme | central (India) | closed | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
 | Udyam Registration (`udyam-registration`) | Office of the Development Commissioner (MSME) | central (India) | active | amber (51d) | 2 / 2 / 0 / 0 / 0 | — |
 | Uttar Poorva Transformative Industrialization Scheme (UNNATI), 2024 (`uttar-poorva-transformative-industrialization-scheme`) | Department for Promotion of Industry and Internal Trade (DPIIT) | central (arunachal_pradesh, assam, manipur, meghalaya, mizoram, nagaland, sikkim, tripura) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
@@ -382,6 +390,26 @@ None.
   - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
   - `current_work` → stage18: What you do now (`current_work`, stage 1)
   - `land_record_verified` → bank (The bank or department will check: land record (khasra/7-12 or equivalent) and possession for the proposed activity)
+
+### Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat
+
+#### AGR-2 Farm Mechanization Scheme, Gujarat (non-SC/ST) (`agr-2-farm-mechanization-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Permanent resident farmer of Gujarat, other than SC/ST, in the 208 talukas where SMAM is not implemented; Purchase from an empanelled manufacturer/authorised dealer (periodic price-discovery panels)
+- **Exclusions:** SC/ST farmers are covered under the parallel AGR-3/AGR-4 components instead
+- **Machine criteria:** 4 total — Stage 1–8: 4, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `social_category` → stage18: Social category (`social_category`, stage 1)
+
+#### AGR-50 Tractor Assistance Scheme, Gujarat (`agr-50-tractor-assistance-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Permanent resident farmer of Gujarat; Purchase of an empanelled tractor model from an authorised dealer (price-discovery empanelment by the Agriculture Department)
+- **Machine criteria:** 3 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
 
 ### Atal Innovation Mission - NITI Aayog
 
@@ -993,6 +1021,17 @@ None.
   - `activity_codes` → stage18: What you will do (`activity_codes`, stage 2)
   - `land_or_pond_status` → stage18: Land or pond papers (`land_or_pond_status`, stage 7)
 
+### Department of Forest, Environment and Climate Change, Government of Jharkhand
+
+#### Mukhyamantri Jan-Van Scheme, Jharkhand (`mukhyamantri-jan-van-scheme-jharkhand`) — active, state, jharkhand, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Farmer/landowner with verifiable land records, minimum 0.5 acre and maximum 50 acres (individual or joint farmers)
+- **Machine criteria:** 4 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `land_record_verified` → bank (The bank or department will check: land record (khasra/7-12 or equivalent) and possession for the proposed activity)
+
 ### Department of MSME and Export Promotion, Government of Uttar Pradesh
 
 #### Mukhyamantri Yuva Udyami Vikas Abhiyan (CM-YUVA), Uttar Pradesh (`cm-yuva-uttar-pradesh`) — active, state, uttar_pradesh, checked 2026-12-09 (fresh (0d)), packs: food, manufacturing, services_retail
@@ -1490,6 +1529,19 @@ None.
   - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
   - `jbocww_registered` → bank (The bank or department will check: active registration with the Jharkhand Building and Other Construction Workers Welfare Board)
 
+### Jharkhand Skill Development Mission Society
+
+#### Saksham Jharkhand Kaushal Vikas Yojana (`saksham-jharkhand-kaushal-vikas-yojana`) — active, state, jharkhand, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Resident of Jharkhand, aged 18–35 years; Priority groups: SC/ST, women, persons with disabilities, transgender persons
+- **Machine criteria:** 6 total — Stage 1–8: 6, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `social_category` → stage18: Social category (`social_category`, stage 1)
+  - `gender` → stage18: Gender (`gender`, stage 1)
+  - `has_disability` → stage18: Person with disability (`has_disability`, stage 1)
+
 ### Jharkhand State Tribal Cooperative Development Corporation
 
 #### Mukhyamantri Rojgar Srijan Yojana, Jharkhand (`mukhyamantri-rojgar-srijan-yojana-jharkhand`) — active, state, jharkhand, checked 2026-12-09 (fresh (0d)), packs: food, livestock_fisheries, agri, manufacturing, services_retail
@@ -1570,6 +1622,15 @@ None.
 
 ### Labour, Employment, Training and Skill Development Department, Government of Jharkhand
 
+#### Jharkhand State Migrant Labourers Survey and Rehabilitation Scheme (`jharkhand-migrant-labourers-rehabilitation-scheme`) — active, state, jharkhand, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Resident migrant worker of Jharkhand, aged 18–65, engaged in unskilled/semi-skilled work outside the state, belonging to economically weaker sections; Death or injury due to an accident while working outside the state (registered workers receive higher amounts than unregistered)
+- **Machine criteria:** 4 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `migrant_worker_registered` → bank (The bank or department will check: migrant worker registration/survey enrolment with the Labour Department)
+
 #### Shop and Establishment registration, Jharkhand (`shop-establishment-jharkhand`) — active, state, jharkhand, checked 2026-10-25 (amber (45d)), packs: food, manufacturing, services_retail
 
 - **Conditions:** Shops, offices and commercial establishments in Jharkhand; Register on the Shramadhan portal. Whether shops with fewer than 10 workers are exempt is not clear, so check on the portal before opening.
@@ -1618,6 +1679,16 @@ None.
   - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
   - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
   - `charmakar_community_verified` → bank (The bank or department will check: Charmakar community identification and caste certificate through LIDCOM)
+
+#### Tin Stall Assistance to Gatai Kamgars, Maharashtra (LIDCOM) (`tin-stall-gatai-kamgar-maharashtra`) — active, state, maharashtra, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Applicant belongs to a Scheduled Caste and is a resident of Maharashtra; Age 18 years or above; household income below Rs 40,000 (rural) / Rs 50,000 (urban); Stall place provided on rent/lease/purchase/free hand by Gram Panchayat, Municipality, Cantonment Board or Municipal Corporation, or own property
+- **Machine criteria:** 5 total — Stage 1–8: 5, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `social_category` → stage18: Social category (`social_category`, stage 1)
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
 
 ### MeitY Startup Hub - SAMRIDH
 
@@ -2328,6 +2399,18 @@ None.
   - `startup_or_innovative_venture_verified` → bank (The bank or department will check: startup or innovative venture)
   - `ifci_vcf_application_route_available` → bank (The bank or department will check: ifci vcf application route)
 
+### Minor Water Resources Department, Government of Bihar
+
+#### Mukhyamantri Nijee Nalkup Yojana, Bihar (`mukhyamantri-nijee-nalkup-yojana-bihar`) — active, state, bihar, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Farmer identified under Saat Nischay-2 after joint technical survey; owns at least 0.40 acre (40 decimal) of land, with priority to small and marginal farmers; No existing borewell at the site; no previous grant for borewell construction at the same site; one borewell + one motor pump set per farmer; depth 15–70 metres, diameter 4–6 inches
+- **Exclusions:** Applications from over-exploited and critical blocks/panchayats identified by the Central Ground Water Board are not considered
+- **Machine criteria:** 4 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `land_record_verified` → bank (The bank or department will check: land record (khasra/7-12 or equivalent) and possession for the proposed activity)
+
 ### NABVENTURES Limited / NABARD - AgriSURE Fund
 
 #### AgriSURE - Agri Fund for Start-ups & Rural Enterprises (`agrisure-agri-fund-startups-rural-enterprises`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
@@ -2643,6 +2726,18 @@ None.
 - **Machine criteria:** 2 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
   - `education_level` → stage18: Education (`education_level`, stage 1)
   - `pharmacist_qualification_verified` → bank (The bank or department will check: D. Pharma/B. Pharma qualification or employment of a registered pharmacist)
+
+### Skill Development and Entrepreneurship Department, Government of Maharashtra
+
+#### Craftsman Training Scheme, Maharashtra (ITI stipend) (`craftsman-training-scheme-maharashtra`) — active, state, maharashtra, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Resident of Maharashtra enrolled as an ITI craftsman trainee; Belongs to SC/ST/Freed Castes & Nomadic Tribes/OBC/Special Backward Classes/minority communities or economically-backward open category; Parents' annual income not exceeding Rs 8,00,000; only two siblings per family; 80% average attendance and first-year pass required to continue
+- **Exclusions:** Trainees suspended or found non-eligible for the All India Trade Test, and trainees who have left the ITI, do not qualify
+- **Machine criteria:** 4 total — Stage 1–8: 4, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
 
 ### Social Justice and Special Assistance Department, Government of Maharashtra
 
