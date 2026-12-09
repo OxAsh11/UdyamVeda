@@ -1,0 +1,54 @@
+{
+  "_note": "Stale-queue refresh round 5 (2026-12-09): note-only corrections verified on official portals 2026-12-09 (statuses unchanged). BIS hallmarking page shows amendments through 02.11.2026; jeweller registration is instant, free and lifetime via NSWS/manakonline. BIS CRS portal (crsbis.in) describes the scheme as operating under the BIS (Conformity Assessment) Regulations 2018 with notified product categories through 2023. BIS site's conformity-assessment menu lists FMCS (overview, certification process, inclusion, renewal, fees) as a current scheme. iDEX site last updated 09.12.2026 with Open Challenge/DISC/ADITI navigation current (challenge listings are dynamic — confirm live challenges on the portal). NIDHI-SSP page (last updated 09.09.2025) lists the programme among current NIDHI schemes: up to Rs 100 lakh per startup via incubators; incubator calls once a year, startups apply to listed TBIs. BIRAC BIG page (site last updated 02.12.2026): flagship early-stage grant up to Rs 50 lakh for 18 months, calls announced 1 Jan and 1 Jul open ~45 days, BIG-24 awardees listed. Deferred this round (transport errors or shell-only responses): CPCB E-waste EPR, FSSAI registration, SAMRIDH, PARIVESH, NHDP skill development, PMJVM, VCF-ST, NMDFC Virasat, GeM Startup Runway, PM-MKSSY, CEG-SC, Railways-DPIIT.",
+  "_reason": "claude-code:stale-refresh-round5-2026-12-09",
+  "corrections": [
+    {
+      "slug": "bis-hallmarking-jeweller-registration",
+      "changes": {
+        "application": {
+          "window_note": "BIS hallmarking pages are current (amendments through 02.11.2026; checked Dec 2026). Jeweller registration for selling hallmarked gold/silver articles is online via the National Single Window System (nsws.gov.in) or manakonline.in — granted instantly, no fee, valid for lifetime. Mandatory hallmarking responsibility sits with the first point of sale in the chain; manufacturers on job work for jewellers are exempt if not directly selling."
+        }
+      }
+    },
+    {
+      "slug": "bis-fmcs-foreign-manufacturer-licence",
+      "changes": {
+        "application": {
+          "window_note": "FMCS is listed as a current conformity-assessment scheme on bis.gov.in (overview, certification process, inclusion, renewal and fee sections live; checked Dec 2026). Foreign manufacturers apply for BIS Standard Mark licences per product under FMCS — confirm the product-specific requirements and AIR nomination process on the portal."
+        }
+      }
+    },
+    {
+      "slug": "bis-crs-electronics-it-registration",
+      "changes": {
+        "application": {
+          "window_note": "The CRS portal (crsbis.in) is live and describes the Compulsory Registration Scheme as operating under the BIS (Conformity Assessment) Regulations, 2018 (Scheme II), with product categories notified by MeitY, MNRE, Chemicals and Textiles ministries (checked Dec 2026). Manufacturers of notified electronics/IT goods must obtain registration with a unique R-number before manufacture, sale or import."
+        }
+      }
+    },
+    {
+      "slug": "idex-open-challenge-2026",
+      "changes": {
+        "application": {
+          "window_note": "The iDEX website was last updated 09.12.2026 with Open Challenge, DISC, ADITI and iDEX Prime routes current (checked Dec 2026). Challenge listings are dynamic and time-bound — apply only against a live challenge specification on idex.gov.in."
+        }
+      }
+    },
+    {
+      "slug": "dst-nidhi-seed-support-program",
+      "changes": {
+        "application": {
+          "window_note": "NIDHI-SSP is listed among DST's current NIDHI programmes (nidhi.dst.gov.in; page last updated Sep 2025). Support flows through incubators: up to Rs 100 lakh per deserving startup, with incubator/TBI applications accepted once a year and periodic startup calls announced by listed TBIs — apply to a listed incubator."
+        }
+      }
+    },
+    {
+      "slug": "biotechnology-ignition-grant-big",
+      "changes": {
+        "application": {
+          "window_note": "BIRAC's BIG page (site last updated 02.12.2026) confirms the flagship early-stage grant: up to Rs 50 lakh grant-in-aid over 18 months to translate ideas to proof of concept, managed through 8 BIG Partners. Calls are announced twice a year (1 January and 1 July) and stay open about 45 days — watch birac.nic.in for the current call."
+        }
+      }
+    }
+  ]
+}
