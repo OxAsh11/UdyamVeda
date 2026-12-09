@@ -1,0 +1,14 @@
+{
+  "_note": "Stale-queue refresh round 20 (2026-12-09): confirming round for the last four never-audited paused records (Bihar Laghu Udyami, MMUY Bihar, DRDO TDF, iDEX ADITI). MMUY Bihar flipped paused -> active: Moneycontrol (2026) reported registration opening for up to Rs 10 lakh assistance (50% subsidy, zero-interest) with applications ending 15 March, corroborated by multiple 2026-27 application notices; the official portal udyami.bihar.gov.in itself is unreachable in Dec 2026 (TLS errors on both fetch paths), so the flip rests on dated 2026 reporting of the official window rather than a portal scrape — recorded transparently in the note. Bihar Laghu Udyami: note-only (2026-dated secondary guides/explainers only; portal shares the TLS issue) — paused retained pending portal-direct evidence. DRDO TDF deferred: newest official evidence is PIB July 2024 (77 projects, Rs 300cr+ sanctioned); tdf.drdo.gov.in and drdo.gov.in tunnel-fail on both fetch paths, so no Dec-2026-dated official evidence was retrievable. iDEX ADITI deferred: idex.gov.in tunnel-fails; ADITI 2.0 signals are third-party only. Both TDF and ADITI statuses unchanged, not guessed. All other paused records are now audited: 12 flipped live of 16 audited (rounds 16-19), E-YUVA + SITARE confirmed paused, MMUY flipped here, Laghu Udyami note-only.",
+  "_reason": "claude-code:stale-refresh-round20-2026-12-09",
+  "corrections": [
+    {
+      "slug": "mukhyamantri-udyami-yojana-bihar",
+      "changes": { "status": "active", "application": { "window_note": "Status corrected from paused: 2026 registration for Mukhyamantri Udyami Yojana (up to Rs 10,00,000 assistance with 50% subsidy and zero-interest loan; applications reported ending 15 March 2026) was reported opened in 2026 (Moneycontrol, 2026; multiple 2026-27 application notices corroborate an operating cycle). The official portal udyami.bihar.gov.in was unreachable during Dec 2026 verification (TLS errors), so confirm the current application window/category quotas on the portal before applying." } }
+    },
+    {
+      "slug": "bihar-laghu-udyami-yojana",
+      "changes": { "application": { "window_note": "Paused status retained pending portal-direct evidence: 2026-dated guides/explainers describe an operating Laghu Udyami application cycle (Rs 2 lakh assistance), but the official Bihar industries/udyami portals were unreachable during Dec 2026 verification (TLS errors), so no official window dates could be confirmed. Re-check udyami.bihar.gov.in for the current notice." } }
+    }
+  ]
+}
