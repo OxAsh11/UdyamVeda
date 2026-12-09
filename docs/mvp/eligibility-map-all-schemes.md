@@ -14,7 +14,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 ## Catalog totals
 
 - Schemes: **272** — by status: active 247, closed 12, paused 5, pending_renewal 8.
-- Freshness at generation: fresh ≤30d **210**, amber 31–60d **29**, stale >60d **33**, never checked **0**.
+- Freshness at generation: fresh ≤30d **215**, amber 31–60d **24**, stale >60d **33**, never checked **0**.
 - Machine criteria (distinct scheme×field): **1040**. Decidable from Stage 1–8 facts alone: **447 (43%)**.
 - Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **50**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
@@ -254,8 +254,8 @@ None.
 | PM-eBus Sewa: PPP Urban Electric Bus and Mobility Procurement Access (`mohua-pm-ebus-sewa-ppp-urban-transport-access`) | Ministry of Housing and Urban Affairs (MoHUA) | central (India) | active | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
 | ADEETIE - Assistance for Deployment of Energy Efficient Technologies in MSMEs (`mop-adeetie-energy-efficiency-msme`) | Ministry of Power - Bureau of Energy Efficiency (ADEETIE) | central (India) | active | amber (52d) | 7 / 1 / 0 / 6 / 0 | — |
 | Financial Assistance to CBG Producers for Biomass Aggregation Machinery (BAM) (`mopng-cbg-biomass-aggregation-machinery`) | Ministry of Petroleum and Natural Gas - CBG/BAM | central (India) | active | fresh (0d) | 6 / 0 / 0 / 6 / 0 | — |
-| Pradhan Mantri National Apprenticeship Promotion Scheme (PM-NAPS / NAPS-2) (`msde-national-apprenticeship-promotion-scheme-2`) | Ministry of Skill Development and Entrepreneurship - PM-NAPS | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
-| Pradhan Mantri Kaushal Vikas Yojana 4.0 (PMKVY 4.0) (`msde-pradhan-mantri-kaushal-vikas-yojana-4`) | Ministry of Skill Development and Entrepreneurship - PMKVY | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
+| Pradhan Mantri National Apprenticeship Promotion Scheme (PM-NAPS / NAPS-2) (`msde-national-apprenticeship-promotion-scheme-2`) | Ministry of Skill Development and Entrepreneurship - PM-NAPS | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
+| Pradhan Mantri Kaushal Vikas Yojana 4.0 (PMKVY 4.0) (`msde-pradhan-mantri-kaushal-vikas-yojana-4`) | Ministry of Skill Development and Entrepreneurship - PMKVY | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | MSE Green Investment and Financing for Transformation (MSE GIFT) (`mse-green-investment-and-financing-for-transformation`) | Ministry of Micro, Small and Medium Enterprises - RAMP | central (India) | active | fresh (0d) | 4 / 2 / 0 / 2 / 0 | — |
 | MSE Scheme on Online Dispute Resolution (MSE-ODR) (`mse-online-dispute-resolution-scheme`) | Ministry of Micro, Small and Medium Enterprises - RAMP | central (India) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
 | MSE Scheme for Promotion and Investment in Circular Economy (MSE SPICE) (`mse-scheme-for-promotion-and-investment-in-circular-economy`) | Ministry of Micro, Small and Medium Enterprises - RAMP | central (India) | active | fresh (0d) | 4 / 2 / 0 / 2 / 0 | — |
@@ -263,7 +263,7 @@ None.
 | MSME Innovative (Incubation, Design and IPR) (`msme-innovative-incubation-design-ipr`) | Office of the Development Commissioner (MSME) - Innovative | central (India) | active | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
 | International Cooperation (IC) Scheme (`msme-international-cooperation-scheme`) | Ministry of Micro, Small and Medium Enterprises - International Cooperation | central (India, international) | active | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
 | Promotion of MSMEs in North Eastern Region and Sikkim (`msme-promotion-north-eastern-region-sikkim-infrastructure`) | Ministry of Micro, Small and Medium Enterprises - Promotion of MSMEs in NER and Sikkim | central (India, North Eastern Region, Sikkim) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
-| MSME Samadhaan - Delayed Payment Assistance (`msme-samadhaan-delayed-payment-assistance`) | Ministry of Micro, Small and Medium Enterprises - MSME Samadhaan | central (India) | active | amber (52d) | 3 / 2 / 0 / 1 / 0 | — |
+| MSME Samadhaan - Delayed Payment Assistance (`msme-samadhaan-delayed-payment-assistance`) | Ministry of Micro, Small and Medium Enterprises - MSME Samadhaan | central (India) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
 | MSME Sustainable (ZED) Certification (`msme-sustainable-zed-certification`) | Office of the Development Commissioner (MSME) - ZED | central (India) | pending_renewal | fresh (0d) | 2 / 2 / 0 / 0 / 0 | — |
 | MSME Technology Centres, Tool Rooms and Extension Centres (`msme-technology-centres-tool-rooms-extension-centres`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | MSME Tool Rooms and Technology Centres (`msme-tool-rooms-and-technology-centres`) | Ministry of Micro, Small and Medium Enterprises - Tool Rooms and Technology Centres | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
@@ -330,7 +330,7 @@ None.
 | Production Linked Incentive Scheme for Pharmaceuticals (`production-linked-incentive-pharmaceuticals`) | Department of Pharmaceuticals | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | Production Linked Incentive Scheme for Specialty Steel (`production-linked-incentive-specialty-steel`) | Ministry of Steel | central (India) | closed | fresh (0d) | 5 / 0 / 0 / 5 / 0 | — |
 | Production Linked Incentive Scheme for Telecom and Networking Products (`production-linked-incentive-telecom-networking-products`) | Department of Telecommunications | central (India) | closed | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
-| Production Linked Incentive (PLI) Scheme for Textiles - Existing Participant Added-Product Track (`production-linked-incentive-textiles-existing-participants-added-products`) | Ministry of Textiles - PLI Textiles | central (India) | active | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
+| Production Linked Incentive (PLI) Scheme for Textiles - Existing Participant Added-Product Track (`production-linked-incentive-textiles-existing-participants-added-products`) | Ministry of Textiles - PLI Textiles | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | Production Linked Incentive (PLI) Scheme for Textiles - New Applicant Track (`production-linked-incentive-textiles-new-applicants`) | Ministry of Textiles - PLI Textiles | central (India) | active | fresh (0d) | 5 / 0 / 0 / 5 / 0 | — |
 | Promotion of Medical Device Parks (`promotion-of-medical-device-parks`) | Department of Pharmaceuticals | central (India) | closed | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | Assistance for Protected Cultivation, Gujarat (`protected-cultivation-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
@@ -371,7 +371,7 @@ None.
 | Technology Incubation and Development of Entrepreneurs (TIDE 2.0) (`technology-incubation-and-development-of-entrepreneurs-tide-2`) | Ministry of Electronics and Information Technology - TIDE | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
 | Tin Stall Assistance to Gatai Kamgars, Maharashtra (LIDCOM) (`tin-stall-gatai-kamgar-maharashtra`) | Leather Industries Development Corporation (LIDCOM), Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 5 / 5 / 0 / 0 / 0 | — |
 | Trade Infrastructure for Export Scheme (TIES) (`trade-infrastructure-for-export-scheme-ties`) | Department of Commerce - Trade Infrastructure for Export Scheme | central (India) | closed | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
-| Udyam Registration (`udyam-registration`) | Office of the Development Commissioner (MSME) | central (India) | active | amber (52d) | 2 / 2 / 0 / 0 / 0 | — |
+| Udyam Registration (`udyam-registration`) | Office of the Development Commissioner (MSME) | central (India) | active | fresh (0d) | 2 / 2 / 0 / 0 / 0 | — |
 | Uttar Poorva Transformative Industrialization Scheme (UNNATI), 2024 (`uttar-poorva-transformative-industrialization-scheme`) | Department for Promotion of Industry and Internal Trade (DPIIT) | central (arunachal_pradesh, assam, manipur, meghalaya, mizoram, nagaland, sikkim, tripura) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Bee Keeping Assistance, Uttarakhand (`uttarakhand-bee-keeping`) | Horticulture Department, Government of Uttarakhand | state (uttarakhand) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Venture Capital Fund for Scheduled Tribes (VCF-ST) (`vcf-st-tribal-startups`) | Ministry of Tribal Affairs - VCF-ST | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
@@ -2428,7 +2428,7 @@ None.
 
 ### Ministry of Micro, Small and Medium Enterprises - MSME Samadhaan
 
-#### MSME Samadhaan - Delayed Payment Assistance (`msme-samadhaan-delayed-payment-assistance`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### MSME Samadhaan - Delayed Payment Assistance (`msme-samadhaan-delayed-payment-assistance`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** valid Udyam Registration; delayed payment claim against buyer
 - **Machine criteria:** 3 total — Stage 1–8: 2, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
@@ -2644,7 +2644,7 @@ None.
 
 ### Ministry of Skill Development and Entrepreneurship - PM-NAPS
 
-#### Pradhan Mantri National Apprenticeship Promotion Scheme (PM-NAPS / NAPS-2) (`msde-national-apprenticeship-promotion-scheme-2`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### Pradhan Mantri National Apprenticeship Promotion Scheme (PM-NAPS / NAPS-2) (`msde-national-apprenticeship-promotion-scheme-2`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the establishment must be eligible to engage apprentices under the Apprentices Act and current portal rules; the employer must create and manage eligible apprenticeship contracts and pay the prescribed stipend; the establishment and apprentice must complete the official portal and DBT-linked process; trade, qualification, age, training-period and establishment conditions depend on the current route and applicable rules
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -2654,7 +2654,7 @@ None.
 
 ### Ministry of Skill Development and Entrepreneurship - PMKVY
 
-#### Pradhan Mantri Kaushal Vikas Yojana 4.0 (PMKVY 4.0) (`msde-pradhan-mantri-kaushal-vikas-yojana-4`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: services_retail
+#### Pradhan Mantri Kaushal Vikas Yojana 4.0 (PMKVY 4.0) (`msde-pradhan-mantri-kaushal-vikas-yojana-4`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: services_retail
 
 - **Conditions:** individual candidates must satisfy the current job-role, route and identity requirements; RPL candidates need prior experience in the relevant job role where required; training providers and RPL project entities must satisfy the current institutional, accreditation, infrastructure and project conditions; course, age, location, batch, assessment and certification availability must be confirmed on the current Skill India route
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -2689,7 +2689,7 @@ None.
 
 ### Ministry of Textiles - PLI Textiles
 
-#### Production Linked Incentive (PLI) Scheme for Textiles - Existing Participant Added-Product Track (`production-linked-incentive-textiles-existing-participants-added-products`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### Production Linked Incentive (PLI) Scheme for Textiles - Existing Participant Added-Product Track (`production-linked-incentive-textiles-existing-participants-added-products`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** applicant is an existing PLI Textiles applicant or selected participant in the applicable round; fresh investment meets at least 15% of the prescribed minimum threshold where the additional existing-applicant provision applies; the proposed products are within the current amended notified HSN-code lists and GST invoice descriptions correspond to the applicable 8-digit codes; the project unit or separate accounting records satisfy the applicable amended conditions; the current portal confirms the additional application route and accepts the filing
 - **Exclusions:** new applicants without the existing-applicant or participant status required by the route; added products or HSN codes not in the current notified annexures; an assumption that the existence of a participant approval automatically approves new products, investment or claims; a claim that treats the scheme outlay or projected turnover as the applicant's benefit; applications made outside the currently notified portal route or window
@@ -3029,7 +3029,7 @@ None.
 
 ### Office of the Development Commissioner (MSME)
 
-#### Udyam Registration (`udyam-registration`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: food, livestock_fisheries, agri, manufacturing, services_retail, tech_lite
+#### Udyam Registration (`udyam-registration`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: food, livestock_fisheries, agri, manufacturing, services_retail, tech_lite
 
 - **Conditions:** PAN and GSTIN are required where applicable; Aadhaar is required; the applicable proprietor, managing partner, karta or authorised signatory must provide it; one enterprise must not file more than one Udyam Registration; multiple activities may be specified in one registration
 - **Machine criteria:** 2 total — Stage 1–8: 2, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
