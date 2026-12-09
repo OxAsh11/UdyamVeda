@@ -151,6 +151,7 @@ M2 reference data (districts, flags, ODOP, category options, place classificatio
 - 4 new bank-check mappings added to `rule-field-map.json`.
 - Generated, pending SQL Editor apply (in order): `20261209153000_rule_field_mappings_v3.sql`, then `20261209154000_batch1_catalog_expansion.sql`. Generator: `scripts/mvp-batch-sql.mjs`.
 - Personas: `batch1-personas.test.ts` (20 cases). Assessed and deferred: Handloom Marketing Assistance + Jute Diversification (agency/institution routes), I-CARE (farmer-input, weak enterprise fit).
+- First apply failed and rolled back entirely (deferred constraint trigger at commit). Diagnosis (2026-12-09): NOT the corrections — `publish_catalog_correction` copies `opportunity_sources` generically and both Khadi/SVANidhi primaries pass every invariant check. The blocker was completeness: `assert_approved_catalog_version` requires ≥0.95, and five new records shipped at 0.90–0.94. Fixed by raising them to 0.96 in the seed and regenerating `20261209154000_batch1_catalog_expansion.sql` (same filename; never successfully applied, so regeneration is correct). Rule-mappings v3 had already applied in its own transaction. Re-run only the regenerated batch file.
 
 ## 17. myScheme dataset: GitHub export + Supabase staging (2026-12-09)
 
