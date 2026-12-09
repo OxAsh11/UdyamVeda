@@ -13,8 +13,8 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 ## Catalog totals
 
-- Schemes: **272** — by status: active 234, paused 18, closed 12, pending_renewal 8.
-- Freshness at generation: fresh ≤30d **191**, amber 31–60d **41**, stale >60d **40**, never checked **0**.
+- Schemes: **272** — by status: active 236, paused 16, closed 12, pending_renewal 8.
+- Freshness at generation: fresh ≤30d **194**, amber 31–60d **38**, stale >60d **40**, never checked **0**.
 - Machine criteria (distinct scheme×field): **1040**. Decidable from Stage 1–8 facts alone: **447 (43%)**.
 - Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **50**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
@@ -41,9 +41,9 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 | `serving_postal_employee_family_same_division` | 2 |
 | `participating_r_abi_current_route_verified` | 2 |
 | `current_cohort_window_verified` | 2 |
-| `greenfield_project_confirmed` | 2 |
 | `biotech_or_life_science_fit_verified` | 2 |
 | `indian_citizen_shareholding_percent` | 2 |
+| `greenfield_project_confirmed` | 2 |
 | `is_registered_indian_manufacturer` | 2 |
 | `entity_form_eligible` | 2 |
 | `technology_innovation_identified` | 2 |
@@ -146,11 +146,11 @@ None.
 | BIRAC AcE Fund (Accelerating Entrepreneurs) (`birac-ace-fund-biotech-fund-of-funds`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (46d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIRAC BioNEST Incubation Support (`birac-bionest-incubation-support`) | Biotechnology Industry Research Assistance Council - BioNEST | central (India) | active | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
 | BIRAC Biotechnology Industry Partnership Programme (BIPP) (`birac-bipp-biotechnology-industry-partnership-programme`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
-| E-YUVA - Empowering Youth for Undertaking Value Added Innovative Translational Research (`birac-eyuva-student-research-innovation`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
+| E-YUVA - Empowering Youth for Undertaking Value Added Innovative Translational Research (`birac-eyuva-student-research-innovation`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | LEAP Fund - Launching Entrepreneurial Driven Affordable Products Fund (`birac-leap-fund-biotech-startup-equity`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
-| PACE - Promoting Academic Research Conversion to Enterprise (`birac-pace-academic-research-conversion-to-enterprise`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
+| PACE - Promoting Academic Research Conversion to Enterprise (`birac-pace-academic-research-conversion-to-enterprise`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIRAC Small Business Innovation Research Initiative (SBIRI) (`birac-sbiri-small-business-innovation-research-initiative`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
-| SEED Fund - Sustainable Entrepreneurship and Enterprise Development Fund (`birac-seed-fund-biotech-startup-equity`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
+| SEED Fund - Sustainable Entrepreneurship and Enterprise Development Fund (`birac-seed-fund-biotech-startup-equity`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | SITARE — Students Innovations for Translation and Advancement of Research Explorations (`birac-sitare-student-innovation`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIS Compulsory Registration Scheme (CRS) for Electronics and IT Products (`bis-crs-electronics-it-registration`) | Bureau of Indian Standards - Compulsory Registration Scheme | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIS Foreign Manufacturers Certification Scheme (FMCS) (`bis-fmcs-foreign-manufacturer-licence`) | Bureau of Indian Standards - Foreign Manufacturers Certification Scheme | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
@@ -650,7 +650,7 @@ None.
   - `target_end_trl_at_least_7` → bank (The bank or department will check: target end trl at least 7)
   - `bipp_cost_sharing_and_regulatory_plan_ready` → bank (The bank or department will check: bipp cost sharing and regulatory plan)
 
-#### E-YUVA - Empowering Youth for Undertaking Value Added Innovative Translational Research (`birac-eyuva-student-research-innovation`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### E-YUVA - Empowering Youth for Undertaking Value Added Innovative Translational Research (`birac-eyuva-student-research-innovation`) — paused, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** Innovation Fellow route is for an Indian student who has completed a Masters or PhD, subject to the applicable degree-age and full-time E-YUVA Centre requirements; PhD candidates cannot receive the Innovation Fellowship grant and selected fellows cannot pursue a PhD during fellowship tenure under the guideline; E-YUVA Fellow route is for a team of up to five Indian undergraduate students from Indian institutes or colleges, supported by a mentor or guide; The undergraduate team must apply through an E-Cell, Institutional Innovation Council or incubation-centre route as specified by the call; the proposal must be original, interdisciplinary where appropriate, and have societal or commercial potential for an innovative biotech product or technology; application must be submitted online during an active BIRAC E-YUVA call
 - **Exclusions:** E-YUVA is not a general grant for an incorporated company, ordinary MSME or established startup applying without the student or researcher route; fellowship, research grant, incubation access and mentoring are separate benefits and must not be combined into one cash entitlement; Past calls and lists of selected fellows or centres are not open calls; apply only when BIRAC announces a new E-YUVA call.; E-YUVA Centre institutional support is distinct from fellow-facing support; OCI/PIO and foreign-citizen routes are subject to the guideline's Indian-citizenship boundary and must not be assumed eligible
@@ -671,7 +671,7 @@ None.
   - `selected_leap_partner_route_verified` → bank (The bank or department will check: selected leap partner route)
   - `seed_nonconcurrency_status_verified` → bank (The bank or department will check: seed nonconcurrency status)
 
-#### PACE - Promoting Academic Research Conversion to Enterprise (`birac-pace-academic-research-conversion-to-enterprise`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### PACE - Promoting Academic Research Conversion to Enterprise (`birac-pace-academic-research-conversion-to-enterprise`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** An eligible accredited academic institute, university, NGO or research foundation must be the primary applicant; AIR supports academic proof-of-concept/prototype development and industry or LLP involvement is optional; CRS requires an industrial partner or LLP to validate an academic process or prototype; AIR requires established proof-of-principle, preliminary data, technical credentials and an eligible project route; basic/exploratory research is excluded; CRS requires established PoC, validation-ready data and an industrial partner commitment including the first right for commercialization as applicable; proposals must be submitted online through BIRAC Institution User Registration during the applicable call
 - **Exclusions:** PACE is not a general direct grant for an ordinary startup, MSME or company without the academia-led route; AIR and CRS are separate components and their funding, TRL, partner and IP terms must not be merged; the CRS no-ceiling statement is not a guaranteed applicant entitlement or a single grant amount; Past RFP deadlines are not open calls; apply only when BIRAC announces a new PACE call.; industry collaborator ownership, facility, background-IP and first-right terms require component-specific review
@@ -690,7 +690,7 @@ None.
   - `sbiri_applicant_track_verified` → bank (The bank or department will check: sbiri applicant track)
   - `milestone_and_contribution_plan_ready` → bank (The bank or department will check: milestone and contribution plan)
 
-#### SEED Fund - Sustainable Entrepreneurship and Enterprise Development Fund (`birac-seed-fund-biotech-startup-equity`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### SEED Fund - Sustainable Entrepreneurship and Enterprise Development Fund (`birac-seed-fund-biotech-startup-equity`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the startup must be identified and selected through a BIRAC SEED Fund partner incubator; the startup must be registered under the Companies Act, 2013; at least 51% of shareholders must be Indian citizens; OCI and PIO holdings do not satisfy this mandatory condition; the startup should be at post-PoC stage with new and meritorious ideas, innovations or technologies; the proposal must pass the selected incubator's due diligence, selection mechanism and investment committee process; the startup must enter a legally binding funding and investment agreement with the incubator; the startup must satisfy any current BioNEST partner-specific eligibility, diligence, sector and milestone conditions
 - **Exclusions:** individual applicants without an eligible startup entity are not the beneficiary route; a startup may not receive BIRAC SEED Funding support more than once; There is no single application window for all startups; apply through a partner incubator when it is accepting proposals.; the INR 30 lakh figure is a maximum investment ceiling, not a guaranteed grant or entitlement; support is equity or equity-linked investment, not a non-repayable startup grant; current partner availability, valuation, dilution, instrument, milestones and investment approval remain incubator-controlled; the selected incubator must address conflicts of interest before final recommendation
