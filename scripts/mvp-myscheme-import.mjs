@@ -59,8 +59,44 @@ async function upsert(table, rows, onConflict, batchSize) {
   }
 }
 
-const schemes = await readJsonlGz('data/myscheme-export/schemes.jsonl.gz')
-const faqs = await readJsonlGz('data/myscheme-export/faqs.jsonl.gz')
+const schemesRaw = await readJsonlGz('data/myscheme-export/schemes.jsonl.gz')
+const faqsRaw = await readJsonlGz('data/myscheme-export/faqs.jsonl.gz')
+
+// A single upsert batch cannot touch the same PK twice, and the FAQ table's
+// PK is (scheme_id, question) — repeated question text within one scheme in
+// the scrape would fail the whole batch. First occurrence wins.
+function dedupe(rows, keyOf, label) {
+  const seen = new Set()
+  const out = []
+  for (const row of rows) {
+    const key = keyOf(row)
+    if (seen.has(key)) continue
+    seen.add(key)
+    out.push(row)
+  }
+  if (out.length !== rows.length) console.log(`${label}: deduped ${rows.length - out.length} duplicate(s)`)
+  return out
+}
+
+const schemes = dedupe(schemesRaw, row => row.slug, 'schemes')
+
+// Same scheme scraped twice under different ids (duplicate slug): point the
+// dropped copy's FAQs at the kept row instead of orphaning them on the FK.
+for (const row of schemesRaw) {
+  const kept = schemes.find(candidate => candidate.slug === row.slug)
+  if (kept && kept.id !== row.id) {
+    let remapped = 0
+    for (const faq of faqsRaw) {
+      if (faq.scheme_id === row.id) {
+        faq.scheme_id = kept.id
+        remapped += 1
+      }
+    }
+    if (remapped) console.log(`remapped ${remapped} FAQ(s) from dropped duplicate id ${row.id} -> ${kept.id} (slug ${row.slug})`)
+  }
+}
+
+const faqs = dedupe(faqsRaw, row => `${row.scheme_id}\n${row.question}`, 'faqs')
 console.log(`schemes=${schemes.length} faqs=${faqs.length} dryRun=${dryRun}`)
 
 if (!dryRun) {
