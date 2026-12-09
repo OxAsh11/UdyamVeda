@@ -1,0 +1,72 @@
+{
+  "_note": "Stale-queue refresh round 10 (2026-12-09): Firecrawl-assisted verification (websearch backend still empty; direct fetch blocked on several .gov.in portals). The Department of Pharmaceuticals has moved to pharma-dept.gov.in (pharmaceuticals.gov.in DNS no longer resolves — the cause of rounds 7-8 transport errors). PLI Bulk Drugs: invitation-of-applications notices dated 14.05.2025, 26.11.2025, 26.12.2025 and 19.02.2026 plus a corrigendum dated 04.05.2026 on pharma-dept.gov.in — status corrected closed -> active. PLI Medical Devices: Revised Guidelines dated 10.11.2026 with a live application-submission link (pli-medicaldevices2.pharma-dept.gov.in) — status corrected closed -> active. Medical Device Parks: scheme page lists state approvals (Apr 2022) and an operational-guidelines amendment; it is a state-infrastructure scheme with no founder-facing application window evidenced — closed confirmed, note-only. MAI and TIES: their revised guidelines ran FY2022-FY26; per PIB (18.11.2026) market-access and trade-support interventions now operate under the Export Promotion Mission's Niryat Disha (Market Access Support, TRACE, LIFT amended 17.11.2026) — standalone MAI/TIES windows not evidenced, closed confirmed note-only. PMJVM and VCF-ST: listed among the six current programmes on tribal.gov.in's livelihood page (scraped Dec 2026; VCF-ST managed by IFCI VCF Ltd) — note-only stale refreshes. PM-MKSSY: Department of Fisheries homepage links the PMMKSSY portal (pmmkssy.dof.gov.in) and describes aquaculture insurance support under PM-MKSSY — note-only stale refresh. Still deferred: DSIR PRISM (page renders JS-only, no body content retrievable), Telecom PLI, Drone PLI, SISFS, AYUSH infra, IITF-PMS, Tagore Cultural Complexes, CPCB EPR, FSSAI, PARIVESH, NHDP, SAMRIDH, GeM Runway, CEG-SC, Railways-DPIIT, NMDFC Virasat, NSTFDC TRIFED artisan assistance.",
+  "_reason": "claude-code:stale-refresh-round10-2026-12-09",
+  "corrections": [
+    {
+      "slug": "production-linked-incentive-bulk-drugs-ksm-di-api",
+      "changes": {
+        "status": "active",
+        "application": {
+          "window_note": "Status corrected from closed: pharma-dept.gov.in (the department's current domain) lists fresh invitation-of-applications notices for eligible bulk-drug products dated 26.11.2025, 26.12.2025 and 19.02.2026, with a corrigendum dated 04.05.2026 — application rounds are running in 2025-26. Note the department's older pharmaceuticals.gov.in domain no longer resolves; use pharma-dept.gov.in and the IFCI PLI portal for the current window."
+        }
+      }
+    },
+    {
+      "slug": "production-linked-incentive-medical-devices",
+      "changes": {
+        "status": "active",
+        "application": {
+          "window_note": "Status corrected from closed: pharma-dept.gov.in lists Revised Guidelines for the Medical Devices PLI dated 10.11.2026 with FAQs and a live application-submission link (pli-medicaldevices2.pharma-dept.gov.in). A fresh application round under the revised guidelines is the current route — confirm the open window and eligible product categories on the portal (note: the department's old pharmaceuticals.gov.in domain is dead)."
+        }
+      }
+    },
+    {
+      "slug": "promotion-of-medical-device-parks",
+      "changes": {
+        "application": {
+          "window_note": "Closed status confirmed Dec 2026 on pharma-dept.gov.in: the Medical Device Parks scheme page lists state approvals accorded in April 2022 and a guidelines amendment on instalment utilisation, with no new founder-facing application window. Assistance flows to states for park infrastructure — units locate in approved parks rather than applying directly."
+        }
+      }
+    },
+    {
+      "slug": "market-access-initiative-mai",
+      "changes": {
+        "application": {
+          "window_note": "Closed status confirmed Dec 2026: MAI's revised guidelines ran FY2022-FY26, and PIB (18.11.2026) records market-access support now operating as the Market Access Support intervention under the Export Promotion Mission's Niryat Disha (guidelines amended 17.11.2026; airfare reimbursement up to 95% for micro/small exporters). Apply under EPM/Niryat Disha rather than standalone MAI."
+        }
+      }
+    },
+    {
+      "slug": "trade-infrastructure-for-export-scheme-ties",
+      "changes": {
+        "application": {
+          "window_note": "Closed status confirmed Dec 2026: TIES revised guidelines covered FY2022-FY26 and commerce.gov.in is unreachable, with no standalone TIES window evidenced; export-promotion interventions (11 operationalised) now run under the Export Promotion Mission (Cabinet-approved 12.11.2025, Rs 25,060 crore FY2025-26 to FY2030-31). Check the EPM intervention guidelines for current trade-infrastructure support."
+        }
+      }
+    },
+    {
+      "slug": "pmjvm-tribal-value-chain",
+      "changes": {
+        "application": {
+          "window_note": "PMJVM is listed among the Ministry of Tribal Affairs' six current programmes on tribal.gov.in (livelihood page scraped Dec 2026), covering value addition and marketing of minor forest produce and tribal products through the merged MSP-for-MFP and institutional-support mechanisms. Confirm the current sub-scheme/component window with the ministry/state implementing agency."
+        }
+      }
+    },
+    {
+      "slug": "vcf-st-tribal-startups",
+      "changes": {
+        "application": {
+          "window_note": "VCF-ST is listed among the Ministry of Tribal Affairs' current programmes (tribal.gov.in, scraped Dec 2026): approved in 2021-22 to provide concessional finance and incubation support to ST entrepreneurs/startup ideas, managed by IFCI Venture Capital Funds Ltd. Apply through IFCI VCF under the fund's current call."
+        }
+      }
+    },
+    {
+      "slug": "pradhan-mantri-matsya-kisan-samridhi-sah-yojana",
+      "changes": {
+        "application": {
+          "window_note": "PM-MKSSY is current on the Department of Fisheries homepage (dof.gov.in, scraped Dec 2026), which links the PMMKSSY portal (pmmkssy.dof.gov.in) and describes aquaculture insurance with government premium support for fish farmers. Note the scheme portal has moved from pmmsy.dof.gov.in to pmmkssy.dof.gov.in — verify the current component window there."
+        }
+      }
+    }
+  ]
+}
