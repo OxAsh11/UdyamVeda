@@ -13,15 +13,15 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 ## Catalog totals
 
-- Schemes: **242** — by status: paused 18, closed 22, active 194, pending_renewal 8.
-- Freshness at generation: fresh ≤30d **84**, amber 31–60d **53**, stale >60d **105**, never checked **0**.
-- Machine criteria (distinct scheme×field): **924**. Decidable from Stage 1–8 facts alone: **351 (38%)**.
-- Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **40**.
+- Schemes: **249** — by status: active 201, paused 18, closed 22, pending_renewal 8.
+- Freshness at generation: fresh ≤30d **91**, amber 31–60d **53**, stale >60d **105**, never checked **0**.
+- Machine criteria (distinct scheme×field): **947**. Decidable from Stage 1–8 facts alone: **373 (39%)**.
+- Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **46**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
 
 ### Findings
 
-- Most central-scheme criteria are **bank/department checks (552 of 924)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
+- Most central-scheme criteria are **bank/department checks (553 of 947)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
 - **105 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
@@ -29,18 +29,18 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 | Field | Schemes |
 |---|---:|
-| `land_record_verified` | 8 |
+| `land_record_verified` | 9 |
 | `viable_business_plan` | 4 |
 | `matching_share_plan_verified` | 4 |
 | `current_smdi_call_confirmed` | 4 |
 | `charmakar_community_verified` | 4 |
 | `applicant_role` | 3 |
 | `driving_license_verified` | 3 |
-| `participating_r_abi_current_route_verified` | 2 |
-| `current_cohort_window_verified` | 2 |
 | `applicant_or_entity_form_eligible` | 2 |
 | `postal_division_route_available` | 2 |
 | `serving_postal_employee_family_same_division` | 2 |
+| `participating_r_abi_current_route_verified` | 2 |
+| `current_cohort_window_verified` | 2 |
 | `is_registered_indian_manufacturer` | 2 |
 | `greenfield_project_confirmed` | 2 |
 | `biotech_or_life_science_fit_verified` | 2 |
@@ -125,11 +125,11 @@ None.
 | AGR-50 Tractor Assistance Scheme, Gujarat (`agr-50-tractor-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Agri-Clinics and Agri-Business Centres Scheme (`agri-clinics-agri-business-centres`) | Department of Agriculture and Farmers Welfare, Government of India | central (India) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
 | Agriculture Infrastructure Fund (AIF) (`agriculture-infrastructure-fund`) | Department of Agriculture and Farmers Welfare - Agriculture Infrastructure Fund | central (India) | active | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
-| AgriSURE - Agri Fund for Start-ups & Rural Enterprises (`agrisure-agri-fund-startups-rural-enterprises`) | NABVENTURES Limited / NABARD - AgriSURE Fund | central (India) | active | amber (51d) | 7 / 0 / 0 / 7 / 0 | — |
+| AgriSURE - Agri Fund for Start-ups & Rural Enterprises (`agrisure-agri-fund-startups-rural-enterprises`) | NABVENTURES Limited / NABARD - AgriSURE Fund | central (India) | active | amber (52d) | 7 / 0 / 0 / 7 / 0 | — |
 | Amma Two Wheeler Scheme for Working Women, Tamil Nadu (`amma-two-wheeler-scheme-tamil-nadu`) | Social Welfare and Women Empowerment Department, Government of Tamil Nadu | state (tamil_nadu) | active | fresh (0d) | 7 / 6 / 0 / 1 / 0 | — |
 | Animal Husbandry Infrastructure Development Fund (AHIDF) (`animal-husbandry-infrastructure-development-fund-ahidf`) | Department of Animal Husbandry and Dairying - AHIDF | central (India) | pending_renewal | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
-| Antariksh Venture Capital Fund (AVCF) (`antariksh-venture-capital-fund`) | Indian National Space Promotion and Authorisation Centre (IN-SPACe) | central (India) | active | amber (51d) | 5 / 1 / 0 / 4 / 0 | — |
-| APEDA BHARATI Export Enablement Acceleration (`apeda-bharati-export-enablement-acceleration`) | Agricultural and Processed Food Products Export Development Authority (APEDA) | central (India) | closed | amber (51d) | 7 / 0 / 0 / 7 / 0 | — |
+| Antariksh Venture Capital Fund (AVCF) (`antariksh-venture-capital-fund`) | Indian National Space Promotion and Authorisation Centre (IN-SPACe) | central (India) | active | amber (52d) | 5 / 1 / 0 / 4 / 0 | — |
+| APEDA BHARATI Export Enablement Acceleration (`apeda-bharati-export-enablement-acceleration`) | Agricultural and Processed Food Products Export Development Authority (APEDA) | central (India) | closed | amber (52d) | 7 / 0 / 0 / 7 / 0 | — |
 | Artificial Limbs / Assistive Equipments Scheme, Uttar Pradesh (`artificial-limbs-assistive-equipments-up`) | Empowerment of Persons with Disabilities Department, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | A Scheme for Promoting Innovation, Rural Industry and Entrepreneurship (ASPIRE) (`aspire-innovation-rural-industry-entrepreneurship`) | Ministry of Micro, Small and Medium Enterprises - ASPIRE | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | Assistance to Training Institutions (ATI) (`assistance-to-training-institutions-ati`) | Ministry of Micro, Small and Medium Enterprises - ATI | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
@@ -144,18 +144,19 @@ None.
 | BIRAC AcE Fund (Accelerating Entrepreneurs) (`birac-ace-fund-biotech-fund-of-funds`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (46d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIRAC BioNEST Incubation Support (`birac-bionest-incubation-support`) | Biotechnology Industry Research Assistance Council - BioNEST | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | BIRAC Biotechnology Industry Partnership Programme (BIPP) (`birac-bipp-biotechnology-industry-partnership-programme`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
-| E-YUVA - Empowering Youth for Undertaking Value Added Innovative Translational Research (`birac-eyuva-student-research-innovation`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
-| LEAP Fund - Launching Entrepreneurial Driven Affordable Products Fund (`birac-leap-fund-biotech-startup-equity`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (51d) | 5 / 0 / 0 / 5 / 0 | — |
-| PACE - Promoting Academic Research Conversion to Enterprise (`birac-pace-academic-research-conversion-to-enterprise`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
-| BIRAC Small Business Innovation Research Initiative (SBIRI) (`birac-sbiri-small-business-innovation-research-initiative`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
-| SEED Fund - Sustainable Entrepreneurship and Enterprise Development Fund (`birac-seed-fund-biotech-startup-equity`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
-| SITARE — Students Innovations for Translation and Advancement of Research Explorations (`birac-sitare-student-innovation`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
+| E-YUVA - Empowering Youth for Undertaking Value Added Innovative Translational Research (`birac-eyuva-student-research-innovation`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
+| LEAP Fund - Launching Entrepreneurial Driven Affordable Products Fund (`birac-leap-fund-biotech-startup-equity`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
+| PACE - Promoting Academic Research Conversion to Enterprise (`birac-pace-academic-research-conversion-to-enterprise`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
+| BIRAC Small Business Innovation Research Initiative (SBIRI) (`birac-sbiri-small-business-innovation-research-initiative`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
+| SEED Fund - Sustainable Entrepreneurship and Enterprise Development Fund (`birac-seed-fund-biotech-startup-equity`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
+| SITARE — Students Innovations for Translation and Advancement of Research Explorations (`birac-sitare-student-innovation`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIS Compulsory Registration Scheme (CRS) for Electronics and IT Products (`bis-crs-electronics-it-registration`) | Bureau of Indian Standards - Compulsory Registration Scheme | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIS Foreign Manufacturers Certification Scheme (FMCS) (`bis-fmcs-foreign-manufacturer-licence`) | Bureau of Indian Standards - Foreign Manufacturers Certification Scheme | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIS Registration of Jewellers for Sale of Hallmarked Gold and Silver Articles (`bis-hallmarking-jeweller-registration`) | Bureau of Indian Standards - Hallmarking | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
+| Assistance for Cattleshed, Gaman, Water Tank and Bucket (SC), Gujarat (`cattleshed-assistance-sc-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Chemicals Promotion and Development Scheme (`chemicals-promotion-development-scheme`) | Department of Chemicals and Petrochemicals | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Chief Minister Divyangjan Empowerment Scheme (Sambal), Bihar (`chief-minister-divyangjan-empowerment-scheme-sambal`) | Social Welfare Department, Government of Bihar | state (bihar) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
-| Chips to Startup (C2S) Programme (`chips-to-startup-c2s`) | Ministry of Electronics and Information Technology (MeitY) | central (India) | paused | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
+| Chips to Startup (C2S) Programme (`chips-to-startup-c2s`) | Ministry of Electronics and Information Technology (MeitY) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | Mukhyamantri Yuva Udyami Vikas Abhiyan (CM-YUVA), Uttar Pradesh (`cm-yuva-uttar-pradesh`) | Department of MSME and Export Promotion, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 7 / 7 / 0 / 0 / 0 | — |
 | Chief Minister Employment Generation Programme (CMEGP), Maharashtra (`cmegp-maharashtra`) | Directorate of Industries, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 9 / 9 / 0 / 0 / 0 | — |
 | Coir Udyami Yojana (`coir-udyami-yojana`) | Coir Board, Ministry of Micro, Small and Medium Enterprises | central (India) | active | fresh (0d) | 7 / 7 / 0 / 0 / 0 | — |
@@ -163,7 +164,7 @@ None.
 | Special Economic Zone Unit Approval and Authorized-Operations Benefits (`commerce-special-economic-zone-unit-approval-and-authorized-operations`) | Department of Commerce - Special Economic Zones | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | Company Incorporation through SPICe+ (`company-incorporation-spice-plus`) | Ministry of Corporate Affairs (MCA) | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | CPCB E-Waste Extended Producer Responsibility Registration (`cpcb-e-waste-epr-producer-registration`) | Central Pollution Control Board - E-Waste EPR | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
-| CPCB Plastic Packaging Extended Producer Responsibility Registration (`cpcb-plastic-packaging-epr-registration`) | Central Pollution Control Board - Plastic Packaging EPR | central (India) | active | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
+| CPCB Plastic Packaging Extended Producer Responsibility Registration (`cpcb-plastic-packaging-epr-registration`) | Central Pollution Control Board - Plastic Packaging EPR | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
 | Craftsman Training Scheme, Maharashtra (ITI stipend) (`craftsman-training-scheme-maharashtra`) | Skill Development and Entrepreneurship Department, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Credit Enhancement Guarantee Scheme for Scheduled Castes (`credit-enhancement-guarantee-sc`) | Credit Enhancement Guarantee Scheme for Scheduled Castes (SCs) | central (India) | active | STALE (91d) | 5 / 1 / 0 / 4 / 0 | — |
 | Credit Guarantee Scheme for Micro and Small Enterprises (`credit-guarantee-scheme-cgtmse`) | Credit Guarantee Fund Trust for Micro and Small Enterprises (CGTMSE) | central (India) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
@@ -176,10 +177,10 @@ None.
 | Digital Communication Innovation Square (DCIS) (`digital-communication-innovation-square-dcis`) | Department of Telecommunications | central (India) | closed | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | Reimbursement of Testing and Certification Charges for Telecom Start-ups and MSEs (`dot-telecom-testing-certification-reimbursement-startups-mses`) | Department of Telecommunications - Telecom Engineering Centre | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | DPIIT Startup Recognition (`dpiit-startup-recognition`) | Department for Promotion of Industry and Internal Trade (DPIIT) | central (India) | active | STALE (91d) | 6 / 2 / 1 / 3 / 0 | Date of incorporation; Running since |
-| DRDO Technology Development Fund (TDF) for Startups and MSMEs (`drdo-technology-development-fund-startup-msme`) | Defence Research and Development Organisation - Technology Development Fund | central (India) | paused | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
+| DRDO Technology Development Fund (TDF) for Startups and MSMEs (`drdo-technology-development-fund-startup-msme`) | Defence Research and Development Organisation - Technology Development Fund | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | DSIR PRISM Innovation Support for Individuals, Start-ups and MSMEs (`dsir-prism-innovation-support`) | Department of Scientific and Industrial Research | central (India) | closed | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | NIDHI Centres of Excellence (NIDHI-CoE) (`dst-nidhi-centres-of-excellence`) | Department of Science and Technology - NIDHI | central (India) | active | STALE (91d) | 3 / 0 / 1 / 2 / 0 | What you will do; Builds a new or improved product or process |
-| NIDHI Entrepreneur-in-Residence (EIR) Fellowship (`dst-nidhi-entrepreneur-in-residence-fellowship`) | Department of Science and Technology (DST) | central (India) | active | amber (51d) | 5 / 0 / 0 / 5 / 0 | — |
+| NIDHI Entrepreneur-in-Residence (EIR) Fellowship (`dst-nidhi-entrepreneur-in-residence-fellowship`) | Department of Science and Technology (DST) | central (India) | active | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
 | NIDHI Seed Support Program (NIDHI-SSP) (`dst-nidhi-seed-support-program`) | Department of Science and Technology - NIDHI | central (India) | active | STALE (91d) | 3 / 0 / 1 / 2 / 0 | What you will do; Builds a new or improved product or process |
 | DST Technology Business Incubator (TBI) (`dst-technology-business-incubator`) | Department of Science and Technology - Technology Business Incubator | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | Entrepreneurship and Skill Development Programme (ESDP) (`entrepreneurship-and-skill-development-programme-esdp`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
@@ -192,22 +193,23 @@ None.
 | Financial Assistance to Disabled Persons for Self-Employment, Maharashtra (`financial-assistance-disabled-self-employment-maharashtra`) | Social Justice and Special Assistance Department, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 5 / 5 / 0 / 0 / 0 | — |
 | Financial Assistance for Tagore Cultural Complexes (TCC) (`financial-assistance-tagore-cultural-complexes`) | Ministry of Culture - Tagore Cultural Complexes | central (India) | active | STALE (91d) | 7 / 0 / 0 / 7 / 0 | — |
 | Financial Assistance to Trained Disabled Persons for Self-Employment, Maharashtra (`financial-assistance-trained-disabled-self-employment-maharashtra`) | Social Justice and Special Assistance Department, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
+| Assistance Program for Planting in Floriculture, Gujarat (`floriculture-planting-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Free Motorized Tricycle Scheme for Persons with Disabilities, Uttar Pradesh (`free-motorized-tricycle-pwd-up`) | Empowerment of Persons with Disabilities Department, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 5 / 5 / 0 / 0 / 0 | — |
 | Assistance Program for Expansion of Fruit Crop Cultivation, Gujarat (`fruit-crop-expansion-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | FSSAI Food Business Registration or Licence (`fssai-food-business-registration-licensing`) | Food Safety and Standards Authority of India (FSSAI) | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
 | GeM Startup Runway (`gem-startup-runway-public-procurement`) | Government e-Marketplace (GeM) | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Grant for Purchase of Tools (BBOCWWB), Bihar (`grant-for-purchase-of-tools-bbocwwb`) | Bihar Building and Other Construction Workers Welfare Board | state (bihar) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
-| GREAT - Grant for Research and Entrepreneurship across Aspiring Innovators in Technical Textiles (`great-technical-textiles-startup-grant`) | Ministry of Textiles (MoT) | central (India) | paused | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
+| GREAT - Grant for Research and Entrepreneurship across Aspiring Innovators in Technical Textiles (`great-technical-textiles-startup-grant`) | Ministry of Textiles (MoT) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | Green Business Scheme (NSKDC) (`green-business-scheme`) | National Safai Karamcharis Finance and Development Corporation (NSKDC) | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | GST Registration (`gst-registration`) | Goods and Services Tax Network (GSTN) | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
 | Marketing Incentive under Handloom Marketing Assistance (NHDP) (`handloom-marketing-assistance`) | Office of the Development Commissioner (Handlooms) | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | Improved Cultivation and Advanced Retting Exercise (I-CARE), Jute (`icare-jute-cultivation-scheme`) | National Jute Board | central (west_bengal, bihar, assam) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
-| iDEX ADITI Critical and Strategic Defence Technologies (`idex-aditi-critical-technologies`) | Defence Innovation Organisation - ADITI | central (India) | paused | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
+| iDEX ADITI Critical and Strategic Defence Technologies (`idex-aditi-critical-technologies`) | Defence Innovation Organisation - ADITI | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | iDEX Open Challenge 2026 (`idex-open-challenge-2026`) | Defence Innovation Organisation - iDEX | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | IITF 2026 under Procurement and Marketing Support Scheme (`iitf-2026-pms-domestic-trade-fair`) | Office of the Development Commissioner (MSME) - PMS | central (India) | closed | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | Importer Exporter Code (IEC) (`importer-exporter-code-iec`) | Directorate General of Foreign Trade (DGFT) | central (India) | active | STALE (91d) | 2 / 1 / 1 / 0 / 0 | Will sell outside India |
 | IN-SPACe Seed Fund Scheme (`in-space-seed-fund`) | Indian National Space Promotion and Authorisation Centre (IN-SPACe) | central (India) | active | STALE (91d) | 6 / 1 / 0 / 5 / 0 | — |
-| Incentive Scheme for Production of Foreign Films in India and Official Co-productions (`incentive-scheme-foreign-films-official-coproduction-india`) | India Cine Hub - Foreign Film Incentive | central (India) | active | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
+| Incentive Scheme for Production of Foreign Films in India and Official Co-productions (`incentive-scheme-foreign-films-official-coproduction-india`) | India Cine Hub - Foreign Film Incentive | central (India) | active | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | Incredible India Bed & Breakfast / Homestay Classification (`incredible-india-bed-breakfast-homestay-classification`) | Ministry of Tourism - NIDHI+ | central (India) | active | STALE (91d) | 5 / 1 / 1 / 3 / 0 | Rooms for guests |
 | India Post Franchise Outlet (`india-post-franchise-outlet`) | Department of Posts - India Post Franchise Scheme | central (India) | active | fresh (0d) | 6 / 1 / 0 / 5 / 0 | — |
 | India Post Postal Agent (`india-post-postal-agent`) | Department of Posts - India Post Franchise Scheme | central (India) | active | fresh (0d) | 5 / 1 / 0 / 4 / 0 | — |
@@ -226,26 +228,26 @@ None.
 | Mahila Kisan Yojana, Maharashtra (LIDCOM) (`mahila-kisan-yojana-maharashtra`) | Leather Industries Development Corporation (LIDCOM), Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
 | Mahila Samriddhi Yojana (NBCFDC) (`mahila-samriddhi-yojana`) | National Backward Classes Finance and Development Corporation (NBCFDC) | central (India) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Mahila Samriddhi Yojana, Maharashtra (LIDCOM) (`mahila-samriddhi-yojana-maharashtra`) | Leather Industries Development Corporation (LIDCOM), Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
-| Mission on Advanced and High-Impact Research (MAHIR) (`mahir-advanced-high-impact-research-power-startup-support`) | Ministry of Power | central (India) | closed | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
+| Mission on Advanced and High-Impact Research (MAHIR) (`mahir-advanced-high-impact-research-power-startup-support`) | Ministry of Power | central (India) | closed | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | Makhana Beej Vitaran Yojana, Bihar (`makhana-beej-vitaran-bihar`) | Horticulture Department, Government of Bihar | state (bihar) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
-| Market Access Initiative (MAI) (`market-access-initiative-mai`) | Department of Commerce - Market Access Initiative | central (India) | closed | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
+| Market Access Initiative (MAI) (`market-access-initiative-mai`) | Department of Commerce - Market Access Initiative | central (India) | closed | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
 | GEN-NEXT Support for Innovative Startups (GENESIS) (`meity-genesis-gen-next-support-for-innovative-startups`) | Ministry of Electronics and Information Technology - GENESIS | central (India) | active | STALE (91d) | 3 / 0 / 1 / 2 / 0 | What you will do; Builds a new or improved product or process |
 | MeitY TIDE 2.0 Incubation Centres (`meity-tide-2-incubation-centres`) | Ministry of Electronics and Information Technology - TIDE 2.0 | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
-| PM E-DRIVE: EV Public Charging Station deployment support (`mhi-pm-e-drive-ev-public-charging-stations`) | Ministry of Heavy Industries (MoHI) | central (India) | active | amber (51d) | 5 / 0 / 0 / 5 / 0 | — |
+| PM E-DRIVE: EV Public Charging Station deployment support (`mhi-pm-e-drive-ev-public-charging-stations`) | Ministry of Heavy Industries (MoHI) | central (India) | active | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
 | Micro and Small Enterprises Cluster Development Programme (MSE-CDP) (`micro-and-small-enterprises-cluster-development-programme`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | Micro Credit Finance Scheme, Maharashtra (LIDCOM) (`micro-credit-finance-lidcom-maharashtra`) | Leather Industries Development Corporation (LIDCOM), Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Micro Credit Finance Scheme (NSFDC) (`micro-credit-finance-nsfdc`) | National Scheduled Castes Finance and Development Corporation (NSFDC) | central (India) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
-| Scheme for Promotion of Surface Coal/Lignite Gasification Projects (2026 RFP) (`ministry-of-coal-surface-coal-lignite-gasification`) | Ministry of Coal - Surface Coal/Lignite Gasification | central (India) | closed | amber (51d) | 6 / 1 / 0 / 5 / 0 | — |
-| Production Linked Incentive Scheme for Drones and Drone Components (Closed) (`moca-production-linked-incentive-drones-components-closed`) | Ministry of Civil Aviation - Drone PLI | central (India) | closed | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
+| Scheme for Promotion of Surface Coal/Lignite Gasification Projects (2026 RFP) (`ministry-of-coal-surface-coal-lignite-gasification`) | Ministry of Coal - Surface Coal/Lignite Gasification | central (India) | closed | amber (52d) | 6 / 1 / 0 / 5 / 0 | — |
+| Production Linked Incentive Scheme for Drones and Drone Components (Closed) (`moca-production-linked-incentive-drones-components-closed`) | Ministry of Civil Aviation - Drone PLI | central (India) | closed | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | MoEFCC Environmental Clearance through PARIVESH (`moefcc-parivesh-environmental-clearance`) | Ministry of Environment, Forest and Climate Change - Environmental Impact Assessment | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Creation of Infrastructure for Agro Processing Clusters (APC) (`mofpi-agro-processing-cluster-pmksy`) | Ministry of Food Processing Industries - PMKSY | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | Creation/Expansion of Food Processing and Preservation Capacities (CEFPPC) (`mofpi-cefppc-food-processing-preservation-capacities-pmksy`) | Ministry of Food Processing Industries - PMKSY | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | Integrated Cold Chain and Value Addition Infrastructure (PMKSY) (`mofpi-integrated-cold-chain-value-addition-pmksy`) | Ministry of Food Processing Industries - PMKSY | central (India) | paused | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
-| PM-eBus Sewa: PPP Urban Electric Bus and Mobility Procurement Access (`mohua-pm-ebus-sewa-ppp-urban-transport-access`) | Ministry of Housing and Urban Affairs (MoHUA) | central (India) | active | amber (51d) | 5 / 0 / 0 / 5 / 0 | — |
-| ADEETIE - Assistance for Deployment of Energy Efficient Technologies in MSMEs (`mop-adeetie-energy-efficiency-msme`) | Ministry of Power - Bureau of Energy Efficiency (ADEETIE) | central (India) | active | amber (51d) | 7 / 1 / 0 / 6 / 0 | — |
+| PM-eBus Sewa: PPP Urban Electric Bus and Mobility Procurement Access (`mohua-pm-ebus-sewa-ppp-urban-transport-access`) | Ministry of Housing and Urban Affairs (MoHUA) | central (India) | active | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
+| ADEETIE - Assistance for Deployment of Energy Efficient Technologies in MSMEs (`mop-adeetie-energy-efficiency-msme`) | Ministry of Power - Bureau of Energy Efficiency (ADEETIE) | central (India) | active | amber (52d) | 7 / 1 / 0 / 6 / 0 | — |
 | Financial Assistance to CBG Producers for Biomass Aggregation Machinery (BAM) (`mopng-cbg-biomass-aggregation-machinery`) | Ministry of Petroleum and Natural Gas - CBG/BAM | central (India) | paused | STALE (91d) | 6 / 0 / 0 / 6 / 0 | — |
-| Pradhan Mantri National Apprenticeship Promotion Scheme (PM-NAPS / NAPS-2) (`msde-national-apprenticeship-promotion-scheme-2`) | Ministry of Skill Development and Entrepreneurship - PM-NAPS | central (India) | active | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
-| Pradhan Mantri Kaushal Vikas Yojana 4.0 (PMKVY 4.0) (`msde-pradhan-mantri-kaushal-vikas-yojana-4`) | Ministry of Skill Development and Entrepreneurship - PMKVY | central (India) | active | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
+| Pradhan Mantri National Apprenticeship Promotion Scheme (PM-NAPS / NAPS-2) (`msde-national-apprenticeship-promotion-scheme-2`) | Ministry of Skill Development and Entrepreneurship - PM-NAPS | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
+| Pradhan Mantri Kaushal Vikas Yojana 4.0 (PMKVY 4.0) (`msde-pradhan-mantri-kaushal-vikas-yojana-4`) | Ministry of Skill Development and Entrepreneurship - PMKVY | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
 | MSE Green Investment and Financing for Transformation (MSE GIFT) (`mse-green-investment-and-financing-for-transformation`) | Ministry of Micro, Small and Medium Enterprises - RAMP | central (India) | active | STALE (91d) | 4 / 2 / 0 / 2 / 0 | — |
 | MSE Scheme on Online Dispute Resolution (MSE-ODR) (`mse-online-dispute-resolution-scheme`) | Ministry of Micro, Small and Medium Enterprises - RAMP | central (India) | active | STALE (91d) | 3 / 2 / 0 / 1 / 0 | — |
 | MSE Scheme for Promotion and Investment in Circular Economy (MSE SPICE) (`mse-scheme-for-promotion-and-investment-in-circular-economy`) | Ministry of Micro, Small and Medium Enterprises - RAMP | central (India) | active | STALE (91d) | 4 / 2 / 0 / 2 / 0 | — |
@@ -253,7 +255,7 @@ None.
 | MSME Innovative (Incubation, Design and IPR) (`msme-innovative-incubation-design-ipr`) | Office of the Development Commissioner (MSME) - Innovative | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | International Cooperation (IC) Scheme (`msme-international-cooperation-scheme`) | Ministry of Micro, Small and Medium Enterprises - International Cooperation | central (India, international) | closed | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | Promotion of MSMEs in North Eastern Region and Sikkim (`msme-promotion-north-eastern-region-sikkim-infrastructure`) | Ministry of Micro, Small and Medium Enterprises - Promotion of MSMEs in NER and Sikkim | central (India, North Eastern Region, Sikkim) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
-| MSME Samadhaan - Delayed Payment Assistance (`msme-samadhaan-delayed-payment-assistance`) | Ministry of Micro, Small and Medium Enterprises - MSME Samadhaan | central (India) | active | amber (51d) | 3 / 2 / 0 / 1 / 0 | — |
+| MSME Samadhaan - Delayed Payment Assistance (`msme-samadhaan-delayed-payment-assistance`) | Ministry of Micro, Small and Medium Enterprises - MSME Samadhaan | central (India) | active | amber (52d) | 3 / 2 / 0 / 1 / 0 | — |
 | MSME Sustainable (ZED) Certification (`msme-sustainable-zed-certification`) | Office of the Development Commissioner (MSME) - ZED | central (India) | pending_renewal | fresh (0d) | 2 / 2 / 0 / 0 / 0 | — |
 | MSME Technology Centres, Tool Rooms and Extension Centres (`msme-technology-centres-tool-rooms-extension-centres`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | MSME Tool Rooms and Technology Centres (`msme-tool-rooms-and-technology-centres`) | Ministry of Micro, Small and Medium Enterprises - Tool Rooms and Technology Centres | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
@@ -271,18 +273,18 @@ None.
 | Nandini Sahakar - Women Cooperative Enterprise and Credit Support (`nandini-sahakar-women-cooperative-enterprise-support`) | National Cooperative Development Corporation - Nandini Sahakar | central (India) | active | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
 | National Agriculture Market (e-NAM) (`national-agriculture-market-enam`) | Department of Agriculture and Cooperation, Government of India | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | National Livestock Mission (NLM) - Entrepreneurship Development (`national-livestock-mission-entrepreneurship-development`) | Department of Animal Husbandry and Dairying - National Livestock Mission | central (India) | active | fresh (0d) | 9 / 1 / 6 / 2 / 0 | Type of poultry unit; Number of birds; Breeding female goats or sheep; Breeding male goats or sheep; Breeding sows; Breeding boars |
-| National Quantum Mission Startup Support (`national-quantum-mission-startup-support`) | Department of Science and Technology - National Quantum Mission | central (India) | active | amber (51d) | 5 / 1 / 0 / 4 / 0 | — |
+| National Quantum Mission Startup Support (`national-quantum-mission-startup-support`) | Department of Science and Technology - National Quantum Mission | central (India) | active | amber (52d) | 5 / 1 / 0 / 4 / 0 | — |
 | National Scheduled Caste and Scheduled Tribe Hub (NSSH) (`national-scheduled-caste-scheduled-tribe-hub`) | Ministry of Micro, Small and Medium Enterprises - National SC-ST Hub | central (India) | closed | STALE (91d) | 3 / 2 / 0 / 1 / 0 | — |
 | National Startup Awards (`national-startup-awards`) | DPIIT - Startup India | central (India) | paused | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | General Term Loan Scheme (NBCFDC) (`nbcfdc-general-loan-scheme`) | National Backward Classes Finance and Development Corporation (NBCFDC) | central (India) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | New Swarnima Scheme for Women (NBCFDC) (`new-swarnima-scheme-for-women`) | National Backward Classes Finance and Development Corporation (NBCFDC) | central (India) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
-| National Handicrafts Development Programme - Marketing Support and Services (`nhdp-marketing-support-services-handicrafts`) | Office of Development Commissioner (Handicrafts) - NHDP | central (India) | active | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
+| National Handicrafts Development Programme - Marketing Support and Services (`nhdp-marketing-support-services-handicrafts`) | Office of Development Commissioner (Handicrafts) - NHDP | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
 | National Handicrafts Development Programme - Skill Development in Handicraft Sector (`nhdp-skill-development-handicraft-sector`) | Office of Development Commissioner (Handicrafts) - NHDP | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | NIDHI PRAYAS 2.0 (`nidhi-prayas-2-0`) | Department of Science and Technology - NIDHI PRAYAS | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
-| NMDFC Micro-Finance Scheme for Minority SHGs (`nmdfc-micro-finance-shg`) | National Minorities Development and Finance Corporation - Micro-Finance Scheme | central (India) | active | amber (51d) | 4 / 2 / 0 / 2 / 0 | — |
-| NMDFC Term Loan Scheme for Employment-Generating Ventures (`nmdfc-term-loan-employment-venture`) | National Minorities Development and Finance Corporation - Term Loan Scheme | central (India) | active | amber (51d) | 4 / 2 / 0 / 2 / 0 | — |
+| NMDFC Micro-Finance Scheme for Minority SHGs (`nmdfc-micro-finance-shg`) | National Minorities Development and Finance Corporation - Micro-Finance Scheme | central (India) | active | amber (52d) | 4 / 2 / 0 / 2 / 0 | — |
+| NMDFC Term Loan Scheme for Employment-Generating Ventures (`nmdfc-term-loan-employment-venture`) | National Minorities Development and Finance Corporation - Term Loan Scheme | central (India) | active | amber (52d) | 4 / 2 / 0 / 2 / 0 | — |
 | NMDFC Virasat Credit Scheme for Craftpersons (`nmdfc-virasat-artisan-credit`) | National Minorities Development and Finance Corporation - Virasat Scheme | central (India) | active | STALE (91d) | 4 / 3 / 0 / 1 / 0 | — |
-| NSFDC Income-Generating Credit Schemes (`nsfdc-income-generating-credit`) | National Scheduled Castes Finance and Development Corporation | central (India) | active | amber (51d) | 4 / 1 / 0 / 3 / 0 | — |
+| NSFDC Income-Generating Credit Schemes (`nsfdc-income-generating-credit`) | National Scheduled Castes Finance and Development Corporation | central (India) | active | amber (52d) | 4 / 1 / 0 / 3 / 0 | — |
 | NSIC Consortia & Tender Marketing Scheme (`nsic-consortia-and-tender-marketing-scheme`) | National Small Industries Corporation - Ministry of Micro, Small and Medium Enterprises | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | NSTFDC Term Loan Scheme for Scheduled Tribe Entrepreneurs (`nstfdc-term-loan-st-entrepreneurs`) | National Scheduled Tribes Finance and Development Corporation - Term Loan Scheme | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | NSTFDC Assistance for TRIFED-empanelled Tribal Artisans (`nstfdc-trifed-empanelled-artisan-credit`) | National Scheduled Tribes Finance and Development Corporation - TRIFED Empanelled Artisan Assistance | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
@@ -292,7 +294,7 @@ None.
 | 90% Assistance for Planting Material of Horticultural Fruit Crops, Gujarat (`planting-material-assistance-horticulture-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Pradhan Mantri Dakshta Aur Kushalta Sampann Hitgrahi (PM-DAKSH) (`pm-daksh`) | Department of Social Justice and Empowerment | central (India) | pending_renewal | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Pradhan Mantri Formalisation of Micro Food Processing Enterprises (PMFME) (`pm-formalisation-micro-food-processing-enterprises`) | Ministry of Food Processing Industries - PMFME | central (India) | pending_renewal | fresh (0d) | 9 / 8 / 1 / 0 / 0 | Product is the district's ODOP product |
-| RKVY-RAFTAAR NAVODAYA Agripreneurship Orientation (`pm-rkvy-raftaar-navodaya-agripreneurship-orientation`) | Department of Agricultural Research and Education (DARE) | central (India) | paused | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
+| RKVY-RAFTAAR NAVODAYA Agripreneurship Orientation (`pm-rkvy-raftaar-navodaya-agripreneurship-orientation`) | Department of Agricultural Research and Education (DARE) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | RKVY-RAFTAAR SAMRIDDHI Startup Agribusiness Incubation (`pm-rkvy-raftaar-samriddhi-startup-incubation`) | Department of Agricultural Research and Education (DARE) | central (India) | paused | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
 | Prime Minister Street Vendors AtmaNirbhar Nidhi (PM SVANidhi) (`pm-street-vendors-atmanirbhar-nidhi-pm-svanidhi`) | Ministry of Housing and Urban Affairs - PM SVANidhi | central (India) | active | fresh (0d) | 5 / 3 / 0 / 2 / 0 | — |
 | Pradhan Mantri Viksit Bharat Rozgar Yojana - Part A First-Time Employees (`pm-viksit-bharat-rozgar-yojana-part-a-first-timers`) | Ministry of Labour and Employment | central (India) | active | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
@@ -300,31 +302,33 @@ None.
 | PM Vishwakarma (`pm-vishwakarma`) | Ministry of Micro, Small and Medium Enterprises - PM Vishwakarma | central (India) | active | fresh (0d) | 6 / 4 / 2 / 0 / 0 | Your traditional trade |
 | Pradhan Mantri Janjatiya Vikas Mission (PMJVM) (`pmjvm-tribal-value-chain`) | Ministry of Tribal Affairs - PMJVM | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Pradhan Mantri Matsya Sampada Yojana (PMMSY): beneficiary-oriented projects (`pmmsy-beneficiary-oriented-subsidy`) | Department of Fisheries - PMMSY | central (India) | pending_renewal | fresh (0d) | 2 / 2 / 0 / 0 / 0 | — |
+| Power Driven Chaff Cutter Assistance, Gujarat (`power-driven-chaff-cutter-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP) (`pradhan-mantri-bhartiya-janaushadhi-pariyojana`) | Pharmaceuticals and Medical Devices Bureau of India (PMBI) | central (India) | pending_renewal | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyaan (PM-KUSUM) (`pradhan-mantri-kisan-urja-suraksha-evam-utthaan-mahabhiyaan-pm-kusum`) | Ministry of New and Renewable Energy - PM-KUSUM | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | Pradhan Mantri Matsya Kisan Samridhi Sah-Yojana (PM-MKSSY) (`pradhan-mantri-matsya-kisan-samridhi-sah-yojana`) | Department of Fisheries - PM-MKSSY | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | Pradhan Mantri MUDRA Yojana (`pradhan-mantri-mudra-yojana`) | Department of Financial Services | central (India) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
 | Prime Minister's Employment Generation Programme (`prime-ministers-employment-generation-programme`) | Khadi and Village Industries Commission (KVIC) | central (India) | pending_renewal | fresh (0d) | 6 / 6 / 0 / 0 / 0 | — |
 | PRIP Component A - NIPER Centres of Excellence (`prip-component-a-niper-centres-of-excellence`) | Department of Pharmaceuticals | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
-| PRIP Component B - Industry, Startup and MSME Pharma-MedTech R&D Projects (`prip-component-b-industry-startup-rd-projects`) | Department of Pharmaceuticals | central (India) | active | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
+| PRIP Component B - Industry, Startup and MSME Pharma-MedTech R&D Projects (`prip-component-b-industry-startup-rd-projects`) | Department of Pharmaceuticals | central (India) | active | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | Procurement and Marketing Support (PMS) Scheme (`procurement-and-marketing-support-pms`) | Office of the Development Commissioner (MSME) - PMS | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | Production Linked Incentive Scheme 2.0 for IT Hardware (`production-linked-incentive-2-it-hardware`) | Ministry of Electronics and Information Technology - IPHW Division | central (India) | active | STALE (91d) | 5 / 2 / 0 / 3 / 0 | — |
-| Production Linked Incentive Scheme for Automobile and Auto Component Industry (`production-linked-incentive-automobile-auto-components`) | Ministry of Heavy Industries | central (India) | closed | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
-| Production Linked Incentive Scheme for Bulk Drugs (KSMs, DIs and APIs) (`production-linked-incentive-bulk-drugs-ksm-di-api`) | Department of Pharmaceuticals | central (India) | closed | amber (51d) | 5 / 0 / 0 / 5 / 0 | — |
-| Production Linked Incentive Scheme for Promoting Domestic Manufacturing of Medical Devices (`production-linked-incentive-medical-devices`) | Department of Pharmaceuticals | central (India) | closed | amber (51d) | 4 / 1 / 0 / 3 / 0 | — |
-| Production Linked Incentive Scheme for Pharmaceuticals (`production-linked-incentive-pharmaceuticals`) | Department of Pharmaceuticals | central (India) | active | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
+| Production Linked Incentive Scheme for Automobile and Auto Component Industry (`production-linked-incentive-automobile-auto-components`) | Ministry of Heavy Industries | central (India) | closed | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
+| Production Linked Incentive Scheme for Bulk Drugs (KSMs, DIs and APIs) (`production-linked-incentive-bulk-drugs-ksm-di-api`) | Department of Pharmaceuticals | central (India) | closed | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
+| Production Linked Incentive Scheme for Promoting Domestic Manufacturing of Medical Devices (`production-linked-incentive-medical-devices`) | Department of Pharmaceuticals | central (India) | closed | amber (52d) | 4 / 1 / 0 / 3 / 0 | — |
+| Production Linked Incentive Scheme for Pharmaceuticals (`production-linked-incentive-pharmaceuticals`) | Department of Pharmaceuticals | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
 | Production Linked Incentive Scheme for Specialty Steel (`production-linked-incentive-specialty-steel`) | Ministry of Steel | central (India) | closed | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
-| Production Linked Incentive Scheme for Telecom and Networking Products (`production-linked-incentive-telecom-networking-products`) | Department of Telecommunications | central (India) | closed | amber (51d) | 3 / 1 / 0 / 2 / 0 | — |
-| Production Linked Incentive (PLI) Scheme for Textiles - Existing Participant Added-Product Track (`production-linked-incentive-textiles-existing-participants-added-products`) | Ministry of Textiles - PLI Textiles | central (India) | active | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
+| Production Linked Incentive Scheme for Telecom and Networking Products (`production-linked-incentive-telecom-networking-products`) | Department of Telecommunications | central (India) | closed | amber (52d) | 3 / 1 / 0 / 2 / 0 | — |
+| Production Linked Incentive (PLI) Scheme for Textiles - Existing Participant Added-Product Track (`production-linked-incentive-textiles-existing-participants-added-products`) | Ministry of Textiles - PLI Textiles | central (India) | active | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | Production Linked Incentive (PLI) Scheme for Textiles - New Applicant Track (`production-linked-incentive-textiles-new-applicants`) | Ministry of Textiles - PLI Textiles | central (India) | closed | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
 | Promotion of Medical Device Parks (`promotion-of-medical-device-parks`) | Department of Pharmaceuticals | central (India) | closed | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
+| Assistance for Protected Cultivation, Gujarat (`protected-cultivation-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Public Procurement Policy for Micro and Small Enterprises (MSEs) (`public-procurement-policy-for-micro-and-small-enterprises`) | Ministry of Micro, Small and Medium Enterprises | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | Indian Railways Procurement Access for DPIIT-Recognized Startups (`railways-dpiit-startup-procurement-access`) | Ministry of Railways - Railway Board Procurement | central (India) | active | STALE (91d) | 6 / 2 / 1 / 3 / 0 | Date of incorporation; Running since |
-| Remission of Duties and Taxes on Exported Products (RoDTEP) (`remission-of-duties-and-taxes-on-exported-products-rodtep`) | Department of Commerce - RoDTEP | central (India) | active | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
-| Revamped Pharmaceutical Technology Upgradation Assistance Scheme (RPTUAS) (`revamped-pharmaceutical-technology-upgradation-assistance-scheme`) | Department of Pharmaceuticals - RPTUAS | central (India) | paused | amber (51d) | 5 / 1 / 0 / 4 / 0 | — |
+| Remission of Duties and Taxes on Exported Products (RoDTEP) (`remission-of-duties-and-taxes-on-exported-products-rodtep`) | Department of Commerce - RoDTEP | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
+| Revamped Pharmaceutical Technology Upgradation Assistance Scheme (RPTUAS) (`revamped-pharmaceutical-technology-upgradation-assistance-scheme`) | Department of Pharmaceuticals - RPTUAS | central (India) | paused | amber (52d) | 5 / 1 / 0 / 4 / 0 | — |
 | Saksham Jharkhand Kaushal Vikas Yojana (`saksham-jharkhand-kaushal-vikas-yojana`) | Jharkhand Skill Development Mission Society | state (jharkhand) | active | fresh (0d) | 6 / 6 / 0 / 0 / 0 | — |
 | Scheme of Fund for Regeneration of Traditional Industries (SFURTI) (`scheme-for-fund-for-regeneration-of-traditional-industries-sfurti`) | Ministry of Micro, Small and Medium Enterprises - SFURTI | central (India) | pending_renewal | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
-| Scheme for Promotion of MSMEs in Defence (`scheme-for-promotion-of-msmes-in-defence`) | Department of Defence Production (DDP) | central (India) | active | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
+| Scheme for Promotion of MSMEs in Defence (`scheme-for-promotion-of-msmes-in-defence`) | Department of Defence Production (DDP) | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
 | Self-Employment Loan Scheme for Minority Widows, Divorcees / Abandoned Women (Kerala) (`self-employment-loan-minority-widows-kerala`) | Kerala State Minorities Development Finance Corporation (KSMDFC) | state (kerala) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
 | Self-Reliant India (SRI) Fund (`self-reliant-india-sri-fund-msme-growth-capital`) | Ministry of Micro, Small and Medium Enterprises - SRI Fund / NVCFL | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | 100% State Government Divyangjan Term Loan Yojana, Gujarat (`sgdtly-divyangjan-term-loan-gujarat`) | Social Justice and Empowerment Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
@@ -343,20 +347,23 @@ None.
 | SMDI - Medical Device Clinical Studies Support Scheme (`smdi-medical-device-clinical-studies-support`) | Department of Pharmaceuticals | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | SMDI - Medical Device Promotion Scheme (`smdi-medical-device-promotion-scheme`) | Department of Pharmaceuticals | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Special Credit Linked Capital Subsidy Scheme (SCLCSS) (`special-credit-linked-capital-subsidy-scheme-sclcss`) | National SC-ST Hub - SCLCSS | central (India) | closed | STALE (91d) | 4 / 2 / 0 / 2 / 0 | — |
+| Assistance for Area Expansion of Spice Crops, Gujarat (`spice-crop-area-expansion-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Stand Up India Scheme (`stand-up-india-scheme`) | Department of Financial Services - Stand Up India | central (India) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Startup Accelerator of MeitY for Product Innovation, Development and Growth (SAMRIDH) (`startup-accelerator-meity-samridh`) | MeitY Startup Hub - SAMRIDH | central (India) | active | STALE (91d) | 2 / 0 / 1 / 1 / 0 | What you will do; Builds a new or improved product or process |
 | Startup India Fund of Funds 2.0 (`startup-india-fund-of-funds-2`) | Department for Promotion of Industry and Internal Trade - Startup India | central (India) | active | STALE (91d) | 5 / 1 / 0 / 4 / 0 | — |
 | Startup India Investor Connect (`startup-india-investor-connect`) | Department for Promotion of Industry and Internal Trade - Startup India | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Startup India MAARG Mentorship (`startup-india-maarg-mentorship`) | Department for Promotion of Industry and Internal Trade - Startup India | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Startup India Seed Fund Scheme (`startup-india-seed-fund-scheme`) | Department for Promotion of Industry and Internal Trade (DPIIT) | central (India) | closed | STALE (91d) | 4 / 1 / 1 / 2 / 0 | Date of incorporation; Running since |
-| Start-up Village Entrepreneurship Programme (SVEP) (`startup-village-entrepreneurship-programme`) | DAY-NRLM - Start-up Village Entrepreneurship Programme | central (India) | active | amber (51d) | 3 / 1 / 0 / 2 / 0 | — |
-| Technology Development Board Technology Commercialisation Finance (`technology-development-board-technology-commercialisation-finance`) | Technology Development Board | central (India) | active | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
-| Technology Incubation and Development of Entrepreneurs (TIDE 2.0) (`technology-incubation-and-development-of-entrepreneurs-tide-2`) | Ministry of Electronics and Information Technology - TIDE | central (India) | active | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
+| Start-up Village Entrepreneurship Programme (SVEP) (`startup-village-entrepreneurship-programme`) | DAY-NRLM - Start-up Village Entrepreneurship Programme | central (India) | active | amber (52d) | 3 / 1 / 0 / 2 / 0 | — |
+| Technology Development Board Technology Commercialisation Finance (`technology-development-board-technology-commercialisation-finance`) | Technology Development Board | central (India) | active | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
+| Technology Incubation and Development of Entrepreneurs (TIDE 2.0) (`technology-incubation-and-development-of-entrepreneurs-tide-2`) | Ministry of Electronics and Information Technology - TIDE | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
 | Tin Stall Assistance to Gatai Kamgars, Maharashtra (LIDCOM) (`tin-stall-gatai-kamgar-maharashtra`) | Leather Industries Development Corporation (LIDCOM), Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 5 / 5 / 0 / 0 / 0 | — |
-| Trade Infrastructure for Export Scheme (TIES) (`trade-infrastructure-for-export-scheme-ties`) | Department of Commerce - Trade Infrastructure for Export Scheme | central (India) | closed | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
-| Udyam Registration (`udyam-registration`) | Office of the Development Commissioner (MSME) | central (India) | active | amber (51d) | 2 / 2 / 0 / 0 / 0 | — |
+| Trade Infrastructure for Export Scheme (TIES) (`trade-infrastructure-for-export-scheme-ties`) | Department of Commerce - Trade Infrastructure for Export Scheme | central (India) | closed | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
+| Udyam Registration (`udyam-registration`) | Office of the Development Commissioner (MSME) | central (India) | active | amber (52d) | 2 / 2 / 0 / 0 / 0 | — |
 | Uttar Poorva Transformative Industrialization Scheme (UNNATI), 2024 (`uttar-poorva-transformative-industrialization-scheme`) | Department for Promotion of Industry and Internal Trade (DPIIT) | central (arunachal_pradesh, assam, manipur, meghalaya, mizoram, nagaland, sikkim, tripura) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Venture Capital Fund for Scheduled Tribes (VCF-ST) (`vcf-st-tribal-startups`) | Ministry of Tribal Affairs - VCF-ST | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
+| Assistance for Area Expansion of Vegetable Crops through Hybrid Seed, Gujarat (`vegetable-hybrid-seed-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
+| Assistance for Planting Vegetable Crops on Mandap, Gujarat (`vegetable-mandap-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | 6% Interest Subsidy on Vehicle-Purchase Loans, Gujarat (ST) (`vehicle-loan-interest-subsidy-st-gujarat`) | Tribal Development Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Women Entrepreneurship Platform (WEP) (`women-entrepreneurship-platform-wep`) | Women Entrepreneurship Platform (WEP) | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | Yuva Sahakar - Cooperative Enterprise Support and Innovation Scheme (`yuva-sahakar-cooperative-enterprise-support-innovation`) | National Cooperative Development Corporation - Yuva Sahakar | central (India) | active | fresh (0d) | 5 / 2 / 0 / 3 / 0 | — |
@@ -365,7 +372,7 @@ None.
 
 ### Agricultural and Processed Food Products Export Development Authority (APEDA)
 
-#### APEDA BHARATI Export Enablement Acceleration (`apeda-bharati-export-enablement-acceleration`) — closed, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### APEDA BHARATI Export Enablement Acceleration (`apeda-bharati-export-enablement-acceleration`) — closed, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** applicant must apply under only one BHARATI category relevant to the business or solution; startup, exporter and FPC routes must satisfy the applicable Indian-registration and category conditions on the current APEDA page; a startup must generally be a private limited company, registered partnership or LLP, be no more than 5 years old, have not exceeded INR 10 crore turnover in any financial year, not be formed by splitting or reconstruction, and pursue innovation or a scalable model; participants must demonstrate export intent focused on international markets, APEDA scheduled agri-food products, export-enabling technology or SPS risk/compliance solutions; high-value agri-food and export-enabling technology applicants must have an MVP or commercialized product; SPS solution applicants may qualify with an idea, research paper, MVP or validated solution under the stated category; shortlisted or selected non-APEDA applicants must obtain the applicable APEDA RCMC before the acceleration phase; individual SPS solution applicants are expressly exempt from the merchant RCMC requirement; screening, business challenge, cohort selection and APEDA discretion are required; submission is not acceptance
 - **Exclusions:** The pilot application window has closed, and dates for later phases are yet to be announced.; BHARATI does not provide or guarantee direct funding, grants, investment or automatic access to other Government schemes; the 120-hour acceleration, 3 one-hour mentorship sessions, trade events, buyer connections, exposure visits and investor interactions are programme opportunities subject to selection, participation, availability and stated terms; only one category may be selected and a maximum of one representative may participate for an entity; APEDA may require INR 5,000 for the optional personalized one-to-one mentorship sessions; participants otherwise receive only the common acceleration content; applicants bear application, travel, attendance, infrastructure and related participation costs and must satisfy attendance, conduct, reporting, data-use and disclosure conditions
@@ -419,6 +426,24 @@ None.
   - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
   - `current_work` → stage18: What you do now (`current_work`, stage 1)
 
+#### Assistance for Cattleshed, Gaman, Water Tank and Bucket (SC), Gujarat (`cattleshed-assistance-sc-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Farmer belonging to the Scheduled Caste category in Gujarat; Owns land or holds a minimum 10-year lease agreement
+- **Machine criteria:** 5 total — Stage 1–8: 4, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `social_category` → stage18: Social category (`social_category`, stage 1)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `land_record_verified` → bank (The bank or department will check: land record (khasra/7-12 or equivalent) and possession for the proposed activity)
+
+#### Assistance Program for Planting in Floriculture, Gujarat (`floriculture-planting-assistance-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Farmer resident of Gujarat engaged in floriculture farming (loose, cut or tuberous flowers)
+- **Machine criteria:** 3 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+
 #### Assistance Program for Expansion of Fruit Crop Cultivation, Gujarat (`fruit-crop-expansion-assistance-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** Farmer and resident of Gujarat engaged in horticultural/fruit-crop cultivation; Assistance capped at 4 hectares per beneficiary
@@ -430,6 +455,46 @@ None.
 #### 90% Assistance for Planting Material of Horticultural Fruit Crops, Gujarat (`planting-material-assistance-horticulture-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** Farmer and resident of Gujarat; Planting material purchased from approved/accredited sources (NHB/state-accredited nurseries for fruit crops and cuttings); only saplings up to Rs 250/unit eligible for subsidy
+- **Machine criteria:** 3 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+
+#### Power Driven Chaff Cutter Assistance, Gujarat (`power-driven-chaff-cutter-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Applicant engaged in dairy farming in Gujarat (general, Scheduled Caste and Scheduled Tribe categories)
+- **Machine criteria:** 3 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `activity_codes` → stage18: What you will do (`activity_codes`, stage 2)
+
+#### Assistance for Protected Cultivation, Gujarat (`protected-cultivation-assistance-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Resident farmer of Gujarat
+- **Machine criteria:** 3 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+
+#### Assistance for Area Expansion of Spice Crops, Gujarat (`spice-crop-area-expansion-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Farmer resident of Gujarat engaged in cultivation of spice crops (seed spices or rhizomatic spices)
+- **Machine criteria:** 3 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+
+#### Assistance for Area Expansion of Vegetable Crops through Hybrid Seed, Gujarat (`vegetable-hybrid-seed-assistance-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Resident farmer of Gujarat engaged in vegetable crop cultivation
+- **Machine criteria:** 3 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+
+#### Assistance for Planting Vegetable Crops on Mandap, Gujarat (`vegetable-mandap-assistance-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Farmer resident of Gujarat planting vegetable crops on mandaps (raw, semi-ripe or ripe types); Maximum eligible area 2 hectares
 - **Machine criteria:** 3 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
   - `state` → stage18: State (`state`, stage 3)
   - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
@@ -495,7 +560,7 @@ None.
   - `target_end_trl_at_least_7` → bank (The bank or department will check: target end trl at least 7)
   - `bipp_cost_sharing_and_regulatory_plan_ready` → bank (The bank or department will check: bipp cost sharing and regulatory plan)
 
-#### E-YUVA - Empowering Youth for Undertaking Value Added Innovative Translational Research (`birac-eyuva-student-research-innovation`) — paused, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### E-YUVA - Empowering Youth for Undertaking Value Added Innovative Translational Research (`birac-eyuva-student-research-innovation`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** Innovation Fellow route is for an Indian student who has completed a Masters or PhD, subject to the applicable degree-age and full-time E-YUVA Centre requirements; PhD candidates cannot receive the Innovation Fellowship grant and selected fellows cannot pursue a PhD during fellowship tenure under the guideline; E-YUVA Fellow route is for a team of up to five Indian undergraduate students from Indian institutes or colleges, supported by a mentor or guide; The undergraduate team must apply through an E-Cell, Institutional Innovation Council or incubation-centre route as specified by the call; the proposal must be original, interdisciplinary where appropriate, and have societal or commercial potential for an innovative biotech product or technology; application must be submitted online during an active BIRAC E-YUVA call
 - **Exclusions:** E-YUVA is not a general grant for an incorporated company, ordinary MSME or established startup applying without the student or researcher route; fellowship, research grant, incubation access and mentoring are separate benefits and must not be combined into one cash entitlement; Past calls and lists of selected fellows or centres are not open calls; apply only when BIRAC announces a new E-YUVA call.; E-YUVA Centre institutional support is distinct from fellow-facing support; OCI/PIO and foreign-citizen routes are subject to the guideline's Indian-citizenship boundary and must not be assumed eligible
@@ -505,7 +570,7 @@ None.
   - `eligible_eyuva_component_verified` → bank (The bank or department will check: eligible eyuva component)
   - `institution_mentor_or_ecell_support_verified` → bank (The bank or department will check: institution mentor or ecell support)
 
-#### LEAP Fund - Launching Entrepreneurial Driven Affordable Products Fund (`birac-leap-fund-biotech-startup-equity`) — paused, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### LEAP Fund - Launching Entrepreneurial Driven Affordable Products Fund (`birac-leap-fund-biotech-startup-equity`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** the startup must be identified and selected through a BIRAC LEAP Fund partner incubator; the startup must be registered under the Companies Act, 2013; at least 51% of shareholders must be Indian citizens; OCI and PIO holdings do not satisfy this mandatory condition; the startup should have a post-PoC product or technology with pilot or commercialization potential; the startup must satisfy the selected incubator's screening, diligence, investment and milestone process; the startup must execute a legally binding funding and investment agreement with the incubator; SEED funding must have completed and must not have been foreclosed or terminated before LEAP support; a startup suitable for up to INR 30 lakh investment support belongs under SEED, not LEAP; SEED, LEAP and AcE support are mutually exclusive instruments and SEED/LEAP support must not be concurrent
 - **Exclusions:** individual applicants without an eligible startup entity are not the beneficiary route; a startup may not receive BIRAC LEAP funding if its SEED funding duration has not completed or its SEED funding was foreclosed or terminated; a startup suitable for up to INR 30 lakh investment support must not be matched to LEAP; the INR 1 crore figure is a maximum investment ceiling, not a guaranteed grant or entitlement; support is equity or equity-linked investment, not a non-repayable startup grant; current partner availability, valuation, dilution, instrument, milestones and investment approval remain incubator-controlled; the selected incubator must address conflicts of interest before final recommendation
@@ -516,7 +581,7 @@ None.
   - `selected_leap_partner_route_verified` → bank (The bank or department will check: selected leap partner route)
   - `seed_nonconcurrency_status_verified` → bank (The bank or department will check: seed nonconcurrency status)
 
-#### PACE - Promoting Academic Research Conversion to Enterprise (`birac-pace-academic-research-conversion-to-enterprise`) — paused, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### PACE - Promoting Academic Research Conversion to Enterprise (`birac-pace-academic-research-conversion-to-enterprise`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** An eligible accredited academic institute, university, NGO or research foundation must be the primary applicant; AIR supports academic proof-of-concept/prototype development and industry or LLP involvement is optional; CRS requires an industrial partner or LLP to validate an academic process or prototype; AIR requires established proof-of-principle, preliminary data, technical credentials and an eligible project route; basic/exploratory research is excluded; CRS requires established PoC, validation-ready data and an industrial partner commitment including the first right for commercialization as applicable; proposals must be submitted online through BIRAC Institution User Registration during the applicable call
 - **Exclusions:** PACE is not a general direct grant for an ordinary startup, MSME or company without the academia-led route; AIR and CRS are separate components and their funding, TRL, partner and IP terms must not be merged; the CRS no-ceiling statement is not a guaranteed applicant entitlement or a single grant amount; Past RFP deadlines are not open calls; apply only when BIRAC announces a new PACE call.; industry collaborator ownership, facility, background-IP and first-right terms require component-specific review
@@ -526,7 +591,7 @@ None.
   - `air_or_crs_component_verified` → bank (The bank or department will check: air or crs component)
   - `proof_of_principle_or_poc_evidence_available` → bank (The bank or department will check: proof of principle or poc evidence)
 
-#### BIRAC Small Business Innovation Research Initiative (SBIRI) (`birac-sbiri-small-business-innovation-research-initiative`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### BIRAC Small Business Innovation Research Initiative (SBIRI) (`birac-sbiri-small-business-innovation-research-initiative`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** a Company or LLP incorporated in India is the applicant or collaborator; the startup is less than 10 years old at call closure for the startup-specific first-time-BIRAC route; the applicant satisfies the Indian ownership and partner conditions; the applicant has adequate in-house project capability or is incubated at a recognised facility; the project is eligible biotechnology R&D and the required proposal and regulatory evidence is prepared
 - **Machine criteria:** 4 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
@@ -535,7 +600,7 @@ None.
   - `sbiri_applicant_track_verified` → bank (The bank or department will check: sbiri applicant track)
   - `milestone_and_contribution_plan_ready` → bank (The bank or department will check: milestone and contribution plan)
 
-#### SEED Fund - Sustainable Entrepreneurship and Enterprise Development Fund (`birac-seed-fund-biotech-startup-equity`) — paused, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### SEED Fund - Sustainable Entrepreneurship and Enterprise Development Fund (`birac-seed-fund-biotech-startup-equity`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** the startup must be identified and selected through a BIRAC SEED Fund partner incubator; the startup must be registered under the Companies Act, 2013; at least 51% of shareholders must be Indian citizens; OCI and PIO holdings do not satisfy this mandatory condition; the startup should be at post-PoC stage with new and meritorious ideas, innovations or technologies; the proposal must pass the selected incubator's due diligence, selection mechanism and investment committee process; the startup must enter a legally binding funding and investment agreement with the incubator; the startup must satisfy any current BioNEST partner-specific eligibility, diligence, sector and milestone conditions
 - **Exclusions:** individual applicants without an eligible startup entity are not the beneficiary route; a startup may not receive BIRAC SEED Funding support more than once; There is no single application window for all startups; apply through a partner incubator when it is accepting proposals.; the INR 30 lakh figure is a maximum investment ceiling, not a guaranteed grant or entitlement; support is equity or equity-linked investment, not a non-repayable startup grant; current partner availability, valuation, dilution, instrument, milestones and investment approval remain incubator-controlled; the selected incubator must address conflicts of interest before final recommendation
@@ -545,7 +610,7 @@ None.
   - `indian_citizen_shareholding_percent` → bank (Indian citizens hold the required share of the business)
   - `selected_seed_partner_route_verified` → bank (The bank or department will check: selected seed partner route)
 
-#### SITARE — Students Innovations for Translation and Advancement of Research Explorations (`birac-sitare-student-innovation`) — paused, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### SITARE — Students Innovations for Translation and Advancement of Research Explorations (`birac-sitare-student-innovation`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** SITARE-GYTI applicant must be an Indian student pursuing PhD or Masters with a valid institution or university ID and prescribed No Objection Certificate, subject to the current call; GYTI proposal must be translational research with potential to develop an innovative product or technology and lead toward a biotech startup; BIIS participant must be an eligible undergraduate student with valid institution or university ID under the applicable workshop route; SITARE-Appreciation support is selected from BIIS work and is not a separate open founder grant; application must be submitted online during an active BIRAC/SITARE call or notified BIIS route
 - **Exclusions:** SITARE is not a general grant for an incorporated company, ordinary MSME or established startup applying without the student route; GYTI, BIIS training and SITARE-Appreciation grants are separate components and cannot be merged; the INR 15 lakh and INR 1 lakh figures are component maxima, not guaranteed awards or a combined entitlement; Previously supported projects are not open calls; apply only when BIRAC announces a new SITARE call.; a student cannot receive GYTI more than once and BIIS participation has its own one-opportunity rule subject to the stated exception
@@ -608,7 +673,7 @@ None.
 
 ### Central Pollution Control Board - Plastic Packaging EPR
 
-#### CPCB Plastic Packaging Extended Producer Responsibility Registration (`cpcb-plastic-packaging-epr-registration`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### CPCB Plastic Packaging Extended Producer Responsibility Registration (`cpcb-plastic-packaging-epr-registration`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** entity must fall within a covered plastic-packaging or processor category; registration is required before carrying on covered business; multiple categories and State units require separate treatment under the SOP; targets, returns, certificates and records remain after registration
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -667,7 +732,7 @@ None.
 
 ### DAY-NRLM - Start-up Village Entrepreneurship Programme
 
-#### Start-up Village Entrepreneurship Programme (SVEP) (`startup-village-entrepreneurship-programme`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: agri
+#### Start-up Village Entrepreneurship Programme (SVEP) (`startup-village-entrepreneurship-programme`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: agri
 
 - **Conditions:** the proposed or existing enterprise must fall within an active SVEP implementation area; the applicant must satisfy the applicable State/block and community-implementation process; business profile and plan information must be available for the local support workflow
 - **Exclusions:** SVEP is not represented as a universal direct national cash or loan entitlement; the official portal route does not itself prove that a particular block is currently covered; finance, training, mentoring and convergence support may have separate local conditions
@@ -707,7 +772,7 @@ None.
 
 ### Defence Innovation Organisation - ADITI
 
-#### iDEX ADITI Critical and Strategic Defence Technologies (`idex-aditi-critical-technologies`) — paused, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### iDEX ADITI Critical and Strategic Defence Technologies (`idex-aditi-critical-technologies`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** technology must address a current ADITI problem statement or approved critical/strategic technology focus; startups must meet current DPIIT recognition and iDEX conditions; Indian companies primarily operating as MSMEs may apply under the current route; individual innovators may apply but must establish an eligible startup/MSME entity after selection before grant execution; product development budget, matching contribution, milestone and user-acceptance conditions apply
 - **Exclusions:** the displayed ADITI 1 timeline is historical and does not prove an open call; a registration or proposal does not guarantee selection or grant; iDEX does not assure minimum pilot orders or procurement; Open Challenge grant limits cannot be transferred to ADITI
@@ -730,7 +795,7 @@ None.
 
 ### Defence Research and Development Organisation - Technology Development Fund
 
-#### DRDO Technology Development Fund (TDF) for Startups and MSMEs (`drdo-technology-development-fund-startup-msme`) — paused, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### DRDO Technology Development Fund (TDF) for Startups and MSMEs (`drdo-technology-development-fund-startup-msme`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** applicant must be resident-Indian owned and controlled within the current TDF terms; foreign investment or partnership must remain within the current published limit; project must develop a defence/dual-use system, subsystem, component or technology with potential Service use; project cost and duration must fit the current TDF financial and schedule criteria; startup/MSME recognition and technical capability evidence are required; project-specific EOI/DPR, evaluation, NDA, security, testing and agreement conditions apply
 - **Exclusions:** non-profit applicants are not eligible under the current FAQ; research/educational institution involvement is subject to the published share and lead-agency conditions; submission or EOI does not guarantee award; test facilities may be chargeable and access is subject to custodian priority
@@ -816,7 +881,7 @@ None.
 
 ### Department of Agricultural Research and Education (DARE)
 
-#### RKVY-RAFTAAR NAVODAYA Agripreneurship Orientation (`pm-rkvy-raftaar-navodaya-agripreneurship-orientation`) — paused, central, India, checked 2026-10-18 (amber (51d)), packs: agri
+#### RKVY-RAFTAAR NAVODAYA Agripreneurship Orientation (`pm-rkvy-raftaar-navodaya-agripreneurship-orientation`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: agri
 
 - **Conditions:** applicant must propose one innovative technology, service, business-platform or business-model idea that improves agriculture or an allied sector; applicant must intend to pursue the entrepreneurial activity and follow the participating R-ABI programme; pre-seed incubatees must have market fit, proof of concept or prototype evidence before funds are recommended and the MoU is signed; before release of funds, the incubatee must satisfy the applicable current startup-definition and R-ABI conditions; selection is made by the R-ABI incubation or selection committee and is not automatic from submission
 - **Machine criteria:** 4 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
@@ -932,7 +997,7 @@ None.
 
 ### Department of Commerce - Market Access Initiative
 
-#### Market Access Initiative (MAI) (`market-access-initiative-mai`) — closed, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Market Access Initiative (MAI) (`market-access-initiative-mai`) — closed, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** the cited guidelines describe an agency-led proposal route; direct individual or business entitlement must not be assumed; current Department of Commerce approval and project conditions apply
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -942,7 +1007,7 @@ None.
 
 ### Department of Commerce - RoDTEP
 
-#### Remission of Duties and Taxes on Exported Products (RoDTEP) (`remission-of-duties-and-taxes-on-exported-products-rodtep`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Remission of Duties and Taxes on Exported Products (RoDTEP) (`remission-of-duties-and-taxes-on-exported-products-rodtep`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** export product and tariff line must be covered by the current notified rates; rebate is not available for duties or taxes already exempted, remitted or credited; shipping, customs and DGFT documentation conditions apply
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -963,7 +1028,7 @@ None.
 
 ### Department of Commerce - Trade Infrastructure for Export Scheme
 
-#### Trade Infrastructure for Export Scheme (TIES) (`trade-infrastructure-for-export-scheme-ties`) — closed, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Trade Infrastructure for Export Scheme (TIES) (`trade-infrastructure-for-export-scheme-ties`) — closed, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** the implementing agency must own the facility and be responsible for operation and maintenance; the project must establish overwhelming export linkage and address a documented infrastructure gap; the agency must prepare a DPR, obtain statutory approvals and use transparent competitive procurement; land must be available and unencumbered and the project must not receive duplicate support under another sector-specific Central scheme
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -999,7 +1064,7 @@ None.
 
 ### Department of Defence Production (DDP)
 
-#### Scheme for Promotion of MSMEs in Defence (`scheme-for-promotion-of-msmes-in-defence`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Scheme for Promotion of MSMEs in Defence (`scheme-for-promotion-of-msmes-in-defence`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** organiser must fit an eligible agency category or be recommended through the current DDP route; event proposal must show catchment area, expected MSME participation, target defence items/equipment and regional or infrastructure potential; event must be relevant to defence procurement, Make in India, vendor development, innovation, exports or related approved themes; individual MSMEs are intended beneficiaries/participants unless they separately qualify as an eligible event organiser
 - **Exclusions:** this is not a universal cash grant for every MSME; national/state sponsorship ceilings apply per approved event, not per participating MSME; approval, event dates, venue, co-hosts and support are subject to DDP/Empowered Committee review; the FY 2026-27 proposal form does not itself prove an open application window
@@ -1100,7 +1165,7 @@ None.
   - `priority_area_research_project_identified` → bank (The bank or department will check: priority area research project)
   - `approved_collaboration_route_confirmed` → bank (The bank or department will check: approved collaboration route)
 
-#### PRIP Component B - Industry, Startup and MSME Pharma-MedTech R&D Projects (`prip-component-b-industry-startup-rd-projects`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### PRIP Component B - Industry, Startup and MSME Pharma-MedTech R&D Projects (`prip-component-b-industry-startup-rd-projects`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** the project fits a PRIP priority area: new medicines, complex generics/biosimilars, precision medicine, medical devices, orphan drugs or antimicrobial resistance; the applicant and project satisfy the current early-stage or later-stage TRL route; the applicant can meet co-funding and financial-closure conditions where applicable; the proposal has milestones within the scheme period even if the longer R&D journey extends beyond it; the application is submitted through the official PRIP portal and any academic collaboration is documented
 - **Machine criteria:** 4 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
@@ -1109,7 +1174,7 @@ None.
   - `official_prip_portal_application_route_confirmed` → bank (The bank or department will check: official prip portal application route)
   - `cofunding_or_financial_closure_plan_ready` → bank (The bank or department will check: cofunding or financial closure plan)
 
-#### Production Linked Incentive Scheme for Bulk Drugs (KSMs, DIs and APIs) (`production-linked-incentive-bulk-drugs-ksm-di-api`) — closed, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Production Linked Incentive Scheme for Bulk Drugs (KSMs, DIs and APIs) (`production-linked-incentive-bulk-drugs-ksm-di-api`) — closed, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** the applicant is a manufacturer registered in India; the proposed product is one of the 41 eligible KSM, DI or API products in the controlling Gazette/guidelines and amendments; the project is a greenfield project and satisfies the applicable target-segment investment threshold; the applicant meets the applicable production, domestic-sales, commercial-operation and reporting conditions before claiming incentive; the applicant follows the official application, selection, bank-guarantee, claim and verification route; the current selected-applicant and claim status is confirmed from the Department or designated implementing route
 - **Machine criteria:** 5 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 5, unmapped: 0.
@@ -1119,7 +1184,7 @@ None.
   - `target_segment_investment_threshold_met` → bank (The bank or department will check: target segment investment threshold)
   - `current_application_or_claim_route_confirmed` → bank (The bank or department will check: current application or claim route)
 
-#### Production Linked Incentive Scheme for Promoting Domestic Manufacturing of Medical Devices (`production-linked-incentive-medical-devices`) — closed, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Production Linked Incentive Scheme for Promoting Domestic Manufacturing of Medical Devices (`production-linked-incentive-medical-devices`) — closed, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** the applicant is a company registered in India and proposes to manufacture covered goods; the product falls within one of the four target segments: cancer care/radiotherapy, radiology/imaging and nuclear imaging, anaesthetics/cardio-respiratory including renal care, or implants including implantable electronic devices; the project is greenfield and satisfies the applicable investment and sales conditions; the applicant is selected/approved under the scheme and follows the PMA and Department route; medical-device regulatory, quality, manufacturing, audit and claim evidence is available; the current claim or selected-participant status is confirmed before any recommendation is shown as actionable
 - **Machine criteria:** 4 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -1128,7 +1193,7 @@ None.
   - `greenfield_project_confirmed` → bank (The bank or department will check: greenfield project)
   - `current_pma_or_claim_route_confirmed` → bank (The bank or department will check: current pma or claim route)
 
-#### Production Linked Incentive Scheme for Pharmaceuticals (`production-linked-incentive-pharmaceuticals`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Production Linked Incentive Scheme for Pharmaceuticals (`production-linked-incentive-pharmaceuticals`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** applicant must be a manufacturer of eligible pharmaceutical goods registered in India; product must fall within an eligible target category and satisfy the applicable scheme definition; applicant group and baseline financial criteria must be demonstrated using the current guidelines; investment, production, sales and other performance conditions apply before any incentive is claimed; the official application, approval and claim process and any current implementing-agency route must be followed
 - **Exclusions:** businesses that do not manufacture eligible target products; claims that scheme outlay is an individual applicant entitlement; applications or claims that ignore current guidelines, selection decisions, milestones or verification
@@ -1187,7 +1252,7 @@ None.
 
 ### Department of Pharmaceuticals - RPTUAS
 
-#### Revamped Pharmaceutical Technology Upgradation Assistance Scheme (RPTUAS) (`revamped-pharmaceutical-technology-upgradation-assistance-scheme`) — paused, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Revamped Pharmaceutical Technology Upgradation Assistance Scheme (RPTUAS) (`revamped-pharmaceutical-technology-upgradation-assistance-scheme`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** Existing pharmaceutical manufacturing unit with a proven operating track record; Average turnover for the preceding three years must be below INR 500 crore; Unit must be upgrading toward Revised Schedule M and/or WHO-GMP standards; Eligible expenditure must be incurred after 01 January 2024; Current scheme intake and shortlisted-applicant status must be confirmed from the Department/SIDBI route; CA-certified expenditure and the applicable regulatory certificate are required for staged claims
 - **Machine criteria:** 5 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
@@ -1222,7 +1287,7 @@ None.
 
 ### Department of Science and Technology (DST)
 
-#### NIDHI Entrepreneur-in-Residence (EIR) Fellowship (`dst-nidhi-entrepreneur-in-residence-fellowship`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### NIDHI Entrepreneur-in-Residence (EIR) Fellowship (`dst-nidhi-entrepreneur-in-residence-fellowship`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** applicant must be an Indian citizen; applicant must meet the formal education or equivalent education-plus-work-experience condition in the current guideline; applicant must propose one promising technology business idea and be committed to exploring it full time; applicant must be admitted to or registered in the pre-incubation/incubation programme of a selected NIDHI-EIR TBI for the support period; support cannot be treated as concurrent with another remuneration or fellowship and the applicant must disclose material prior company ownership or support; selection is made by the selected TBI under the current NIDHI-EIR process
 - **Machine criteria:** 5 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 5, unmapped: 0.
@@ -1262,7 +1327,7 @@ None.
 
 ### Department of Science and Technology - National Quantum Mission
 
-#### National Quantum Mission Startup Support (`national-quantum-mission-startup-support`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### National Quantum Mission Startup Support (`national-quantum-mission-startup-support`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** the startup should be DPIIT-registered at the time of application, or complete registration before release of funds under the guideline; the business idea should have market fit, viable commercialisation and scope to scale; technology must be core to the product, service, business model, distribution model or methodology used to solve the target problem; the holding company must be registered in India, IP must reside in India and the company must be majority owned in India; Indian promoters must hold at least 51% shareholding under the applicable Companies Act and SEBI rules; the proposal must fit a current NQM hub vertical, call, problem statement or open challenge and pass hub evaluation, diligence, Board/IEMC and agreement conditions
 - **Exclusions:** NQM support is not a guaranteed grant, loan, subsidy or automatic entitlement; financial support, equity, CCPS, incubation fee, valuation, dilution, milestones, tranches, reporting, facility charges and follow-on capital are route- and agreement-controlled; a startup should apply to only one of the four NQM hubs for the applicable support route; historical I-HUB QTF calls and hub pages do not prove a current open deadline; Quantum relevance, DPIIT recognition, Indian ownership and IP, and the current hub intake are checked before selection.
@@ -1315,7 +1380,7 @@ None.
   - `digital_communication_project_identified` → bank (The bank or department will check: digital communication project)
   - `technical_application_evidence_ready` → bank (The bank or department will check: technical application evidence)
 
-#### Production Linked Incentive Scheme for Telecom and Networking Products (`production-linked-incentive-telecom-networking-products`) — closed, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Production Linked Incentive Scheme for Telecom and Networking Products (`production-linked-incentive-telecom-networking-products`) — closed, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** applicant must be a company registered in India under the applicable guidelines; proposed products must fall within the scheme target segments; eligible investment, sales, domestic value addition and other qualification conditions must be demonstrated; one application and the current Project Management Agency process apply subject to the guidelines; the applicant must satisfy current application, approval, reporting and claim conditions
 - **Exclusions:** products outside the current target segments; applications submitted after a closed window unless the competent authority permits otherwise; claims that an application acknowledgement or scheme listing confers a right to incentive; businesses unable to evidence the required investment, sales, manufacturing or reporting conditions
@@ -1501,7 +1566,7 @@ None.
 
 ### India Cine Hub - Foreign Film Incentive
 
-#### Incentive Scheme for Production of Foreign Films in India and Official Co-productions (`incentive-scheme-foreign-films-official-coproduction-india`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Incentive Scheme for Production of Foreign Films in India and Official Co-productions (`incentive-scheme-foreign-films-official-coproduction-india`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** Project must fit an eligible production or official co-production category under the current guideline; Qualifying production expenditure must be incurred in India; Foreign production applicants use an Indian line producer or production services company where required; The project must pass the portal's script/content and permission review; For the additional manpower bonus, at least 15% Indian cast/crew manpower must be evidenced where the guideline applies; For the Significant Indian Content bonus, the project must satisfy expert script evaluation
 - **Machine criteria:** 4 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
@@ -1512,7 +1577,7 @@ None.
 
 ### Indian National Space Promotion and Authorisation Centre (IN-SPACe)
 
-#### Antariksh Venture Capital Fund (AVCF) (`antariksh-venture-capital-fund`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Antariksh Venture Capital Fund (AVCF) (`antariksh-venture-capital-fund`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** the applicant must be an Indian company operating in the space sector; the fund-manager page states a Technology Readiness Level of 4 or above as a key investment criterion; the company must satisfy the fund's investment strategy, due-diligence, valuation, governance and exit requirements; the investment is negotiated with the fund and is subject to the Private Placement Memorandum, fund documents and applicable SEBI AIF regulations; the applicant must use the fund manager's current application/contact route and provide the requested diligence information
 - **Exclusions:** AVCF is not a universal grant, subsidy, loan or guaranteed government payment; the committed corpus is not an amount available to an individual company; the TRL 4+ criterion does not by itself guarantee selection or a ticket size; fund-level investment restrictions, portfolio construction, valuation, governance, dilution, exit and other terms require the current fund documents and negotiated diligence; a Startup India Playbook entry or PIB status release does not replace the fund manager's current application and investment process; the fund manager may require a company to be unlisted and may apply additional sector, financial, legal and commercial conditions
@@ -1756,7 +1821,7 @@ None.
 
 ### Ministry of Civil Aviation - Drone PLI
 
-#### Production Linked Incentive Scheme for Drones and Drone Components (Closed) (`moca-production-linked-incentive-drones-components-closed`) — closed, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Production Linked Incentive Scheme for Drones and Drone Components (Closed) (`moca-production-linked-incentive-drones-components-closed`) — closed, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** applicant must be a company registered in India and manufacture qualifying drones or drone components; eligible products include drones, airframes, propulsion, power systems, batteries, navigation, control, communication, cameras, sensors, spraying/payload and safety components; the list may change; Indian MSME/startup annual sales turnover threshold was INR 2 crore for drones and INR 0.5 crore for components; Indian non-MSME annual sales turnover threshold was INR 4 crore for drones and INR 1 crore for components; component manufacturer must establish that the component is used solely in drone manufacturing; eligible value addition in India must reach at least 40% of eligible sales turnover for the relevant financial year
 - **Machine criteria:** 4 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
@@ -1767,7 +1832,7 @@ None.
 
 ### Ministry of Coal - Surface Coal/Lignite Gasification
 
-#### Scheme for Promotion of Surface Coal/Lignite Gasification Projects (2026 RFP) (`ministry-of-coal-surface-coal-lignite-gasification`) — closed, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Scheme for Promotion of Surface Coal/Lignite Gasification Projects (2026 RFP) (`ministry-of-coal-surface-coal-lignite-gasification`) — closed, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** the applicant must set up a new surface coal/lignite gasification project in India; the project must produce an eligible Product under the RFP; the applicant must arrange coal/lignite, other raw materials and product offtake; the application must pass the RFP's technical, financial, responsiveness and selection process
 - **Machine criteria:** 6 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 5, unmapped: 0.
@@ -1854,7 +1919,7 @@ None.
 
 ### Ministry of Electronics and Information Technology (MeitY)
 
-#### Chips to Startup (C2S) Programme (`chips-to-startup-c2s`) — paused, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Chips to Startup (C2S) Programme (`chips-to-startup-c2s`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** applicant must fit the current C2S project category and notified call; startup/MSME status is determined under the extant DPIIT or Ministry of MSME norms; project must state technical novelty, deliverables, targeted TRL, fabrication/testing or prototype plan and commercialization or technology-transfer roadmap as applicable; collaborative proposals must define nodal institution, roles, financial requirements, timelines and applicable MoUs; academic institutions must meet the infrastructure, faculty, accreditation and student-project conditions applicable to their category; the applicant must submit through the current official C2S route and proposal format
 - **Exclusions:** the umbrella programme is not a universal direct grant for every startup or MSME; programme-level manpower or institution counts are not applicant benefits; EDA access, fabrication support, training, grant-in-aid and project funding are separate benefit buckets; Past call deadlines, including the closed BLDC call, are not open calls; apply only when a new C2S call is announced.; the RSC call is institution-led and its 22 July 2026 deadline has passed; no generic C2S grant ceiling may be inferred from the portal without the controlling call and category terms
@@ -1897,7 +1962,7 @@ None.
 
 ### Ministry of Electronics and Information Technology - TIDE
 
-#### Technology Incubation and Development of Entrepreneurs (TIDE 2.0) (`technology-incubation-and-development-of-entrepreneurs-tide-2`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Technology Incubation and Development of Entrepreneurs (TIDE 2.0) (`technology-incubation-and-development-of-entrepreneurs-tide-2`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** the official page describes TRL 3 potential as an eligibility signal; application is routed through a supported incubation centre or current programme route
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -1973,7 +2038,7 @@ None.
 
 ### Ministry of Heavy Industries
 
-#### Production Linked Incentive Scheme for Automobile and Auto Component Industry (`production-linked-incentive-automobile-auto-components`) — closed, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Production Linked Incentive Scheme for Automobile and Auto Component Industry (`production-linked-incentive-automobile-auto-components`) — closed, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** applicant must satisfy the applicable Indian company and manufacturer criteria; product must be an eligible Advanced Automotive Technology product or component under the current guidelines; global-group revenue, domestic investment, sales, domestic value addition and other track conditions must be evidenced; the applicant must satisfy the applicable scheme approval, testing, localization, reporting and claim conditions; the official implementation and application route must be followed
 - **Exclusions:** products outside the current eligible AAT list; claims based only on the scheme budgetary outlay; applications or claims that ignore current amendments, approval conditions or performance milestones; businesses unable to evidence the relevant manufacturing, investment and sales conditions
@@ -1984,7 +2049,7 @@ None.
 
 ### Ministry of Heavy Industries (MoHI)
 
-#### PM E-DRIVE: EV Public Charging Station deployment support (`mhi-pm-e-drive-ev-public-charging-stations`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### PM E-DRIVE: EV Public Charging Station deployment support (`mhi-pm-e-drive-ev-public-charging-stations`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** proposal must be submitted by an eligible Government or public-sector entity through the appointed nodal agency route; the nodal agency must aggregate demand and submit the EV PCS proposal to the Ministry of Heavy Industries; each proposed location must have a feasibility study covering location selection, configuration and charger rating; locations must provide unrestricted public access; the implementing agency must commission, maintain and monitor the chargers and share required location, availability, pricing and payment data with the designated national hub; a private Charge Point Operator may be appointed only through the nodal agency's fair and transparent selection process
 - **Machine criteria:** 5 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 5, unmapped: 0.
@@ -1996,7 +2061,7 @@ None.
 
 ### Ministry of Housing and Urban Affairs (MoHUA)
 
-#### PM-eBus Sewa: PPP Urban Electric Bus and Mobility Procurement Access (`mohua-pm-ebus-sewa-ppp-urban-transport-access`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### PM-eBus Sewa: PPP Urban Electric Bus and Mobility Procurement Access (`mohua-pm-ebus-sewa-ppp-urban-transport-access`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** the city must be in the official eligible-city list and be selected through the challenge method; eligible city proposals are submitted to the State Level Steering Committee for approval and onward submission to the Centre; approved demand is aggregated and tendered through CESL; business participation depends on a live lot, concession, tender or subcontract route; the selected bidder or service provider must meet the live technical, financial, safety, statutory, localisation and contract conditions; the city/state must provide the institutional, depot, land, power, payment-security and data arrangements required by the guidelines; bus operations use a gross-cost-contract wet-lease model and the service provider is paid through the competitively discovered per-kilometre contract route
 - **Machine criteria:** 5 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 5, unmapped: 0.
@@ -2128,7 +2193,7 @@ None.
 
 ### Ministry of Micro, Small and Medium Enterprises - MSME Samadhaan
 
-#### MSME Samadhaan - Delayed Payment Assistance (`msme-samadhaan-delayed-payment-assistance`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### MSME Samadhaan - Delayed Payment Assistance (`msme-samadhaan-delayed-payment-assistance`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** valid Udyam Registration; delayed payment claim against buyer
 - **Machine criteria:** 3 total — Stage 1–8: 2, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
@@ -2305,7 +2370,7 @@ None.
 
 ### Ministry of Power
 
-#### Mission on Advanced and High-Impact Research (MAHIR) (`mahir-advanced-high-impact-research-power-startup-support`) — closed, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Mission on Advanced and High-Impact Research (MAHIR) (`mahir-advanced-high-impact-research-power-startup-support`) — closed, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** the proposal must address an approved MAHIR research area or a disruptive technology relevant to the future power or energy sector; the project must have substantial research and innovation content and a clearly defined implementation plan; the expected outcome should be a demonstrable product, prototype, technology or other call-defined deliverable; the applicant must satisfy the specific current RFP, call or proposal format and pass technical, financial and committee evaluation; Indian startups may be considered for pilot projects and commercialization, subject to the applicable approved project and agreement terms
 - **Exclusions:** The first call closed on 20 January 2024; there is no open call right now.; MAHIR is not an automatic grant, subsidy or individual startup entitlement; funding, milestones, tranche schedule, project duration, selection method and eligible costs are call- and agreement-specific; the Office Memorandum states that developed technology IP is shared with the Government of India and research agency, and startup pilots have applicable IP-sharing conditions; proposals must not duplicate already funded work or be partly or fully financed by another Government grant where the call certificate requires that declaration
@@ -2317,7 +2382,7 @@ None.
 
 ### Ministry of Power - Bureau of Energy Efficiency (ADEETIE)
 
-#### ADEETIE - Assistance for Deployment of Energy Efficient Technologies in MSMEs (`mop-adeetie-energy-efficiency-msme`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### ADEETIE - Assistance for Deployment of Energy Efficient Technologies in MSMEs (`mop-adeetie-energy-efficiency-msme`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** enterprise must be registered on the Udyam portal; enterprise must operate in an identified ADEETIE energy-intensive cluster; project must fall within a covered sector and adopt eligible energy-efficient technology or measure; interest-subvention applicant must avail an eligible loan from a bank or financial institution; eligible loan amount must be between INR 10 lakh and INR 15 crore; up to 75% of project cost may qualify as debt funding for interest subvention; project must achieve and sustain at least 10% energy savings during the scheme period; the current cluster list, technology list, financial-institution route and implementation guideline must be verified
 - **Machine criteria:** 7 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 6, unmapped: 0.
@@ -2344,7 +2409,7 @@ None.
 
 ### Ministry of Skill Development and Entrepreneurship - PM-NAPS
 
-#### Pradhan Mantri National Apprenticeship Promotion Scheme (PM-NAPS / NAPS-2) (`msde-national-apprenticeship-promotion-scheme-2`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Pradhan Mantri National Apprenticeship Promotion Scheme (PM-NAPS / NAPS-2) (`msde-national-apprenticeship-promotion-scheme-2`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** the establishment must be eligible to engage apprentices under the Apprentices Act and current portal rules; the employer must create and manage eligible apprenticeship contracts and pay the prescribed stipend; the establishment and apprentice must complete the official portal and DBT-linked process; trade, qualification, age, training-period and establishment conditions depend on the current route and applicable rules
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -2354,7 +2419,7 @@ None.
 
 ### Ministry of Skill Development and Entrepreneurship - PMKVY
 
-#### Pradhan Mantri Kaushal Vikas Yojana 4.0 (PMKVY 4.0) (`msde-pradhan-mantri-kaushal-vikas-yojana-4`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: services_retail
+#### Pradhan Mantri Kaushal Vikas Yojana 4.0 (PMKVY 4.0) (`msde-pradhan-mantri-kaushal-vikas-yojana-4`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: services_retail
 
 - **Conditions:** individual candidates must satisfy the current job-role, route and identity requirements; RPL candidates need prior experience in the relevant job role where required; training providers and RPL project entities must satisfy the current institutional, accreditation, infrastructure and project conditions; course, age, location, batch, assessment and certification availability must be confirmed on the current Skill India route
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -2377,7 +2442,7 @@ None.
 
 ### Ministry of Textiles (MoT)
 
-#### GREAT - Grant for Research and Entrepreneurship across Aspiring Innovators in Technical Textiles (`great-technical-textiles-startup-grant`) — paused, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### GREAT - Grant for Research and Entrepreneurship across Aspiring Innovators in Technical Textiles (`great-technical-textiles-startup-grant`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** the proposal must translate an idea or prototype into a technical-textiles technology or product with commercialization potential; an individual applicant must be an Indian citizen aged at least 21 on the application date and must be incubated or have identified an associated incubator; an individual applicant who is a promoter or shareholder of a technical-textiles startup cannot apply as an individual and must use the startup route if eligible; an individual must have a registered company or startup before release of the grant; a startup must be incorporated as a private limited company, registered partnership or LLP, be registered under Indian company law, have turnover below INR 100 crore in any previous financial year, and be no more than 5 years old at application; at least 51% of startup capital must be owned by resident Indian citizens or ultimately Indian-owned and controlled Indian companies; the startup must have an adequate functional R&D facility or be associated/incubated at an incubator; the project leader and any current employment, NOC, full-time commitment and incubator agreement requirements must be satisfied under the controlling guideline; the application must pass the applicable call, incubator and Empowered Programme Committee review
 - **Exclusions:** There is no open call right now; apply when the Ministry of Textiles (NTTM) announces a new GREAT call.; the maximum support is a ceiling for an approved startup and not a guaranteed entitlement; the 10% amount described for incubators is an incubator incentive, not additional startup cash; the incubatee must contribute a minimum 10% of funding in two equal installments under the announced guidelines; an individual promoter/shareholder route is excluded even if the shareholding percentage is small; a promoter holding at least 20% in the applicant startup who is also a co-promoter or partner of another ineligible startup is excluded under the extracted criteria; selection, grant release, milestones, monitoring, eligible costs and commercialization outcomes remain committee- and guideline-controlled
@@ -2389,7 +2454,7 @@ None.
 
 ### Ministry of Textiles - PLI Textiles
 
-#### Production Linked Incentive (PLI) Scheme for Textiles - Existing Participant Added-Product Track (`production-linked-incentive-textiles-existing-participants-added-products`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Production Linked Incentive (PLI) Scheme for Textiles - Existing Participant Added-Product Track (`production-linked-incentive-textiles-existing-participants-added-products`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** applicant is an existing PLI Textiles applicant or selected participant in the applicable round; fresh investment meets at least 15% of the prescribed minimum threshold where the additional existing-applicant provision applies; the proposed products are within the current amended notified HSN-code lists and GST invoice descriptions correspond to the applicable 8-digit codes; the project unit or separate accounting records satisfy the applicable amended conditions; the current portal confirms the additional application route and accepts the filing
 - **Exclusions:** new applicants without the existing-applicant or participant status required by the route; added products or HSN codes not in the current notified annexures; an assumption that the existence of a participant approval automatically approves new products, investment or claims; a claim that treats the scheme outlay or projected turnover as the applicant's benefit; applications made outside the currently notified portal route or window
@@ -2457,7 +2522,7 @@ None.
 
 ### NABVENTURES Limited / NABARD - AgriSURE Fund
 
-#### AgriSURE - Agri Fund for Start-ups & Rural Enterprises (`agrisure-agri-fund-startups-rural-enterprises`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### AgriSURE - Agri Fund for Start-ups & Rural Enterprises (`agrisure-agri-fund-startups-rural-enterprises`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** Direct Scheme applicants must be early-stage startups focused on agriculture and rural development opportunities; FoF applicants must be eligible SEBI-registered Category I or Category II AIFs incorporated in India and investing in permitted equity, equity-related instruments and/or debt securities; the startup or AIF must fit the applicable AgriSURE preferred sector, instrument and investment strategy; the applicant must approach NABVENTURES as Investment Manager through the current official contact route and complete the applicable fund diligence and documentation; investment is merit-based and qualifying criteria do not guarantee sanction, contribution or investment
 - **Exclusions:** AgriSURE is not a universal grant, subsidy, loan window or guaranteed payment to every startup; the INR 750 crore total corpus, INR 450 crore FoF corpus and INR 300 crore Direct corpus are fund-level figures, not applicant entitlements; FoF and Direct routes must not be merged: FoF invests in AIFs while Direct invests in eligible early-stage startups; targeting approximately 85 startups is a fund objective, not a promise or quota for applicants; no intermediary may charge a fee for seeking assistance from AgriSURE; use the direct NABVENTURES contact route; investment amount, valuation, dilution, governance, repayment/debt terms, fees, milestones, exit and selection remain subject to fund documents and Investment Manager decision
@@ -2576,7 +2641,7 @@ None.
 
 ### National Minorities Development and Finance Corporation - Micro-Finance Scheme
 
-#### NMDFC Micro-Finance Scheme for Minority SHGs (`nmdfc-micro-finance-shg`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### NMDFC Micro-Finance Scheme for Minority SHGs (`nmdfc-micro-finance-shg`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** beneficiary must belong to a notified minority community under the selected current credit line; beneficiaries must be organized into an eligible SHG and satisfy thrift, credit and SCA requirements; Credit Line 1 and Credit Line 2 have different income, member-level, group-level, interest and repayment terms; the route is implemented through State Channelizing Agencies and current SHG/partner rules; women-focused and minority-composition conditions must be verified against the current guideline and SCA
 - **Machine criteria:** 4 total — Stage 1–8: 2, Stage 9: 0, never-asked: 0, bank checks: 2, unmapped: 0.
@@ -2587,7 +2652,7 @@ None.
 
 ### National Minorities Development and Finance Corporation - Term Loan Scheme
 
-#### NMDFC Term Loan Scheme for Employment-Generating Ventures (`nmdfc-term-loan-employment-venture`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### NMDFC Term Loan Scheme for Employment-Generating Ventures (`nmdfc-term-loan-employment-venture`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** applicant must belong to a notified minority community: Muslim, Christian, Sikh, Buddhist, Parsi or Jain; Credit Line 1 applies to annual family income up to INR 3 lakh and Credit Line 2 applies to annual family income up to INR 8 lakh, subject to current policy confirmation; venture must be commercially viable and technically feasible under the selected route; application and appraisal are handled through State Channelizing Agencies or banking partners; credit line, project cost, beneficiary contribution, interest, moratorium and repayment terms must be selected and verified separately; women beneficiaries may receive the stated Credit Line 2 rate concession subject to current terms
 - **Machine criteria:** 4 total — Stage 1–8: 2, Stage 9: 0, never-asked: 0, bank checks: 2, unmapped: 0.
@@ -2629,7 +2694,7 @@ None.
 
 ### National Scheduled Castes Finance and Development Corporation
 
-#### NSFDC Income-Generating Credit Schemes (`nsfdc-income-generating-credit`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### NSFDC Income-Generating Credit Schemes (`nsfdc-income-generating-credit`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** applicant must belong to the Scheduled Caste community and hold a valid caste certificate; annual family income from all sources must not exceed INR 5 lakh for loan assistance, stated as applicable from 7 January 2026 and subject to amendment; project or activity must be legal and viable under the selected credit track; application must be routed through an authorized State Channelizing Agency or other channel partner; direct applicant correspondence to NSFDC is not the loan route; product-specific project cost, loan ceiling, interest, margin, moratorium and repayment terms apply
 - **Machine criteria:** 4 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -2688,7 +2753,7 @@ None.
 
 ### Office of Development Commissioner (Handicrafts) - NHDP
 
-#### National Handicrafts Development Programme - Marketing Support and Services (`nhdp-marketing-support-services-handicrafts`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: manufacturing
+#### National Handicrafts Development Programme - Marketing Support and Services (`nhdp-marketing-support-services-handicrafts`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: manufacturing
 
 - **Conditions:** the applicant is an eligible agency or organization under the current MSS guidelines and notice; the proposal or participation fits an approved domestic or international marketing activity and is submitted through the prescribed field-office or official notice route; the project supports handicraft artisans or eligible sector products and follows the applicable event, stall, branding, reporting and utilization conditions
 - **Exclusions:** an individual artisan should not be shown as automatically entitled to a project grant under the agency proposal route; a listing in an annual calendar does not guarantee selection, stall allotment, reimbursement or sales; third-party event organizers and partner offerings require separate due diligence; project support must not be combined with unrelated MSME marketing benefits
@@ -2718,7 +2783,7 @@ None.
 
 ### Office of the Development Commissioner (MSME)
 
-#### Udyam Registration (`udyam-registration`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: food, livestock_fisheries, agri, manufacturing, services_retail, tech_lite
+#### Udyam Registration (`udyam-registration`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: food, livestock_fisheries, agri, manufacturing, services_retail, tech_lite
 
 - **Conditions:** PAN and GSTIN are required where applicable; Aadhaar is required; the applicable proprietor, managing partner, karta or authorised signatory must provide it; one enterprise must not file more than one Udyam Registration; multiple activities may be specified in one registration
 - **Machine criteria:** 2 total — Stage 1–8: 2, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
@@ -2852,7 +2917,7 @@ None.
 
 ### Technology Development Board
 
-#### Technology Development Board Technology Commercialisation Finance (`technology-development-board-technology-commercialisation-finance`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
+#### Technology Development Board Technology Commercialisation Finance (`technology-development-board-technology-commercialisation-finance`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
 
 - **Conditions:** the applicant is an Indian industrial concern or other eligible agency with a technology-based product or service proposal; the project develops or commercialises indigenous technology or adapts imported technology for wider domestic application; where technology comes from a domestic R&D institution, the required technology-transfer or collaboration agreement is available; the applicant can demonstrate the remaining project funding and provide the technical, financial, IP, milestone and commercialisation evidence required by the current route; the proposal is submitted in the prescribed format through the current official TDB route
 - **Exclusions:** the cited funding guidelines exclude sole entrepreneurs, sole proprietorship concerns and partnership concerns from the commercial-enterprise route; a project or technology idea does not guarantee sanction, equity, grant or loan disbursement; the published loan/equity percentages are funding-mode guidance and not a combined applicant entitlement; the FAQ describes a possible committee exception up to 70% and up to INR 5 crore; this conflicts with the general 50% mode and must be reconciled against the current approved terms before publication; loan applicants may need collateral, guarantees, security, insurance and royalty obligations under the current sanction; the remaining project cost, milestones, appraisal, Board decision and current forms remain applicant-specific
