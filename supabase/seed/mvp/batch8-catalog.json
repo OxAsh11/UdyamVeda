@@ -1,0 +1,483 @@
+{
+  "_note": "Batch 8 expansion (2026-12-09) from the myScheme scrape, verified against official sources: Gujarat SJSA e-Samaj Kalyan (Divyangjan term loan Rs 50,000-1,00,000 at 6% for 40%+ disability), Gujarat Tribal Development Dept via mariyojana (6% interest subsidy on vehicle loans Rs 5-20 lakh for ST residents of tribal areas), Gujarat Agriculture Dept i-Khedut (planting-material assistance up to 90% with per-hectare rates; fruit-crop area expansion assistance), Bihar Horticulture DBT (Kufri Chipsona-1 potato seed assistance Rs 93,863/ha over two years, 0.25-5 acres, 11-category quotas), MP Animal Husbandry (Murrah bull unit Rs 62,000 at 75% grant), TN Social Welfare Amma Two Wheeler (50% up to Rs 25,000, women 18-40, income up to Rs 2.5 lakh), MP Tourism Policy 2025 (additional 5% capital subsidy, no cap, for projects in distant/new-ulterior areas at 50% of prescribed investment/capacity thresholds). All completeness >= 0.95, all primaries https.",
+  "_reason": "claude-code:catalog-batch8-2026-12-09",
+  "packs": {
+    "sgdtly-divyangjan-term-loan-gujarat": ["food", "livestock_fisheries", "agri", "manufacturing", "services_retail"],
+    "vehicle-loan-interest-subsidy-st-gujarat": ["services_retail", "manufacturing", "agri"],
+    "planting-material-assistance-horticulture-gujarat": ["agri"],
+    "kufri-chipsona-potato-seed-assistance-bihar": ["agri"],
+    "murrah-bull-subsidy-madhya-pradesh": ["livestock_fisheries", "agri"],
+    "amma-two-wheeler-scheme-tamil-nadu": ["food", "livestock_fisheries", "agri", "manufacturing", "services_retail"],
+    "additional-tourism-subsidy-distant-areas-mp": ["services_retail"],
+    "fruit-crop-expansion-assistance-gujarat": ["agri"]
+  },
+  "new_records": [
+    {
+      "slug": "sgdtly-divyangjan-term-loan-gujarat",
+      "name": "100% State Government Divyangjan Term Loan Yojana, Gujarat",
+      "opportunity_type": "loan",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["gujarat"],
+      "canonical_url": "https://esamajkalyan.gujarat.gov.in/index.aspx",
+      "authority": { "name": "Social Justice and Empowerment Department, Government of Gujarat", "level": "state", "official_url": "https://esamajkalyan.gujarat.gov.in" },
+      "version": {
+        "title": "Divyangjan term loan (100% state government) — Gujarat",
+        "summary": "Term loans of Rs 50,000–1,00,000 at 6% per annum over 5 years for differently-abled (40%+) residents of Gujarat for self-employment ventures.",
+        "objective": "Provide affordable term finance to persons with disabilities in Gujarat for self-employment.",
+        "legal_basis": "Social Justice and Empowerment Department, Government of Gujarat scheme (e-Samaj Kalyan portal).",
+        "eligibility": {
+          "conditions": [
+            "Resident of Gujarat with disability of 40% or above, certified by a civil surgeon",
+            "Self-employment venture/project as per scheme norms"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply online on the e-Samaj Kalyan portal with disability certificate (civil surgeon), residence and bank documents.",
+          "fees": "No application fee is stated.",
+          "portal": "https://esamajkalyan.gujarat.gov.in"
+        },
+        "fine_print": { "pattern": "Loans of Rs 50,000 to Rs 1,00,000 disbursed at 6% annual interest for a period of 5 years." },
+        "benefit_summary": {
+          "summary": "Term loan Rs 50,000–1,00,000 at 6% over 5 years for Gujarat residents with 40%+ certified disability.",
+          "headline": "Loan Rs 50,000–1,00,000 at 6% for disabled applicants",
+          "types": ["loan"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "loan", "label": "Term loan of Rs 50,000–1,00,000 at 6% per annum over 5 years", "amount_min": 50000, "amount_max": 100000 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Civil-surgeon disability certificate (40%+) and Gujarat residence proof", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar and bank details", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Get disability certification (40%+) from the civil surgeon" },
+        { "step_number": 2, "title": "Apply on the e-Samaj Kalyan portal" },
+        { "step_number": 3, "title": "Loan disbursed and repaid over 5 years" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through the e-Samaj Kalyan portal." }],
+      "sources": [
+        { "url": "https://esamajkalyan.gujarat.gov.in/index.aspx", "kind": "agency", "title": "Gujarat e-Samaj Kalyan: Divyangjan Term Loan", "anchor": "Loans ranging from Rs 50,000/- to Rs 1,00,000/- are disbursed at an annual rate of 6% for a period of 5 years", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "gujarat" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "has_disability", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "vehicle-loan-interest-subsidy-st-gujarat",
+      "name": "6% Interest Subsidy on Vehicle-Purchase Loans, Gujarat (ST)",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["gujarat"],
+      "canonical_url": "https://mariyojana.gujarat.gov.in/MoreDetails.aspx",
+      "authority": { "name": "Tribal Development Department, Government of Gujarat", "level": "state", "official_url": "https://mariyojana.gujarat.gov.in" },
+      "version": {
+        "title": "6% interest subsidy on vehicle-purchase bank loans (ST, Gujarat)",
+        "summary": "6% interest subsidy on bank loans of Rs 5 lakh to Rs 20 lakh taken specifically for vehicle purchase by Scheduled Tribe residents of tribal areas in Gujarat.",
+        "objective": "Support Scheduled Tribe applicants in Gujarat purchasing vehicles with bank finance through interest subsidy.",
+        "legal_basis": "Tribal Development Department, Government of Gujarat scheme (mariyojana portal).",
+        "eligibility": {
+          "conditions": [
+            "Resident of tribal areas in Gujarat belonging to the Scheduled Tribe category",
+            "Bank loan taken specifically for vehicle purchase (loan eligibility range Rs 5,00,000–20,00,000)"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Take the vehicle-purchase loan from a bank and claim the 6% interest subsidy through the Tribal Development Department / mariyojana portal with loan and caste documents.",
+          "fees": "No application fee is stated.",
+          "portal": "https://mariyojana.gujarat.gov.in"
+        },
+        "fine_print": { "subsidy": "6% interest subsidy on vehicle-purchase bank loans in the Rs 5,00,000 to Rs 20,00,000 eligibility range." },
+        "benefit_summary": {
+          "summary": "6% interest subsidy on vehicle-purchase bank loans (Rs 5–20 lakh) for ST residents of Gujarat's tribal areas.",
+          "headline": "6% interest subsidy on vehicle loans (Rs 5–20 lakh) for ST applicants",
+          "types": ["interest_subsidy"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "interest_subsidy", "label": "6% interest subsidy on vehicle-purchase bank loans (Rs 5,00,000–20,00,000)", "percentage": 6 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Caste certificate (ST) and tribal-area residence proof", "required": true },
+        { "requirement_type": "document", "name": "Bank loan sanction specifically for vehicle purchase", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Take a bank loan for vehicle purchase" },
+        { "step_number": 2, "title": "Apply for the interest subsidy with caste/residence/loan documents" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Claims through the Tribal Development Department." }],
+      "sources": [
+        { "url": "https://mariyojana.gujarat.gov.in/MoreDetails.aspx", "kind": "agency", "title": "Gujarat Tribal Development: 6% Vehicle Loan Interest Subsidy", "anchor": "6% interest subsidy on bank loans for vehicle purchase; loan eligibility range Rs 5,00,000 to Rs 20,00,000", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "gujarat" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "social_category", "operator": "equals", "value": "st" },
+          { "field": "needs_loan", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "planting-material-assistance-horticulture-gujarat",
+      "name": "90% Assistance for Planting Material of Horticultural Fruit Crops, Gujarat",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["gujarat"],
+      "canonical_url": "https://ikhedut.gujarat.gov.in/",
+      "authority": { "name": "Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat", "level": "state", "official_url": "https://dag.gujarat.gov.in" },
+      "version": {
+        "title": "90% assistance on horticultural planting material (Gujarat)",
+        "summary": "Up to 90% assistance on planting-material costs for horticultural fruit crops at pre-fixed per-hectare rates (e.g. mango Rs 32,000/ha, coconut Rs 13,000/ha) for Gujarat farmers buying from accredited nurseries on i-Khedut.",
+        "objective": "Support orchard establishment in Gujarat through subsidised planting material from accredited nurseries.",
+        "legal_basis": "Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat scheme (i-Khedut portal).",
+        "eligibility": {
+          "conditions": [
+            "Farmer and resident of Gujarat",
+            "Planting material purchased from approved/accredited sources (NHB/state-accredited nurseries for fruit crops and cuttings); only saplings up to Rs 250/unit eligible for subsidy"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply on the i-Khedut portal with farmer registration and nursery purchase documents; assistance is at pre-fixed per-hectare rates by crop.",
+          "fees": "No application fee is stated.",
+          "portal": "https://ikhedut.gujarat.gov.in"
+        },
+        "fine_print": { "rates": "Pre-fixed assistance per hectare: Mango Rs 32,000, Sapota Rs 22,000, Pomegranate Rs 20,000, Guava Rs 16,650, Coconut Rs 13,000, Aonla/Mandarin Rs 5,560, Ber Rs 2,780 — up to 90% of planting-material assistance as per norms." },
+        "benefit_summary": {
+          "summary": "Up to 90% assistance on horticultural planting material at pre-fixed per-hectare rates for Gujarat farmers.",
+          "headline": "Up to 90% assistance on fruit-crop planting material (per-hectare rates)",
+          "types": ["capital_subsidy"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "capital_subsidy", "label": "Up to 90% assistance on fruit-crop planting material at pre-fixed per-hectare rates (e.g. mango Rs 32,000/ha)", "percentage": 90 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Farmer registration and accredited-nursery purchase bills (saplings up to Rs 250/unit)", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar and bank details", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Apply on i-Khedut with farmer/land documents" },
+        { "step_number": 2, "title": "Purchase planting material from an accredited nursery" },
+        { "step_number": 3, "title": "Assistance released against verified purchase" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through i-Khedut during announced rounds." }],
+      "sources": [
+        { "url": "https://ikhedut.gujarat.gov.in/", "kind": "agency", "title": "i-Khedut (Gujarat): Planting Material Assistance", "anchor": "Farmers receive up to 90% financial assistance on the cost of planting materials; pre-fixed rates per hectare by fruit crop", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "gujarat" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "current_work", "operator": "in", "value": ["farmer", "self_employed"] }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "kufri-chipsona-potato-seed-assistance-bihar",
+      "name": "Kufri Chipsona-1 Potato Seed Assistance, Bihar",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["bihar"],
+      "canonical_url": "https://horticulture.bihar.gov.in/HortMIS/AreaExpansionStateScheme/OnlineAppPotatoKufriChipsona.aspx",
+      "authority": { "name": "Horticulture Department, Government of Bihar", "level": "state", "official_url": "https://horticulture.bihar.gov.in" },
+      "version": {
+        "title": "Kufri Chipsona-1 potato seed assistance (Bihar)",
+        "summary": "Assistance of Rs 93,863 per hectare over two years (Rs 70,397 year 1 + Rs 23,466 year 2) toward Kufri Chipsona-1 potato seed for Bihar farmers with 0.25–5 acres, registered on the DBT portal.",
+        "objective": "Expand quality potato cultivation with certified Chipsona-1 seed in Bihar.",
+        "legal_basis": "Horticulture Department, Government of Bihar state scheme (DBT agriculture portal).",
+        "eligibility": {
+          "conditions": [
+            "Resident farmer of Bihar registered on the DBT portal",
+            "Agricultural land between 0.25 acres (0.1 ha) and 5 acres (2 ha) — ryot farmers on land documents, non-ryot on contract form",
+            "Selection first-come-first-served within category quotas (General 78.56%, SC 20%, ST 1.44%; 30% women participation)"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply online on the Horticulture Department DBT portal with land documents/contract and Aadhaar-linked bank account.",
+          "fees": "No application fee is stated.",
+          "portal": "https://dbtagriculture.bihar.gov.in"
+        },
+        "fine_print": { "assistance": "Seed of recommended varieties: total assistance Rs 93,863/hectare (year 1 Rs 70,397 + year 2 Rs 23,466); seed priced at about Rs 4,000/quintal or actual price, whichever is lower." },
+        "benefit_summary": {
+          "summary": "Rs 93,863/hectare assistance over two years toward Kufri Chipsona-1 potato seed for Bihar farmers with 0.25–5 acres.",
+          "headline": "Rs 93,863/hectare assistance for Chipsona-1 potato seed",
+          "types": ["capital_subsidy"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "capital_subsidy", "label": "Assistance of Rs 93,863 per hectare over two years (Rs 70,397 + Rs 23,466) toward potato seed", "amount_max": 93863 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Land documents or contract form (0.25–5 acres) and DBT registration", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar-linked bank account", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Register on the Bihar agriculture DBT portal" },
+        { "step_number": 2, "title": "Apply for the potato seed assistance with land documents" },
+        { "step_number": 3, "title": "Receive assistance in two yearly instalments" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Seasonal applications through the DBT agriculture portal (first-come-first-served)." }],
+      "sources": [
+        { "url": "https://horticulture.bihar.gov.in/HortMIS/AreaExpansionStateScheme/OnlineAppPotatoKufriChipsona.aspx", "kind": "agency", "title": "Bihar Horticulture: Kufri Chipsona-1 Potato Seed Assistance", "anchor": "Total Rs 93,863/- per hectare (First year: Rs 70,397/- and Second year: Rs 23,466/-); land minimum 0.25 acres and maximum 5 acres", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "bihar" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "current_work", "operator": "in", "value": ["farmer", "self_employed"] },
+          { "field": "land_record_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "murrah-bull-subsidy-madhya-pradesh",
+      "name": "Advanced Animal Breeding Scheme — Murrah Bull on Subsidy, Madhya Pradesh",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["madhya_pradesh"],
+      "canonical_url": "https://mpdah.gov.in/schemes/view/MmtKQWJCbTN3VGFXME5sTGw1bkFvUT09",
+      "authority": { "name": "Animal Husbandry Department, Government of Madhya Pradesh", "level": "state", "official_url": "https://mpdah.gov.in" },
+      "version": {
+        "title": "Breedable pedigree Murrah bull on subsidy (MP)",
+        "summary": "75% government grant on a pedigree Murrah bull unit costing Rs 62,000 (bull Rs 60,000 + transport/insurance Rs 2,000), beneficiary contributing 25%, for progressive cattle breeders/trained cow-helpers in Madhya Pradesh.",
+        "objective": "Improve cattle breeding in Madhya Pradesh by supplying breedable pedigree Murrah bulls on subsidy.",
+        "legal_basis": "Animal Husbandry Department, Government of Madhya Pradesh scheme.",
+        "eligibility": {
+          "conditions": [
+            "Resident of Madhya Pradesh; progressive cattle breeder or trained cow-helper",
+            "Willing to maintain and breed the Murrah bull"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply through the Animal Husbandry Department/district office with breeder/training proof and residence documents.",
+          "fees": "No application fee is stated.",
+          "portal": "https://mpdah.gov.in"
+        },
+        "fine_print": { "pattern": "Unit cost Rs 62,000 (bull Rs 60,000 + transport & insurance Rs 2,000); government grant 75% of total cost, beneficiary contribution 25%." },
+        "benefit_summary": {
+          "summary": "75% grant (up to about Rs 46,500) on a Rs 62,000 pedigree Murrah bull unit for MP cattle breeders.",
+          "headline": "75% grant on a pedigree Murrah bull unit (Rs 62,000)",
+          "types": ["capital_subsidy"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "capital_subsidy", "label": "75% grant on pedigree Murrah bull unit cost of Rs 62,000 (transport and insurance included)", "amount_max": 46500, "percentage": 75 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Breeder/trained cow-helper proof and MP residence proof", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar and bank details", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Apply through the Animal Husbandry Department with breeder proof" },
+        { "step_number": 2, "title": "Receive the subsidised Murrah bull with transport/insurance" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through district animal husbandry offices." }],
+      "sources": [
+        { "url": "https://mpdah.gov.in/schemes/view/MmtKQWJCbTN3VGFXME5sTGw1bkFvUT09", "kind": "agency", "title": "MP Animal Husbandry: Advanced Animal Breeding Scheme", "anchor": "Government grant: 75% of total cost; total unit cost Rs 62,000 (bull Rs 60,000 + transport and insurance Rs 2,000)", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "madhya_pradesh" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "current_work", "operator": "in", "value": ["farmer", "self_employed"] },
+          { "field": "cattle_breeder_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "amma-two-wheeler-scheme-tamil-nadu",
+      "name": "Amma Two Wheeler Scheme for Working Women, Tamil Nadu",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["tamil_nadu"],
+      "canonical_url": "https://govtschemes.in/sites/default/files/2022-05/Amma%20Two%20Wheeler%20Yojana.pdf",
+      "authority": { "name": "Social Welfare and Women Empowerment Department, Government of Tamil Nadu", "level": "state", "official_url": "https://www.tn.gov.in" },
+      "version": {
+        "title": "Amma Two Wheeler Scheme — subsidy for working women's two-wheelers",
+        "summary": "Subsidy of 50% of the cost of a brand-new gearless/authorised two-wheeler or Rs 25,000, whichever is less, for working women aged 18–40 in Tamil Nadu with family income up to Rs 2.5 lakh (reserved quotas for SC/ST, differently-abled and other priority women lost).",
+        "objective": "Help working women in Tamil Nadu commute independently with a subsidised two-wheeler purchase.",
+        "legal_basis": "Social Welfare and Women Empowerment Department, Government of Tamil Nadu scheme.",
+        "eligibility": {
+          "conditions": [
+            "Native/resident woman of Tamil Nadu, aged 18–40 years",
+            "Annual family income not exceeding Rs 2,50,000; one woman per family",
+            "Has appeared for Class 8 examination (pass/fail) and knows driving with valid two-wheeler licence/LLR at application",
+            "Priority/reservation for remote/hilly-area working women, women-headed households, deserted women, destitute widows, differently-abled women, unmarried women above 35, SC/ST and transgender women"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply through the Social Welfare Department/district office with income, education, licence and residence documents.",
+          "fees": "No application fee is stated.",
+          "portal": "https://www.tn.gov.in"
+        },
+        "fine_print": { "subsidy": "Maximum subsidy 50% of vehicle cost or Rs 25,000, whichever is less, for a brand-new motorized gearless two-wheeler; reservations include 21% SC and 1% ST allocation." },
+        "benefit_summary": {
+          "summary": "50% subsidy up to Rs 25,000 on a new gearless two-wheeler for working women aged 18–40 with income up to Rs 2.5 lakh in Tamil Nadu.",
+          "headline": "Two-wheeler subsidy up to Rs 25,000 (50%) for working women",
+          "types": ["capital_subsidy"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "capital_subsidy", "label": "50% subsidy up to Rs 25,000 on a brand-new gearless two-wheeler", "amount_max": 25000, "percentage": 50 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Income certificate (up to Rs 2.5 lakh), Class-8 appearance proof and two-wheeler licence/LLR", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar and Tamil Nadu residence proof", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Obtain two-wheeler licence/LLR and income documents" },
+        { "step_number": 2, "title": "Apply through the Social Welfare Department" },
+        { "step_number": 3, "title": "Purchase the vehicle and receive the subsidy" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through district social welfare offices." }],
+      "sources": [
+        { "url": "https://govtschemes.in/sites/default/files/2022-05/Amma%20Two%20Wheeler%20Yojana.pdf", "kind": "guideline", "title": "Amma Two Wheeler Scheme guidelines (Tamil Nadu)", "anchor": "Maximum subsidy of 50% of the cost of the vehicle or Rs 25,000/- whichever is less; women aged 18 to 40 with annual income not exceeding Rs 2,50,000", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "tamil_nadu" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "gender", "operator": "equals", "value": "woman" },
+          { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
+          { "field": "age_years", "operator": "less_than_or_equal", "value": 40 },
+          { "field": "annual_family_income_band", "operator": "in", "value": ["up_to_72k", "72k_1l", "1l_2l", "2l_3l"] },
+          { "field": "education_level", "operator": "in", "value": ["class_8", "class_10", "class_12", "iti_diploma", "graduate", "postgraduate"] },
+          { "field": "driving_license_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "additional-tourism-subsidy-distant-areas-mp",
+      "name": "Additional Subsidy for Tourism Projects in Distant/New Ulterior Areas, Madhya Pradesh",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["madhya_pradesh"],
+      "canonical_url": "https://tourism.mp.gov.in/Uploaded%20Document/PoliciesandNotifications/Tourism%20Policy%202025.pdf",
+      "authority": { "name": "Tourism Department, Government of Madhya Pradesh", "level": "state", "official_url": "https://tourism.mp.gov.in" },
+      "version": {
+        "title": "Additional 5% capital subsidy for tourism projects in distant areas (MP)",
+        "summary": "An additional 5% capital investment subsidy (with no ceiling) over the standard Tourism Policy subsidy for hotels/resorts and other tourism projects located in areas classified 'distant' or 'new ulterior', with investment/capacity thresholds halved to 50% of prescribed limits.",
+        "objective": "Spread tourism investment to distant and new locations in Madhya Pradesh through enhanced capital subsidy.",
+        "legal_basis": "Madhya Pradesh Tourism Policy (2025), Tourism Department.",
+        "eligibility": {
+          "conditions": [
+            "Tourism project (hotel, resort etc. as defined in the Tourism Policy) located in an area classified 'distant' or 'new ulterior' by the MP Tourism Department",
+            "Minimum investment at least 50% of the prescribed limit for the project category and at least 50% of the prescribed room-capacity ceiling, established and operationalised during the policy tenure"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply through the MP Tourism Department / single-window portal (SWS) with project, investment and location-classification documents.",
+          "fees": "No application fee is stated.",
+          "portal": "https://sws.invest.mp.gov.in"
+        },
+        "fine_print": { "additional_subsidy": "Additional 5% capital investment subsidy over the standard subsidy percentage, with no upper ceiling; minimum investment and room-capacity requirements reduced to 50% of prescribed limits for distant/new-ulterior locations." },
+        "benefit_summary": {
+          "summary": "Additional 5% capital subsidy with no cap for tourism projects in distant/new-ulterior areas of Madhya Pradesh (with halved investment/capacity thresholds).",
+          "headline": "Extra 5% capital subsidy (no cap) for tourism projects in distant areas",
+          "types": ["capital_subsidy"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "capital_subsidy", "label": "Additional 5% capital investment subsidy over the standard Tourism Policy subsidy, with no upper ceiling", "percentage": 5 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Project DPR with investment/capacity computation and location-classification proof", "required": true },
+        { "requirement_type": "document", "name": "Entity incorporation/registration and bank appraisal documents", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Establish the tourism project in a classified distant/new-ulterior location" },
+        { "step_number": 2, "title": "Apply through the single-window portal with investment documents" },
+        { "step_number": 3, "title": "Receive standard subsidy plus the additional 5% on verification" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "During the operative tenure of the MP Tourism Policy." }],
+      "sources": [
+        { "url": "https://tourism.mp.gov.in/Uploaded%20Document/PoliciesandNotifications/Tourism%20Policy%202025.pdf", "kind": "guideline", "title": "MP Tourism Policy 2025: distant/new-ulterior additional subsidy", "anchor": "An additional 5% Capital Investment Subsidy is provided on top of the standard subsidy percentage; no upper limit on capital subsidy", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "madhya_pradesh" },
+          { "field": "entity_type", "operator": "in", "value": ["proprietorship", "sole_proprietorship", "partnership", "partnership_firm", "registered_partnership_firm", "llp", "private_limited_company", "private_company", "company"] },
+          { "field": "project_cost_band", "operator": "in", "value": ["25l_50l", "50l_1cr", "1cr_2cr", "above_2cr"] },
+          { "field": "tourism_project_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "fruit-crop-expansion-assistance-gujarat",
+      "name": "Assistance Program for Expansion of Fruit Crop Cultivation, Gujarat",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["gujarat"],
+      "canonical_url": "https://ikhedut.gujarat.gov.in/",
+      "authority": { "name": "Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat", "level": "state", "official_url": "https://dag.gujarat.gov.in" },
+      "version": {
+        "title": "Fruit-crop area expansion assistance (Gujarat)",
+        "summary": "Assistance for expanding fruit cultivation: Rs 30,000–40,000/hectare for intensive mango/guava/pomegranate/lemon, 40% up to Rs 50,000/hectare for banana tissue culture, and 50% up to Rs 30,000/hectare for papaya (max 4 hectares per beneficiary).",
+        "objective": "Expand fruit-crop area for Gujarat farmers with per-hectare assistance for intensive orchards, banana tissue culture and papaya.",
+        "legal_basis": "Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat scheme (i-Khedut portal).",
+        "eligibility": {
+          "conditions": [
+            "Farmer and resident of Gujarat engaged in horticultural/fruit-crop cultivation",
+            "Assistance capped at 4 hectares per beneficiary"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply on the i-Khedut portal with farmer registration and land/crop documents.",
+          "fees": "No application fee is stated.",
+          "portal": "https://ikhedut.gujarat.gov.in"
+        },
+        "fine_print": { "rates": "Intensive/ultra-intensive mango, guava, pomegranate, lemon etc.: Rs 30,000–40,000/hectare (max 4 ha). Banana tissue culture: 40% of incurred cost, max Rs 50,000/hectare (max 4 ha). Papaya: 50% up to Rs 30,000/hectare in two instalments (max 4 ha)." },
+        "benefit_summary": {
+          "summary": "Per-hectare assistance for fruit-crop expansion (Rs 30,000–50,000/ha by crop, max 4 hectares) for Gujarat farmers.",
+          "headline": "Rs 30,000–50,000/hectare assistance for fruit-crop expansion",
+          "types": ["capital_subsidy"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "capital_subsidy", "label": "Per-hectare assistance Rs 30,000–40,000 (intensive orchards), 40% up to Rs 50,000/ha (banana TC), 50% up to Rs 30,000/ha (papaya); max 4 ha" }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Farmer registration and land/crop documents within the 4-hectare cap", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar and bank details", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Apply on i-Khedut with farmer/land documents" },
+        { "step_number": 2, "title": "Establish/expand the fruit crop within the 4-hectare cap" },
+        { "step_number": 3, "title": "Assistance released against verified plantation" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through i-Khedut during announced rounds." }],
+      "sources": [
+        { "url": "https://ikhedut.gujarat.gov.in/", "kind": "agency", "title": "i-Khedut (Gujarat): Fruit Crop Expansion Assistance", "anchor": "Assistance of Rs 30,000/- to Rs 40,000/- per hectare for intensive mango, guava, pomegranate, lemon; banana tissue culture 40% up to Rs 50,000/hectare; papaya 50% up to Rs 30,000/hectare", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "gujarat" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "current_work", "operator": "in", "value": ["farmer", "self_employed"] }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    }
+  ],
+  "corrections": []
+}

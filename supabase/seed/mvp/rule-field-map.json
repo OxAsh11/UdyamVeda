@@ -2934,5 +2934,15 @@
   "legacy_field": "migrant_worker_registered",
   "treatment": "bank_check",
   "check_note_en": "The bank or department will check: migrant worker registration/survey enrolment with the Labour Department"
+ },
+ {
+  "legacy_field": "cattle_breeder_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: progressive cattle breeder/trained cattle-helper status and willingness to maintain and breed the bull"
+ },
+ {
+  "legacy_field": "tourism_project_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: tourism project classification, location in a distant/new-ulterior area, and investment/capacity thresholds under the Tourism Policy"
  }
 ]
