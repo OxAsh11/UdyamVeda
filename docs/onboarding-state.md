@@ -167,6 +167,13 @@ M2 reference data (districts, flags, ODOP, category options, place classificatio
 - Collapsed as duplicates/components of existing records: CMEGP-Maharashtra, Bihar MMUY components (Alpasankhyak/SC-ST/EBC/Mahila/Yuva Udyami), Jharkhand Rojgar Srijan.
 - 3 new bank mappings (driving licence, vehicle permit, Charmakar community). Apply order: `20261209171000_rule_field_mappings_v4.sql` → `20261209172000_source_registry_batch2.sql` → `20261209173000_batch2_catalog_expansion.sql`. Personas: `batch2-personas.test.ts` (19 cases). **Applied and verified live 2026-12-09: 201 schemes, 25 pack rows.**
 
+## 21. Batch 5 executed (2026-12-09, pending remote apply)
+
+- Mixed central+state batch, seed `supabase/seed/mvp/batch5-catalog.json`: 7 new records — PM-DAKSH (pending_renewal; Budget 2026-27 merges it into PMKVY), Kerala minority-widows self-employment loan (KSMDFC), J&K AASRA (premium support), Aamar Dukan On Wheels (Assam), I-CARE jute (National Jute Board), Handloom Marketing Assistance (NHDP incentive), Jute Diversification (NJB). New state coverage: Kerala, J&K, Assam, West Bengal (I-CARE locations).
+- Rule lesson: a bank-check field inside an `any` branch always passes under reviewer checks, silently voiding the gate — PM-DAKSH's Safai-Mitra branch was removed; DNT/Safai-only applicants now correctly land in needs-information instead of false-eligible.
+- 5 new bank mappings (widow status, employment exchange, JCI registration, handloom mark, jute experience). Apply order: `20261209185000_rule_field_mappings_v7.sql` → `20261209186000_source_registry_batch5.sql` → `20261209187000_batch5_catalog_expansion.sql`. Personas: `batch5-personas.test.ts` (19 cases).
+- Batch-count outlook: Batches 1–5 added 28 records (187→212 live, +7 pending = 219). Remaining genuinely-new enterprise parents are thinning (central pool mostly covered; state pools long-tail components) — estimate 3–6 more batches of ~8 to reach the enterprise-relevant universe, after which expansion shifts to long-tail state schemes and freshness maintenance of the stale queue (112 schemes).
+
 ## 19. Batch 3 executed (2026-12-09, pending remote apply)
 
 - Central batch, seed `supabase/seed/mvp/batch3-catalog.json`: 4 new records — UNNATI 2024 (DPIIT gazette verified: NE-8 states, CII 30%/50%, min investment ₹50L–1Cr by unit type, registration extended to 30.09.2026), PM Bhartiya Janaushadhi Pariyojana (PMBI guidelines verified; status pending_renewal — interim extension to 30.09.2026, revised approval sought), e-NAM (market access), Jute Design Resource Centre (NJ​B design support). Collapsed/deferred: NLM components (eebdsrs, smbdlp — covered by NLM record), Samriddhi/Student READY (institution/student routes), PM-DAKSH (unverified this round).

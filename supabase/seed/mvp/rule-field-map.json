@@ -2899,5 +2899,30 @@
   "legacy_field": "construction_worker_registered",
   "treatment": "bank_check",
   "check_note_en": "The bank or department will check: active registration with the Bihar Building and Other Construction Workers Welfare Board"
+ },
+ {
+  "legacy_field": "widow_or_abandoned_woman_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: widow/divorcee/abandoned or destitute-woman status with certificate"
+ },
+ {
+  "legacy_field": "employment_exchange_registered",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: registration in the Employment Exchange"
+ },
+ {
+  "legacy_field": "jci_registration_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: registration as a jute grower with the Jute Corporation of India"
+ },
+ {
+  "legacy_field": "handloom_mark_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: Handloom Mark / India Handloom Brand usage and final consumer sale transaction"
+ },
+ {
+  "legacy_field": "jute_experience_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: at least three years' engagement in jute diversified products (production, training or marketing)"
  }
 ]
