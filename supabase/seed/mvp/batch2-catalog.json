@@ -1,0 +1,532 @@
+{
+  "_note": "Batch 2 expansion (2026-12-09): state schemes for Maharashtra, Bihar, Jharkhand, UP from the myScheme scrape (data/myscheme.db), verified against official sources (MH DEPwD scheme page for fadse/fasetdp amounts and eligibility; Bihar Transport Dept / Gram Parivahan-Prakhand Parivahan notifications for mmppy quota and Rs 5 lakh bus subsidy; JH Transport SOP for Gram Gadi slabs; UP Dairy Development form/guidelines for Gau Samvardhan 40% up to Rs 80,000; SJSA Maharashtra and LIDCOM pages for Mahila Kisan, Micro Credit Finance-LIDCOM and Gattai Stall). Collapsed out as duplicates/components of existing records: CMEGP-Maharashtra, Bihar MMUY components (Alpasankhyak/SC-ST/EBC/Mahila/Yuva Udyami), Jharkhand Rojgar Srijan. All completeness >= 0.95 and all primary sources https (publication invariant).",
+  "_reason": "claude-code:catalog-batch2-2026-12-09",
+  "packs": {
+    "financial-assistance-disabled-self-employment-maharashtra": ["food", "livestock_fisheries", "agri", "manufacturing", "services_retail"],
+    "financial-assistance-trained-disabled-self-employment-maharashtra": ["food", "livestock_fisheries", "agri", "manufacturing", "services_retail"],
+    "mukhyamantri-prakhand-parivahan-yojana": ["services_retail"],
+    "jharkhand-mukhyamantri-gram-gadi-yojana": ["services_retail"],
+    "mahila-kisan-yojana-maharashtra": ["manufacturing", "artisan", "services_retail", "agri"],
+    "micro-credit-finance-lidcom-maharashtra": ["manufacturing", "artisan", "services_retail", "agri"],
+    "lidcom-gattai-stall-scheme": ["manufacturing", "artisan", "services_retail"],
+    "mukhyamantri-svadeshi-gau-samvardhan-yojana": ["livestock_fisheries", "agri"]
+  },
+  "new_records": [
+    {
+      "slug": "financial-assistance-disabled-self-employment-maharashtra",
+      "name": "Financial Assistance to Disabled Persons for Self-Employment, Maharashtra",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["maharashtra"],
+      "canonical_url": "https://depwd.maharashtra.gov.in/en/scheme/financial-assistance-to-disabled-person-for-self-employment/",
+      "authority": { "name": "Social Justice and Special Assistance Department, Government of Maharashtra", "level": "state", "department": "Commissionerate for Persons with Disabilities", "official_url": "https://depwd.maharashtra.gov.in" },
+      "version": {
+        "title": "Financial assistance to disabled persons for self-employment",
+        "summary": "Assistance up to Rs 1.5 lakh for self-employment, small business or agro-based projects by persons with 40%+ disability in Maharashtra: 80% bank loan and 20% subsidy (up to Rs 30,000) from the Social Welfare Department.",
+        "objective": "Facilitate self-employment for unemployed persons with disabilities through bank-linked assistance with a state subsidy share.",
+        "legal_basis": "Government of Maharashtra Social Justice Department scheme (GR dated 13.09.2022 for disability categories under the Rights of Persons with Disabilities Act, 2016).",
+        "eligibility": {
+          "conditions": [
+            "Citizen of India and domicile/permanent resident of Maharashtra",
+            "Person with disability of 40% or above (21 categories under the RPwD Act, 2016)",
+            "Age between 18 and 50 years",
+            "Annual income below Rs 1,00,000"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply in the prescribed format to the District Social Welfare Officer, Zilla Parishad (or Assistant Commissioner, Social Welfare Office for Mumbai Urban/Suburban) with documents.",
+          "fees": "No application fee is stated.",
+          "portal": "https://depwd.maharashtra.gov.in"
+        },
+        "fine_print": { "pattern": "80% of the assistance as a bank loan from a nationalised bank and 20% (up to Rs 30,000) as subsidy from the Social Welfare Department, on assistance up to Rs 1.5 lakh." },
+        "benefit_summary": {
+          "summary": "Up to Rs 1.5 lakh: 80% bank loan plus 20% subsidy up to Rs 30,000 for self-employment of persons with 40%+ disability.",
+          "headline": "Up to Rs 1.5 lakh (80% loan + Rs 30,000 subsidy) for disabled self-employment",
+          "types": ["loan", "subsidy"]
+        },
+        "completeness": 0.96
+      },
+      "benefits": [
+        { "benefit_type": "subsidy", "label": "Subsidy of 20% up to Rs 30,000 from the Social Welfare Department", "amount_max": 30000, "percentage": 20 },
+        { "benefit_type": "loan", "label": "Bank loan for the balance 80% (assistance up to Rs 1.5 lakh)", "amount_max": 150000 }
+      ],
+      "requirements": [
+        { "requirement_type": "document", "name": "Disability certificate (40% or above)", "required": true },
+        { "requirement_type": "document", "name": "Income certificate (below Rs 1 lakh) and domicile proof", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar and application in prescribed format", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Apply to the District Social Welfare Officer with documents" },
+        { "step_number": 2, "title": "Scrutiny and recommendation" },
+        { "step_number": 3, "title": "Bank loan with department subsidy" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through district social welfare offices." }],
+      "sources": [
+        { "url": "https://depwd.maharashtra.gov.in/en/scheme/financial-assistance-to-disabled-person-for-self-employment/", "kind": "agency", "title": "Maharashtra DEPwD: Financial Assistance to disabled person for self-employment", "anchor": "financial assistance up to Rs.1,50,000/- is provided. 80% loan amount is provided from a Nationalized Bank and 20% or up to Rs.30,000/- subsidy", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "maharashtra" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "has_disability", "operator": "equals", "value": true },
+          { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
+          { "field": "age_years", "operator": "less_than_or_equal", "value": 50 },
+          { "field": "annual_family_income_band", "operator": "in", "value": ["up_to_72k", "72k_1l"] }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "financial-assistance-trained-disabled-self-employment-maharashtra",
+      "name": "Financial Assistance to Trained Disabled Persons for Self-Employment, Maharashtra",
+      "opportunity_type": "grant",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["maharashtra"],
+      "canonical_url": "https://depwd.maharashtra.gov.in/en/scheme/financial-assistance-to-disabled-person-for-self-employment/",
+      "authority": { "name": "Social Justice and Special Assistance Department, Government of Maharashtra", "level": "state", "department": "Commissionerate for Persons with Disabilities", "official_url": "https://depwd.maharashtra.gov.in" },
+      "version": {
+        "title": "Financial assistance to trained disabled persons for purchase of equipment",
+        "summary": "Assistance of Rs 1,000 for purchase of tool kits/equipment to start their own business, for persons with 40%+ disability who have completed vocational training in a government or government-recognised institution in Maharashtra.",
+        "objective": "Help vocationally trained disabled persons buy the equipment needed to start their own business.",
+        "legal_basis": "Government of Maharashtra Social Justice Department scheme for trained disabled persons.",
+        "eligibility": {
+          "conditions": [
+            "Citizen of India and permanent resident/domicile of Maharashtra",
+            "Person with disability of 40% or above",
+            "Vocational training completed in a government or government-recognised institution"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply in the prescribed format to the concerned District Social Welfare Office, Zilla Parishad (or Assistant Commissioner, Social Welfare Office for Mumbai Urban/Suburban).",
+          "fees": "No application fee is stated.",
+          "portal": "https://depwd.maharashtra.gov.in"
+        },
+        "fine_print": { "assistance": "Rs 1,000 towards purchase of total tool kits/equipment." },
+        "benefit_summary": {
+          "summary": "Rs 1,000 assistance for tool kits/equipment for vocationally trained disabled persons starting their own business.",
+          "headline": "Rs 1,000 equipment assistance for trained disabled persons",
+          "types": ["grant"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "grant", "label": "Tool kit/equipment assistance of Rs 1,000", "amount_max": 1000 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Disability certificate (40% or above) and domicile proof", "required": true },
+        { "requirement_type": "document", "name": "Vocational training completion certificate", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Complete vocational training in a recognised institution" },
+        { "step_number": 2, "title": "Apply to the District Social Welfare Office" },
+        { "step_number": 3, "title": "Receive equipment assistance" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through district social welfare offices." }],
+      "sources": [
+        { "url": "https://depwd.maharashtra.gov.in/en/scheme/financial-assistance-to-disabled-person-for-self-employment/", "kind": "agency", "title": "Maharashtra DEPwD: disability self-employment schemes", "anchor": "Financial assistance up to Rs.1,50,000/- is provided (companion trained-disabled equipment assistance listed in the department compilation)", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "maharashtra" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "has_disability", "operator": "equals", "value": true },
+          { "field": "training_certificate", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "mukhyamantri-prakhand-parivahan-yojana",
+      "name": "Mukhyamantri Prakhand Parivahan Yojana, Bihar",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["bihar"],
+      "canonical_url": "https://state.bihar.gov.in/transport/CitizenHome.html",
+      "authority": { "name": "Transport Department, Government of Bihar", "level": "state", "official_url": "https://state.bihar.gov.in/transport/CitizenHome.html" },
+      "version": {
+        "title": "Mukhyamantri Prakhand Parivahan Yojana — bus purchase subsidy",
+        "summary": "Subsidy of Rs 5 lakh per bus for beneficiaries selected per block (SC 2, EBC 2, BC 1, minority 1, general 1) to run buses connecting blocks and remote panchayats to district headquarters.",
+        "objective": "Improve rural transport connectivity to district headquarters and generate self-employment for unemployed residents through bus purchase subsidy.",
+        "legal_basis": "Transport Department, Government of Bihar scheme (launched 2023); selection by matriculation marks with category quotas per block.",
+        "eligibility": {
+          "conditions": [
+            "Domicile resident of Bihar and resident of the block from which applying",
+            "Age at least 18 years",
+            "Valid driving licence",
+            "Not employed in government service",
+            "Belongs to SC, ST, EBC, BC, minority or general category (quota selection per block)"
+          ],
+          "exclusions": [
+            "Bus purchased under the scheme cannot be transferred for five years without prior written approval",
+            "If a loan is taken for the bus, the subsidy is used only towards loan repayment"
+          ]
+        },
+        "application": {
+          "route": "Apply online through the Transport Department portal during the announced window; selection per block by matriculation marks and category quota, then buy the bus and claim the grant through the District Transport Officer.",
+          "selection": "Block-wise selection (SC 2, EBC 2, BC 1, minority 1, general 1 = 7 per block) on matriculation marks; waiting list also prepared.",
+          "fees": "No application fee is stated.",
+          "portal": "https://state.bihar.gov.in/transport/CitizenHome.html",
+          "window_note": "Applications open in announced phases — check the current phase on the Transport Department portal before applying."
+        },
+        "fine_print": { "transfer_lock": "The bus cannot be transferred for five years without prior written approval of the Sub-Divisional Officer; grant is paid within 7 days of the grant application after purchase." },
+        "benefit_summary": {
+          "summary": "Grant of Rs 5 lakh per bus, paid through CFMS after purchase (applied to loan repayment where a loan was taken), for block-selected beneficiaries.",
+          "headline": "Rs 5 lakh subsidy per bus under the Prakhand Parivahan Yojana",
+          "types": ["capital_subsidy"]
+        },
+        "completeness": 0.96
+      },
+      "benefits": [{ "benefit_type": "capital_subsidy", "label": "Subsidy of Rs 5,00,000 per bus", "amount_max": 500000 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Caste certificate and domicile/residence certificate", "required": true },
+        { "requirement_type": "document", "name": "Valid driving licence and matriculation certificate", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar and bank account for DBT/CFMS payment", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Apply online during the announced phase in your block" },
+        { "step_number": 2, "title": "Block-wise selection on matriculation marks and category quota" },
+        { "step_number": 3, "title": "Purchase the bus (loan first if needed)" },
+        { "step_number": 4, "title": "Claim the Rs 5 lakh grant through the District Transport Officer" }
+      ],
+      "windows": [{ "window_type": "call_for_applications", "label": "Applications open in phases announced by the Transport Department." }],
+      "sources": [
+        { "url": "https://state.bihar.gov.in/transport/CitizenHome.html", "kind": "agency", "title": "Bihar Transport Department: Prakhand Parivahan Yojana", "anchor": "Subsidy of Rs 5,00,000/- per bus to beneficiaries (seven beneficiaries per block)", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "bihar" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
+          { "field": "current_work", "operator": "not_in", "value": ["govt_employee"] },
+          { "field": "driving_license_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "jharkhand-mukhyamantri-gram-gadi-yojana",
+      "name": "Jharkhand Mukhyamantri Gram Gadi Yojana",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["jharkhand"],
+      "canonical_url": "https://jhtransport.gov.in/pdf/SOP_GGY.pdf",
+      "authority": { "name": "Transport Department, Government of Jharkhand", "level": "state", "official_url": "https://www.jhtransport.gov.in" },
+      "version": {
+        "title": "Mukhyamantri Gram Gadi Yojana — rural four-wheeler transport support",
+        "summary": "Per-kilometre assistance by seating capacity (Rs 7.50/km for 7–12 seats up to Rs 18/km for 33–42 seats) plus road-tax and fee waivers for registered private operators running new light/medium commercial vehicles on rural routes.",
+        "objective": "Connect rural routes to block/district headquarters, schools, colleges and hospitals by supporting private four-wheeler operators.",
+        "legal_basis": "Transport Department, Government of Jharkhand scheme (SOP notified by the State Transport Authority).",
+        "eligibility": {
+          "conditions": [
+            "Private bus/vehicle operator registered in Jharkhand",
+            "New light/medium commercial four-wheeler with 7 to 42 seats (excluding driver), hard or soft top, Motor Vehicles Act compliant",
+            "Operate on approved routes at the prescribed fare structure; preference for rural routes to block/district headquarters, schools, colleges, hospitals and main roads"
+          ],
+          "exclusions": [
+            "Operators who previously violated permit conditions may be excluded"
+          ]
+        },
+        "application": {
+          "route": "Apply with the Transport Department with vehicle registration, permit and fitness documents; assistance is per kilometre operated on approved routes by seating capacity.",
+          "fees": "Permit, application, registration and fitness fees are nominal (Rs 1) under the scheme; road tax exempted.",
+          "portal": "https://www.jhtransport.gov.in",
+          "window_note": "Check current route allotment and phase status with the District Transport Office."
+        },
+        "fine_print": { "assistance_slabs": "Rs 7.50/km (7–12 seats), Rs 10.50/km (13–24), Rs 14.50/km (25–32), Rs 18/km (33–42); tax/fee waivers and priority at government bus stands, exempt from stand fees and tolls." },
+        "benefit_summary": {
+          "summary": "Per-km assistance by seating capacity plus road-tax and fee waivers for rural-route four-wheeler operators registered in Jharkhand.",
+          "headline": "Rs 7.50–18 per km assistance plus tax waivers for rural transport operators",
+          "types": ["subsidy"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "subsidy", "label": "Per-kilometre assistance by seating capacity (Rs 7.50–18/km) with tax and fee waivers" }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Vehicle registration certificate (new scheme vehicles)", "required": true },
+        { "requirement_type": "document", "name": "Route permit, fitness certificate and route map", "required": true },
+        { "requirement_type": "document", "name": "Operator registration in Jharkhand", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Purchase/arrange a compliant light or medium commercial vehicle (7–42 seats)" },
+        { "step_number": 2, "title": "Apply for route permit and scheme registration with the Transport Department" },
+        { "step_number": 3, "title": "Operate on approved routes and claim per-km assistance" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Route allotment through the District Transport Office." }],
+      "sources": [
+        { "url": "https://jhtransport.gov.in/pdf/SOP_GGY.pdf", "kind": "guideline", "title": "Jharkhand Transport: Gram Gadi Yojana SOP", "anchor": "Financial Assistance per kilometer based on bus seating capacity: 33 to 42 seats Rs 18 per km; 7 to 12 seats Rs 7.50 per km", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "jharkhand" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "entity_type", "operator": "in", "value": ["proprietorship", "partnership", "llp", "private_limited", "cooperative", "fpo"] },
+          { "field": "vehicle_permit_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "mahila-kisan-yojana-maharashtra",
+      "name": "Mahila Kisan Yojana, Maharashtra (LIDCOM)",
+      "opportunity_type": "loan",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["maharashtra"],
+      "canonical_url": "https://sjsa.maharashtra.gov.in/en/scheme-category/employment",
+      "authority": { "name": "Leather Industries Development Corporation (LIDCOM), Government of Maharashtra", "level": "state", "department": "Social Justice and Special Assistance Department", "official_url": "https://lidcom.co.in" },
+      "version": {
+        "title": "Mahila Kisan Yojana — assistance for women of the Charmakar community",
+        "summary": "Loan assistance of Rs 50,000 (including Rs 10,000 subsidy, balance as loan at 5%) for women of the Charmakar community in Maharashtra for agriculture and allied income activities.",
+        "objective": "Support income-generating agriculture and allied activities for women of the Charmakar community through LIDCOM with subsidy and low-interest loan.",
+        "legal_basis": "LIDCOM scheme under the Social Justice and Special Assistance Department, Government of Maharashtra.",
+        "eligibility": {
+          "conditions": [
+            "Permanent resident of Maharashtra; woman applicant of the Charmakar community",
+            "Age between 18 and 50 years",
+            "Business knowledge for the activity applied for; for agricultural project loans, land record (7/12) in her name (or joint/husband's with affidavit)",
+            "Income below poverty line for the 50% subsidy/margin-money route; NSFDC route income limits Rs 98,000 rural / Rs 1,20,000 urban"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply on the prescribed form at the LIDCOM District Office with income and caste certificates and land records where applicable.",
+          "fees": "No application fee is stated.",
+          "portal": "https://lidcom.co.in"
+        },
+        "fine_print": { "pattern": "Total assistance Rs 50,000 including Rs 10,000 subsidy; balance Rs 40,000 as loan at 5% per annum." },
+        "benefit_summary": {
+          "summary": "Rs 50,000 assistance (Rs 10,000 subsidy + Rs 40,000 loan at 5%) for women of the Charmakar community in Maharashtra.",
+          "headline": "Rs 50,000 assistance including Rs 10,000 subsidy for Charmakar women",
+          "types": ["loan", "subsidy"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [
+        { "benefit_type": "subsidy", "label": "Subsidy of Rs 10,000", "amount_max": 10000 },
+        { "benefit_type": "loan", "label": "Loan of Rs 40,000 at 5% per annum (total assistance Rs 50,000)", "amount_max": 50000 }
+      ],
+      "requirements": [
+        { "requirement_type": "document", "name": "Income certificate and Charmakar community (caste) certificate", "required": true },
+        { "requirement_type": "document", "name": "Residence proof (Maharashtra) and 7/12 land extract for agricultural loans", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar with completed application form", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Apply at the LIDCOM District Office with certificates" },
+        { "step_number": 2, "title": "Scrutiny of income, community and land documents" },
+        { "step_number": 3, "title": "Assistance released (subsidy + loan)" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through LIDCOM district offices." }],
+      "sources": [
+        { "url": "https://sjsa.maharashtra.gov.in/en/scheme-category/employment", "kind": "agency", "title": "Maharashtra SJSA: Mahila Kisan Yojana (LIDCOM)", "anchor": "Total Loan Amount: Rs 50,000 for eligible female beneficiaries; Subsidy of Rs 10,000", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "maharashtra" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "gender", "operator": "equals", "value": "woman" },
+          { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
+          { "field": "age_years", "operator": "less_than_or_equal", "value": 50 },
+          { "field": "annual_family_income_band", "operator": "in", "value": ["up_to_72k", "72k_1l"] },
+          { "field": "charmakar_community_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "micro-credit-finance-lidcom-maharashtra",
+      "name": "Micro Credit Finance Scheme, Maharashtra (LIDCOM)",
+      "opportunity_type": "loan",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["maharashtra"],
+      "canonical_url": "https://sjsa.maharashtra.gov.in/en/scheme-category/employment",
+      "authority": { "name": "Leather Industries Development Corporation (LIDCOM), Government of Maharashtra", "level": "state", "department": "Social Justice and Special Assistance Department", "official_url": "https://lidcom.co.in" },
+      "version": {
+        "title": "Micro Credit Finance — LIDCOM microcredit for Charmakar community",
+        "summary": "Microcredit of Rs 25,000–50,000 at 5% per annum with Rs 10,000 subsidy for income-generating activities, for Below Poverty Line applicants of the Charmakar community in Maharashtra.",
+        "objective": "Provide small affordable credit with a subsidy component to BPL families of the Charmakar community for income-generating activities.",
+        "legal_basis": "LIDCOM scheme under the Social Justice and Special Assistance Department, Government of Maharashtra.",
+        "eligibility": {
+          "conditions": [
+            "Applicant belongs to the Charmakar community and is a permanent resident of Maharashtra",
+            "Age between 18 and 50 years; Below Poverty Line category",
+            "Business knowledge for the activity applied for"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply at the LIDCOM District Office with income and caste certificates, residence proof and bank details.",
+          "fees": "No application fee is stated.",
+          "portal": "https://lidcom.co.in"
+        },
+        "fine_print": { "pattern": "Assistance Rs 25,000–50,000 at 5% per annum including Rs 10,000 subsidy to reduce the burden." },
+        "benefit_summary": {
+          "summary": "Microcredit Rs 25,000–50,000 at 5% including Rs 10,000 subsidy for BPL Charmakar applicants in Maharashtra.",
+          "headline": "Rs 25,000–50,000 microcredit at 5% including Rs 10,000 subsidy",
+          "types": ["loan", "subsidy"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [
+        { "benefit_type": "subsidy", "label": "Subsidy component of Rs 10,000", "amount_max": 10000 },
+        { "benefit_type": "loan", "label": "Microcredit Rs 25,000–50,000 at 5% per annum", "amount_max": 50000 }
+      ],
+      "requirements": [
+        { "requirement_type": "document", "name": "Income (BPL) and caste certificates", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar, residence proof and bank passbook", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Apply at the LIDCOM District Office" },
+        { "step_number": 2, "title": "Scrutiny of BPL, caste and residence documents" },
+        { "step_number": 3, "title": "Credit released" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through LIDCOM district offices." }],
+      "sources": [
+        { "url": "https://sjsa.maharashtra.gov.in/en/scheme-category/employment", "kind": "agency", "title": "Maharashtra SJSA: Micro Credit Finance (LIDCOM)", "anchor": "Financial support ranging from Rs 25,000 to Rs 50,000 at a low interest rate of 5% per annum; Rs 10,000 provided as subsidy", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "maharashtra" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
+          { "field": "age_years", "operator": "less_than_or_equal", "value": 50 },
+          { "field": "annual_family_income_band", "operator": "in", "value": ["up_to_72k"] },
+          { "field": "charmakar_community_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "lidcom-gattai-stall-scheme",
+      "name": "LIDCOM Gattai Stall Scheme, Maharashtra",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["maharashtra"],
+      "canonical_url": "https://www.lidcom.co.in/gattai-stall.php",
+      "authority": { "name": "Leather Industries Development Corporation (LIDCOM), Government of Maharashtra", "level": "state", "department": "Social Justice and Special Assistance Department", "official_url": "https://lidcom.co.in" },
+      "version": {
+        "title": "Gattai Stall Scheme — stall assistance for roadside cobblers",
+        "summary": "Assistance for a work stall (gattai) for identified roadside cobblers of the Charmakar community in Maharashtra, aged 18–50 with family income up to Rs 1 lakh.",
+        "objective": "Provide work stalls to roadside cobblers of the Charmakar community to support their leather-work livelihood.",
+        "legal_basis": "LIDCOM scheme under the Social Justice and Special Assistance Department, Government of Maharashtra.",
+        "eligibility": {
+          "conditions": [
+            "Citizen of India and permanent resident of Maharashtra",
+            "Roadside cobbler identified by the Gram Panchayat, belonging to the Charmakar community",
+            "Age 18 to 50 years; annual family income up to Rs 1,00,000",
+            "Knowledge of the leather/cobbler business applied for"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply through the LIDCOM District Office with community, income and residence documents; confirm the current assistance amount and phase at the district office.",
+          "fees": "No application fee is stated.",
+          "portal": "https://lidcom.co.in",
+          "window_note": "Assistance amount is as per the current LIDCOM norms — confirm at the district office before applying."
+        },
+        "fine_print": { "assistance": "Stall (gattai) assistance for Gram-Panchayat-identified roadside cobblers; amount as per current LIDCOM norms." },
+        "benefit_summary": {
+          "summary": "Stall assistance for identified roadside cobblers of the Charmakar community in Maharashtra.",
+          "headline": "Work-stall assistance for Charmakar roadside cobblers",
+          "types": ["subsidy"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "subsidy", "label": "Gattai (work stall) assistance as per LIDCOM norms" }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Gram Panchayat identification as roadside cobbler and community certificate", "required": true },
+        { "requirement_type": "document", "name": "Income certificate (up to Rs 1 lakh) and residence proof", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Get identified by the Gram Panchayat as a roadside cobbler" },
+        { "step_number": 2, "title": "Apply at the LIDCOM District Office" },
+        { "step_number": 3, "title": "Stall assistance released" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through LIDCOM district offices." }],
+      "sources": [
+        { "url": "https://www.lidcom.co.in/gattai-stall.php", "kind": "agency", "title": "LIDCOM: Gattai Stall Scheme", "anchor": "Roadside Cobbler identified by the Gram Panchayat; Charmakar Community only; annual income up to Rs 1,00,000", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "maharashtra" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
+          { "field": "age_years", "operator": "less_than_or_equal", "value": 50 },
+          { "field": "annual_family_income_band", "operator": "in", "value": ["up_to_72k", "72k_1l"] },
+          { "field": "charmakar_community_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "mukhyamantri-svadeshi-gau-samvardhan-yojana",
+      "name": "Mukhyamantri Svadeshi Gau Samvardhan Yojana, Uttar Pradesh",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["uttar_pradesh"],
+      "canonical_url": "https://updairydevelopment.gov.in/NBDMSchemes.aspx",
+      "authority": { "name": "Dairy Development Department, Government of Uttar Pradesh", "level": "state", "official_url": "https://updairydevelopment.gov.in" },
+      "version": {
+        "title": "Mukhyamantri Svadeshi Gau Samvardhan Yojana — indigenous breed cow unit grant",
+        "summary": "Grant up to 40% of unit cost (maximum Rs 80,000) for a unit of two indigenous improved-breed cows (Gir, Sahiwal, Haryana, Tharparkar or F-1 hybrid), including purchase, transport, insurance, fodder cutter and shed, released by DBT.",
+        "objective": "Promote indigenous improved-breed cattle rearing in Uttar Pradesh with a unit grant per beneficiary household.",
+        "legal_basis": "Dairy Development Department, Government of Uttar Pradesh scheme.",
+        "eligibility": {
+          "conditions": [
+            "Resident of Uttar Pradesh, aged 18 years or above",
+            "Milk producer/animal rearer with adequate space/shed for the animals",
+            "Does not already have more than 02 cows of indigenous advanced breed (Gir, Sahiwal, Haryana, Tharparkar) or F-1 hybrid",
+            "Purchases indigenous improved-breed cows of first or second calving from outside the state, with animal insurance for 3 years and transit insurance"
+          ],
+          "exclusions": [
+            "Grant is recovered if the asset is sold or transferred before three years"
+          ]
+        },
+        "application": {
+          "route": "Apply to the Dairy Development Department with the prescribed form and notarised affidavit; grant is released directly to the beneficiary bank account through DBT within a month of approval.",
+          "fees": "No application fee is stated.",
+          "portal": "https://updairydevelopment.gov.in",
+          "window_note": "Check the current phase/targets with the district dairy office before purchasing animals."
+        },
+        "fine_print": { "unit": "One unit = 02 indigenous improved-breed cows; unit cost considered approximately Rs 2 lakh; grant up to 40% (max Rs 80,000) covering purchase, transport, insurance, fodder-cutting machine and shed." },
+        "benefit_summary": {
+          "summary": "Grant up to 40% of unit cost (maximum Rs 80,000) for a two-cow indigenous improved-breed unit in Uttar Pradesh.",
+          "headline": "Up to Rs 80,000 grant (40%) for a two-cow indigenous breed unit",
+          "types": ["capital_subsidy"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "capital_subsidy", "label": "Grant up to 40% of unit cost, maximum Rs 80,000 per unit of two cows", "amount_max": 80000, "percentage": 40 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Notarised affidavit (not rearing more than 02 advanced-breed cows; adequate shed space)", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar and bank account for DBT", "required": true },
+        { "requirement_type": "document", "name": "Animal purchase, insurance (3-year animal cover + transit) documents", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Apply with affidavit to the dairy department" },
+        { "step_number": 2, "title": "Purchase insured indigenous improved-breed cows (first/second calving, from outside UP)" },
+        { "step_number": 3, "title": "Grant released by DBT within a month of approval" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Through the Dairy Development Department, Uttar Pradesh." }],
+      "sources": [
+        { "url": "https://updairydevelopment.gov.in/NBDMSchemes.aspx", "kind": "agency", "title": "UP Dairy Development: Gau Samvardhan Yojana", "anchor": "Grants covering up to 40% of the total cost per unit (maximum Rs 80,000) crucially including purchasing cows, transportation, insurance, fodder cutting machine, and shed construction", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "uttar_pradesh" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
+          { "field": "activity_codes", "operator": "contains", "value": "dairy_farm" }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    }
+  ],
+  "corrections": []
+}

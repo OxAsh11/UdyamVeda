@@ -34,3 +34,4 @@ export const activityPacks: Record<string, string[]> = Object.fromEntries(activi
 export const p04Catalog = seed<{ new_records: SeedRecord[]; corrections: SeedCorrection[] }>('p04-catalog.json')
 export const flagshipCatalog = seed<{ corrections: SeedCorrection[] }>('flagship-corrections.json')
 export const batch1Catalog = seed<{ new_records: SeedRecord[]; corrections: SeedCorrection[] }>('batch1-catalog.json')
+export const batch2Catalog = seed<{ new_records: SeedRecord[]; corrections: SeedCorrection[] }>('batch2-catalog.json')

@@ -2864,5 +2864,20 @@
   "legacy_field": "agri_qualification_verified",
   "treatment": "bank_check",
   "check_note_en": "The bank or department will check: agriculture or allied qualification with a recognised institution (MANAGE nodal training institute)"
+ },
+ {
+  "legacy_field": "driving_license_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: a valid driving licence for the vehicle class"
+ },
+ {
+  "legacy_field": "vehicle_permit_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: vehicle registration and route permit under the Motor Vehicles Act"
+ },
+ {
+  "legacy_field": "charmakar_community_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: Charmakar community identification and caste certificate through LIDCOM"
  }
 ]

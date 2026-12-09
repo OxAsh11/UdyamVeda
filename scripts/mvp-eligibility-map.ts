@@ -167,7 +167,25 @@ function snapshotSchemes(): { rows: SchemeRow[]; source: string } {
       new_records?: { slug: string; name: string; opportunity_type?: string; status?: string; coverage?: string; locations?: string[]; rules?: unknown; version?: { eligibility?: { conditions?: string[]; exclusions?: string[] } } }[]
       corrections?: { slug: string; changes?: { rules?: unknown; status?: string } }[]
       packs?: Record<string, string[]>
-    }>('supabase/seed/mvp/batch1-catalog.json')
+    }>('supabase/seed/mvp/batch2-catalog.json')
+    const batch1 = readJson<typeof batch>('supabase/seed/mvp/batch1-catalog.json')
+    for (const record of batch1.new_records ?? []) {
+      if (bySlug.has(record.slug)) continue
+      const row: SchemeRow = {
+        slug: record.slug, title: record.name, authority: '—', coverage: record.coverage ?? 'central',
+        locations: record.locations ?? [], status: record.status ?? 'active', type: record.opportunity_type ?? '',
+        lastCheckedAt: null, canonicalUrl: null, packIds: batch1.packs?.[record.slug] ?? [],
+        rules: record.rules ?? null,
+        conditions: record.version?.eligibility?.conditions ?? [], exclusions: record.version?.eligibility?.exclusions ?? [],
+      }
+      rows.push(row)
+      bySlug.set(row.slug, row)
+    }
+    for (const correction of batch1.corrections ?? []) {
+      const row = bySlug.get(correction.slug)
+      if (row && correction.changes?.rules) row.rules = correction.changes.rules
+      if (row && correction.changes?.status) row.status = correction.changes.status
+    }
     for (const record of batch.new_records ?? []) {
       if (bySlug.has(record.slug)) continue
       const row: SchemeRow = {
