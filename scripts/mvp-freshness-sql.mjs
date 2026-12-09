@@ -4,12 +4,16 @@
 // reviewer JWT claims from an active catalog_reviewers row so the
 // publish RPCs accept the SQL Editor session.
 //
-//   node scripts/mvp-freshness-sql.mjs supabase/migrations/<timestamp>_freshness_corrections.sql [seed-file-relative-path]
+//   node scripts/mvp-freshness-sql.mjs <seed.json> <output.sql>
+// Arguments are recognised by extension (.json = seed, .sql = output), so
+// either order works — this script historically took output first.
 import fs from 'node:fs'
 import path from 'node:path'
 
 const root = path.resolve(import.meta.dirname, '..')
-const seedRel = process.argv[3] ?? 'supabase/seed/mvp/freshness-corrections.json'
+const args = process.argv.slice(2)
+const seedRel = args.find(arg => arg.endsWith('.json')) ?? 'supabase/seed/mvp/freshness-corrections.json'
+const outArg = args.find(arg => arg.endsWith('.sql'))
 const data = JSON.parse(fs.readFileSync(path.join(root, seedRel), 'utf8'))
 const corrections = data.corrections ?? []
 const reason = data._reason ?? 'claude-code:freshness-reverification-2026-12-09'
@@ -36,15 +40,15 @@ for (const correction of corrections) {
   lines.push(`  if exists (select 1 from public.opportunities where slug = ${q(correction.slug)}) then`)
   lines.push(`    perform public.publish_catalog_correction(${q(correction.slug)}, ${j(correction.changes)}, reason);`)
   lines.push(`  else`)
-  lines.push(`    raise warning 'freshness correction skipped, slug not found: %', ${q(correction.slug)};`)
+  lines.push(`    raise exception 'freshness correction slug not found (typo?): %', ${q(correction.slug)};`)
   lines.push('  end if;')
 }
 lines.push('end $$;')
 lines.push('commit;')
 
-const out = process.argv[2]
+const out = outArg
 if (!out) {
-  console.error('usage: node scripts/mvp-freshness-sql.mjs <output.sql>')
+  console.error('usage: node scripts/mvp-freshness-sql.mjs <seed.json> <output.sql>')
   process.exit(1)
 }
 fs.writeFileSync(path.resolve(out), `${lines.join('\n')}\n`)

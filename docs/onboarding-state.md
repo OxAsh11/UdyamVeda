@@ -201,7 +201,7 @@ M2 reference data (districts, flags, ODOP, category options, place classificatio
 
 - Web-verified 3 of 8 targeted stale actives (search backend returned empty for the rest — deferred to round 2: Dairy Sahakar, PM-MKSSY, Export Promotion Mission, NSTFDC Term Loan, India Post Franchise). Seed `supabase/seed/mvp/stale-refresh-round1.json`: SFURTI active→pending_renewal (closed to new proposals since 31.03.2026, no 2026-31 continuation published), PMS stays active + interim-extension/Udyam-Assist window note (Rs 65cr BE 2026-27, guidelines amended 07.09.2026), ZED active→pending_renewal (financial support validity ended 31.03.2026, certifications continue).
 - Pre-checked correction feasibility live: all 3 current versions completeness=1 with valid primaries (guideline + registry + anchor), so corrections pass invariants.
-- Apply: `20261209200000_stale_refresh_round1.sql` (single file).
+- Apply: `20261209200000_stale_refresh_round1.sql` (single file). **Applied and verified live 2026-12-09: SFURTI + ZED now pending_renewal with window notes, PMS active with interim-extension note; map regenerated (242 schemes, 109 stale). Generator hardened afterwards: argument order recognised by extension (either order works) and missing slugs now raise exception instead of warning-and-skip.**
 
 ## 24. Batch 8 executed (2026-12-09, pending remote apply)
 

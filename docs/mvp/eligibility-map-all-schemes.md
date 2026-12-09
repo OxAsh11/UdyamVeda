@@ -13,8 +13,8 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 ## Catalog totals
 
-- Schemes: **242** — by status: active 196, paused 18, closed 22, pending_renewal 6.
-- Freshness at generation: fresh ≤30d **77**, amber 31–60d **53**, stale >60d **112**, never checked **0**.
+- Schemes: **242** — by status: active 194, paused 18, closed 22, pending_renewal 8.
+- Freshness at generation: fresh ≤30d **80**, amber 31–60d **53**, stale >60d **109**, never checked **0**.
 - Machine criteria (distinct scheme×field): **924**. Decidable from Stage 1–8 facts alone: **351 (38%)**.
 - Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **40**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
@@ -23,7 +23,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 - Most central-scheme criteria are **bank/department checks (552 of 924)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
-- **112 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
+- **109 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
 ### Most frequent bank-check fields (conversion candidates)
 
@@ -77,9 +77,7 @@ None.
 | AYUSH Super-Speciality Hospital and Day-Care Centre Infrastructure Support (`ayush-super-speciality-hospital-day-care-infrastructure`) | Ministry of AYUSH | closed | 2026-09-09 | [source](https://ngo.ayush.gov.in/) |
 | IITF 2026 under Procurement and Marketing Support Scheme (`iitf-2026-pms-domestic-trade-fair`) | Office of the Development Commissioner (MSME) - PMS | closed | 2026-09-09 | [source](https://pms.dcmsme.gov.in/view-all-event) |
 | International Cooperation (IC) Scheme (`msme-international-cooperation-scheme`) | Ministry of Micro, Small and Medium Enterprises - International Cooperation | closed | 2026-09-09 | [source](https://ic.msme.gov.in/) |
-| Procurement and Marketing Support (PMS) Scheme (`procurement-and-marketing-support-pms`) | Office of the Development Commissioner (MSME) - PMS | active | 2026-09-09 | [source](https://ramp.msme.gov.in/ramp/RAMP-initiative/pms-scheme/pms-scheme) |
 | MSME Innovative (Incubation, Design and IPR) (`msme-innovative-incubation-design-ipr`) | Office of the Development Commissioner (MSME) - Innovative | active | 2026-09-09 | [source](https://innovative.msme.gov.in/) |
-| Scheme of Fund for Regeneration of Traditional Industries (SFURTI) (`scheme-for-fund-for-regeneration-of-traditional-industries-sfurti`) | Ministry of Micro, Small and Medium Enterprises - SFURTI | active | 2026-09-09 | [source](https://sfurti.msme.gov.in/SFURTI/Home.aspx) |
 | National Scheduled Caste and Scheduled Tribe Hub (NSSH) (`national-scheduled-caste-scheduled-tribe-hub`) | Ministry of Micro, Small and Medium Enterprises - National SC-ST Hub | closed | 2026-09-09 | [source](https://sclcss.msme.gov.in/Manual/Guidelines.pdf) |
 | Special Credit Linked Capital Subsidy Scheme (SCLCSS) (`special-credit-linked-capital-subsidy-scheme-sclcss`) | National SC-ST Hub - SCLCSS | closed | 2026-09-09 | [source](https://sclcss.msme.gov.in/) |
 | A Scheme for Promoting Innovation, Rural Industry and Entrepreneurship (ASPIRE) (`aspire-innovation-rural-industry-entrepreneurship`) | Ministry of Micro, Small and Medium Enterprises - ASPIRE | active | 2026-09-09 | [source](https://aspire.msme.gov.in/WriteReadData/DocumentFile/ASPIRE_NEW.pdf) |
@@ -103,8 +101,10 @@ None.
 | CPCB E-Waste Extended Producer Responsibility Registration (`cpcb-e-waste-epr-producer-registration`) | Central Pollution Control Board - E-Waste EPR | active | 2026-09-09 | [source](https://cpcb.nic.in/rules-7/) |
 | MoEFCC Environmental Clearance through PARIVESH (`moefcc-parivesh-environmental-clearance`) | Ministry of Environment, Forest and Climate Change - Environmental Impact Assessment | active | 2026-09-09 | [source](https://parivesh.nic.in/) |
 | Export Promotion Mission (Niryat Protsahan and Niryat Disha) (`export-promotion-mission-niryat-protsahan-niryat-disha`) | Department of Commerce - Export Promotion Mission | active | 2026-09-09 | [source](https://www.commerce.gov.in/) |
+| Pradhan Mantri Matsya Kisan Samridhi Sah-Yojana (PM-MKSSY) (`pradhan-mantri-matsya-kisan-samridhi-sah-yojana`) | Department of Fisheries - PM-MKSSY | active | 2026-09-09 | [source](https://pmmsy.dof.gov.in/) |
+| GeM Startup Runway (`gem-startup-runway-public-procurement`) | Government e-Marketplace (GeM) | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/public_procurement.html) |
 
-…and 72 more stale schemes (see the full table below).
+…and 69 more stale schemes (see the full table below).
 
 ## Web spot-checks (2026-12-09)
 
@@ -254,7 +254,7 @@ None.
 | International Cooperation (IC) Scheme (`msme-international-cooperation-scheme`) | Ministry of Micro, Small and Medium Enterprises - International Cooperation | central (India, international) | closed | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | Promotion of MSMEs in North Eastern Region and Sikkim (`msme-promotion-north-eastern-region-sikkim-infrastructure`) | Ministry of Micro, Small and Medium Enterprises - Promotion of MSMEs in NER and Sikkim | central (India, North Eastern Region, Sikkim) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | MSME Samadhaan - Delayed Payment Assistance (`msme-samadhaan-delayed-payment-assistance`) | Ministry of Micro, Small and Medium Enterprises - MSME Samadhaan | central (India) | active | amber (51d) | 3 / 2 / 0 / 1 / 0 | — |
-| MSME Sustainable (ZED) Certification (`msme-sustainable-zed-certification`) | Office of the Development Commissioner (MSME) - ZED | central (India) | active | STALE (91d) | 2 / 2 / 0 / 0 / 0 | — |
+| MSME Sustainable (ZED) Certification (`msme-sustainable-zed-certification`) | Office of the Development Commissioner (MSME) - ZED | central (India) | pending_renewal | fresh (0d) | 2 / 2 / 0 / 0 / 0 | — |
 | MSME Technology Centres, Tool Rooms and Extension Centres (`msme-technology-centres-tool-rooms-extension-centres`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | MSME Tool Rooms and Technology Centres (`msme-tool-rooms-and-technology-centres`) | Ministry of Micro, Small and Medium Enterprises - Tool Rooms and Technology Centres | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | MSME Trade Enablement and Marketing (TEAM) Initiative (`msme-trade-enablement-and-marketing-team-initiative`) | Ministry of Micro, Small and Medium Enterprises - RAMP | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
@@ -307,7 +307,7 @@ None.
 | Prime Minister's Employment Generation Programme (`prime-ministers-employment-generation-programme`) | Khadi and Village Industries Commission (KVIC) | central (India) | pending_renewal | fresh (0d) | 6 / 6 / 0 / 0 / 0 | — |
 | PRIP Component A - NIPER Centres of Excellence (`prip-component-a-niper-centres-of-excellence`) | Department of Pharmaceuticals | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | PRIP Component B - Industry, Startup and MSME Pharma-MedTech R&D Projects (`prip-component-b-industry-startup-rd-projects`) | Department of Pharmaceuticals | central (India) | active | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
-| Procurement and Marketing Support (PMS) Scheme (`procurement-and-marketing-support-pms`) | Office of the Development Commissioner (MSME) - PMS | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
+| Procurement and Marketing Support (PMS) Scheme (`procurement-and-marketing-support-pms`) | Office of the Development Commissioner (MSME) - PMS | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | Production Linked Incentive Scheme 2.0 for IT Hardware (`production-linked-incentive-2-it-hardware`) | Ministry of Electronics and Information Technology - IPHW Division | central (India) | active | STALE (91d) | 5 / 2 / 0 / 3 / 0 | — |
 | Production Linked Incentive Scheme for Automobile and Auto Component Industry (`production-linked-incentive-automobile-auto-components`) | Ministry of Heavy Industries | central (India) | closed | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
 | Production Linked Incentive Scheme for Bulk Drugs (KSMs, DIs and APIs) (`production-linked-incentive-bulk-drugs-ksm-di-api`) | Department of Pharmaceuticals | central (India) | closed | amber (51d) | 5 / 0 / 0 / 5 / 0 | — |
@@ -323,7 +323,7 @@ None.
 | Remission of Duties and Taxes on Exported Products (RoDTEP) (`remission-of-duties-and-taxes-on-exported-products-rodtep`) | Department of Commerce - RoDTEP | central (India) | active | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
 | Revamped Pharmaceutical Technology Upgradation Assistance Scheme (RPTUAS) (`revamped-pharmaceutical-technology-upgradation-assistance-scheme`) | Department of Pharmaceuticals - RPTUAS | central (India) | paused | amber (51d) | 5 / 1 / 0 / 4 / 0 | — |
 | Saksham Jharkhand Kaushal Vikas Yojana (`saksham-jharkhand-kaushal-vikas-yojana`) | Jharkhand Skill Development Mission Society | state (jharkhand) | active | fresh (0d) | 6 / 6 / 0 / 0 / 0 | — |
-| Scheme of Fund for Regeneration of Traditional Industries (SFURTI) (`scheme-for-fund-for-regeneration-of-traditional-industries-sfurti`) | Ministry of Micro, Small and Medium Enterprises - SFURTI | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
+| Scheme of Fund for Regeneration of Traditional Industries (SFURTI) (`scheme-for-fund-for-regeneration-of-traditional-industries-sfurti`) | Ministry of Micro, Small and Medium Enterprises - SFURTI | central (India) | pending_renewal | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
 | Scheme for Promotion of MSMEs in Defence (`scheme-for-promotion-of-msmes-in-defence`) | Department of Defence Production (DDP) | central (India) | active | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
 | Self-Employment Loan Scheme for Minority Widows, Divorcees / Abandoned Women (Kerala) (`self-employment-loan-minority-widows-kerala`) | Kerala State Minorities Development Finance Corporation (KSMDFC) | state (kerala) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
 | Self-Reliant India (SRI) Fund (`self-reliant-india-sri-fund-msme-growth-capital`) | Ministry of Micro, Small and Medium Enterprises - SRI Fund / NVCFL | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
@@ -2209,7 +2209,7 @@ None.
 
 ### Ministry of Micro, Small and Medium Enterprises - SFURTI
 
-#### Scheme of Fund for Regeneration of Traditional Industries (SFURTI) (`scheme-for-fund-for-regeneration-of-traditional-industries-sfurti`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: manufacturing
+#### Scheme of Fund for Regeneration of Traditional Industries (SFURTI) (`scheme-for-fund-for-regeneration-of-traditional-industries-sfurti`) — pending_renewal, central, India, checked 2026-12-09 (fresh (0d)), packs: manufacturing
 
 - **Conditions:** proposal and cluster must satisfy the current scheme process
 - **Machine criteria:** 2 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 2, unmapped: 0.
@@ -2745,7 +2745,7 @@ None.
   - `udyam_registration_valid_as_of` → bank (Your Udyam registration was valid on the scheme cut-off date)
   - `pms_event_application_open` → bank (The bank or department will check: pms event application open)
 
-#### Procurement and Marketing Support (PMS) Scheme (`procurement-and-marketing-support-pms`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Procurement and Marketing Support (PMS) Scheme (`procurement-and-marketing-support-pms`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** eligible MSE under the applicable PMS component; event or activity must be approved under the current scheme process
 - **Exclusions:** support is event and component specific; illustrative guideline caps cannot be treated as a current universal entitlement
@@ -2755,7 +2755,7 @@ None.
 
 ### Office of the Development Commissioner (MSME) - ZED
 
-#### MSME Sustainable (ZED) Certification (`msme-sustainable-zed-certification`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: manufacturing
+#### MSME Sustainable (ZED) Certification (`msme-sustainable-zed-certification`) — pending_renewal, central, India, checked 2026-12-09 (fresh (0d)), packs: manufacturing
 
 - **Conditions:** registered on the Udyam registration portal
 - **Machine criteria:** 2 total — Stage 1–8: 2, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
