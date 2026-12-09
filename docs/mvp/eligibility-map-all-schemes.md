@@ -14,7 +14,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 ## Catalog totals
 
 - Schemes: **272** — by status: active 247, closed 12, paused 5, pending_renewal 8.
-- Freshness at generation: fresh ≤30d **215**, amber 31–60d **24**, stale >60d **33**, never checked **0**.
+- Freshness at generation: fresh ≤30d **219**, amber 31–60d **20**, stale >60d **33**, never checked **0**.
 - Machine criteria (distinct scheme×field): **1040**. Decidable from Stage 1–8 facts alone: **447 (43%)**.
 - Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **50**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
@@ -241,7 +241,7 @@ None.
 | Assistance for Cultivation of Medicinal/Aromatic Crops, Gujarat (`medicinal-aromatic-crops-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | GEN-NEXT Support for Innovative Startups (GENESIS) (`meity-genesis-gen-next-support-for-innovative-startups`) | Ministry of Electronics and Information Technology - GENESIS | central (India) | active | STALE (91d) | 3 / 0 / 1 / 2 / 0 | What you will do; Builds a new or improved product or process |
 | MeitY TIDE 2.0 Incubation Centres (`meity-tide-2-incubation-centres`) | Ministry of Electronics and Information Technology - TIDE 2.0 | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
-| PM E-DRIVE: EV Public Charging Station deployment support (`mhi-pm-e-drive-ev-public-charging-stations`) | Ministry of Heavy Industries (MoHI) | central (India) | active | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
+| PM E-DRIVE: EV Public Charging Station deployment support (`mhi-pm-e-drive-ev-public-charging-stations`) | Ministry of Heavy Industries (MoHI) | central (India) | active | fresh (0d) | 5 / 0 / 0 / 5 / 0 | — |
 | Micro and Small Enterprises Cluster Development Programme (MSE-CDP) (`micro-and-small-enterprises-cluster-development-programme`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | central (India) | active | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
 | Micro Credit Finance Scheme, Maharashtra (LIDCOM) (`micro-credit-finance-lidcom-maharashtra`) | Leather Industries Development Corporation (LIDCOM), Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Micro Credit Finance Scheme (NSFDC) (`micro-credit-finance-nsfdc`) | National Scheduled Castes Finance and Development Corporation (NSFDC) | central (India) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
@@ -282,7 +282,7 @@ None.
 | Nandini Sahakar - Women Cooperative Enterprise and Credit Support (`nandini-sahakar-women-cooperative-enterprise-support`) | National Cooperative Development Corporation - Nandini Sahakar | central (India) | active | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
 | National Agriculture Market (e-NAM) (`national-agriculture-market-enam`) | Department of Agriculture and Cooperation, Government of India | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | National Livestock Mission (NLM) - Entrepreneurship Development (`national-livestock-mission-entrepreneurship-development`) | Department of Animal Husbandry and Dairying - National Livestock Mission | central (India) | active | fresh (0d) | 9 / 1 / 6 / 2 / 0 | Type of poultry unit; Number of birds; Breeding female goats or sheep; Breeding male goats or sheep; Breeding sows; Breeding boars |
-| National Quantum Mission Startup Support (`national-quantum-mission-startup-support`) | Department of Science and Technology - National Quantum Mission | central (India) | active | amber (52d) | 5 / 1 / 0 / 4 / 0 | — |
+| National Quantum Mission Startup Support (`national-quantum-mission-startup-support`) | Department of Science and Technology - National Quantum Mission | central (India) | active | fresh (0d) | 5 / 1 / 0 / 4 / 0 | — |
 | National Scheduled Caste and Scheduled Tribe Hub (NSSH) (`national-scheduled-caste-scheduled-tribe-hub`) | Ministry of Micro, Small and Medium Enterprises - National SC-ST Hub | central (India) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
 | National Startup Awards (`national-startup-awards`) | DPIIT - Startup India | central (India) | active | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
 | General Term Loan Scheme (NBCFDC) (`nbcfdc-general-loan-scheme`) | National Backward Classes Finance and Development Corporation (NBCFDC) | central (India) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
@@ -336,7 +336,7 @@ None.
 | Assistance for Protected Cultivation, Gujarat (`protected-cultivation-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Public Procurement Policy for Micro and Small Enterprises (MSEs) (`public-procurement-policy-for-micro-and-small-enterprises`) | Ministry of Micro, Small and Medium Enterprises | central (India) | active | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
 | Indian Railways Procurement Access for DPIIT-Recognized Startups (`railways-dpiit-startup-procurement-access`) | Ministry of Railways - Railway Board Procurement | central (India) | active | STALE (91d) | 6 / 2 / 1 / 3 / 0 | Date of incorporation; Running since |
-| Remission of Duties and Taxes on Exported Products (RoDTEP) (`remission-of-duties-and-taxes-on-exported-products-rodtep`) | Department of Commerce - RoDTEP | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
+| Remission of Duties and Taxes on Exported Products (RoDTEP) (`remission-of-duties-and-taxes-on-exported-products-rodtep`) | Department of Commerce - RoDTEP | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | Revamped Pharmaceutical Technology Upgradation Assistance Scheme (RPTUAS) (`revamped-pharmaceutical-technology-upgradation-assistance-scheme`) | Department of Pharmaceuticals - RPTUAS | central (India) | active | fresh (0d) | 5 / 1 / 0 / 4 / 0 | — |
 | Saksham Jharkhand Kaushal Vikas Yojana (`saksham-jharkhand-kaushal-vikas-yojana`) | Jharkhand Skill Development Mission Society | state (jharkhand) | active | fresh (0d) | 6 / 6 / 0 / 0 / 0 | — |
 | Scheme of Fund for Regeneration of Traditional Industries (SFURTI) (`scheme-for-fund-for-regeneration-of-traditional-industries-sfurti`) | Ministry of Micro, Small and Medium Enterprises - SFURTI | central (India) | pending_renewal | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
@@ -366,7 +366,7 @@ None.
 | Startup India Investor Connect (`startup-india-investor-connect`) | Department for Promotion of Industry and Internal Trade - Startup India | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Startup India MAARG Mentorship (`startup-india-maarg-mentorship`) | Department for Promotion of Industry and Internal Trade - Startup India | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | Startup India Seed Fund Scheme (`startup-india-seed-fund-scheme`) | Department for Promotion of Industry and Internal Trade (DPIIT) | central (India) | closed | fresh (0d) | 4 / 1 / 1 / 2 / 0 | Date of incorporation; Running since |
-| Start-up Village Entrepreneurship Programme (SVEP) (`startup-village-entrepreneurship-programme`) | DAY-NRLM - Start-up Village Entrepreneurship Programme | central (India) | active | amber (52d) | 3 / 1 / 0 / 2 / 0 | — |
+| Start-up Village Entrepreneurship Programme (SVEP) (`startup-village-entrepreneurship-programme`) | DAY-NRLM - Start-up Village Entrepreneurship Programme | central (India) | active | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
 | Technology Development Board Technology Commercialisation Finance (`technology-development-board-technology-commercialisation-finance`) | Technology Development Board | central (India) | active | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | Technology Incubation and Development of Entrepreneurs (TIDE 2.0) (`technology-incubation-and-development-of-entrepreneurs-tide-2`) | Ministry of Electronics and Information Technology - TIDE | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
 | Tin Stall Assistance to Gatai Kamgars, Maharashtra (LIDCOM) (`tin-stall-gatai-kamgar-maharashtra`) | Leather Industries Development Corporation (LIDCOM), Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 5 / 5 / 0 / 0 / 0 | — |
@@ -850,7 +850,7 @@ None.
 
 ### DAY-NRLM - Start-up Village Entrepreneurship Programme
 
-#### Start-up Village Entrepreneurship Programme (SVEP) (`startup-village-entrepreneurship-programme`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: agri
+#### Start-up Village Entrepreneurship Programme (SVEP) (`startup-village-entrepreneurship-programme`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: agri
 
 - **Conditions:** the proposed or existing enterprise must fall within an active SVEP implementation area; the applicant must satisfy the applicable State/block and community-implementation process; business profile and plan information must be available for the local support workflow
 - **Exclusions:** SVEP is not represented as a universal direct national cash or loan entitlement; the official portal route does not itself prove that a particular block is currently covered; finance, training, mentoring and convergence support may have separate local conditions
@@ -1143,7 +1143,7 @@ None.
 
 ### Department of Commerce - RoDTEP
 
-#### Remission of Duties and Taxes on Exported Products (RoDTEP) (`remission-of-duties-and-taxes-on-exported-products-rodtep`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### Remission of Duties and Taxes on Exported Products (RoDTEP) (`remission-of-duties-and-taxes-on-exported-products-rodtep`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** export product and tariff line must be covered by the current notified rates; rebate is not available for duties or taxes already exempted, remitted or credited; shipping, customs and DGFT documentation conditions apply
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -1463,7 +1463,7 @@ None.
 
 ### Department of Science and Technology - National Quantum Mission
 
-#### National Quantum Mission Startup Support (`national-quantum-mission-startup-support`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### National Quantum Mission Startup Support (`national-quantum-mission-startup-support`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the startup should be DPIIT-registered at the time of application, or complete registration before release of funds under the guideline; the business idea should have market fit, viable commercialisation and scope to scale; technology must be core to the product, service, business model, distribution model or methodology used to solve the target problem; the holding company must be registered in India, IP must reside in India and the company must be majority owned in India; Indian promoters must hold at least 51% shareholding under the applicable Companies Act and SEBI rules; the proposal must fit a current NQM hub vertical, call, problem statement or open challenge and pass hub evaluation, diligence, Board/IEMC and agreement conditions
 - **Exclusions:** NQM support is not a guaranteed grant, loan, subsidy or automatic entitlement; financial support, equity, CCPS, incubation fee, valuation, dilution, milestones, tranches, reporting, facility charges and follow-on capital are route- and agreement-controlled; a startup should apply to only one of the four NQM hubs for the applicable support route; historical I-HUB QTF calls and hub pages do not prove a current open deadline; Quantum relevance, DPIIT recognition, Indian ownership and IP, and the current hub intake are checked before selection.
@@ -2284,7 +2284,7 @@ None.
 
 ### Ministry of Heavy Industries (MoHI)
 
-#### PM E-DRIVE: EV Public Charging Station deployment support (`mhi-pm-e-drive-ev-public-charging-stations`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### PM E-DRIVE: EV Public Charging Station deployment support (`mhi-pm-e-drive-ev-public-charging-stations`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** proposal must be submitted by an eligible Government or public-sector entity through the appointed nodal agency route; the nodal agency must aggregate demand and submit the EV PCS proposal to the Ministry of Heavy Industries; each proposed location must have a feasibility study covering location selection, configuration and charger rating; locations must provide unrestricted public access; the implementing agency must commission, maintain and monitor the chargers and share required location, availability, pricing and payment data with the designated national hub; a private Charge Point Operator may be appointed only through the nodal agency's fair and transparent selection process
 - **Machine criteria:** 5 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 5, unmapped: 0.
