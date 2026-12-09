@@ -2889,5 +2889,15 @@
   "legacy_field": "mandi_registration_verified",
   "treatment": "bank_check",
   "check_note_en": "The bank or department will check: registration/trading licence with an e-NAM APMC mandi or farmer registration"
+ },
+ {
+  "legacy_field": "land_record_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: land record (khasra/7-12 or equivalent) and possession for the proposed activity"
+ },
+ {
+  "legacy_field": "construction_worker_registered",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: active registration with the Bihar Building and Other Construction Workers Welfare Board"
  }
 ]
