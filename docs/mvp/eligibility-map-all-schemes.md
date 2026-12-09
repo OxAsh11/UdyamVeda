@@ -14,7 +14,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 ## Catalog totals
 
 - Schemes: **272** — by status: active 234, paused 18, closed 12, pending_renewal 8.
-- Freshness at generation: fresh ≤30d **181**, amber 31–60d **44**, stale >60d **47**, never checked **0**.
+- Freshness at generation: fresh ≤30d **187**, amber 31–60d **44**, stale >60d **41**, never checked **0**.
 - Machine criteria (distinct scheme×field): **1040**. Decidable from Stage 1–8 facts alone: **447 (43%)**.
 - Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **50**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
@@ -23,7 +23,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 - Most central-scheme criteria are **bank/department checks (572 of 1040)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
-- **47 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
+- **41 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
 ### Most frequent bank-check fields (conversion candidates)
 
@@ -89,22 +89,22 @@ None.
 | Nandini Sahakar - Women Cooperative Enterprise and Credit Support (`nandini-sahakar-women-cooperative-enterprise-support`) | National Cooperative Development Corporation - Nandini Sahakar | active | 2026-09-09 | [source](https://ncdc.in/documents/other/Nandini-Sahakar-Scheme-Eng-01.11.2021.pdf) |
 | MSE Scheme on Online Dispute Resolution (MSE-ODR) (`mse-online-dispute-resolution-scheme`) | Ministry of Micro, Small and Medium Enterprises - RAMP | active | 2026-09-09 | [source](https://ramp.msme.gov.in/ramp/index.php/RAMP-initiative/mse-odr/mse-odr-scheme) |
 | MSE Scheme for Promotion and Investment in Circular Economy (MSE SPICE) (`mse-scheme-for-promotion-and-investment-in-circular-economy`) | Ministry of Micro, Small and Medium Enterprises - RAMP | active | 2026-09-09 | [source](https://ramp.msme.gov.in/ramp/RAMP-initiative/mse-spice/mse-spice) |
-| MSE Green Investment and Financing for Transformation (MSE GIFT) (`mse-green-investment-and-financing-for-transformation`) | Ministry of Micro, Small and Medium Enterprises - RAMP | active | 2026-09-09 | [source](https://ramp.msme.gov.in/ramp/RAMP-initiative/mse-gift/gift-risk-sharing-facility-coverage-rsf) |
 | DPIIT Startup Recognition (`dpiit-startup-recognition`) | Department for Promotion of Industry and Internal Trade (DPIIT) | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/startupgov/startup_recognition_page.html) |
-| GST Registration (`gst-registration`) | Goods and Services Tax Network (GSTN) | active | 2026-09-09 | [source](https://www.gst.gov.in/) |
 | RKVY-RAFTAAR SAMRIDDHI Startup Agribusiness Incubation (`pm-rkvy-raftaar-samriddhi-startup-incubation`) | Department of Agricultural Research and Education (DARE) | paused | 2026-09-09 | [source](https://www.ivri.nic.in/Rabi/samridhi.aspx) |
-| Shipbuilding Development Scheme - Greenfield Shipbuilding Cluster Development (`shipbuilding-development-scheme-greenfield-cluster`) | Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission | active | 2026-09-09 | [source](https://shipmin.gov.in/en/content/guidelines-greenfield-shipbuilding-cluster-development-under-shipbuilding-development-0) |
-| Shipbuilding Development Scheme - Brownfield Capacity Expansion (`shipbuilding-development-scheme-brownfield-capacity-expansion`) | Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission | active | 2026-09-09 | [source](https://shipmin.gov.in/en/content/guidelines-brownfield-capacity-expansion-under-shipbuilding-development-scheme-sbds) |
-| Shipbuilding Development Scheme - Shipbuilding Risk Coverage (`shipbuilding-development-scheme-risk-coverage`) | Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission | active | 2026-09-09 | [source](https://shipmin.gov.in/en/content/guidelines-shipbuilding-risk-coverage-under-shipbuilding-development-scheme-sbds-0) |
-| Shipbuilding Financial Assistance Scheme (SBFAS) (`shipbuilding-financial-assistance-scheme-sbfas`) | Ministry of Ports, Shipping and Waterways | active | 2026-09-09 | [source](https://shipmin.gov.in/en/content/modified-guidelines-implementation-shipbuilding-financial-assistance-scheme-sbfas) |
 | EPFO Establishment Registration and Employer Compliance (`epfo-establishment-registration`) | Employees' Provident Fund Organisation (EPFO) | active | 2026-09-09 | [source](https://www.epfindia.gov.in/site_en/EODB.php) |
 | ESIC Employer Registration (`esic-employer-registration`) | Employees' State Insurance Corporation (ESIC) | active | 2026-09-09 | [source](https://esic.gov.in/) |
 | Self-Reliant India (SRI) Fund (`self-reliant-india-sri-fund-msme-growth-capital`) | Ministry of Micro, Small and Medium Enterprises - SRI Fund / NVCFL | active | 2026-09-09 | [source](https://www.nvcfl.co.in/Scheme) |
 | Credit Guarantee Scheme for Startups (`credit-guarantee-scheme-for-startups`) | Department for Promotion of Industry and Internal Trade - Startup India | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/credit-guarantee-scheme-for-startups.html) |
 | Startup India Fund of Funds 2.0 (`startup-india-fund-of-funds-2`) | Department for Promotion of Industry and Internal Trade - Startup India | active | 2026-09-09 | [source](https://www.dpiit.gov.in/static/uploads/2026/04/8949d8e0dabf11cb9291b00ec1d1f727.pdf) |
 | Bharat Startup Grand Challenge (`bharat-startup-grand-challenge`) | DPIIT - Startup India | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/bharat-startup-grand-challenge.html) |
+| National Startup Awards (`national-startup-awards`) | DPIIT - Startup India | paused | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/nsa-landing.html) |
+| Coir Vikas Yojana (CVY) (`coir-vikas-yojana`) | Coir Board - Ministry of Micro, Small and Medium Enterprises | active | 2026-09-09 | [source](https://coirboard.gov.in/) |
+| MSME Tool Rooms and Technology Centres (`msme-tool-rooms-and-technology-centres`) | Ministry of Micro, Small and Medium Enterprises - Tool Rooms and Technology Centres | active | 2026-09-09 | [source](https://dashboard.msme.gov.in/tool_rooms.aspx) |
+| Incredible India Bed & Breakfast / Homestay Classification (`incredible-india-bed-breakfast-homestay-classification`) | Ministry of Tourism - NIDHI+ | active | 2026-09-09 | [source](https://nidhi.tourism.gov.in/index.html) |
+| Assistance to Training Institutions (ATI) (`assistance-to-training-institutions-ati`) | Ministry of Micro, Small and Medium Enterprises - ATI | active | 2026-09-09 | [source](https://ati.msme.gov.in/ATI/home.aspx) |
+| Entrepreneurship and Skill Development Programme (ESDP) (`entrepreneurship-and-skill-development-programme-esdp`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | active | 2026-09-09 | [source](https://msme.gov.in/sites/default/files/Approved_ESDP_Guidelines.pdf) |
 
-…and 7 more stale schemes (see the full table below).
+…and 1 more stale schemes (see the full table below).
 
 ## Web spot-checks (2026-12-09)
 
@@ -215,7 +215,7 @@ None.
 | Grant for Purchase of Tools (BBOCWWB), Bihar (`grant-for-purchase-of-tools-bbocwwb`) | Bihar Building and Other Construction Workers Welfare Board | state (bihar) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
 | GREAT - Grant for Research and Entrepreneurship across Aspiring Innovators in Technical Textiles (`great-technical-textiles-startup-grant`) | Ministry of Textiles (MoT) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | Green Business Scheme (NSKDC) (`green-business-scheme`) | National Safai Karamcharis Finance and Development Corporation (NSKDC) | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
-| GST Registration (`gst-registration`) | Goods and Services Tax Network (GSTN) | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
+| GST Registration (`gst-registration`) | Goods and Services Tax Network (GSTN) | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | Marketing Incentive under Handloom Marketing Assistance (NHDP) (`handloom-marketing-assistance`) | Office of the Development Commissioner (Handlooms) | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | Improved Cultivation and Advanced Retting Exercise (I-CARE), Jute (`icare-jute-cultivation-scheme`) | National Jute Board | central (west_bengal, bihar, assam) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
 | iDEX ADITI Critical and Strategic Defence Technologies (`idex-aditi-critical-technologies`) | Defence Innovation Organisation - ADITI | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
@@ -265,7 +265,7 @@ None.
 | Financial Assistance to CBG Producers for Biomass Aggregation Machinery (BAM) (`mopng-cbg-biomass-aggregation-machinery`) | Ministry of Petroleum and Natural Gas - CBG/BAM | central (India) | paused | STALE (91d) | 6 / 0 / 0 / 6 / 0 | — |
 | Pradhan Mantri National Apprenticeship Promotion Scheme (PM-NAPS / NAPS-2) (`msde-national-apprenticeship-promotion-scheme-2`) | Ministry of Skill Development and Entrepreneurship - PM-NAPS | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
 | Pradhan Mantri Kaushal Vikas Yojana 4.0 (PMKVY 4.0) (`msde-pradhan-mantri-kaushal-vikas-yojana-4`) | Ministry of Skill Development and Entrepreneurship - PMKVY | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
-| MSE Green Investment and Financing for Transformation (MSE GIFT) (`mse-green-investment-and-financing-for-transformation`) | Ministry of Micro, Small and Medium Enterprises - RAMP | central (India) | active | STALE (91d) | 4 / 2 / 0 / 2 / 0 | — |
+| MSE Green Investment and Financing for Transformation (MSE GIFT) (`mse-green-investment-and-financing-for-transformation`) | Ministry of Micro, Small and Medium Enterprises - RAMP | central (India) | active | fresh (0d) | 4 / 2 / 0 / 2 / 0 | — |
 | MSE Scheme on Online Dispute Resolution (MSE-ODR) (`mse-online-dispute-resolution-scheme`) | Ministry of Micro, Small and Medium Enterprises - RAMP | central (India) | active | STALE (91d) | 3 / 2 / 0 / 1 / 0 | — |
 | MSE Scheme for Promotion and Investment in Circular Economy (MSE SPICE) (`mse-scheme-for-promotion-and-investment-in-circular-economy`) | Ministry of Micro, Small and Medium Enterprises - RAMP | central (India) | active | STALE (91d) | 4 / 2 / 0 / 2 / 0 | — |
 | MSME Competitive (LEAN) Scheme (`msme-competitive-lean-scheme`) | Ministry of Micro, Small and Medium Enterprises - MSME Competitive LEAN | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
@@ -353,10 +353,10 @@ None.
 | Self-Employment Loan Scheme for Minority Widows, Divorcees / Abandoned Women (Kerala) (`self-employment-loan-minority-widows-kerala`) | Kerala State Minorities Development Finance Corporation (KSMDFC) | state (kerala) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
 | Self-Reliant India (SRI) Fund (`self-reliant-india-sri-fund-msme-growth-capital`) | Ministry of Micro, Small and Medium Enterprises - SRI Fund / NVCFL | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | 100% State Government Divyangjan Term Loan Yojana, Gujarat (`sgdtly-divyangjan-term-loan-gujarat`) | Social Justice and Empowerment Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
-| Shipbuilding Development Scheme - Brownfield Capacity Expansion (`shipbuilding-development-scheme-brownfield-capacity-expansion`) | Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
-| Shipbuilding Development Scheme - Greenfield Shipbuilding Cluster Development (`shipbuilding-development-scheme-greenfield-cluster`) | Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
-| Shipbuilding Development Scheme - Shipbuilding Risk Coverage (`shipbuilding-development-scheme-risk-coverage`) | Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
-| Shipbuilding Financial Assistance Scheme (SBFAS) (`shipbuilding-financial-assistance-scheme-sbfas`) | Ministry of Ports, Shipping and Waterways | central (India) | active | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
+| Shipbuilding Development Scheme - Brownfield Capacity Expansion (`shipbuilding-development-scheme-brownfield-capacity-expansion`) | Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
+| Shipbuilding Development Scheme - Greenfield Shipbuilding Cluster Development (`shipbuilding-development-scheme-greenfield-cluster`) | Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
+| Shipbuilding Development Scheme - Shipbuilding Risk Coverage (`shipbuilding-development-scheme-risk-coverage`) | Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
+| Shipbuilding Financial Assistance Scheme (SBFAS) (`shipbuilding-financial-assistance-scheme-sbfas`) | Ministry of Ports, Shipping and Waterways | central (India) | active | fresh (0d) | 5 / 0 / 0 / 5 / 0 | — |
 | Shop and Establishment registration, Bihar (`shop-establishment-bihar`) | Labour Resources Department, Government of Bihar | state (bihar) | active | amber (45d) | 1 / 1 / 0 / 0 / 0 | — |
 | Shop and Establishment registration, Delhi (`shop-establishment-delhi`) | Labour Department, Government of NCT of Delhi | state (delhi) | active | amber (45d) | 1 / 1 / 0 / 0 / 0 | — |
 | Shop and Establishment registration, Jharkhand (`shop-establishment-jharkhand`) | Labour, Employment, Training and Skill Development Department, Government of Jharkhand | state (jharkhand) | active | amber (45d) | 1 / 1 / 0 / 0 / 0 | — |
@@ -1690,7 +1690,7 @@ None.
 
 ### Goods and Services Tax Network (GSTN)
 
-#### GST Registration (`gst-registration`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: food, livestock_fisheries, agri, manufacturing, services_retail, tech_lite
+#### GST Registration (`gst-registration`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: food, livestock_fisheries, agri, manufacturing, services_retail, tech_lite
 
 - **Conditions:** registration may be mandatory when the business is liable under applicable GST law; voluntary registration may be available where permitted; state, supply, turnover, e-commerce and sector facts affect applicability
 - **Machine criteria:** 2 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
@@ -2482,7 +2482,7 @@ None.
 
 ### Ministry of Micro, Small and Medium Enterprises - RAMP
 
-#### MSE Green Investment and Financing for Transformation (MSE GIFT) (`mse-green-investment-and-financing-for-transformation`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### MSE Green Investment and Financing for Transformation (MSE GIFT) (`mse-green-investment-and-financing-for-transformation`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** Udyam registration required; loan must be routed through an eligible participating lending institution; project must fit an eligible green or climate-related sector
 - **Machine criteria:** 4 total — Stage 1–8: 2, Stage 9: 0, never-asked: 0, bank checks: 2, unmapped: 0.
@@ -2570,7 +2570,7 @@ None.
 
 ### Ministry of Ports, Shipping and Waterways
 
-#### Shipbuilding Financial Assistance Scheme (SBFAS) (`shipbuilding-financial-assistance-scheme-sbfas`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Shipbuilding Financial Assistance Scheme (SBFAS) (`shipbuilding-financial-assistance-scheme-sbfas`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the applicant is an eligible shipyard constructing a vessel under a qualifying shipbuilding contract; the contract date and approval route fall within the current SBFAS eligibility boundary; the major portion of the vessel hull is constructed and assembled in India and major machinery, equipment installation, commissioning and tests/trials meet the guideline conditions; the vessel satisfies the applicable domestic-content requirement and the domestic-content value can be certified by the prescribed Chartered Accountant route; the shipyard applies on the SBFAS web portal within 45 days of signing the contract and submits the prescribed contract, project and financial evidence; the vessel is not excluded by Schedule I and the project is not improperly claiming duplicate support for the same vessel
 - **Exclusions:** ordinary logistics, shipping-company operations or vessel ownership without an eligible shipyard construction contract; vessels excluded under Schedule I or contracts outside the current date and approval boundaries; domestic content below 30 percent, which receives nil SBFAS support; construction, assembly, machinery installation, commissioning or testing that does not satisfy the India-location conditions; applications submitted outside the 45-day route without an applicable official exception; the contract price, fair price and calculated assistance must follow the lowest-price and re-evaluation rules; no scheme outlay is an applicant entitlement; the same vessel must not be represented as receiving duplicate central or State support where the current guidelines prohibit it
@@ -2583,7 +2583,7 @@ None.
 
 ### Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission
 
-#### Shipbuilding Development Scheme - Brownfield Capacity Expansion (`shipbuilding-development-scheme-brownfield-capacity-expansion`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Shipbuilding Development Scheme - Brownfield Capacity Expansion (`shipbuilding-development-scheme-brownfield-capacity-expansion`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the applicant is an existing Indian shipyard with the required operating history and current guideline eligibility; the project expands, modernizes or upgrades shipbuilding or repair capacity and contains eligible items under Schedule I; the applicant prepares a prescribed DPR and obtains IA/NSbM approval; the applicant demonstrates complete financial closure for the approved project cost before the first grant instalment; the project accepts third-party monitoring, completion certification, utilization and milestone reporting
 - **Exclusions:** new greenfield clusters belong to the separate Greenfield component; capital assistance is calculated case-by-case on approved eligible project cost and is not a guaranteed maximum for every applicant; a later project phase or expansion requires fresh application and appraisal; the first instalment requires complete financial closure for the entire expansion; unsupported land, ordinary working capital, ineligible assets or costs outside Schedule I cannot be assumed eligible; sanction, grant release, monitoring and completion are conditional
@@ -2593,7 +2593,7 @@ None.
   - `brownfield_expansion_dpr_ready` → bank (The bank or department will check: brownfield expansion dpr)
   - `complete_financial_closure_ready` → bank (The bank or department will check: complete financial closure)
 
-#### Shipbuilding Development Scheme - Greenfield Shipbuilding Cluster Development (`shipbuilding-development-scheme-greenfield-cluster`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Shipbuilding Development Scheme - Greenfield Shipbuilding Cluster Development (`shipbuilding-development-scheme-greenfield-cluster`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the proposal is for an approved or eligible greenfield shipbuilding cluster and not an ordinary standalone yard subsidy; the SPV has the required State-Centre or eligible Central-entity structure and responsibilities; the SPV prepares a prescribed Detailed Project Report and identifies eligible cluster infrastructure; the cluster secures the applicable in-principle/final approval, implementation-agency and National Shipbuilding Mission route; the project can meet KPIs, quarterly reporting, monitoring, climate-resilience, insurance and utilization conditions
 - **Exclusions:** ordinary private development without an eligible SPV/cluster route; all proposed infrastructure is not automatically funded; support is limited to eligible items essential to cluster viability; anchor-shipyard commercial assets and common maritime assets remain distinct; capital assistance is subject to DPR, approval, KPI, monitoring and utilization evidence; scheme outlay and current cluster status are not an individual applicant entitlement
@@ -2603,7 +2603,7 @@ None.
   - `nsbm_or_ia_route_confirmed` → bank (The bank or department will check: nsbm or ia route)
   - `eligible_cluster_infrastructure_identified` → bank (The bank or department will check: eligible cluster infrastructure)
 
-#### Shipbuilding Development Scheme - Shipbuilding Risk Coverage (`shipbuilding-development-scheme-risk-coverage`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Shipbuilding Development Scheme - Shipbuilding Risk Coverage (`shipbuilding-development-scheme-risk-coverage`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the risk falls within an approved SbDS shipbuilding-related coverage product; the applicant or insured party satisfies the current insurer/credit-risk agency and vessel/project terms; a Government-nominated Credit Risk Cover Agency or approved implementation route is available; the policy, premium, exclusions, claim process, security and documentation are confirmed before contract reliance; the application/project fits the SbDS validity and approval boundary
 - **Exclusions:** this record is not a direct grant, loan, equity investment or unconditional Government guarantee; coverage is not automatic merely because a shipyard or vessel qualifies for another SbDS component; premiums, deductibles, exclusions, claim settlement and agency product terms must be confirmed; risks outside the approved product, project or policy terms are excluded; draft or proposed products must not be represented as available insurance
