@@ -212,6 +212,25 @@ function snapshotSchemes(): { rows: SchemeRow[]; source: string } {
       if (correction.changes.rules) row.rules = correction.changes.rules
       if (correction.changes.status) row.status = correction.changes.status
     }
+    const batch3 = readJson<typeof batch>('supabase/seed/mvp/batch3-catalog.json')
+    for (const record of batch3.new_records ?? []) {
+      if (bySlug.has(record.slug)) continue
+      const row: SchemeRow = {
+        slug: record.slug, title: record.name, authority: '—', coverage: record.coverage ?? 'central',
+        locations: record.locations ?? [], status: record.status ?? 'active', type: record.opportunity_type ?? '',
+        lastCheckedAt: null, canonicalUrl: null, packIds: batch3.packs?.[record.slug] ?? [],
+        rules: record.rules ?? null,
+        conditions: record.version?.eligibility?.conditions ?? [], exclusions: record.version?.eligibility?.exclusions ?? [],
+      }
+      rows.push(row)
+      bySlug.set(row.slug, row)
+    }
+    for (const correction of batch3.corrections ?? []) {
+      const row = bySlug.get(correction.slug)
+      if (!row || !correction.changes) continue
+      if (correction.changes.rules) row.rules = correction.changes.rules
+      if (correction.changes.status) row.status = correction.changes.status
+    }
   } catch {
     // No batch seed yet — snapshot only.
   }

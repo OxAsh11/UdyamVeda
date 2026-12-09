@@ -2879,5 +2879,15 @@
   "legacy_field": "charmakar_community_verified",
   "treatment": "bank_check",
   "check_note_en": "The bank or department will check: Charmakar community identification and caste certificate through LIDCOM"
+ },
+ {
+  "legacy_field": "pharmacist_qualification_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: D. Pharma/B. Pharma qualification or employment of a registered pharmacist"
+ },
+ {
+  "legacy_field": "mandi_registration_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: registration/trading licence with an e-NAM APMC mandi or farmer registration"
  }
 ]

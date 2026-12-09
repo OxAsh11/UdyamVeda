@@ -35,3 +35,4 @@ export const p04Catalog = seed<{ new_records: SeedRecord[]; corrections: SeedCor
 export const flagshipCatalog = seed<{ corrections: SeedCorrection[] }>('flagship-corrections.json')
 export const batch1Catalog = seed<{ new_records: SeedRecord[]; corrections: SeedCorrection[] }>('batch1-catalog.json')
 export const batch2Catalog = seed<{ new_records: SeedRecord[]; corrections: SeedCorrection[] }>('batch2-catalog.json')
+export const batch3Catalog = seed<{ new_records: SeedRecord[]; corrections: SeedCorrection[] }>('batch3-catalog.json')

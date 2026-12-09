@@ -1,0 +1,281 @@
+{
+  "_note": "Batch 3 expansion (2026-12-09) from the myScheme scrape, verified against official sources: UNNATI Gazette notification 09.03.2024 + DPIIT portal (NE-8 coverage, CII 30% Zone A cap Rs 5 crore / 50% Zone B cap Rs 7.5 crore, min investment Rs 1 crore manufacturing / Rs 50 lakh service / Rs 50 lakh micro, registration window amended 01.04.2026 to 30.09.2026 registration / 31.03.2027 grant); PMBJK Opening Guidelines (DPharma/BPharma or employ pharmacists, 20% margin, normal incentive 20% of monthly purchase ceiling Rs 20,000/month, special incentive Rs 2 lakh for women/Divyang/SC/ST/ex-servicemen/aspirational/Himalayan/NE/island categories; interim extension to 30 Sep 2026 reported, fresh approval sought); eNAM guidelines (single trading licence reform, one-time infrastructure grant up to Rs 30 lakh per market); National Jute Board JDRC (up to 2 free designs per unit per quarter). Collapsed/deferred: NLM components (eebdsrs, smbdlp — covered by the NLM record), Samriddhi student scheme and Student READY (institution/student routes), PM-DAKSH (detail unverified this round).",
+  "_reason": "claude-code:catalog-batch3-2026-12-09",
+  "packs": {
+    "uttar-poorva-transformative-industrialization-scheme": ["manufacturing", "services_retail", "food", "agri"],
+    "pradhan-mantri-bhartiya-janaushadhi-pariyojana": ["services_retail"],
+    "national-agriculture-market-enam": ["agri", "food"],
+    "jute-design-resource-centre-scheme": ["manufacturing", "artisan"]
+  },
+  "new_records": [
+    {
+      "slug": "uttar-poorva-transformative-industrialization-scheme",
+      "name": "Uttar Poorva Transformative Industrialization Scheme (UNNATI), 2024",
+      "opportunity_type": "manufacturing_incentive",
+      "status": "active",
+      "coverage": "central",
+      "locations": ["arunachal_pradesh", "assam", "manipur", "meghalaya", "mizoram", "nagaland", "sikkim", "tripura"],
+      "canonical_url": "https://unnati.dpiit.gov.in/",
+      "authority": { "name": "Department for Promotion of Industry and Internal Trade (DPIIT)", "level": "central", "department": "Ministry of Commerce and Industry", "official_url": "https://unnati.dpiit.gov.in" },
+      "version": {
+        "title": "UNNATI 2024 — industrialization incentives for the North-East",
+        "summary": "Capital Investment Incentive of 30% (Zone A) to 50% (Zone B) of eligible investment, capital interest subvention of 3–5% for 7 years, and manufacturing/services linked incentive of 100% of net GST paid (10 years) for new or expanding units in the eight North-Eastern states.",
+        "objective": "Industrialize the North-Eastern region through capital investment, interest subvention and GST-linked incentives for manufacturing and service units.",
+        "legal_basis": "UNNATI 2024 notified 09.03.2024 (Gazette F. No. P-44015/1/2023-DBA-II), as amended 01.04.2026 (registration window to 30.09.2026, grant of registration to 31.03.2027).",
+        "eligibility": {
+          "conditions": [
+            "Unit located in one of the eight North-Eastern states (Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura) and GST-registered there",
+            "Minimum investment: Rs 1 crore in plant & machinery (manufacturing), Rs 50 lakh in building/durable assets (services), Rs 50 lakh for micro industries (both sectors)",
+            "New unit (registered on/after 09.03.2024, commercial production/operation within 4 years of registration) or substantial expansion (additional investment ≥25% of existing investment)",
+            "Product/service not on the scheme negative/positive lists; not formed by splitting, reconstruction, relocation or reopening of an existing unit"
+          ],
+          "exclusions": [
+            "Units manufacturing products on the Negative List (Annexure I); services outside the Positive List (Annexure II)",
+            "Units with more than 50% government stake/shareholding",
+            "Same incentives on the same investment cannot be claimed under another Government of India scheme"
+          ]
+        },
+        "application": {
+          "route": "Register the unit on the UNNATI portal (DPIIT) with DPR, land documents, bank appraisal, incorporation/firm registration, PAN/GST and Udyam certificates as applicable; incentives follow physical verification and commencement of production.",
+          "selection": "Registration-window based: new units must register by 30.09.2026 (as amended) and commence production/operation within 4 years of registration grant.",
+          "fees": "No application fee is stated.",
+          "portal": "https://unnati.dpiit.gov.in",
+          "window_note": "Scheme effective 09.03.2024; registration window extended to 30.09.2026 and grant of registration to 31.03.2027 (Amendment 01.04.2026). Maximum benefit per unit Rs 250 crore."
+        },
+        "fine_print": {
+          "capital_investment_incentive": "Zone A: 30% of eligible P&M/building investment, cap Rs 5 crore (Rs 10 crore where GST not applicable). Zone B: 50%, cap Rs 7.5 crore (Rs 10 crore where GST not applicable). Once per unit; physical verification mandatory.",
+          "interest_subvention": "Capital Interest Subvention 3% (Zone A) / 5% (Zone B) for 7 years.",
+          "gst_linked": "Manufacturing & Services Linked Incentive equal to 100% of net GST paid (GST paid less ITC) for up to 10 years from commencement or scheme validity, whichever is earlier."
+        },
+        "benefit_summary": {
+          "summary": "CII 30% (Zone A, cap Rs 5 crore) to 50% (Zone B, cap Rs 7.5 crore) of eligible investment, plus 3–5% interest subvention and 100% net-GST incentive, for units in the eight North-Eastern states.",
+          "headline": "30–50% capital investment incentive in the North-East (cap Rs 5–7.5 crore)",
+          "types": ["capital_subsidy", "interest_subsidy"]
+        },
+        "completeness": 0.96
+      },
+      "benefits": [
+        { "benefit_type": "capital_subsidy", "label": "Capital Investment Incentive 30% (Zone A, cap Rs 5 crore) to 50% (Zone B, cap Rs 7.5 crore) of eligible investment", "amount_max": 75000000, "percentage": 50 },
+        { "benefit_type": "interest_subsidy", "label": "Capital Interest Subvention 3% (Zone A) / 5% (Zone B) for 7 years" }
+      ],
+      "requirements": [
+        { "requirement_type": "document", "name": "Detailed Project Report (DPR) and bank appraisal report", "required": true },
+        { "requirement_type": "document", "name": "Land documents (ownership/registered lease) and incorporation/firm registration", "required": true },
+        { "requirement_type": "identity", "name": "PAN, GST certificate and Udyam registration (for industry status)", "required": true },
+        { "requirement_type": "project_readiness", "name": "Physical verification of investment/production commencement", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Register the unit on the UNNATI portal within the registration window" },
+        { "step_number": 2, "title": "Invest in plant & machinery (manufacturing) or building/durable assets (services) meeting the minimum" },
+        { "step_number": 3, "title": "Commence commercial production/operation within 4 years of registration grant" },
+        { "step_number": 4, "title": "Claim incentives after physical verification" }
+      ],
+      "windows": [{ "window_type": "call_for_applications", "label": "Registration window to 30.09.2026; grant of registration to 31.03.2027 (amended 01.04.2026)." }],
+      "sources": [
+        { "url": "https://necouncil.gov.in/sites/default/files/2026-06/gazette-notification-of-unnati-scheme-2024.pdf", "kind": "gazette", "title": "UNNATI 2024 Gazette Notification (09.03.2024)", "anchor": "Capital Investment Incentive @30% of the eligible investment made in plant and machinery with a maximum limit of Rs. 5.00 crore (Zone A); @50% with maximum Rs. 7.50 crore (Zone B)", "is_primary": true },
+        { "url": "https://unnati.dpiit.gov.in/", "kind": "agency", "title": "DPIIT UNNATI portal", "anchor": "For manufacturing, minimum investment of INR 1.00 Crore and for service units, minimum investment of INR 50.00 Lakh", "is_primary": false }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "in", "value": ["arunachal_pradesh", "assam", "manipur", "meghalaya", "mizoram", "nagaland", "sikkim", "tripura"] },
+          { "field": "gst_registered", "operator": "equals", "value": true },
+          { "field": "project_cost_band", "operator": "in", "value": ["50l_1cr", "1cr_2cr", "above_2cr"] },
+          { "field": "entity_type", "operator": "in", "value": ["proprietorship", "sole_proprietorship", "partnership", "partnership_firm", "registered_partnership_firm", "llp", "private_limited_company", "private_company", "company", "one_person_company", "cooperative", "cooperative_society", "fpo", "farmer_producer_company"] }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "pradhan-mantri-bhartiya-janaushadhi-pariyojana",
+      "name": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP)",
+      "opportunity_type": "subsidy",
+      "status": "pending_renewal",
+      "coverage": "central",
+      "locations": ["India"],
+      "canonical_url": "https://janaushadhi.gov.in/pdf/Guidelines_for_PMBJK_Opening.pdf",
+      "authority": { "name": "Pharmaceuticals and Medical Devices Bureau of India (PMBI)", "level": "central", "department": "Department of Pharmaceuticals, Ministry of Chemicals and Fertilizers", "official_url": "https://janaushadhi.gov.in" },
+      "version": {
+        "title": "PMBJP — opening a Pradhan Mantri Bhartiya Janaushadhi Kendra",
+        "summary": "Open a low-cost generic medicine outlet (PMBJK): 20% trade margin, monthly incentive of 20% of purchases from PMBI (ceiling Rs 20,000/month), and a one-time special incentive of Rs 2 lakh for women, Divyang, SC/ST, ex-servicemen and aspirational-district/Himalayan/island/NE entrepreneurs.",
+        "objective": "Provide quality generic medicines at affordable prices through PMBJK outlets run by entrepreneurs, pharmacists, trusts and organisations.",
+        "legal_basis": "PMBJP guidelines of the Department of Pharmaceuticals (PMBI); operating guidelines applicable from 01.04.2020, with interim extension to 30.09.2026 reported and a revised approval sought.",
+        "eligibility": {
+          "conditions": [
+            "Applicant holds D.Pharmacy/B.Pharmacy, or employs a D.Pharmacy/B.Pharmacy holder (registered pharmacist) — individuals, entrepreneurs, pharmacists, trusts, societies, companies and charitable organisations",
+            "Minimum space and drug licence (Forms 20/21) for the outlet; in government hospital premises reputed NGOs/charitable organisations are preferred though individuals are eligible"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply to PMBI with pharmacist registration proof, space documents and category certificate where claiming the special incentive; the Kendra sells PMBI-supplied generics through PoS software.",
+          "fees": "No application fee is stated.",
+          "portal": "https://janaushadhi.gov.in",
+          "window_note": "Scheme cycle interim-extended to 30.09.2026; revised approval sought. For women-category special incentive after 30.09.2026, the applicant must herself be a registered pharmacist and operate the Kendra in her own name."
+        },
+        "fine_print": {
+          "normal_incentive": "20% of monthly purchase from PMBI, ceiling Rs 20,000/month (10% purchase-based up to Rs 10,000 + 10% stock-mandate up to Rs 10,000), total incentive up to Rs 5 lakh; 20% trade margin on MRP (ex-taxes).",
+          "special_incentive": "One-time Rs 2 lakh (Rs 1.5 lakh furniture/fixtures + Rs 0.5 lakh computer/printer) for women, Divyang, SC, ST, ex-servicemen and aspirational/Himalayan/island/NE entrepreneurs, once per family, against original bills."
+        },
+        "benefit_summary": {
+          "summary": "Monthly purchase incentive up to Rs 20,000 (total up to Rs 5 lakh) plus one-time special incentive of Rs 2 lakh for eligible categories, for running a Jan Aushadhi Kendra.",
+          "headline": "Up to Rs 20,000/month incentive plus Rs 2 lakh special incentive for a Jan Aushadhi Kendra",
+          "types": ["subsidy", "grant"]
+        },
+        "completeness": 0.96
+      },
+      "benefits": [
+        { "benefit_type": "subsidy", "label": "Monthly incentive of 20% of PMBI purchases, ceiling Rs 20,000/month (total up to Rs 5 lakh)", "amount_max": 500000, "percentage": 20 },
+        { "benefit_type": "grant", "label": "One-time special incentive of Rs 2 lakh (furniture Rs 1.5 lakh + computer Rs 0.5 lakh) for women/Divyang/SC/ST/ex-servicemen/aspirational-area entrepreneurs", "amount_max": 200000 }
+      ],
+      "requirements": [
+        { "requirement_type": "document", "name": "D.Pharmacy/B.Pharmacy proof or employed registered pharmacist with council registration", "required": true },
+        { "requirement_type": "document", "name": "Drug licence (Forms 20/21) and premises/space documents (minimum 120 sq ft)", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar and PAN of the applicant/owner", "required": true },
+        { "requirement_type": "document", "name": "Category certificate (SC/ST/Divyang/ex-serviceman) for special incentive claim", "required": false }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Arrange premises (min. 120 sq ft) and a registered pharmacist" },
+        { "step_number": 2, "title": "Apply to PMBI with drug licence and pharmacist proof" },
+        { "step_number": 3, "title": "Open the Kendra linked to PMBI PoS software and stock medicines" },
+        { "step_number": 4, "title": "Claim monthly incentives and one-time special incentive with bills" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Kendra allotment through PMBI; confirm current approval cycle before applying." }],
+      "sources": [
+        { "url": "https://janaushadhi.gov.in/pdf/Guidelines_for_PMBJK_Opening.pdf", "kind": "guideline", "title": "PMBJP Guidelines for Opening of PMBJK", "anchor": "Entrepreneurs/Pharmacists/Trusts/Societies/Companies & Charitable Organizations applying for a PMBJK must hold a D. Pharma / B. Pharma, or he/she have to employ D.Pharma/ B.Pharma degree holders", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "education_level", "operator": "in", "value": ["iti_diploma", "graduate", "postgraduate"] },
+          { "field": "pharmacist_qualification_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "national-agriculture-market-enam",
+      "name": "National Agriculture Market (e-NAM)",
+      "opportunity_type": "market_access",
+      "status": "active",
+      "coverage": "central",
+      "locations": ["India"],
+      "canonical_url": "https://www.enam.gov.in/web/",
+      "authority": { "name": "Department of Agriculture and Cooperation, Government of India", "level": "central", "department": "Ministry of Agriculture and Farmers Welfare", "official_url": "https://www.enam.gov.in" },
+      "version": {
+        "title": "e-National Agriculture Market (e-NAM)",
+        "summary": "Pan-India electronic trading platform linking APMC mandis: farmers and traders get a single licence valid across the state, transparent e-auction with online payment, free quality assaying, and access to buyers beyond their local mandi.",
+        "objective": "Create a unified national market for agricultural commodities through e-trading, assaying and online payment in regulated mandis.",
+        "legal_basis": "Central Sector Scheme of the Department of Agriculture and Cooperation; states/UTs join by adopting the three core reforms (single trading licence, single-point market fee, e-auction legal/infrastructure support).",
+        "eligibility": {
+          "conditions": [
+            "Farmers selling produce through e-NAM-linked APMC mandis (registration with the mandi)",
+            "Traders holding a valid trade licence for the mandi/state as applicable"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Register with your APMC mandi / on the e-NAM portal with Aadhaar, photograph and bank details; produce is assayed, listed for e-auction, and payment is made online to the farmer's bank account.",
+          "fees": "Farmer registration is free; market fee is a single-point levy at the first wholesale transaction by the mandi.",
+          "portal": "https://www.enam.gov.in",
+          "window_note": "Markets onboard in phases by state adoption of the core reforms — check your mandi is live on e-NAM."
+        },
+        "fine_print": { "market_grant": "One-time infrastructure grant up to Rs 30 lakh per market (hardware, internet, assaying equipment) and free e-NAM software for APMCs/RMCs." },
+        "benefit_summary": {
+          "summary": "Sell to a pan-India buyer pool through your mandi with transparent e-auction pricing, free quality assaying and online payment.",
+          "headline": "Pan-India mandi access with transparent e-auction prices and free assaying",
+          "types": ["market_access"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "market_access", "label": "Pan-India market access through e-NAM mandis with e-auction, free assaying and online payment" }],
+      "requirements": [
+        { "requirement_type": "identity", "name": "Aadhaar and bank account details", "required": true },
+        { "requirement_type": "document", "name": "Land ownership certificate or farmer ID (as required by the APMC)", "required": true },
+        { "requirement_type": "document", "name": "Valid trade licence for traders", "required": false }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Register with your APMC mandi (farmer) or obtain trade licence (trader)" },
+        { "step_number": 2, "title": "Bring produce for assaying and e-auction listing" },
+        { "step_number": 3, "title": "Receive online payment in your bank account" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Live across onboarded mandis; check your mandi on the e-NAM portal." }],
+      "sources": [
+        { "url": "https://enam.gov.in/web/docs/namguidelines.pdf", "kind": "guideline", "title": "e-NAM Guidelines (Department of Agriculture and Cooperation)", "anchor": "Access to Pan-India Markets through a digital trading platform; Real-time Price Discovery; Free Quality Testing (Assaying)", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          {
+            "any": [
+              { "field": "activity_codes", "operator": "contains", "value": "plant_nursery" },
+              { "field": "activity_codes", "operator": "contains", "value": "mushroom" },
+              { "field": "activity_codes", "operator": "contains", "value": "protected_cultivation" },
+              { "field": "activity_codes", "operator": "contains", "value": "organic_vegetables" },
+              { "field": "activity_codes", "operator": "contains", "value": "fruit_vegetable_processing" },
+              { "field": "activity_codes", "operator": "contains", "value": "flour_dal_mill" },
+              { "field": "activity_codes", "operator": "contains", "value": "oil_expeller" }
+            ]
+          },
+          { "field": "mandi_registration_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "jute-design-resource-centre-scheme",
+      "name": "Jute Design Resource Centre Scheme",
+      "opportunity_type": "market_access",
+      "status": "active",
+      "coverage": "central",
+      "locations": ["India"],
+      "canonical_url": "https://www.jute.com/jute/njb/44",
+      "authority": { "name": "National Jute Board", "level": "central", "department": "Ministry of Textiles", "official_url": "https://www.jute.com" },
+      "version": {
+        "title": "Jute Design Resource Centre (JDRC) — design support for jute products",
+        "summary": "Design support for jute artisans, MSME units, exporters and women SHGs: up to 2 free designs per unit per quarter with raw-material costs borne by the National Jute Board, or unlimited designs on a cost-sharing basis with exclusive marketing rights.",
+        "objective": "Provide professional design inputs to jute artisans and units so diversified jute products (especially bags) can be marketed at home and abroad.",
+        "legal_basis": "National Jute Board scheme under the Ministry of Textiles.",
+        "eligibility": {
+          "conditions": [
+            "Applicant is a jute artisan, an MSME unit, an exporter, a women SHG, or a Jute Raw Material Centre & Production Centre trained beneficiary",
+            "Formal request for sharing of jute bag designs developed/stored by the Jute Design Resource Centre"
+          ],
+          "exclusions": [
+            "Design specifications for trademarked products must be kept confidential; trademark registration costs are borne by the applicant"
+          ]
+        },
+        "application": {
+          "route": "Submit the formal request format to the Jute Design Resource Centre (National Jute Board) with unit registration/GST/IEC documents as applicable.",
+          "fees": "Free up to 2 designs per unit per quarter (raw materials borne by NJB); unlimited designs on cost-sharing basis (raw-material cost shared).",
+          "portal": "https://www.jute.com"
+        },
+        "fine_print": { "cost_sharing": "On the cost-sharing model the manufacturer/exporter gets exclusive rights to market and sell the developed design domestically and for export for one year (trademark rights for the registration period)." },
+        "benefit_summary": {
+          "summary": "Free or cost-shared professional jute designs with exclusive marketing rights, for artisans, MSME units, exporters and women SHGs.",
+          "headline": "Free jute product designs (up to 2 per quarter) from the National Jute Board",
+          "types": ["market_access", "training"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "market_access", "label": "Up to 2 free designs per unit per quarter (raw materials borne by NJB), or unlimited designs on cost-sharing with exclusive marketing rights" }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Unit registration certificate and GST registration", "required": true },
+        { "requirement_type": "document", "name": "IEC/registration-cum-membership (exporters/units as applicable) and proprietor Aadhaar", "required": false }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Submit the formal design request to the JDRC, National Jute Board" },
+        { "step_number": 2, "title": "Receive designs (free quota or cost-sharing) and samples" },
+        { "step_number": 3, "title": "Manufacture and market under the exclusive-rights terms" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Requests accepted through the National Jute Board." }],
+      "sources": [
+        { "url": "https://www.jute.com/jute/njb/44", "kind": "agency", "title": "National Jute Board: Jute Design Resource Centre", "anchor": "Provides up to 2 free designs per unit per quarter, with the cost of raw materials and accessories borne by the National Jute Board", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "entity_type", "operator": "in", "value": ["individual", "proprietorship", "sole_proprietorship", "partnership", "partnership_firm", "registered_partnership_firm", "llp", "private_limited_company", "private_company", "company", "shg", "self_help_group", "cooperative", "cooperative_society", "fpo", "farmer_producer_company"] }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    }
+  ],
+  "corrections": []
+}
