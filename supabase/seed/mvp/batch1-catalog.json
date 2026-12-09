@@ -1,0 +1,456 @@
+{
+  "_note": "Batch 1 expansion (2026-12-09) from the myScheme scrape (data/myscheme.db, fetched 2026-11-28), verified against official sources: Coir Board CUY page (40/55/5, Rs 10 lakh + 25% WC, EDP mandatory), MANAGE/ACABC portal (36%/44% composite subsidy, Rs 20 lakh ceiling), MoHUA PM SVANidhi guidelines + Loan Operational Guidelines 2025-26 (tranches 15k/25k/50k, age 18+, lending to 2030), NBCFDC scheme pages (Mahila Samriddhi Rs 1.25 lakh per beneficiary @4%, New Swarnima Rs 2 lakh @5%, women BC income <= Rs 3 lakh), NSFDC pages (Micro Credit Finance SC income < Rs 3 lakh, Rs 1.25 lakh @6.5%; Green Business NSKDC slabs to Rs 30 lakh for Safai Karamcharis/dependants). Mahila Samriddhi/New Swarnima here are the current NBCFDC (Backward Classes women) schemes; NSFDC runs a separate SC-women Mahila Samriddhi — not merged.",
+  "packs": {
+    "coir-udyami-yojana": ["manufacturing", "artisan", "agri"],
+    "agri-clinics-agri-business-centres": ["agri", "services_retail"],
+    "mahila-samriddhi-yojana": ["food", "livestock_fisheries", "agri", "manufacturing", "services_retail"],
+    "new-swarnima-scheme-for-women": ["food", "livestock_fisheries", "agri", "manufacturing", "services_retail"],
+    "micro-credit-finance-nsfdc": ["food", "livestock_fisheries", "agri", "manufacturing", "services_retail"],
+    "green-business-scheme": ["food", "livestock_fisheries", "agri", "manufacturing", "services_retail"]
+  },
+  "new_records": [
+    {
+      "slug": "coir-udyami-yojana",
+      "name": "Coir Udyami Yojana",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "central",
+      "locations": ["India"],
+      "canonical_url": "http://coirboard.gov.in/?page_id=8452",
+      "authority": { "name": "Coir Board, Ministry of Micro, Small and Medium Enterprises", "level": "central", "department": "Ministry of MSME", "official_url": "https://coirboard.gov.in" },
+      "version": {
+        "title": "Coir Udyami Yojana (CUY)",
+        "summary": "Credit-linked subsidy of 40% of project cost for setting up coir fibre, yarn or product units: 5% beneficiary contribution, 55% bank credit, project cost up to Rs 10 lakh plus working capital.",
+        "objective": "Develop the coir industry and sustainable employment in coconut-growing areas, especially for women and weaker sections in rural areas.",
+        "legal_basis": "Central Sector Scheme administered by the Ministry of MSME and implemented by the Coir Board (formerly REMOT, renamed CUY in 2014).",
+        "eligibility": {
+          "conditions": [
+            "Individual above 18 years of age with Indian citizenship (no income ceiling)",
+            "Project for production of coir fibre, yarn or coir products",
+            "Applicant may be an individual, company, SHG, NGO, registered institution/society, production cooperative society, joint liability group or charitable trust",
+            "Entrepreneurship Development Programme (EDP) training is mandatory before the Regional Level Selection Committee recommends the case to a bank"
+          ],
+          "exclusions": [
+            "Units that already availed government subsidy under any other scheme for the same purpose",
+            "Only one person per family (self and spouse)",
+            "Working capital is not eligible for subsidy; inflated project costing is not allowed"
+          ]
+        },
+        "application": {
+          "route": "Collect the form from a Coir Board office, DIC or Coir Project Office, or download it from the Coir Board website; submit to the Coir Board Field Office or DIC. A Regional Level Selection Committee scrutinizes and forwards selected cases to a bank.",
+          "selection": "Regional Level Selection Committee on experience, skill, viability and aptitude; the bank then takes its own credit decision.",
+          "fees": "No application fee is stated.",
+          "portal": "https://coirservices.gov.in"
+        },
+        "fine_print": {
+          "pattern": "Subsidy 40% of project cost, bank credit 55%, beneficiary contribution 5%.",
+          "working_capital": "One cycle of working capital up to 25% of project cost may be included in the composite loan; subsidy is computed excluding working capital.",
+          "marketing_support": "Marketing consortium support, fair/exhibition reimbursement and showroom support may also be considered for CUY beneficiaries."
+        },
+        "benefit_summary": {
+          "summary": "40% subsidy on project cost up to Rs 10 lakh (working capital to 25% additional, unsubsidised), with 55% bank credit and 5% own contribution.",
+          "headline": "40% subsidy up to Rs 10 lakh for a coir unit",
+          "types": ["capital_subsidy", "loan"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [
+        { "benefit_type": "capital_subsidy", "label": "Government subsidy of 40% of project cost, max Rs 10 lakh project cost", "amount_max": 1000000, "percentage": 40 },
+        { "benefit_type": "loan", "label": "Bank credit of 55% of project cost", "percentage": 55 }
+      ],
+      "requirements": [
+        { "requirement_type": "document", "name": "Prescribed application form with project details", "required": true },
+        { "requirement_type": "document", "name": "Title deed of the unit premises", "required": true },
+        { "requirement_type": "project_readiness", "name": "EDP training certificate and proof of coir industry experience", "required": true },
+        { "requirement_type": "document", "name": "Machinery quotations/invoices", "required": true },
+        { "requirement_type": "document", "name": "Caste/community certificate (special categories)", "required": false }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Complete EDP training", "description": "Undergo Entrepreneurship Development Programme training before the selection committee recommends your case." },
+        { "step_number": 2, "title": "Apply through Coir Board or DIC" },
+        { "step_number": 3, "title": "Regional Level Selection Committee review" },
+        { "step_number": 4, "title": "Bank sanction and set up the unit", "description": "Composite loan including working capital; subsidy is computed excluding working capital." }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through Coir Board field offices and DICs." }],
+      "sources": [
+        { "url": "http://coirboard.gov.in/?page_id=8452", "kind": "agency", "title": "Coir Board: Coir Udyami Yojana", "anchor": "40% of the project cost as Govt. Of India subsidy, 55% as loan from Banks and 5% as beneficiary contribution", "is_primary": true },
+        { "url": "https://my.msme.gov.in/MyMsmeMob/MsmeScheme/Pages/1_3_4.html", "kind": "agency", "title": "myMSME: Coir Udyami Yojana", "anchor": "Who can apply: Individuals, Companies, Self Help Groups, Non Governmental Organizations, Institutions registered under Societies Registration Act 1860, Production Co-operative Societies, Joint Liability Groups and Charitable Trust", "is_primary": false }
+      ],
+      "rules": {
+        "all": [
+          { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
+          { "field": "country", "operator": "equals", "value": "India" },
+          { "field": "received_govt_subsidy_before", "operator": "equals", "value": false },
+          { "field": "family_prior_schemes", "operator": "not_contains", "value": "other" },
+          { "field": "project_cost_band", "operator": "in", "value": ["up_to_1l", "1l_2l", "2l_5l", "5l_10l"] },
+          { "field": "entity_type", "operator": "in", "value": ["not_registered", "proprietorship", "partnership", "llp", "private_limited", "shg", "cooperative", "fpo", "trust_society"] },
+          { "field": "training_certificate", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "agri-clinics-agri-business-centres",
+      "name": "Agri-Clinics and Agri-Business Centres Scheme",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "central",
+      "locations": ["India"],
+      "canonical_url": "https://acabcmis.gov.in/home.aspx",
+      "authority": { "name": "Department of Agriculture and Farmers Welfare, Government of India", "level": "central", "department": "MANAGE (National Institute of Agricultural Extension Management)", "official_url": "https://acabcmis.gov.in" },
+      "version": {
+        "title": "Agri-Clinics and Agri-Business Centres (ACABC)",
+        "summary": "Composite subsidy of 36% of project cost (44% for women, SC/ST and North-East/hill-state candidates) for agriculture graduates and diploma holders setting up agri-clinics or agri-business centres, with free training through MANAGE nodal institutes.",
+        "objective": "Create self-employment for agriculture and allied-sector graduates by supporting commercial agri-clinics and agri-business centres with bank credit plus a composite subsidy.",
+        "legal_basis": "Central Sector Scheme of the Department of Agriculture and Farmers Welfare, implemented with MANAGE Hyderabad and Nodal Training Institutes.",
+        "eligibility": {
+          "conditions": [
+            "Age between 18 and 60 years",
+            "Graduates, post-graduates or diploma holders in agriculture and allied subjects from recognised agricultural universities/institutions",
+            "Project to set up an agri-clinic or agri-business centre"
+          ],
+          "exclusions": [
+            "Retired employees getting pensionary benefits are not eligible for subsidy (they may still train and establish self-financed projects)"
+          ]
+        },
+        "application": {
+          "route": "Register on the ACABC portal, opt for free training with a Nodal Training Institute if you wish, prepare the project and apply for a bank loan; subsidy is released with the loan as per scheme norms.",
+          "fees": "No application fee is stated; training for agriculture graduates is free of cost.",
+          "portal": "https://acabcmis.gov.in"
+        },
+        "fine_print": {
+          "subsidy_rates": "44% of project cost (composite subsidy) for women, SC/ST and all candidates from North-East and hill states; 36% for all other candidates.",
+          "ceiling": "Project cost ceiling for subsidy is Rs 20 lakh for an individual project (Rs 25 lakh in case of extremely successful individual projects)."
+        },
+        "benefit_summary": {
+          "summary": "Composite subsidy of 36% (44% for women, SC/ST and NE/hill-state candidates) on project cost up to Rs 20 lakh, plus free training for agriculture graduates.",
+          "headline": "36–44% subsidy up to Rs 20 lakh for an agri-clinic or agri-business centre",
+          "types": ["capital_subsidy", "training"]
+        },
+        "completeness": 0.94
+      },
+      "benefits": [
+        { "benefit_type": "capital_subsidy", "label": "Composite subsidy of 36% (44% for women, SC/ST and NE/hill-state candidates) of project cost", "amount_max": 2000000, "percentage": 44 }
+      ],
+      "requirements": [
+        { "requirement_type": "identity", "name": "Aadhaar and bank account details", "required": true },
+        { "requirement_type": "document", "name": "Latest educational qualification proof (agriculture/allied degree or diploma)", "required": true },
+        { "requirement_type": "project_readiness", "name": "Project report for the clinic or centre", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Register on the ACABC portal" },
+        { "step_number": 2, "title": "Training with a Nodal Training Institute (optional, free for graduates)" },
+        { "step_number": 3, "title": "Apply to a bank with your project" },
+        { "step_number": 4, "title": "Loan sanction with composite subsidy" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through the ACABC portal and nodal training institutes." }],
+      "sources": [
+        { "url": "https://acabcmis.gov.in/home.aspx", "kind": "agency", "title": "ACABC portal (MANAGE)", "anchor": "44% of the project cost will be as a composite subsidy for women, SC/ST & all categories of candidates from NE and Hill states and 36% of the project cost for all others", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
+          { "field": "age_years", "operator": "less_than_or_equal", "value": 60 },
+          { "field": "education_level", "operator": "in", "value": ["iti_diploma", "graduate", "postgraduate"] },
+          { "field": "agri_qualification_verified", "operator": "equals", "value": true },
+          { "field": "project_cost_band", "operator": "in", "value": ["up_to_1l", "1l_2l", "2l_5l", "5l_10l", "10l_25l"] },
+          { "field": "current_work", "operator": "not_in", "value": ["govt_employee"] },
+          {
+            "any": [
+              { "field": "activity_codes", "operator": "contains", "value": "plant_nursery" },
+              { "field": "activity_codes", "operator": "contains", "value": "protected_cultivation" },
+              { "field": "activity_codes", "operator": "contains", "value": "custom_hiring_centre" },
+              { "field": "activity_codes", "operator": "contains", "value": "cold_storage" },
+              { "field": "activity_codes", "operator": "contains", "value": "warehouse_godown" },
+              { "field": "activity_codes", "operator": "contains", "value": "sorting_grading" },
+              { "field": "activity_codes", "operator": "contains", "value": "mushroom" },
+              { "field": "activity_codes", "operator": "contains", "value": "beekeeping" },
+              { "field": "activity_codes", "operator": "contains", "value": "sericulture" },
+              { "field": "activity_codes", "operator": "contains", "value": "bamboo" },
+              { "field": "activity_codes", "operator": "contains", "value": "organic_vegetables" },
+              { "field": "activity_codes", "operator": "contains", "value": "flour_dal_mill" },
+              { "field": "activity_codes", "operator": "contains", "value": "oil_expeller" },
+              { "field": "activity_codes", "operator": "contains", "value": "fruit_vegetable_processing" }
+            ]
+          }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "mahila-samriddhi-yojana",
+      "name": "Mahila Samriddhi Yojana (NBCFDC)",
+      "opportunity_type": "loan",
+      "status": "active",
+      "coverage": "central",
+      "locations": ["India"],
+      "canonical_url": "https://nbcfdc.gov.in/nbcfdc/web/loan_scheme_description",
+      "authority": { "name": "National Backward Classes Finance and Development Corporation (NBCFDC)", "level": "central", "department": "Ministry of Social Justice and Empowerment", "official_url": "https://nbcfdc.gov.in" },
+      "version": {
+        "title": "Mahila Samriddhi Yojana — microfinance for women of Backward Classes",
+        "summary": "Microfinance for women entrepreneurs of Backward Classes through SHGs and channel partners: up to Rs 1.25 lakh per beneficiary (Rs 15 lakh per SHG) at 4% per annum to the beneficiary, repayable in 4 years.",
+        "objective": "Provide microfinance to women entrepreneurs belonging to Backward Classes through State Channelising Agencies and SHGs.",
+        "legal_basis": "NBCFDC loan scheme of the Ministry of Social Justice and Empowerment, implemented through channel partners.",
+        "eligibility": {
+          "conditions": [
+            "Woman belonging to Backward Classes as notified by Central/State Government",
+            "Annual family income up to Rs 3 lakh",
+            "For her own business or income-generating activity (directly or through an SHG)"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply through the State Channelising Agency or channel partner (NGO/SHG) in your state; NBCFDC lends 95% to the channel partner at 1%, who lends to the SHG/beneficiary at 4%.",
+          "fees": "No application fee is stated.",
+          "portal": "https://nbcfdc.gov.in"
+        },
+        "fine_print": { "repayment": "Quarterly instalments over 4 years including moratorium; timely repayment opens other NBCFDC loans through the SCA." },
+        "benefit_summary": {
+          "summary": "Microfinance up to Rs 1.25 lakh per beneficiary (Rs 15 lakh per SHG of up to 20 women) at 4% interest, repayable in 4 years.",
+          "headline": "Loan up to Rs 1.25 lakh at 4% for women of Backward Classes",
+          "types": ["loan"]
+        },
+        "completeness": 0.92
+      },
+      "benefits": [{ "benefit_type": "loan", "label": "Microfinance up to Rs 1.25 lakh per beneficiary at 4% per annum", "amount_max": 125000 }],
+      "requirements": [
+        { "requirement_type": "identity", "name": "Aadhaar and address proof", "required": true },
+        { "requirement_type": "document", "name": "Income certificate (family income up to Rs 3 lakh)", "required": true },
+        { "requirement_type": "document", "name": "Caste/community certificate (Backward Classes)", "required": true },
+        { "requirement_type": "document", "name": "SHG membership where applying through an SHG", "required": false }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Apply through your State Channelising Agency, NGO or SHG" },
+        { "step_number": 2, "title": "Scrutiny of income and category documents" },
+        { "step_number": 3, "title": "Loan disbursement and quarterly repayment" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through State Channelising Agencies and channel partners." }],
+      "sources": [
+        { "url": "https://nbcfdc.gov.in/nbcfdc/web/loan_scheme_description", "kind": "agency", "title": "NBCFDC: Mahila Samriddhi", "anchor": "Maximum loan limit per beneficiary: Rs.1,25,000/-", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "gender", "operator": "equals", "value": "woman" },
+          { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
+          { "field": "social_category", "operator": "in", "value": ["obc", "ebc"] },
+          { "field": "annual_family_income_band", "operator": "in", "value": ["up_to_72k", "72k_1l", "1l_2l", "2l_3l"] }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "new-swarnima-scheme-for-women",
+      "name": "New Swarnima Scheme for Women (NBCFDC)",
+      "opportunity_type": "loan",
+      "status": "active",
+      "coverage": "central",
+      "locations": ["India"],
+      "canonical_url": "https://nbcfdc.gov.in/nbcfdc/web/loan-scheme-description",
+      "authority": { "name": "National Backward Classes Finance and Development Corporation (NBCFDC)", "level": "central", "department": "Ministry of Social Justice and Empowerment", "official_url": "https://nbcfdc.gov.in" },
+      "version": {
+        "title": "New Swarnima — term loan for women of Backward Classes",
+        "summary": "Term loan up to Rs 2 lakh at 5% per annum for women of Backward Classes to start a self-employment venture, with no own contribution required on projects up to Rs 2 lakh, repayable over up to 8 years.",
+        "objective": "Inculcate self-dependence among women of Backward Classes through term loans for self-employment.",
+        "legal_basis": "NBCFDC loan scheme of the Ministry of Social Justice and Empowerment, implemented through State Channelising Agencies.",
+        "eligibility": {
+          "conditions": [
+            "Woman entrepreneur belonging to Backward Classes as notified by Central/State Government",
+            "Annual family income up to Rs 3 lakh"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply through the State Channelising Agency or channel partner; NBCFDC lends 95% at 2% to the partner, who lends to the beneficiary at 5%.",
+          "fees": "No application fee is stated.",
+          "portal": "https://nbcfdc.gov.in"
+        },
+        "fine_print": { "own_contribution": "No own contribution required on projects up to Rs 2 lakh." },
+        "benefit_summary": {
+          "summary": "Term loan up to Rs 2 lakh at 5% per annum, repayable in up to 8 years, for women of Backward Classes with family income up to Rs 3 lakh.",
+          "headline": "Loan up to Rs 2 lakh at 5% for women of Backward Classes",
+          "types": ["loan"]
+        },
+        "completeness": 0.92
+      },
+      "benefits": [{ "benefit_type": "loan", "label": "Term loan up to Rs 2 lakh at 5% per annum", "amount_max": 200000 }],
+      "requirements": [
+        { "requirement_type": "identity", "name": "Aadhaar and address proof", "required": true },
+        { "requirement_type": "document", "name": "Income certificate (family income up to Rs 3 lakh)", "required": true },
+        { "requirement_type": "document", "name": "Caste/community certificate (Backward Classes)", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Apply through your State Channelising Agency or channel partner" },
+        { "step_number": 2, "title": "Scrutiny of income and category documents" },
+        { "step_number": 3, "title": "Loan disbursement and quarterly repayment" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through State Channelising Agencies and channel partners." }],
+      "sources": [
+        { "url": "https://nbcfdc.gov.in/nbcfdc/web/loan-scheme-description", "kind": "agency", "title": "NBCFDC: New Swarnima for Women", "anchor": "Maximum Loan Amount: Rs. 2.00 Lakh (per beneficiary)", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "gender", "operator": "equals", "value": "woman" },
+          { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
+          { "field": "social_category", "operator": "in", "value": ["obc", "ebc"] },
+          { "field": "annual_family_income_band", "operator": "in", "value": ["up_to_72k", "72k_1l", "1l_2l", "2l_3l"] }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "micro-credit-finance-nsfdc",
+      "name": "Micro Credit Finance Scheme (NSFDC)",
+      "opportunity_type": "loan",
+      "status": "active",
+      "coverage": "central",
+      "locations": ["India"],
+      "canonical_url": "https://nsfdc.nic.in/en/micro-credit-finance",
+      "authority": { "name": "National Scheduled Castes Finance and Development Corporation (NSFDC)", "level": "central", "department": "Ministry of Social Justice and Empowerment", "official_url": "https://nsfdc.nic.in" },
+      "version": {
+        "title": "Micro Credit Finance — NSFDC microfinance for Scheduled Castes",
+        "summary": "Microfinance up to Rs 1.25 lakh (90% of project cost) at 6.5% per annum to the beneficiary for Scheduled Caste applicants with family income below Rs 3 lakh, repayable in up to 3 years.",
+        "objective": "Finance income-generating activities of Scheduled Caste beneficiaries with low family income through State Channelising Agencies and NGOs/SHGs.",
+        "legal_basis": "NSFDC loan scheme of the Ministry of Social Justice and Empowerment, implemented through State Channelising Agencies.",
+        "eligibility": {
+          "conditions": [
+            "Applicant belongs to a Scheduled Caste community (partnership firms/cooperatives only if all members are SC)",
+            "Annual family income below Rs 3,00,000 (rural and urban, w.e.f. 08.03.2018)"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply through your State Channelising Agency or an accredited NGO/SHG; NSFDC lends to the agency at 2.5%, which lends to the beneficiary at 6.5%.",
+          "fees": "No application fee is stated.",
+          "portal": "https://nsfdc.nic.in"
+        },
+        "fine_print": { "repayment": "Quarterly instalments within 3 years including a 3-month moratorium." },
+        "benefit_summary": {
+          "summary": "Microfinance up to Rs 1.25 lakh at 6.5% per annum for SC applicants with family income below Rs 3 lakh.",
+          "headline": "Loan up to Rs 1.25 lakh at 6.5% for SC applicants",
+          "types": ["loan"]
+        },
+        "completeness": 0.92
+      },
+      "benefits": [{ "benefit_type": "loan", "label": "Microfinance up to Rs 1.25 lakh at 6.5% per annum", "amount_max": 125000 }],
+      "requirements": [
+        { "requirement_type": "identity", "name": "Aadhaar and residence proof", "required": true },
+        { "requirement_type": "document", "name": "Income certificate (family income below Rs 3 lakh)", "required": true },
+        { "requirement_type": "document", "name": "Caste certificate (Scheduled Caste)", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Apply through your State Channelising Agency or NGO/SHG" },
+        { "step_number": 2, "title": "Agency verification of category and income" },
+        { "step_number": 3, "title": "Loan disbursement and quarterly repayment" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through State Channelising Agencies." }],
+      "sources": [
+        { "url": "https://nsfdc.nic.in/en/micro-credit-finance", "kind": "agency", "title": "NSFDC: Micro Credit Finance", "anchor": "Maximum Loan Limit: NSFDC provides loans up to 90% of the Project Cost with the maximum amount of Rs 1.25 lakhs", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
+          { "field": "social_category", "operator": "equals", "value": "sc" },
+          { "field": "annual_family_income_band", "operator": "in", "value": ["up_to_72k", "72k_1l", "1l_2l", "2l_3l"] }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "green-business-scheme",
+      "name": "Green Business Scheme (NSKDC)",
+      "opportunity_type": "loan",
+      "status": "active",
+      "coverage": "central",
+      "locations": ["India"],
+      "canonical_url": "https://nskfdc.nic.in/en/content/schemes-programmes/loan-schemes",
+      "authority": { "name": "National Safai Karamcharis Finance and Development Corporation (NSKDC)", "level": "central", "department": "Ministry of Social Justice and Empowerment", "official_url": "https://nskfdc.nic.in" },
+      "version": {
+        "title": "Green Business Scheme — loans for Safai Karamcharis and dependants",
+        "summary": "Need-based loans up to Rs 30 lakh for Safai Karamcharis, scavengers and their dependants for green-business activities, at beneficiary interest of 6–8% depending on unit cost, repayable over up to 10 years.",
+        "objective": "Finance eco-friendly business activities for Safai Karamcharis, scavengers and their dependants through State Channelising Agencies.",
+        "legal_basis": "NSKDC loan scheme of the Ministry of Social Justice and Empowerment.",
+        "eligibility": {
+          "conditions": [
+            "Applicant is a Safai Karamchari, scavenger, or a dependant of one, identified through the State Channelising Agency"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply through your State Channelising Agency; assistance follows the NSFDC term-loan lending policy with applicable margin money/subsidy under the Special Central Assistance to SCA component.",
+          "fees": "No application fee is stated.",
+          "portal": "https://nskfdc.nic.in"
+        },
+        "fine_print": { "slabs": "Up to Rs 7.50 lakh at 6% to the beneficiary; above Rs 7.50 lakh to Rs 15 lakh at 7%; above Rs 15 lakh to Rs 30 lakh at 8%. Repayment up to 10 years including moratorium." },
+        "benefit_summary": {
+          "summary": "Loans up to Rs 30 lakh at 6–8% for green-business activities by Safai Karamcharis, scavengers and their dependants.",
+          "headline": "Loan up to Rs 30 lakh at 6–8% for green business by Safai Karamcharis and dependants",
+          "types": ["loan"]
+        },
+        "completeness": 0.9
+      },
+      "benefits": [{ "benefit_type": "loan", "label": "Loan up to Rs 30 lakh at 6–8% per annum", "amount_max": 3000000 }],
+      "requirements": [
+        { "requirement_type": "identity", "name": "Aadhaar and bank details", "required": true },
+        { "requirement_type": "document", "name": "Identification as Safai Karamchari/scavenger or dependant through the SCA", "required": true },
+        { "requirement_type": "document", "name": "Income and caste certificates as applicable", "required": false }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Apply through your State Channelising Agency" },
+        { "step_number": 2, "title": "Identification and project appraisal by the agency" },
+        { "step_number": 3, "title": "Loan disbursement and repayment" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through State Channelising Agencies." }],
+      "sources": [
+        { "url": "https://nskfdc.nic.in/en/content/schemes-programmes/loan-schemes", "kind": "agency", "title": "NSKDC Loan Schemes: Green Business Scheme", "anchor": "Green Business Scheme — Upto Rs.7.50 lacs 6% p.a; Above Rs.7.50 lacs & upto Rs.15.00 lacs 7% p.a; Above Rs.15.00 lacs & upto Rs.30.00 lacs 8% p.a", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
+          { "field": "safai_karmachari_or_dependant_identified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    }
+  ],
+  "corrections": [
+    {
+      "slug": "khadi-gramodyog-vikas-yojana",
+      "changes": {
+        "rules": {
+          "all": [
+            { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
+            { "field": "age_years", "operator": "less_than_or_equal", "value": 55 },
+            { "field": "received_govt_subsidy_before", "operator": "equals", "value": false },
+            { "field": "khadi_artisan_or_institution_registered", "operator": "equals", "value": true },
+            { "field": "activity_category_verified", "operator": "equals", "value": true },
+            { "field": "current_component_call_verified", "operator": "equals", "value": true }
+          ],
+          "unknown_handling": "needs_information"
+        }
+      }
+    },
+    {
+      "slug": "pm-street-vendors-atmanirbhar-nidhi-pm-svanidhi",
+      "changes": {
+        "application": {
+          "window_note": "Restructured scheme: lending period extended to 31 Mar 2030; tranches up to Rs 15,000 (12 months), Rs 25,000 (18 months) and Rs 50,000 (36 months) with 7% interest subsidy and digital cashback."
+        },
+        "benefit_summary": {
+          "headline": "Working-capital loan up to Rs 15,000, then Rs 25,000 and Rs 50,000 in later tranches; 7% interest subsidy",
+          "summary": "Collateral-free tranched working capital (Rs 15,000 / Rs 25,000 / Rs 50,000) with 7% interest subsidy and digital-transaction cashback for identified street vendors.",
+          "types": ["loan", "interest_subsidy"]
+        },
+        "rules": {
+          "all": [
+            { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
+            { "field": "street_vendor", "operator": "equals", "value": true },
+            { "field": "street_vendor_identified", "operator": "equals", "value": true },
+            { "field": "current_local_body_or_portal_route_available", "operator": "equals", "value": true },
+            { "field": "existing_loan_overdue", "operator": "not_equals", "value": "yes" }
+          ],
+          "unknown_handling": "needs_information"
+        }
+      }
+    }
+  ]
+}

@@ -10,7 +10,7 @@ import { answerWordsFor, checkedFacts, factLabelsOf, labelReader } from '@/lib/f
 import { ANSWER_HREF, chipFor, findResult, SCHEMES_PATH } from '@/lib/founder/browse'
 import { cardContent } from '@/lib/founder/card'
 import {
-  benefitRows, connectedSchemes, keepReady, loadRateQuote, loadSchemeState, moneyTiles, offersChecklist, recordSections, recordSummary, suggestionFor,
+  benefitRows, connectedSchemes, finePrintRows, keepReady, loadRateQuote, loadSchemeState, moneyTiles, offersChecklist, readinessSummary, recordSections, recordSummary, schemeFactRows, suggestionFor,
   tilesNote, windowLineFor,
   type SchemeState,
 } from '@/lib/founder/detail'
@@ -118,6 +118,18 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
   const hasMoney = tiles.length > 0 || summary.benefit !== null
 
   const hasChecked = checked.length > 0 || (card?.toAnswer.length ?? 0) > 0 || (card?.toObtain.length ?? 0) > 0 || (card?.bankChecks.length ?? 0) > 0
+  const fineRows = finePrintRows(opportunity.finePrint, LANG)
+  const readiness = readinessSummary(keep)
+  const factRows = schemeFactRows(opportunity, {
+    authority: summary.authority,
+    locations: record?.locations ?? opportunity.tags.slice(1),
+    windowText,
+    checkedOn,
+  })
+  const verifiedAt = opportunity.lastVerifiedAt ?? record?.lastCheckedAt ?? null
+  const staleByDate = verifiedAt !== null && now.getTime() - new Date(verifiedAt).getTime() > 60 * 86_400_000
+  const showStale = checkedOn !== null && (card?.checkedStale === true || staleByDate || opportunity.status === 'pending_renewal')
+
   const sourceLinks = [
     ...opportunity.sources.filter(source => isWebAddress(source.url)),
     // The rate's own source, when the record does not list it.
@@ -186,6 +198,26 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
           </div>
         </div>
       </Card>
+
+      {showStale ? (
+        <div role="alert" className="flex flex-col gap-1 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+          <h2 className="text-base font-bold text-amber-950">{ft('staleTitle')}</h2>
+          <p className="text-sm text-amber-900">{ft('staleBody', { date: checkedOn ?? '' })}</p>
+        </div>
+      ) : null}
+
+      {factRows.length > 0 ? (
+        <Block title={ft('schemeFactsTitle')}>
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 lg:grid-cols-3">
+            {factRows.map(row => (
+              <div key={row.label} className="min-w-0">
+                <dt className="text-xs font-semibold text-ink-2">{row.label}</dt>
+                <dd className="mt-0.5 break-words text-sm font-bold text-ink">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Block>
+      ) : null}
 
       {hasMoney || card?.noAmount || card?.ownShortfall || card?.betterRate ? (
         <section aria-label={ft('tilesLabel')} className="flex flex-col gap-2">
@@ -269,6 +301,12 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
 
           {keep.length > 0 ? (
             <Block title={ft('readyTitle')}>
+              {readiness.total > 0 ? (
+                <p className="text-sm font-bold text-ink">
+                  {ft('readySummary', { ready: readiness.ready, total: readiness.total })}
+                  {readiness.requiredMissing > 0 ? <span className={cn('ml-2 font-semibold', toneClasses('step').ink)}>{ft('readyMissing', { count: readiness.requiredMissing })}</span> : null}
+                </p>
+              ) : null}
               <ul className="flex flex-col gap-2">
                 {keep.map(requirement => {
                   const description = publicText(requirement.description)
@@ -394,6 +432,19 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
             </Block>
           ) : null}
         </div>
+      ) : null}
+
+      {fineRows.length > 0 ? (
+        <Block title={ft('finePrintTitle')}>
+          <dl className="flex flex-col divide-y divide-line">
+            {fineRows.map(row => (
+              <div key={row.label} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-2 first:pt-0 last:pb-0">
+                <dt className="min-w-0 flex-[1_1_12rem] text-sm font-semibold text-ink-2">{row.label}</dt>
+                <dd className="min-w-0 flex-[2_1_16rem] break-words text-sm text-ink">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Block>
       ) : null}
 
       <Block title={ft('sourceTitle')}>

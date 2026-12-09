@@ -1,0 +1,23 @@
+{
+  "_note": "Status/window corrections from web re-verification (2026-12-09). Checked: PMEGP fresh applications paused on KVIC portal (checked 28 Oct 2026) — pending_renewal already correct; PMFME valid only to 30 Sep 2026, 2026-31 continuation proposed not approved (Nov 2026) — pending_renewal already correct; Stand-Up India Cabinet-approved 11 Nov 2026 to 31 Mar 2031 (PIB release 2334978) — Table 3 still said closed; PM-KUSUM implementation extended to 31 Mar 2027 (MNRE OM 28 Sep 2026, Lok Sabha answer 29 Jul 2026; financial closure for Components A/C by 31 Dec 2026) — Table 3 said closed.",
+  "corrections": [
+    {
+      "slug": "stand-up-india-scheme",
+      "changes": {
+        "status": "active",
+        "application": {
+          "window_note": "Cabinet approved continuation on 11 Nov 2026 for five years up to 31 Mar 2031 (PIB release 2334978), with a Rs 4,111 crore credit guarantee corpus; core design unchanged (loans above Rs 10 lakh up to Rs 1 crore for women and SC/ST first-time entrepreneurs)."
+        }
+      }
+    },
+    {
+      "slug": "pradhan-mantri-kisan-urja-suraksha-evam-utthaan-mahabhiyaan-pm-kusum",
+      "changes": {
+        "status": "active",
+        "application": {
+          "window_note": "Implementation extended to 31 Mar 2027 (MNRE OM 28 Sep 2026; Lok Sabha answer 29 Jul 2026) for projects with PPA signed or notice to proceed issued by 31 Dec 2025; financial closure for Components A and C by 31 Dec 2026. No new allocations beyond state allocations — apply through your state implementing agency or DISCOM."
+        }
+      }
+    }
+  ]
+}

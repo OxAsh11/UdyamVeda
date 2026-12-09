@@ -302,6 +302,56 @@ export function recordSummary(record: Pick<OpportunityDetail, 'authority' | 'des
   }
 }
 
+/**
+ * The structured attributes of the scheme itself, shown the same way on every
+ * visit: what kind of support it is, where it applies, its status, its window
+ * and when we last checked it. A row with nothing behind it is left out.
+ */
+export function schemeFactRows(
+  record: Pick<OpportunityDetail, 'category' | 'coverage' | 'status'>,
+  opts: { authority: string | null; locations: string[]; windowText: string | null; checkedOn: string | null },
+): { label: string; value: string }[] {
+  const coverage = record.coverage === 'state'
+    ? (opts.locations.length ? opts.locations.map(humanize).join(', ') : ft('coverageState'))
+    : record.coverage === 'local' ? ft('coverageLocal') : ft('coverageCentral')
+  const rows: { label: string; value: string }[] = [
+    { label: ft('factType'), value: humanize(record.category) },
+    { label: ft('factCoverage'), value: coverage },
+    { label: ft('factStatus'), value: humanize(record.status) },
+  ]
+  if (opts.authority) rows.push({ label: ft('officialSource'), value: opts.authority })
+  if (opts.windowText) rows.push({ label: ft('factWindow'), value: opts.windowText })
+  if (opts.checkedOn) rows.push({ label: ft('factChecked'), value: opts.checkedOn })
+  return rows.filter(row => row.value.trim().length > 0)
+}
+
+/** How much of the readiness list a founder already has, required items first. */
+export function readinessSummary(items: { have: boolean; required: boolean }[]): { ready: number; total: number; requiredMissing: number } {
+  return {
+    ready: items.filter(item => item.have).length,
+    total: items.length,
+    requiredMissing: items.filter(item => item.required && !item.have).length,
+  }
+}
+
+/**
+ * The scheme's own fine print (subsidy slabs, own-share, guarantor and the
+ * like), row by row. Reviewer working notes and internal values never show.
+ */
+export function finePrintRows(finePrint: Record<string, unknown>, lang: Lang): { label: string; value: string }[] {
+  const rows: { label: string; value: string }[] = []
+  for (const [key, raw] of Object.entries(finePrint)) {
+    if (key === 'review_note' || key.startsWith('_')) continue
+    const text = typeof raw === 'string' ? publicText(raw)
+      : typeof raw === 'number' ? raw.toLocaleString('en-IN')
+      : typeof raw === 'boolean' ? t(lang, raw ? 'yes' : 'no')
+      : null
+    if (text) rows.push({ label: humanize(key), value: text })
+    if (rows.length >= 10) break
+  }
+  return rows
+}
+
 export type SchemeState = { applicationId: string | null; saved: boolean }
 
 const NO_STATE: SchemeState = { applicationId: null, saved: false }

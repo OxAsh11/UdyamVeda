@@ -2844,5 +2844,25 @@
   "legacy_field": "new_innovative_or_value_chain_project",
   "treatment": "bank_check",
   "check_note_en": "The bank or department will check: new innovative or value chain project"
+ },
+ {
+  "legacy_field": "khadi_artisan_or_institution_registered",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: Khadi artisan or institution registration with KVIC/KVIB"
+ },
+ {
+  "legacy_field": "street_vendor_identified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: Certificate of Vending, Identity Card or Letter of Recommendation issued by ULB/TVC or BDO"
+ },
+ {
+  "legacy_field": "safai_karmachari_or_dependant_identified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: Safai Karamchari, scavenger or dependant identification by the State Channelising Agency"
+ },
+ {
+  "legacy_field": "agri_qualification_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: agriculture or allied qualification with a recognised institution (MANAGE nodal training institute)"
  }
 ]

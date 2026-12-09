@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowUpRight, CheckCircle2, Clock3, FileText, Landmark, Shie
 import { SectionEyebrow, SiteShell } from '@/components/marketing/site-shell'
 import { getPublishedOpportunity } from '@/lib/opportunities/published'
 import { BENEFIT_TYPE_LABELS, OPPORTUNITY_GROUPS, opportunityGroup } from '@/lib/opportunities/taxonomy'
-import { eligibilityView, humanize, isInternalNote } from '@/lib/opportunities/display'
+import { finePrintRows } from '@/lib/founder/detail'
+import { applicationView, eligibilityView, humanize, isInternalNote } from '@/lib/opportunities/display'
 
 export const revalidate = 300
 
@@ -37,6 +38,11 @@ export default async function SchemeDetailPage({ params }: { params: Promise<{ s
   const applicationSteps = (Array.isArray(record.steps) ? record.steps : []).filter(step => !isInternalNote(step.title))
   const benefits = Array.isArray(record.benefits) ? record.benefits : []
   const requirements = Array.isArray(record.requirements) ? record.requirements : []
+  const fineRows = finePrintRows(record.finePrint ?? {}, 'en')
+  const applyView = applicationView(record.application)
+  const legalBasis = record.legalBasis && !isInternalNote(record.legalBasis) ? record.legalBasis : null
+  const staleInfo = record.status === 'pending_renewal'
+    || (record.lastVerifiedAt != null && Date.now() - new Date(record.lastVerifiedAt).getTime() > 60 * 86_400_000)
 
   const amount = (b: typeof benefits[number]) => {
     if (b.amountMin != null && b.amountMax != null) return `₹${b.amountMin.toLocaleString('en-IN')} – ₹${b.amountMax.toLocaleString('en-IN')}`
@@ -142,6 +148,18 @@ export default async function SchemeDetailPage({ params }: { params: Promise<{ s
             </div>
           )}
 
+          {(applyView.route || applyView.selection || applyView.fees || legalBasis) && (
+            <div className="vv-scheme-block">
+              <SectionEyebrow>How to apply</SectionEyebrow>
+              <ul className="vv-scheme-list">
+                {applyView.route && <li><strong>Route</strong><span>{applyView.route}</span></li>}
+                {applyView.selection && <li><strong>Selection</strong><span>{applyView.selection}</span></li>}
+                {applyView.fees && <li><strong>Fees</strong><span>{applyView.fees}</span></li>}
+                {legalBasis && <li><strong>Legal basis</strong><span>{legalBasis}</span></li>}
+              </ul>
+            </div>
+          )}
+
           {requirements.length > 0 && (
             <div className="vv-scheme-block">
               <SectionEyebrow>Keep ready</SectionEyebrow>
@@ -150,6 +168,17 @@ export default async function SchemeDetailPage({ params }: { params: Promise<{ s
                   <span key={index}>{requirement.name}{requirement.required ? '' : ' (if applicable)'}</span>
                 ))}
               </div>
+            </div>
+          )}
+
+          {fineRows.length > 0 && (
+            <div className="vv-scheme-block">
+              <SectionEyebrow>Good to know before you apply</SectionEyebrow>
+              <ul className="vv-scheme-list">
+                {fineRows.map(row => (
+                  <li key={row.label}><strong>{row.label}</strong><span>{row.value}</span></li>
+                ))}
+              </ul>
             </div>
           )}
         </div>
@@ -173,7 +202,9 @@ export default async function SchemeDetailPage({ params }: { params: Promise<{ s
             ))}
             <div className="vv-evidence-meta">
               <span><CheckCircle2 size={13} /> {record.sourceLabel}</span>
+              <span><Landmark size={13} /> {record.coverage === 'central' ? 'All India' : humanize(record.coverage)} · {humanize(record.status)}</span>
               {record.lastVerifiedAt && <span><Clock3 size={13} /> Last checked {new Date(record.lastVerifiedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
+              {staleInfo && <span><Clock3 size={13} /> May be out of date — confirm on the official portal before you apply.</span>}
             </div>
           </div>
 

@@ -9,7 +9,7 @@ import { t } from '@/lib/start/i18n'
 import { answerWordsFor, checkedFacts, factLabelsOf } from '../answers'
 import type { FounderResults } from '../load-results'
 import {
-  benefitRows, connectedSchemes, keepReady, loadRateQuote, loadSchemeState, moneyTiles, offersChecklist, recordSections, recordSummary, suggestionFor, tilesNote, windowLineFor,
+  benefitRows, connectedSchemes, finePrintRows, keepReady, loadRateQuote, loadSchemeState, moneyTiles, offersChecklist, readinessSummary, recordSections, recordSummary, schemeFactRows, suggestionFor, tilesNote, windowLineFor,
 } from '../detail'
 import { verdictFor } from '../verdict'
 import { fisher as fisherFounder, NOW } from './ready-founder'
@@ -665,5 +665,54 @@ describe('loadRateQuote', () => {
   it('does not show a quote that is empty', async () => {
     const { client } = fakeSupabase({ benefit_rates: { rows: [{ label_en: 'A', quote: '   ', source_url: 'https://example.gov.in' }] } })
     expect(await loadRateQuote(client, 'version-1', 'A')).toBeNull()
+  })
+})
+
+describe('scheme facts, readiness summary and fine print', () => {
+  it('lists the scheme attributes with humanized values', () => {
+    const rows = schemeFactRows(
+      { category: 'concessional_loan', coverage: 'state', status: 'pending_renewal' },
+      { authority: 'Government of Bihar', locations: ['bihar'], windowText: 'Annual call', checkedOn: '9 Sep 2026' },
+    )
+    expect(rows).toEqual([
+      { label: 'Type', value: 'Concessional loan' },
+      { label: 'Coverage', value: 'Bihar' },
+      { label: 'Status', value: 'Pending renewal' },
+      { label: 'Official source', value: 'Government of Bihar' },
+      { label: 'Application window', value: 'Annual call' },
+      { label: 'Last checked', value: '9 Sep 2026' },
+    ])
+  })
+
+  it('says All India for a central scheme and omits empty rows', () => {
+    const rows = schemeFactRows(
+      { category: 'grant', coverage: 'central', status: 'active' },
+      { authority: null, locations: [], windowText: null, checkedOn: null },
+    )
+    expect(rows).toEqual([
+      { label: 'Type', value: 'Grant' },
+      { label: 'Coverage', value: 'All India' },
+      { label: 'Status', value: 'Active' },
+    ])
+  })
+
+  it('counts ready items and required items still missing', () => {
+    expect(readinessSummary([
+      { have: true, required: true },
+      { have: false, required: true },
+      { have: false, required: false },
+    ])).toEqual({ ready: 1, total: 3, requiredMissing: 1 })
+  })
+
+  it('shows fine print rows but never a reviewer note', () => {
+    expect(finePrintRows({
+      subsidy_rates: 'General: 15% urban, 25% rural.',
+      review_note: 'Limits from the MAITRI page (working note).',
+      own_share_pct: 10,
+      nested: { a: 1 },
+    }, 'en')).toEqual([
+      { label: 'Subsidy rates', value: 'General: 15% urban, 25% rural.' },
+      { label: 'Own share pct', value: '10' },
+    ])
   })
 })
