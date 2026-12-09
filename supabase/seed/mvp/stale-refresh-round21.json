@@ -1,0 +1,22 @@
+{
+  "_note": "Stale-queue refresh round 21 (2026-12-09): RAMP-sibling + NMDFC tranche, all note-only (statuses unchanged). MSE-ODR: ramp.msme.gov.in scheme page (outlay Rs 189 crore/3 years; end-to-end ODR portal for delayed-payment disputes) and odr.msme.gov.in portal live. MSE-SPICE: scheme detail shows credit-linked capital subsidy 25% for brownfield CE projects (project cost to Rs 50 lakh, subsidy to Rs 12.5 lakh) across 11 identified sectors; operating guidelines on dcmsme.gov.in. NMDFC Term Loan: projects to Rs 30 lakh, NMDFC loan to 90% (max Rs 27 lakh), 6% p.a. Credit Line-1 / up to 8% Credit Line-2 with 2% rebate for women under CL-2, via SCAs/refinance. NMDFC Micro-Finance: SHG/JLG micro-credit mainly to minority women via SCAs/NGOs, preference to NRLM/NULM SHGs (amber-edge at 52 days for both NMDFC records). Deferred: DPIIT Startup Recognition, CGSS, Fund of Funds 2.0, Investor Connect (startupindia.gov.in pages render JS shells without body content even via Firecrawl; ncgtc.in CGSS product URL 404s; investorconnect TLS-fails — same evidence bar that deferred SAMRIDH), plus standing blocked list (CEG-SC, Railways-DPIIT, NSTFDC-TRIFED, CPCB EPR, APC done r17, NER Promotion, PAN/TAN, SPICe+, TIDE 2.0, GENESIS, IN-SPACe, NSFDC credit schemes not attempted, ATI/ESDP, SRI Fund, Grand Challenge, WEP, EPFO/ESIC employer registrations).",
+  "_reason": "claude-code:stale-refresh-round21-2026-12-09",
+  "corrections": [
+    {
+      "slug": "mse-online-dispute-resolution-scheme",
+      "changes": { "application": { "window_note": "MSE-ODR scheme page is current on ramp.msme.gov.in (scraped Dec 2026): outlay Rs 189 crore over 3 years to build and operate an end-to-end online dispute resolution portal for delayed-payment disputes by micro and small enterprises, with support to MSEFCs. File via the MSME ODR portal (odr.msme.gov.in)." } }
+    },
+    {
+      "slug": "mse-scheme-for-promotion-and-investment-in-circular-economy",
+      "changes": { "application": { "window_note": "MSE-SPICE is current under RAMP: credit-linked capital subsidy of 25% for brownfield circular-economy projects (plant & machinery), with project cost up to Rs 50,00,000 and subsidy limited to Rs 12,50,000, across 11 identified sectors; operating guidelines are listed on dcmsme.gov.in (page scraped Dec 2026 via the RAMP scheme mirror). Apply through the notified RAMP window." } }
+    },
+    {
+      "slug": "nmdfc-term-loan-employment-venture",
+      "changes": { "application": { "window_note": "Term Loan Scheme terms are current on nmdfc.org/schemes (scraped Dec 2026): projects up to Rs 30,00,000, NMDFC loan to 90% of project cost (max Rs 27,00,000), beneficiary contribution minimum 5%, simple interest 6% p.a. (Credit Line-1) to 8% p.a. (Credit Line-2) on reducing balance with 2% rebate for women beneficiaries under CL-2 — via State Channelising Agencies (amber-edge refresh at 52 days)." } }
+    },
+    {
+      "slug": "nmdfc-micro-finance-shg",
+      "changes": { "application": { "window_note": "Micro-Finance Scheme terms are current on nmdfc.org/schemes (scraped Dec 2026): micro-credit to SHG/JLG members (especially minority women) for income generation, mainly via SCAs and proven NGOs, with preference to NRLM/NULM SHGs (amber-edge refresh at 52 days)." } }
+    }
+  ]
+}
