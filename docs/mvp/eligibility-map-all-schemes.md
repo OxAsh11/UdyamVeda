@@ -13,7 +13,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 ## Catalog totals
 
-- Schemes: **272** — by status: active 246, closed 12, paused 6, pending_renewal 8.
+- Schemes: **272** — by status: active 247, closed 12, paused 5, pending_renewal 8.
 - Freshness at generation: fresh ≤30d **206**, amber 31–60d **31**, stale >60d **35**, never checked **0**.
 - Machine criteria (distinct scheme×field): **1040**. Decidable from Stage 1–8 facts alone: **447 (43%)**.
 - Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **50**.
@@ -276,7 +276,7 @@ None.
 | Mukhyamantri Prakhand Parivahan Yojana, Bihar (`mukhyamantri-prakhand-parivahan-yojana`) | Transport Department, Government of Bihar | state (bihar) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Mukhyamantri Rojgar Srijan Yojana, Jharkhand (`mukhyamantri-rojgar-srijan-yojana-jharkhand`) | Jharkhand State Tribal Cooperative Development Corporation | state (jharkhand) | active | fresh (0d) | 10 / 10 / 0 / 0 / 0 | — |
 | Mukhyamantri Svadeshi Gau Samvardhan Yojana, Uttar Pradesh (`mukhyamantri-svadeshi-gau-samvardhan-yojana`) | Dairy Development Department, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
-| Mukhyamantri Udyami Yojana, Bihar (`mukhyamantri-udyami-yojana-bihar`) | Industries Department, Government of Bihar | state (bihar) | paused | fresh (0d) | 7 / 7 / 0 / 0 / 0 | — |
+| Mukhyamantri Udyami Yojana, Bihar (`mukhyamantri-udyami-yojana-bihar`) | Industries Department, Government of Bihar | state (bihar) | active | fresh (0d) | 7 / 7 / 0 / 0 / 0 | — |
 | Advanced Animal Breeding Scheme — Murrah Bull on Subsidy, Madhya Pradesh (`murrah-bull-subsidy-madhya-pradesh`) | Animal Husbandry Department, Government of Madhya Pradesh | state (madhya_pradesh) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Mushroom Kit Vitaran Yojana, Bihar (`mushroom-kit-vitaran-bihar`) | Horticulture Department, Government of Bihar | state (bihar) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Namo Shetkari Mahasanman Nidhi Yojana, Maharashtra (`namo-shetkari-mahasanman-nidhi-yojana`) | Agriculture Department, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
@@ -1826,7 +1826,7 @@ None.
   - `prior_schemes` → stage18: Schemes taken before (`prior_schemes`, stage 1)
   - `family_prior_schemes` → stage18: Schemes your husband or wife has taken (`family_prior_schemes`, stage 8)
 
-#### Mukhyamantri Udyami Yojana, Bihar (`mukhyamantri-udyami-yojana-bihar`) — paused, state, bihar, checked 2026-12-09 (fresh (0d)), packs: food, livestock_fisheries, agri, manufacturing, services_retail
+#### Mukhyamantri Udyami Yojana, Bihar (`mukhyamantri-udyami-yojana-bihar`) — active, state, bihar, checked 2026-12-09 (fresh (0d)), packs: food, livestock_fisheries, agri, manufacturing, services_retail
 
 - **Conditions:** Permanent resident of Bihar; Passed 10+2, intermediate, ITI, polytechnic diploma or equivalent; Aged 18 to 50; Unit set up as a proprietorship, partnership, LLP or private limited company; The unit must be in your home district; Only projects from the approved list
 - **Exclusions:** Bihar Laghu Udyami Yojana beneficiaries
