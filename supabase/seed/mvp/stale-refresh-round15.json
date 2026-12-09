@@ -1,0 +1,22 @@
+{
+  "_note": "Stale-queue refresh round 15 (2026-12-09): deliberate amber-edge tranche (three targets at 52 days, refreshed before crossing into stale) plus one stale retry, all note-only. BIRAC SBIRI page current with three call-for-proposals windows a year (birac.nic.in/sbiri.php). PLI Pharmaceuticals: pharma-dept.gov.in schemes index lists a corrigendum dated 30.10.2026 alongside the 2021 guidelines and approved-applicant list. PRIP Component B: PRIP gazette notification 01.10.2025 + guidelines + PRIP portal listed on the department schemes index (same evidence base as Component A, round 13). NMDFC Virasat: official subpage nmdfc.org/schemes/virasat-scheme now renders full body — Virasat is a component of the NMDFC Term Loan Scheme meeting credit requirements of minority artisans for working capital and fixed capital (equipment/tools/machinery), eligibility via notified minority community, family income criteria and SHG/JLG membership. Deferred again: CEG-SC (only Feb-2024 PIB evidence; ministry page 503), Railways-DPIIT (no DPIIT-startup content found on IREPS or via search of official sources), SAMRIDH (MSH page SPA/nav-only; 2026 cohort signals are third-party), NSTFDC-TRIFED artisan (all engines fail), CPCB EPR (TLS), APC (JS-only), NER Promotion (login-only), IITF + PRISM (JS-only closed records).",
+  "_reason": "claude-code:stale-refresh-round15-2026-12-09",
+  "corrections": [
+    {
+      "slug": "birac-sbiri-small-business-innovation-research-initiative",
+      "changes": { "application": { "window_note": "SBIRI page is current on birac.nic.in (scraped Dec 2026): the DBT/BIRAC early-stage PPP scheme for small and medium companies led by innovators, with three call-for-proposals windows a year and funding guidelines linked. Apply against the current CFP on the BIRAC portal (amber-edge refresh at 52 days, before crossing into stale)." } }
+    },
+    {
+      "slug": "production-linked-incentive-pharmaceuticals",
+      "changes": { "application": { "window_note": "PLI Pharmaceuticals remains current on pharma-dept.gov.in: the schemes index lists the 2021 gazette/guidelines, the approved-applicants list, and a corrigendum dated 30.10.2026 (amber-edge refresh at 52 days). Incentives run to already-approved applicants; confirm any open window on the department portal." } }
+    },
+    {
+      "slug": "prip-component-b-industry-startup-rd-projects",
+      "changes": { "application": { "window_note": "PRIP Component B is current with Component A: pharma-dept.gov.in lists the PRIP Gazette Notification dated 01.10.2025, scheme guidelines and the PRIP portal (prip.pharma-dept.gov.in) (amber-edge refresh at 52 days). Industry/startup/MSME R&D projects apply through PRIP calls on the portal." } }
+    },
+    {
+      "slug": "nmdfc-virasat-artisan-credit",
+      "changes": { "application": { "window_note": "Virasat Scheme page is live at nmdfc.org/schemes/virasat-scheme (scraped Dec 2026): Virasat is a component of the NMDFC Term Loan Scheme meeting credit requirements of artisans from notified minority communities, covering working capital and fixed capital (equipment, tools, machinery). Eligibility requires notified-minority status, prescribed family-income criteria and SHG/JLG membership where applicable — apply through NMDFC State Channelising Agencies." } }
+    }
+  ]
+}
