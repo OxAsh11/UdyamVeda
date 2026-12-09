@@ -13,15 +13,15 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 ## Catalog totals
 
-- Schemes: **234** — by status: active 188, paused 18, closed 22, pending_renewal 6.
-- Freshness at generation: fresh ≤30d **69**, amber 31–60d **53**, stale >60d **112**, never checked **0**.
-- Machine criteria (distinct scheme×field): **892**. Decidable from Stage 1–8 facts alone: **323 (36%)**.
-- Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **36**.
+- Schemes: **242** — by status: active 196, paused 18, closed 22, pending_renewal 6.
+- Freshness at generation: fresh ≤30d **77**, amber 31–60d **53**, stale >60d **112**, never checked **0**.
+- Machine criteria (distinct scheme×field): **924**. Decidable from Stage 1–8 facts alone: **351 (38%)**.
+- Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **40**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
 
 ### Findings
 
-- Most central-scheme criteria are **bank/department checks (548 of 892)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
+- Most central-scheme criteria are **bank/department checks (552 of 924)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
 - **112 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
@@ -29,12 +29,13 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 | Field | Schemes |
 |---|---:|
-| `land_record_verified` | 7 |
+| `land_record_verified` | 8 |
 | `viable_business_plan` | 4 |
 | `matching_share_plan_verified` | 4 |
 | `current_smdi_call_confirmed` | 4 |
 | `charmakar_community_verified` | 4 |
 | `applicant_role` | 3 |
+| `driving_license_verified` | 3 |
 | `applicant_or_entity_form_eligible` | 2 |
 | `postal_division_route_available` | 2 |
 | `serving_postal_employee_family_same_division` | 2 |
@@ -48,7 +49,6 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 | `technology_innovation_identified` | 2 |
 | `applicable_indian_standard_verified` | 2 |
 | `eligible_birac_company_or_llp` | 2 |
-| `registered_not_for_profit_cultural_organization` | 2 |
 
 ## Top unmapped rule fields (need derivation/fact/reviewer-check)
 
@@ -120,11 +120,13 @@ None.
 |---|---|---|---|---|---|---|
 | Aamar Dukan On Wheels, Assam (`aamar-dukan-on-wheels-assam`) | Food, Civil Supplies and Consumer Affairs Department, Government of Assam | state (assam) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | AASRA Scheme, Jammu and Kashmir (`aasra-jammu-kashmir`) | Social Welfare Department, Government of Jammu and Kashmir | state (jammu_kashmir) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
+| Additional Subsidy for Tourism Projects in Distant/New Ulterior Areas, Madhya Pradesh (`additional-tourism-subsidy-distant-areas-mp`) | Tourism Department, Government of Madhya Pradesh | state (madhya_pradesh) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | AGR-2 Farm Mechanization Scheme, Gujarat (non-SC/ST) (`agr-2-farm-mechanization-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | AGR-50 Tractor Assistance Scheme, Gujarat (`agr-50-tractor-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Agri-Clinics and Agri-Business Centres Scheme (`agri-clinics-agri-business-centres`) | Department of Agriculture and Farmers Welfare, Government of India | central (India) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
 | Agriculture Infrastructure Fund (AIF) (`agriculture-infrastructure-fund`) | Department of Agriculture and Farmers Welfare - Agriculture Infrastructure Fund | central (India) | active | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
 | AgriSURE - Agri Fund for Start-ups & Rural Enterprises (`agrisure-agri-fund-startups-rural-enterprises`) | NABVENTURES Limited / NABARD - AgriSURE Fund | central (India) | active | amber (51d) | 7 / 0 / 0 / 7 / 0 | — |
+| Amma Two Wheeler Scheme for Working Women, Tamil Nadu (`amma-two-wheeler-scheme-tamil-nadu`) | Social Welfare and Women Empowerment Department, Government of Tamil Nadu | state (tamil_nadu) | active | fresh (0d) | 7 / 6 / 0 / 1 / 0 | — |
 | Animal Husbandry Infrastructure Development Fund (AHIDF) (`animal-husbandry-infrastructure-development-fund-ahidf`) | Department of Animal Husbandry and Dairying - AHIDF | central (India) | pending_renewal | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
 | Antariksh Venture Capital Fund (AVCF) (`antariksh-venture-capital-fund`) | Indian National Space Promotion and Authorisation Centre (IN-SPACe) | central (India) | active | amber (51d) | 5 / 1 / 0 / 4 / 0 | — |
 | APEDA BHARATI Export Enablement Acceleration (`apeda-bharati-export-enablement-acceleration`) | Agricultural and Processed Food Products Export Development Authority (APEDA) | central (India) | closed | amber (51d) | 7 / 0 / 0 / 7 / 0 | — |
@@ -191,6 +193,7 @@ None.
 | Financial Assistance for Tagore Cultural Complexes (TCC) (`financial-assistance-tagore-cultural-complexes`) | Ministry of Culture - Tagore Cultural Complexes | central (India) | active | STALE (91d) | 7 / 0 / 0 / 7 / 0 | — |
 | Financial Assistance to Trained Disabled Persons for Self-Employment, Maharashtra (`financial-assistance-trained-disabled-self-employment-maharashtra`) | Social Justice and Special Assistance Department, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Free Motorized Tricycle Scheme for Persons with Disabilities, Uttar Pradesh (`free-motorized-tricycle-pwd-up`) | Empowerment of Persons with Disabilities Department, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 5 / 5 / 0 / 0 / 0 | — |
+| Assistance Program for Expansion of Fruit Crop Cultivation, Gujarat (`fruit-crop-expansion-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | FSSAI Food Business Registration or Licence (`fssai-food-business-registration-licensing`) | Food Safety and Standards Authority of India (FSSAI) | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
 | GeM Startup Runway (`gem-startup-runway-public-procurement`) | Government e-Marketplace (GeM) | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Grant for Purchase of Tools (BBOCWWB), Bihar (`grant-for-purchase-of-tools-bbocwwb`) | Bihar Building and Other Construction Workers Welfare Board | state (bihar) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
@@ -215,6 +218,7 @@ None.
 | Khadi Gramodyog Vikas Yojana (KGVY) (`khadi-gramodyog-vikas-yojana`) | Ministry of Micro, Small and Medium Enterprises - Khadi and Village Industries Commission | central (India) | active | fresh (0d) | 5 / 2 / 0 / 3 / 0 | — |
 | Kisan Credit Card for animal husbandry and fisheries (`kisan-credit-card-animal-husbandry-fisheries`) | Department of Financial Services | central (India) | active | fresh (0d) | 2 / 2 / 0 / 0 / 0 | — |
 | Kisan Samriddhi Yojana, Jharkhand (`kisan-samriddhi-yojana-jharkhand`) | Department of Agriculture, Animal Husbandry and Co-operative, Government of Jharkhand | state (jharkhand) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
+| Kufri Chipsona-1 Potato Seed Assistance, Bihar (`kufri-chipsona-potato-seed-assistance-bihar`) | Horticulture Department, Government of Bihar | state (bihar) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Legal Metrology Importer Registration for Weights and Measures (Section 19) (`legal-metrology-importer-registration-weights-measures-section-19`) | Department of Consumer Affairs - Legal Metrology | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Legal Metrology Model Approval for Weights and Measures (Section 22) (`legal-metrology-model-approval-weights-measures-section-22`) | Department of Consumer Affairs - Legal Metrology | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Legal Metrology Packaged Commodities Registration (Rule 27) (`legal-metrology-packaged-commodities-registration-rule-27`) | Department of Consumer Affairs - Legal Metrology | central (India) | active | STALE (91d) | 3 / 0 / 1 / 2 / 0 | Will sell packed and labelled goods |
@@ -261,6 +265,7 @@ None.
 | Mukhyamantri Rojgar Srijan Yojana, Jharkhand (`mukhyamantri-rojgar-srijan-yojana-jharkhand`) | Jharkhand State Tribal Cooperative Development Corporation | state (jharkhand) | active | fresh (0d) | 10 / 10 / 0 / 0 / 0 | — |
 | Mukhyamantri Svadeshi Gau Samvardhan Yojana, Uttar Pradesh (`mukhyamantri-svadeshi-gau-samvardhan-yojana`) | Dairy Development Department, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Mukhyamantri Udyami Yojana, Bihar (`mukhyamantri-udyami-yojana-bihar`) | Industries Department, Government of Bihar | state (bihar) | paused | fresh (0d) | 7 / 7 / 0 / 0 / 0 | — |
+| Advanced Animal Breeding Scheme — Murrah Bull on Subsidy, Madhya Pradesh (`murrah-bull-subsidy-madhya-pradesh`) | Animal Husbandry Department, Government of Madhya Pradesh | state (madhya_pradesh) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Mushroom Kit Vitaran Yojana, Bihar (`mushroom-kit-vitaran-bihar`) | Horticulture Department, Government of Bihar | state (bihar) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Namo Shetkari Mahasanman Nidhi Yojana, Maharashtra (`namo-shetkari-mahasanman-nidhi-yojana`) | Agriculture Department, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Nandini Sahakar - Women Cooperative Enterprise and Credit Support (`nandini-sahakar-women-cooperative-enterprise-support`) | National Cooperative Development Corporation - Nandini Sahakar | central (India) | active | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
@@ -284,6 +289,7 @@ None.
 | ODOP Financial Assistance (Margin Money) Scheme, Uttar Pradesh (`odop-margin-money-uttar-pradesh`) | Department of MSME and Export Promotion, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 2 / 1 / 1 / 0 / 0 | Product is the district's ODOP product |
 | PAN and TAN Allocation Readiness (`pan-tan-allocation-readiness`) | Income Tax Department and Ministry of Corporate Affairs | central (India) | active | STALE (91d) | 1 / 0 / 0 / 1 / 0 | — |
 | Performance and Credit Rating Scheme for Micro and Small Enterprises (`performance-and-credit-rating-scheme-for-micro-and-small-enterprises`) | National Small Industries Corporation - Ministry of Micro, Small and Medium Enterprises | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
+| 90% Assistance for Planting Material of Horticultural Fruit Crops, Gujarat (`planting-material-assistance-horticulture-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Pradhan Mantri Dakshta Aur Kushalta Sampann Hitgrahi (PM-DAKSH) (`pm-daksh`) | Department of Social Justice and Empowerment | central (India) | pending_renewal | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Pradhan Mantri Formalisation of Micro Food Processing Enterprises (PMFME) (`pm-formalisation-micro-food-processing-enterprises`) | Ministry of Food Processing Industries - PMFME | central (India) | pending_renewal | fresh (0d) | 9 / 8 / 1 / 0 / 0 | Product is the district's ODOP product |
 | RKVY-RAFTAAR NAVODAYA Agripreneurship Orientation (`pm-rkvy-raftaar-navodaya-agripreneurship-orientation`) | Department of Agricultural Research and Education (DARE) | central (India) | paused | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
@@ -321,6 +327,7 @@ None.
 | Scheme for Promotion of MSMEs in Defence (`scheme-for-promotion-of-msmes-in-defence`) | Department of Defence Production (DDP) | central (India) | active | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
 | Self-Employment Loan Scheme for Minority Widows, Divorcees / Abandoned Women (Kerala) (`self-employment-loan-minority-widows-kerala`) | Kerala State Minorities Development Finance Corporation (KSMDFC) | state (kerala) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
 | Self-Reliant India (SRI) Fund (`self-reliant-india-sri-fund-msme-growth-capital`) | Ministry of Micro, Small and Medium Enterprises - SRI Fund / NVCFL | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
+| 100% State Government Divyangjan Term Loan Yojana, Gujarat (`sgdtly-divyangjan-term-loan-gujarat`) | Social Justice and Empowerment Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Shipbuilding Development Scheme - Brownfield Capacity Expansion (`shipbuilding-development-scheme-brownfield-capacity-expansion`) | Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | Shipbuilding Development Scheme - Greenfield Shipbuilding Cluster Development (`shipbuilding-development-scheme-greenfield-cluster`) | Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | Shipbuilding Development Scheme - Shipbuilding Risk Coverage (`shipbuilding-development-scheme-risk-coverage`) | Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
@@ -350,6 +357,7 @@ None.
 | Udyam Registration (`udyam-registration`) | Office of the Development Commissioner (MSME) | central (India) | active | amber (51d) | 2 / 2 / 0 / 0 / 0 | — |
 | Uttar Poorva Transformative Industrialization Scheme (UNNATI), 2024 (`uttar-poorva-transformative-industrialization-scheme`) | Department for Promotion of Industry and Internal Trade (DPIIT) | central (arunachal_pradesh, assam, manipur, meghalaya, mizoram, nagaland, sikkim, tripura) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Venture Capital Fund for Scheduled Tribes (VCF-ST) (`vcf-st-tribal-startups`) | Ministry of Tribal Affairs - VCF-ST | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
+| 6% Interest Subsidy on Vehicle-Purchase Loans, Gujarat (ST) (`vehicle-loan-interest-subsidy-st-gujarat`) | Tribal Development Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Women Entrepreneurship Platform (WEP) (`women-entrepreneurship-platform-wep`) | Women Entrepreneurship Platform (WEP) | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | Yuva Sahakar - Cooperative Enterprise Support and Innovation Scheme (`yuva-sahakar-cooperative-enterprise-support-innovation`) | National Cooperative Development Corporation - Yuva Sahakar | central (India) | active | fresh (0d) | 5 / 2 / 0 / 3 / 0 | — |
 
@@ -410,6 +418,33 @@ None.
   - `state` → stage18: State (`state`, stage 3)
   - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
   - `current_work` → stage18: What you do now (`current_work`, stage 1)
+
+#### Assistance Program for Expansion of Fruit Crop Cultivation, Gujarat (`fruit-crop-expansion-assistance-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Farmer and resident of Gujarat engaged in horticultural/fruit-crop cultivation; Assistance capped at 4 hectares per beneficiary
+- **Machine criteria:** 3 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+
+#### 90% Assistance for Planting Material of Horticultural Fruit Crops, Gujarat (`planting-material-assistance-horticulture-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Farmer and resident of Gujarat; Planting material purchased from approved/accredited sources (NHB/state-accredited nurseries for fruit crops and cuttings); only saplings up to Rs 250/unit eligible for subsidy
+- **Machine criteria:** 3 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+
+### Animal Husbandry Department, Government of Madhya Pradesh
+
+#### Advanced Animal Breeding Scheme — Murrah Bull on Subsidy, Madhya Pradesh (`murrah-bull-subsidy-madhya-pradesh`) — active, state, madhya_pradesh, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Resident of Madhya Pradesh; progressive cattle breeder or trained cow-helper; Willing to maintain and breed the Murrah bull
+- **Machine criteria:** 4 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `cattle_breeder_verified` → bank (The bank or department will check: progressive cattle breeder/trained cattle-helper status and willingness to maintain and breed the bull)
 
 ### Atal Innovation Mission - NITI Aayog
 
@@ -1424,6 +1459,15 @@ None.
 #### Beej Masaale Ki Yojana, Bihar (`beej-masaale-ki-yojana`) — active, state, bihar, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** Resident farmer of Bihar registered on the DBT portal; Agricultural land between 0.25 acres (0.1 ha) and 10 acres (4 ha) (ryot farmers on land documents; non-ryot on contract form); Selection on first-come-first-served basis within category quotas (General 78.56%, SC 20%, ST 1.44%; 30% women participation)
+- **Machine criteria:** 4 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `land_record_verified` → bank (The bank or department will check: land record (khasra/7-12 or equivalent) and possession for the proposed activity)
+
+#### Kufri Chipsona-1 Potato Seed Assistance, Bihar (`kufri-chipsona-potato-seed-assistance-bihar`) — active, state, bihar, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Resident farmer of Bihar registered on the DBT portal; Agricultural land between 0.25 acres (0.1 ha) and 5 acres (2 ha) — ryot farmers on land documents, non-ryot on contract form; Selection first-come-first-served within category quotas (General 78.56%, SC 20%, ST 1.44%; 30% women participation)
 - **Machine criteria:** 4 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
   - `state` → stage18: State (`state`, stage 3)
   - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
@@ -2739,6 +2783,16 @@ None.
   - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
   - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
 
+### Social Justice and Empowerment Department, Government of Gujarat
+
+#### 100% State Government Divyangjan Term Loan Yojana, Gujarat (`sgdtly-divyangjan-term-loan-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Resident of Gujarat with disability of 40% or above, certified by a civil surgeon; Self-employment venture/project as per scheme norms
+- **Machine criteria:** 3 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `has_disability` → stage18: Person with disability (`has_disability`, stage 1)
+
 ### Social Justice and Special Assistance Department, Government of Maharashtra
 
 #### Financial Assistance to Disabled Persons for Self-Employment, Maharashtra (`financial-assistance-disabled-self-employment-maharashtra`) — active, state, maharashtra, checked 2026-12-09 (fresh (0d)), packs: —
@@ -2782,6 +2836,20 @@ None.
   - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
   - `widow_or_abandoned_woman_verified` → bank (The bank or department will check: widow/divorcee/abandoned or destitute-woman status with certificate)
 
+### Social Welfare and Women Empowerment Department, Government of Tamil Nadu
+
+#### Amma Two Wheeler Scheme for Working Women, Tamil Nadu (`amma-two-wheeler-scheme-tamil-nadu`) — active, state, tamil_nadu, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Native/resident woman of Tamil Nadu, aged 18–40 years; Annual family income not exceeding Rs 2,50,000; one woman per family; Has appeared for Class 8 examination (pass/fail) and knows driving with valid two-wheeler licence/LLR at application; Priority/reservation for remote/hilly-area working women, women-headed households, deserted women, destitute widows, differently-abled women, unmarried women above 35, SC/ST and transgender women
+- **Machine criteria:** 7 total — Stage 1–8: 6, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `gender` → stage18: Gender (`gender`, stage 1)
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
+  - `education_level` → stage18: Education (`education_level`, stage 1)
+  - `driving_license_verified` → bank (The bank or department will check: a valid driving licence for the vehicle class)
+
 ### Technology Development Board
 
 #### Technology Development Board Technology Commercialisation Finance (`technology-development-board-technology-commercialisation-finance`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
@@ -2793,6 +2861,17 @@ None.
   - `technology_development_or_commercialisation_project` → bank (The bank or department will check: technology development or commercialisation project)
   - `tdb_proposal_evidence_ready` → bank (The bank or department will check: tdb proposal evidence)
   - `remaining_project_funding_evidence_ready` → bank (The bank or department will check: remaining project funding evidence)
+
+### Tourism Department, Government of Madhya Pradesh
+
+#### Additional Subsidy for Tourism Projects in Distant/New Ulterior Areas, Madhya Pradesh (`additional-tourism-subsidy-distant-areas-mp`) — active, state, madhya_pradesh, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Tourism project (hotel, resort etc. as defined in the Tourism Policy) located in an area classified 'distant' or 'new ulterior' by the MP Tourism Department; Minimum investment at least 50% of the prescribed limit for the project category and at least 50% of the prescribed room-capacity ceiling, established and operationalised during the policy tenure
+- **Machine criteria:** 4 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `entity_type` → stage18: Business form (`entity_type`, stage 8) (Derived from entity_type)
+  - `project_cost_band` → stage18: Total project cost (`project_cost_band`, stage 5)
+  - `tourism_project_verified` → bank (The bank or department will check: tourism project classification, location in a distant/new-ulterior area, and investment/capacity thresholds under the Tourism Policy)
 
 ### Transport Department, Government of Bihar
 
@@ -2830,6 +2909,17 @@ None.
   - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
   - `entity_type` → stage18: Business form (`entity_type`, stage 8) (Derived from entity_type)
   - `vehicle_permit_verified` → bank (The bank or department will check: vehicle registration and route permit under the Motor Vehicles Act)
+
+### Tribal Development Department, Government of Gujarat
+
+#### 6% Interest Subsidy on Vehicle-Purchase Loans, Gujarat (ST) (`vehicle-loan-interest-subsidy-st-gujarat`) — active, state, gujarat, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Resident of tribal areas in Gujarat belonging to the Scheduled Tribe category; Bank loan taken specifically for vehicle purchase (loan eligibility range Rs 5,00,000–20,00,000)
+- **Machine criteria:** 4 total — Stage 1–8: 4, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `social_category` → stage18: Social category (`social_category`, stage 1)
+  - `needs_loan` → stage18: Need a loan (`needs_loan`, stage 6)
 
 ### Women Entrepreneurship Platform (WEP)
 
