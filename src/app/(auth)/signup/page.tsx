@@ -25,7 +25,10 @@ function SignupPage() {
     e.preventDefault()
     setLoading(true)
 
-    const next = safeNextPath(requestedNext)
+    // A new account starts onboarding from a clean slate: mark the handoff so
+    // the browser does not resurrect an anonymous draft from before sign-up.
+    const requested = safeNextPath(requestedNext, '/start?fresh=1')
+    const next = requested === '/start' ? '/start?fresh=1' : requested
     const supabase = createClient()
     const { data, error } = await supabase.auth.signUp({
       email: form.email,

@@ -22,7 +22,9 @@ import type { BusinessProfileForMatching } from '@/lib/opportunities/types'
 import { COMPLIANCE_ITEMS, calculateHealthScore, filterCompliance } from '@/lib/data/compliance-roadmap'
 import { AUTH_REQUIRED } from '@/lib/auth/mode'
 import { GTM_TOOLS_ENABLED } from '@/lib/features/gtm'
-import { loadFounderResults } from '@/lib/founder/load-results'
+import { loadFounderResults, type FounderResults } from '@/lib/founder/load-results'
+import { answerWordsFor, factLabelsOf } from '@/lib/founder/answers'
+import ResultsBuckets from '@/components/founder/ResultsBuckets'
 import type { ResultsPayload } from '@/lib/opportunities/engine/results'
 
 const categories = [
@@ -40,6 +42,8 @@ export default async function DashboardPage() {
   let complianceRows: { item_id: string; completed: boolean }[] = []
   let applications: { id: string; status: string }[] = []
   let results: ResultsPayload | 'unavailable' | null = null
+  let founderLoaded: FounderResults | null = null
+  let hasSavedAnswers = false
 
   if (AUTH_REQUIRED) {
     const supabase = await createClient()
@@ -52,6 +56,7 @@ export default async function DashboardPage() {
     ])
     const { business: workspace } = await getBusinessForUser(supabase, user.id)
     const { data: facts } = workspace ? await getBusinessFacts(supabase, workspace.id) : { data: [] }
+    hasSavedAnswers = Boolean(facts && facts.length)
     const { data: applicationData } = workspace
       ? await supabase.from('applications').select('id, status').eq('business_id', workspace.id).limit(20)
       : { data: [] }
@@ -60,6 +65,7 @@ export default async function DashboardPage() {
     complianceRows = complianceData ?? []
     applications = applicationData ?? []
     const loaded = await loadFounderResults(supabase, user.id)
+    founderLoaded = loaded
     // Nothing is forced: without answers the dashboard simply offers the questions.
     results = loaded.status === 'ready' ? loaded.results : loaded.status === 'unavailable' ? 'unavailable' : null
   }
@@ -69,6 +75,8 @@ export default async function DashboardPage() {
   const { score, completed: complianceDone, total: complianceTotal } = calculateHealthScore(applicable, completedIds)
   const founder = results && results !== 'unavailable' ? results : null
   const topResults = founder ? founder.buckets.A.slice(0, 3) : []
+  const labels = founderLoaded?.status === 'ready' ? factLabelsOf(founderLoaded.bundle) : {}
+  const answerWords = founderLoaded?.status === 'ready' ? answerWordsFor(founderLoaded.answers, founderLoaded.bundle) : {}
   const firstName = profile?.full_name?.split(' ')[0] ?? 'there'
   const activeApplications = (applications ?? []).filter(item => !['approved', 'rejected', 'withdrawn'].includes(item.status)).length
 
@@ -88,6 +96,42 @@ export default async function DashboardPage() {
         <div className="absolute -bottom-20 right-20 hidden h-56 w-56 rounded-full bg-orange-300/30 blur-3xl md:block" />
         <div className="absolute right-12 top-8 hidden text-[9rem] font-black leading-none text-indigo-300/50 md:block" aria-hidden="true">✦</div>
       </section>
+
+      {AUTH_REQUIRED && results === null && !hasSavedAnswers && (
+        <section className="mb-6 rounded-2xl border border-indigo-200 bg-indigo-50 p-5 md:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 className="text-base font-extrabold text-indigo-950">You haven't answered yet</h2>
+              <p className="mt-1 text-sm text-indigo-800">A few simple questions show what you qualify for, and how much. You can do this whenever you like.</p>
+            </div>
+            <Link href="/start" className="btn-accent px-4 py-2.5 text-sm">Answer a few questions <ArrowRight size={15} /></Link>
+          </div>
+        </section>
+      )}
+
+      {AUTH_REQUIRED && results === null && hasSavedAnswers && (
+        <section className="mb-6 rounded-2xl border border-indigo-200 bg-white p-5 md:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 className="text-base font-extrabold text-indigo-950">Your answers are saved</h2>
+              <p className="mt-1 text-sm text-slate-600">Pick up where you left off, or see what you qualify for with what you have answered so far.</p>
+            </div>
+            <Link href="/start/results" className="btn-accent px-4 py-2.5 text-sm">See your results <ArrowRight size={15} /></Link>
+          </div>
+        </section>
+      )}
+
+      {AUTH_REQUIRED && founder && founder.counts.B > 0 && (
+        <section className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 md:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 className="text-base font-extrabold text-amber-950">Make your results more accurate</h2>
+              <p className="mt-1 text-sm text-amber-800">{founder.counts.B} scheme{founder.counts.B === 1 ? '' : 's'} are one answer away. Answer a few more questions to unlock amounts and move them to “You can apply now”.</p>
+            </div>
+            <Link href="/start/complete" className="btn-accent px-4 py-2.5 text-sm">Continue onboarding <ArrowRight size={15} /></Link>
+          </div>
+        </section>
+      )}
 
       <section className={`mb-6 grid gap-4 ${GTM_TOOLS_ENABLED ? 'lg:grid-cols-2' : ''}`}>
         <Link href="/dashboard/registration" className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 p-6 text-white shadow-lg shadow-indigo-200 transition hover:-translate-y-0.5">
@@ -121,14 +165,17 @@ export default async function DashboardPage() {
           </section>
 
           <section className="glass p-5 md:p-6">
-            <div className="mb-5 flex items-start justify-between"><div><div className="flex items-center gap-2"><BellRing size={17} className="text-orange-500" /><h2 className="font-bold text-slate-900">Your results</h2></div><p className="mt-1 text-xs text-slate-400">From your answers. The final decision is made by the bank or department.</p></div>{founder && <Link href="/start/results" className="text-xs font-semibold text-indigo-600">See all</Link>}</div>
+            <div className="mb-5 flex items-start justify-between"><div><div className="flex items-center gap-2"><BellRing size={17} className="text-orange-500" /><h2 className="font-bold text-slate-900">Your results</h2></div><p className="mt-1 text-xs text-slate-400">From your answers. The final decision is made by the bank or department.</p></div>{founder && <Link href="/dashboard/schemes" className="text-xs font-semibold text-indigo-600">Browse all</Link>}</div>
             {results === 'unavailable' && <div role="alert" className="rounded-xl border border-dashed border-rose-200 bg-rose-50/70 p-5 text-sm text-rose-900"><div className="flex items-center gap-2 font-semibold"><Lightbulb size={16} /> Results are temporarily unavailable</div><p className="mt-2 text-xs leading-5">Your answers are safe. Please try again in a moment.</p></div>}
-            {results === null && <div className="rounded-xl border border-dashed border-indigo-200 bg-indigo-50/50 p-5 text-sm text-slate-600"><div className="flex items-center gap-2 font-semibold text-indigo-800"><Lightbulb size={16} /> See which schemes fit your business</div><p className="mt-2 text-xs leading-5 text-slate-500">A few simple questions show what you qualify for, and how much. You can do this whenever you like.</p><Link href="/start" className="mt-3 inline-flex text-xs font-bold text-indigo-600">Answer a few questions <ArrowRight size={13} className="ml-1" /></Link></div>}
+            {results === null && <div className="rounded-xl border border-dashed border-indigo-200 bg-indigo-50/50 p-5 text-sm text-slate-600"><div className="flex items-center gap-2 font-semibold text-indigo-800"><Lightbulb size={16} /> See which schemes fit your business</div><p className="mt-2 text-xs leading-5 text-slate-500">A few simple questions show what you qualify for, and how much. You can do this whenever you like.</p></div>}
             {founder && <div className="space-y-3">
               <p className="text-xs text-slate-500">{founder.counts.A} eligible now · {founder.counts.B} one step away · {founder.counts.C} closed or waiting</p>
               {topResults.map(item => <div key={item.id} className="flex flex-col gap-3 rounded-xl border border-slate-100 bg-slate-50/75 p-4 sm:flex-row sm:items-center"><div className="flex min-w-0 flex-1 items-start gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-indigo-600 shadow-sm"><Landmark size={17} /></div><div className="min-w-0"><h3 className="text-sm font-bold text-slate-800">{item.title}</h3><p className="mt-1 text-[11px] text-slate-400">{item.lastCheckedAt ? `Checked on ${new Date(item.lastCheckedAt).toLocaleDateString('en-IN')}` : 'Check is due'}</p></div></div><Link href={`/dashboard/schemes/${item.slug}`} className="shrink-0 rounded-lg border border-indigo-100 bg-white px-3 py-2 text-xs font-semibold text-indigo-600 hover:bg-indigo-50">View details</Link></div>)}
               {topResults.length === 0 && <p className="rounded-xl border border-dashed border-slate-200 p-4 text-sm text-slate-500">Nothing is confirmed as open for you yet. Answering a few more questions may change that.</p>}
-              <Link href="/start/results" className="inline-flex text-xs font-bold text-indigo-600">See all your results <ArrowRight size={13} className="ml-1" /></Link>
+              {founderLoaded?.status === 'ready' && (
+                <ResultsBuckets results={founderLoaded.results} labels={labels} answerWords={answerWords} />
+              )}
+              <Link href="/start/results" className="inline-flex text-xs font-bold text-indigo-600">Refine these results <ArrowRight size={13} className="ml-1" /></Link>
             </div>}
           </section>
         </div>

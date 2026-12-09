@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { availableBusinessFactColumns } from '@/lib/businesses/fact-columns'
 import { getBusinessFacts, getBusinessForUser } from '@/lib/businesses/dal'
 import { founderFactsFromRows } from '@/lib/businesses/founder-facts'
 import { ensureBusiness } from '@/lib/businesses/workspace'
@@ -26,7 +27,8 @@ export async function GET() {
   if (error) return NextResponse.json({ error: 'unavailable' }, { status: 503, headers: NO_STORE })
   if (!business) return NextResponse.json({ userId: user.id, facts: {}, asked: [], activityItems: [] }, { headers: NO_STORE })
 
-  const { data, error: factsError } = await getBusinessFacts(supabase, business.id)
+  const factColumns = await availableBusinessFactColumns(supabase)
+  const { data, error: factsError } = await getBusinessFacts(supabase, business.id, factColumns)
   if (factsError) return NextResponse.json({ error: 'unavailable' }, { status: 503, headers: NO_STORE })
 
   // Only answers the flow can use count as answered, so free text from an older
@@ -94,22 +96,29 @@ export async function PUT(request: Request) {
   const { businessId } = workspace
 
   // Person and family answers describe the founder, so they are stored once and
-  // shared with their other businesses; the rest belong to this one.
+  // shared with their other businesses; the rest belong to this one. Older
+  // databases without the provenance columns still save the answer itself.
+  const factColumns = await availableBusinessFactColumns(supabase)
   const personKeys = personScopedKeys(bundle.facts)
-  const scopeFor = (key: string) => (personKeys.has(key) ? 'person' : 'business')
   const answeredAt = new Date().toISOString()
+  const rowFor = (fact_key: string, fact_value: unknown, answer_state: string) => {
+    const row: Record<string, unknown> = {
+      business_id: businessId, fact_key, fact_value, source: 'user', confidence: 1, answer_state,
+    }
+    if (factColumns.has('scope')) row.scope = personKeys.has(fact_key) ? 'person' : 'business'
+    if (factColumns.has('answered_at')) row.answered_at = answeredAt
+    return row
+  }
 
-  const answered = Object.entries(keptFacts.storable).map(([fact_key, value]) => ({
-    business_id: businessId, fact_key, fact_value: { value }, source: 'user', confidence: 1, answer_state: 'answered',
-    scope: scopeFor(fact_key), answered_at: answeredAt,
-  }))
+  const answered = Object.entries(keptFacts.storable).map(([fact_key, value]) => (
+    rowFor(fact_key, { value }, 'answered')
+  ))
   // "Prefer not to say" and "don't know" hold no personal detail, so they are
   // kept whatever the consent says. Dropping them would only make the flow ask
   // again for something the founder has already declined to answer.
-  const unanswered = Object.entries(nonAnswers).map(([fact_key, answer_state]) => ({
-    business_id: businessId, fact_key, fact_value: {}, source: 'user', confidence: 1, answer_state,
-    scope: scopeFor(fact_key), answered_at: answeredAt,
-  }))
+  const unanswered = Object.entries(nonAnswers).map(([fact_key, answer_state]) => (
+    rowFor(fact_key, {}, answer_state)
+  ))
   const rows = [...answered, ...unanswered]
 
   // Everything the founder sent was sensitive and consent is missing, so there

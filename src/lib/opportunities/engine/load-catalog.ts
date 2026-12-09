@@ -1,5 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { unstable_cache } from 'next/cache'
+import fs from 'node:fs'
+import path from 'node:path'
 import { CATALOG_CACHE_TAG, catalogDataFromRows, hydrateCatalog, type CatalogRows, type EngineCatalog, type EngineCatalogData } from './catalog'
 
 const PAGE_SIZE = 1000
@@ -69,12 +71,41 @@ async function fetchCatalogData(): Promise<EngineCatalogData> {
 // and the catalog comes back as soon as the database does.
 const cachedCatalogData = unstable_cache(fetchCatalogData, ['engine-catalog'], { revalidate: 300, tags: [CATALOG_CACHE_TAG] })
 
+function loadDevCatalog(): EngineCatalog | null {
+  try {
+    const facts = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'supabase', 'seed', 'mvp', 'facts.json'), 'utf8'))
+    const definitions = (facts.facts ?? []).map((f: any) => ({
+      key: f.key,
+      type: f.value_type ?? f.type,
+      fixable: !!f.fixable,
+      ...(f.values && f.values !== '$states' ? { values: (f.values as any[]).map((v: any) => v[0]) } : {}),
+    }))
+    const activityPacks: Record<string, string[]> = {}
+    const activities = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'supabase', 'seed', 'mvp', 'activities.json'), 'utf8'))
+    for (const a of activities) activityPacks[a.id] = a.packs ?? []
+    const data: EngineCatalogData = {
+      records: [],
+      relationships: [],
+      mappings: [],
+      definitions,
+      activityPacks,
+      version: 'dev-fallback',
+    }
+    return hydrateCatalog({ ...data, version: data.version })
+  } catch (err) {
+    console.error('Dev catalog fallback failed', err)
+    return null
+  }
+}
+
 /** The published catalog, or null when it cannot be read right now. */
 export async function loadEngineCatalog(): Promise<EngineCatalog | null> {
   try {
     return hydrateCatalog(await cachedCatalogData())
   } catch (error) {
     console.error('Unable to load the results catalog', error)
+    // Dev fallback so the onboarding flow can be visualised without a provisioned Supabase.
+    if (process.env.NODE_ENV !== 'production') return loadDevCatalog()
     return null
   }
 }

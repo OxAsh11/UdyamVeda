@@ -52,5 +52,14 @@
     "name_mr": "टेक आणि डिजिटल स्टार्टअप",
     "description_en": "Software, apps, platforms, digital marketing, design and professional services. A thin path: DPIIT recognition, GENESIS, credit guarantee and the tax-exemption entity test.",
     "is_lite": true
+  },
+  {
+    "id": "artisan",
+    "sort_order": 7,
+    "name_en": "Traditional artisan trades",
+    "name_hi": "पारंपरिक कारीगर व्यवसाय",
+    "name_mr": "पारंपरिक कारागीर व्यवसाय",
+    "description_en": "The 18 PM Vishwakarma trades: carpentry, metalwork, pottery, leather, weaving, tailoring and other named skilled trades.",
+    "is_lite": false
   }
 ]

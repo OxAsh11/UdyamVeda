@@ -102,9 +102,9 @@ describe('withScreenAnswers', () => {
     expect(updated.history).toEqual([['q_stage']])
   })
 
-  it('turns unticked checklist items into "no" and keeps ticked ones', () => {
+  it('turns unticked "what you have" items into "don\'t know" and keeps ticked ones', () => {
     const updated = withScreenAnswers({ ...emptyDraft(), facts: { has_pan: true } }, [have], [have])
-    expect(updated.facts).toEqual({ has_pan: true, udyam_registered: false })
+    expect(updated.facts).toEqual({ has_pan: true, udyam_registered: 'dont_know' })
   })
 
   it('keeps "don\'t know" on a checklist', () => {

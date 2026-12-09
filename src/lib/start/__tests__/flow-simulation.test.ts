@@ -8,6 +8,8 @@ import { seedBundle } from './seed-bundle'
 const catalog = snapshotCatalog()
 const bundle = seedBundle()
 const now = new Date('2026-10-31T00:00:00Z')
+const aboutYouIds = bundle.questions.filter(question => question.stage === 1).map(question => question.id)
+const firstIds = bundle.questions.filter(question => question.stage <= 8).map(question => question.id)
 
 type Answers = Record<string, unknown>
 
@@ -107,7 +109,7 @@ describe('asking only what fits the founder', () => {
 
   it('hides a checklist item meant for another pack', () => {
     const { facts, nonAnswers } = cleanFacts({ activity_codes: ['tailoring_garments'], state: 'bihar', district: 'x', area_type: 'rural', stage: 'idea', project_cost_band: '2l_5l', annual_turnover_band: 'up_to_5l', workers_count: 1, own_contribution_band: 'none', needs_loan: true, premises_type: 'home', premises_owner: 'self' }, catalog.definitions, catalog.activityIds)
-    const asked = ['q_activity', 'q_state', 'q_district', 'q_area', 'q_stage', 'q_project_cost', 'q_turnover', 'q_workers', 'q_own_money', 'q_needs_loan', 'q_premises', 'q_premises_owner']
+    const asked = [...aboutYouIds, 'q_activity', 'q_state', 'q_district', 'q_area', 'q_permanent_resident', 'q_stage', 'q_project_cost', 'q_turnover', 'q_workers', 'q_own_money', 'q_needs_loan', 'q_premises', 'q_premises_owner']
     const step = nextStep({ facts, nonAnswers, asked }, bundle, catalog, now)
     const checklist = step.questions.find(question => question.id === 'q_have')!
     const keys = checklist.facts.map(fact => fact.key)
@@ -119,37 +121,37 @@ describe('asking only what fits the founder', () => {
 describe('follow-up questions', () => {
   const stageThree = () => {
     const { facts, nonAnswers } = cleanFacts({ activity_codes: ['pond_fish'], state: 'bihar', district: 'Gaya', area_type: 'rural' }, catalog.definitions, catalog.activityIds)
-    return nextStep({ facts, nonAnswers, asked: ['q_activity', 'q_state', 'q_district', 'q_area'] }, bundle, catalog, now)
+    return nextStep({ facts, nonAnswers, asked: [...aboutYouIds, 'q_activity', 'q_state', 'q_district', 'q_area', 'q_permanent_resident'] }, bundle, catalog, now)
   }
 
   it('come on the same screen as the answer that triggers them', () => {
     const step = stageThree()
-    expect(step.stage).toBe(3)
-    expect(step.questions.map(question => question.id)).toEqual(['q_stage', 'q_operating_since'])
+    expect(step.stage).toBe(4)
+    expect(step.questions.map(question => question.id)).toEqual(['q_stage', 'q_operating_since', 'q_project_kind'])
     expect(step.questions[1].dependsOn).toBeTruthy()
+    expect(step.questions[2].dependsOn).toBeTruthy()
   })
 
   it('are skipped later if their trigger never fired', () => {
     const { facts, nonAnswers } = cleanFacts({ activity_codes: ['pond_fish'], stage: 'idea' }, catalog.definitions, catalog.activityIds)
-    const step = nextStep({ facts, nonAnswers, asked: ['q_activity', 'q_state', 'q_district', 'q_area', 'q_stage'] }, bundle, catalog, now)
-    expect(step.stage).toBe(4)
+    const step = nextStep({ facts, nonAnswers, asked: [...aboutYouIds, 'q_activity', 'q_state', 'q_district', 'q_area', 'q_stage'] }, bundle, catalog, now)
+    expect(step.stage).toBe(5)
   })
 
   it('are still asked if their trigger was answered on an earlier visit', () => {
     const { facts, nonAnswers } = cleanFacts({ activity_codes: ['pond_fish'], stage: 'running' }, catalog.definitions, catalog.activityIds)
-    const step = nextStep({ facts, nonAnswers, asked: ['q_activity', 'q_state', 'q_district', 'q_area', 'q_stage'] }, bundle, catalog, now)
-    expect(step.questions.map(question => question.id)).toEqual(['q_operating_since'])
+    const step = nextStep({ facts, nonAnswers, asked: [...aboutYouIds, 'q_activity', 'q_state', 'q_district', 'q_area', 'q_stage'] }, bundle, catalog, now)
+    expect(step.questions.map(question => question.id)).toEqual(['q_operating_since', 'q_project_kind'])
   })
 })
 
 describe('changing an answer given while sharpening', () => {
   const first = { activity_codes: ['beauty_parlour_salon'], state: 'maharashtra', applicant_age_years: 4, social_category: 'prefer_not' }
-  const firstIds = bundle.questions.filter(question => question.stage <= 7).map(question => question.id)
 
   it('lists the sharpening questions already answered, whichever way', () => {
     const { facts, nonAnswers } = cleanFacts(first, catalog.definitions, catalog.activityIds)
-    const step = nextStep({ facts, nonAnswers, asked: [...firstIds, 'q_age', 'q_category'] }, bundle, catalog, now)
-    expect(step.answered.map(question => question.id)).toEqual(['q_age', 'q_category'])
+    const step = nextStep({ facts, nonAnswers, asked: [...firstIds, 'q_exact_cost', 'q_collective'] }, bundle, catalog, now)
+    expect(step.answered.map(question => question.id)).toEqual(['q_exact_cost', 'q_collective'])
   })
 
   it('offers none before any are answered', () => {
@@ -159,7 +161,7 @@ describe('changing an answer given while sharpening', () => {
 
   it('still offers them once the limit is reached', () => {
     const { facts, nonAnswers } = cleanFacts(first, catalog.definitions, catalog.activityIds)
-    const refine = bundle.questions.filter(question => question.stage >= 8).slice(0, MAX_REFINE_QUESTIONS).map(question => question.id)
+    const refine = bundle.questions.filter(question => question.stage > 8).slice(0, MAX_REFINE_QUESTIONS).map(question => question.id)
     const step = nextStep({ facts, nonAnswers, asked: [...firstIds, ...refine] }, bundle, catalog, now)
     expect(step.phase).toBe('done')
     expect(step.answered.length).toBeGreaterThan(0)
@@ -175,8 +177,8 @@ describe('a founder who answers nothing', () => {
 })
 
 describe('choosing the next refinement question', () => {
-  const first = { activity_codes: ['beauty_parlour_salon'], state: 'maharashtra', area_type: 'urban', stage: 'setting_up', project_cost_band: '5l_10l' }
-  const firstIds = bundle.questions.filter(question => question.stage <= 7).map(question => question.id)
+  // An artisan profile leaves a stage-9 trade question able to settle a scheme.
+  const first = { activity_codes: ['carpentry_furniture'], state: 'maharashtra', area_type: 'urban', stage: 'setting_up', project_cost_band: '2l_5l' }
 
   it('asks the question that settles the most schemes', () => {
     const { facts, nonAnswers } = cleanFacts(first, catalog.definitions, catalog.activityIds)
@@ -185,8 +187,8 @@ describe('choosing the next refinement question', () => {
     expect(step.questions).toHaveLength(1)
     expect(step.decides).toBeGreaterThan(0)
 
-    for (const question of bundle.questions.filter(item => item.stage >= 8 && item.id !== step.questions[0].id)) {
-      const other = nextStep({ facts, nonAnswers, asked: [...firstIds, ...bundle.questions.filter(item => item.stage >= 8 && item.id !== question.id).map(item => item.id)] }, bundle, catalog, now)
+    for (const question of bundle.questions.filter(item => item.stage > 8 && item.id !== step.questions[0].id)) {
+      const other = nextStep({ facts, nonAnswers, asked: [...firstIds, ...bundle.questions.filter(item => item.stage > 8 && item.id !== question.id).map(item => item.id)] }, bundle, catalog, now)
       if (other.phase === 'refine') expect(other.decides).toBeLessThanOrEqual(step.decides)
     }
   })
@@ -198,7 +200,7 @@ describe('choosing the next refinement question', () => {
 
   it('stops after the limit, even with questions left', () => {
     const { facts, nonAnswers } = cleanFacts(first, catalog.definitions, catalog.activityIds)
-    const refine = bundle.questions.filter(question => question.stage >= 8).slice(0, MAX_REFINE_QUESTIONS).map(question => question.id)
+    const refine = bundle.questions.filter(question => question.stage > 8).slice(0, MAX_REFINE_QUESTIONS).map(question => question.id)
     expect(nextStep({ facts, nonAnswers, asked: [...firstIds, ...refine] }, bundle, catalog, now).phase).toBe('done')
   })
 

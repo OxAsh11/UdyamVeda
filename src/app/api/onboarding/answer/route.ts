@@ -4,7 +4,7 @@ import { cleanFacts } from '@/lib/opportunities/engine/facts'
 import { loadEngineCatalog } from '@/lib/opportunities/engine/load-catalog'
 import { buildResults } from '@/lib/opportunities/engine/results'
 import { loadStartBundle } from '@/lib/start/load-bundle'
-import { nextStep } from '@/lib/start/next-screen'
+import { applicableCoreFactKeys, nextStep } from '@/lib/start/next-screen'
 
 const MAX_BODY_BYTES = 16 * 1024
 
@@ -38,6 +38,7 @@ export async function POST(request: Request) {
     step: nextStep({ facts, nonAnswers, asked }, bundle, catalog, now),
     preview: buildResults(facts, nonAnswers, catalog, now).counts,
     factLabels: factLabelsOf(bundle),
+    coreFactKeys: applicableCoreFactKeys({ facts, nonAnswers, asked }, bundle),
     // The founder's own answers in words, so a card can say "because you said..." in any language.
     answerWords: answerWordsFor(withNonAnswers(facts, nonAnswers), bundle),
   })

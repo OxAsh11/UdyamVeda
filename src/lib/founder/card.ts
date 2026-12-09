@@ -189,7 +189,11 @@ export function cardContent(
     money: moneyOf(lines, lang),
     moneyLines: moneyLinesOf(lines, lang),
     noAmount: item.bucket === 'A' && !lines,
-    toAnswer: item.bucket === 'B' ? distinctKeys(item, 'answer').map(labelOf) : [],
+    // When every answer step was filtered out (a declined answer), name the
+    // missing facts instead, so the card never says "one step away" with no detail.
+    toAnswer: item.bucket === 'B'
+      ? (distinctKeys(item, 'answer').length ? distinctKeys(item, 'answer') : [...new Set(item.missingFacts ?? [])]).map(labelOf)
+      : [],
     // The verdict names the first of these when there is no question to answer; saying it twice adds nothing.
     toObtain: distinctKeys(item, 'obtain').map(key => t(lang, 'stepObtain', { label: labelOf(key) })).filter(text => text !== verdict.text),
     couldMean: item.bucket === 'B' ? item.benefitHeadline ?? null : null,

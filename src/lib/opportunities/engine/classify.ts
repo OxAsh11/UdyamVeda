@@ -54,9 +54,11 @@ export function classifyRecord(record: EngineRecord, facts: CanonicalFacts, cont
     return keys.length ? keys : [field]
   }))]
   const decidedBy = traced(evaluation.usedFacts)
+  let missingFacts: string[] = []
   const verdict = (bucket: Bucket, steps: FounderStep[]): RecordVerdict => ({
     bucket, windowState: window, freshness, steps, bankChecks, blockers: evaluation.blockers, decidedBy,
     failedFacts: traced(evaluation.failedFields ?? []),
+    missingFacts,
   })
 
   const obtain: FounderStep[] = []
@@ -81,7 +83,8 @@ export function classifyRecord(record: EngineRecord, facts: CanonicalFacts, cont
       return keys.length || !context.factKeys.has(field) ? keys : [field]
     })
     .filter(key => facts[key] === undefined)
-  const answer: FounderStep[] = [...new Set(unanswered)].map(factKey => ({ kind: 'answer', factKey }))
+  missingFacts = [...new Set(unanswered)]
+  const answer: FounderStep[] = missingFacts.map(factKey => ({ kind: 'answer', factKey }))
   const steps = [...obtain, ...answer]
 
   if (record.status !== 'active' || window !== 'open' || freshness === 'stale') return verdict('C', steps)

@@ -57,6 +57,9 @@ function healthyTables(recordCount: number): Tables {
 
 describe('loadEngineCatalog', () => {
   beforeEach(() => {
+    // These tests assert production behaviour: a broken database must not be
+    // papered over by the local dev fallback.
+    vi.stubEnv('NODE_ENV', 'production')
     state.tables = healthyTables(187)
     state.failing = new Set()
     state.largestIn = 0

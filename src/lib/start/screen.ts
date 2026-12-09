@@ -53,7 +53,10 @@ export function withScreenAnswers(draft: Draft, questions: ScreenQuestion[], vis
     if (!shown.has(question.id)) {
       for (const fact of question.facts) delete facts[fact.key]
     } else if (question.kind === 'multi') {
-      for (const fact of question.facts) if (facts[fact.key] === undefined) facts[fact.key] = false
+      // An empty "what you already have" checklist means the founder does not
+      // know, not that every item is definitely missing.
+      const unticked = question.id === 'q_have' ? 'dont_know' : false
+      for (const fact of question.facts) if (facts[fact.key] === undefined) facts[fact.key] = unticked
     }
   }
 

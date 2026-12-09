@@ -24,19 +24,21 @@ describe('POST /api/onboarding/answer', () => {
     loadBundle.mockResolvedValue(seedBundle())
   })
 
-  it('starts with the activity screen and live counts, with no login', async () => {
+  it('starts with About you and live counts, with no login', async () => {
     const response = await post({ facts: {}, asked: [] })
     expect(response.status).toBe(200)
     const payload = await response.json()
     expect(payload.step.phase).toBe('first')
-    expect(payload.step.questions[0].id).toBe('q_activity')
+    expect(payload.step.stage).toBe(1)
+    expect(payload.step.questions[0].id).toBe('q_age')
     expect(payload.preview.A + payload.preview.B + payload.preview.C + payload.preview.D).toBeGreaterThan(0)
   })
 
-  it('moves on as questions are answered', async () => {
-    const payload = await (await post({ facts: { activity_codes: ['pond_fish'] }, asked: ['q_activity'] })).json()
+  it('moves on to the activity screen once About you is finished', async () => {
+    const asked = seedBundle().questions.filter(question => question.stage === 1).map(question => question.id)
+    const payload = await (await post({ facts: {}, asked })).json()
     expect(payload.step.stage).toBe(2)
-    expect(payload.step.questions.map((question: { id: string }) => question.id)).toEqual(['q_state', 'q_district', 'q_area'])
+    expect(payload.step.questions.map((question: { id: string }) => question.id)).toEqual(['q_activity'])
   })
 
   it('sends fact labels for the steps on a results card', async () => {
@@ -61,10 +63,10 @@ describe('POST /api/onboarding/answer', () => {
 
   it('ignores question ids it does not know, and anything that is not a list', async () => {
     const unknown = await (await post({ facts: {}, asked: ['q_made_up', 7, null] })).json()
-    expect(unknown.step.questions[0].id).toBe('q_activity')
+    expect(unknown.step.questions[0].id).toBe('q_age')
     const notList = await post({ facts: {}, asked: 'q_activity' })
     expect(notList.status).toBe(200)
-    expect((await notList.json()).step.questions[0].id).toBe('q_activity')
+    expect((await notList.json()).step.questions[0].id).toBe('q_age')
   })
 
   it("returns the founder's answers in words", async () => {

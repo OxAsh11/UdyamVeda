@@ -1,90 +1,3852 @@
 [
-  {"id": "pickles_chutney", "packs": ["food"], "en": "Pickles and chutney", "hi": "अचार और चटनी", "mr": "लोणचे आणि चटणी", "synonyms": ["achaar", "achar", "pickle", "lonche", "lonacha", "chutney", "अचार", "लोणचं"], "nic": ["1030"], "sub": ["10306"], "icon": "jar"},
-  {"id": "papad_snacks", "packs": ["food"], "en": "Papad, namkeen and snacks", "hi": "पापड़, नमकीन और स्नैक्स", "mr": "पापड, फरसाण आणि स्नॅक्स", "synonyms": ["papad", "papadum", "namkeen", "farsan", "chips", "bhujia", "snacks", "पापड़", "नमकीन", "फरसाण"], "nic": ["1079"], "sub": ["10796"], "icon": "cookie"},
-  {"id": "spices_masala", "packs": ["food"], "en": "Spices and masala grinding", "hi": "मसाला पिसाई और पैकिंग", "mr": "मसाला दळणे आणि पॅकिंग", "synonyms": ["masala", "spices", "mirchi powder", "haldi", "masala chakki", "मसाला", "मिरची पावडर"], "nic": ["1079"], "sub": ["10795"], "icon": "pepper"},
-  {"id": "bakery", "packs": ["food"], "en": "Bakery, biscuits and cakes", "hi": "बेकरी, बिस्कुट और केक", "mr": "बेकरी, बिस्किटे आणि केक", "synonyms": ["bakery", "cake", "biscuit", "rusk", "toast", "pav", "बेकरी", "केक"], "nic": ["1071"], "sub": [], "icon": "cake"},
-  {"id": "flour_dal_mill", "packs": ["food", "agri"], "en": "Flour, dal or rice mill", "hi": "आटा, दाल या चावल मिल", "mr": "पीठ, डाळ किंवा तांदूळ गिरणी", "synonyms": ["atta chakki", "flour mill", "dal mill", "rice mill", "chakki", "girni","आटा चक्की", "दाल मिल", "गिरणी"], "nic": ["1061"], "sub": [], "icon": "wheat"},
-  {"id": "oil_expeller", "packs": ["food", "agri"], "en": "Edible oil (oil ghani / expeller)", "hi": "खाद्य तेल (कोल्हू / घानी)", "mr": "खाद्यतेल (घाणा / एक्सपेलर)", "synonyms": ["oil ghani", "kolhu", "ghana", "oil mill", "mustard oil", "groundnut oil", "तेल घानी", "घाणा"], "nic": ["1040"], "sub": [], "icon": "droplet"},
-  {"id": "dairy_products", "packs": ["food", "livestock_fisheries"], "en": "Ghee, paneer and milk products", "hi": "घी, पनीर और दूध से बने उत्पाद", "mr": "तूप, पनीर आणि दुग्धजन्य पदार्थ", "synonyms": ["ghee", "paneer", "khoya", "curd", "dahi", "butter", "tup", "घी", "पनीर", "तूप"], "nic": ["1050"], "sub": ["10504"], "icon": "milk"},
-  {"id": "fruit_vegetable_processing", "packs": ["food", "agri"], "en": "Fruit pulp, jam, juice and dried produce", "hi": "फल गूदा, जैम, जूस और सुखाए उत्पाद", "mr": "फळांचा गर, जॅम, रस आणि वाळवलेले पदार्थ", "synonyms": ["jam", "pulp", "juice", "squash", "dehydrated", "dried mango", "amchur", "जैम", "जूस", "आमचूर"], "nic": ["1030"], "sub": ["10304"], "icon": "apple"},
-  {"id": "sweets_mithai", "packs": ["food"], "en": "Sweets and mithai", "hi": "मिठाई", "mr": "मिठाई", "synonyms": ["mithai", "sweets", "laddu", "peda", "barfi", "sweet shop", "मिठाई", "लड्डू"], "nic": ["1073"], "sub": ["10734"], "icon": "candy"},
-  {"id": "packaged_water_beverages", "packs": ["food"], "en": "Packaged drinking water and soft drinks", "hi": "पैकेज्ड पीने का पानी और शीतल पेय", "mr": "पॅकेज्ड पिण्याचे पाणी आणि शीतपेये", "synonyms": ["mineral water", "packaged water", "RO water", "bisleri", "soda", "cold drink", "पानी की बोतल"], "nic": ["1104"], "sub": [], "icon": "bottle"},
-  {"id": "animal_feed", "packs": ["food", "livestock_fisheries"], "en": "Cattle, poultry or fish feed", "hi": "पशु, मुर्गी या मछली आहार", "mr": "जनावरे, कोंबडी किंवा मासे खाद्य", "synonyms": ["cattle feed", "poultry feed", "fish feed", "pashu aahar", "dana", "पशु आहार", "पशुखाद्य"], "nic": ["1080"], "sub": [], "icon": "sack"},
-  {"id": "tiffin_catering", "packs": ["food", "services_retail"], "en": "Tiffin service, cloud kitchen or catering", "hi": "टिफिन सेवा, क्लाउड किचन या कैटरिंग", "mr": "डबा सेवा, क्लाउड किचन किंवा केटरिंग", "synonyms": ["tiffin", "dabba", "cloud kitchen", "catering", "mess", "canteen", "टिफिन", "डबा", "खानावळ"], "nic": ["5621", "5629"], "sub": ["56210", "56292"], "icon": "lunchbox"},
-  {"id": "dhaba_cafe", "packs": ["food", "services_retail"], "en": "Dhaba, café or small restaurant", "hi": "ढाबा, कैफ़े या छोटा रेस्टोरेंट", "mr": "ढाबा, कॅफे किंवा छोटे हॉटेल", "synonyms": ["dhaba", "cafe", "restaurant", "hotel", "chai stall", "tea stall", "ढाबा", "हॉटेल", "चहा टपरी"], "nic": ["5610"], "sub": [], "icon": "cup"},
-
-  {"id": "dairy_farm", "packs": ["livestock_fisheries"], "en": "Dairy farm (cows or buffaloes)", "hi": "डेयरी फार्म (गाय या भैंस)", "mr": "दुग्ध व्यवसाय (गाई किंवा म्हशी)", "synonyms": ["dairy", "gau palan", "bhains palan", "cow farm", "buffalo", "dudh", "डेयरी", "गौपालन", "दुग्ध व्यवसाय"], "nic": ["0141"], "sub": [], "icon": "cow"},
-  {"id": "milk_collection", "packs": ["livestock_fisheries"], "en": "Milk collection or chilling centre", "hi": "दूध संग्रह या चिलिंग केंद्र", "mr": "दूध संकलन किंवा शीतकरण केंद्र", "synonyms": ["milk collection", "bulk milk cooler", "BMC", "chilling centre", "doodh sangrah", "दूध संकलन"], "nic": ["1050"], "sub": [], "icon": "milk"},
-  {"id": "poultry_broiler", "packs": ["livestock_fisheries"], "en": "Broiler poultry farm (meat birds)", "hi": "ब्रॉयलर मुर्गी पालन", "mr": "ब्रॉयलर कुक्कुटपालन", "synonyms": ["broiler", "murgi palan", "poultry", "chicken farm", "kombdi palan", "मुर्गी पालन", "कुक्कुटपालन"], "nic": ["0146"], "sub": [], "icon": "chicken"},
-  {"id": "poultry_layer", "packs": ["livestock_fisheries"], "en": "Layer poultry farm (eggs)", "hi": "लेयर मुर्गी पालन (अंडे)", "mr": "लेयर कुक्कुटपालन (अंडी)", "synonyms": ["layer farm", "egg farm", "anda", "ande", "poultry eggs", "अंडा उत्पादन", "अंडी"], "nic": ["0146"], "sub": [], "icon": "egg"},
-  {"id": "poultry_backyard", "packs": ["livestock_fisheries"], "en": "Backyard or desi poultry", "hi": "देसी / घरेलू मुर्गी पालन", "mr": "गावरान / परसबाग कुक्कुटपालन", "synonyms": ["desi murgi", "backyard poultry", "kadaknath", "gavran kombdi", "देसी मुर्गी", "गावरान कोंबडी"], "nic": ["0146"], "sub": [], "icon": "chicken"},
-  {"id": "poultry_breeding_hatchery", "packs": ["livestock_fisheries"], "en": "Poultry breeding farm or hatchery", "hi": "मुर्गी प्रजनन फार्म या हैचरी", "mr": "कुक्कुट पैदास फार्म किंवा हॅचरी", "synonyms": ["hatchery", "parent stock", "chicks", "breeding farm", "चूजे", "हैचरी", "पिल्ले"], "nic": ["0146"], "sub": [], "icon": "egg"},
-  {"id": "goat_sheep", "packs": ["livestock_fisheries"], "en": "Goat or sheep farming", "hi": "बकरी या भेड़ पालन", "mr": "शेळी किंवा मेंढी पालन", "synonyms": ["bakri palan", "goat farm", "sheep", "bhed", "sheli palan", "बकरी पालन", "शेळीपालन", "मेंढीपालन"], "nic": ["0144"], "sub": [], "icon": "goat"},
-  {"id": "piggery", "packs": ["livestock_fisheries"], "en": "Pig farming", "hi": "सूअर पालन", "mr": "डुक्कर पालन", "synonyms": ["piggery", "pig farm", "suar palan", "सूअर पालन", "वराह पालन"], "nic": ["0145"], "sub": [], "icon": "pig"},
-  {"id": "pond_fish", "packs": ["livestock_fisheries"], "en": "Pond fish farming", "hi": "तालाब में मछली पालन", "mr": "तलावातील मत्स्यपालन", "synonyms": ["machli palan", "fish farming", "pond", "talab", "rohu", "katla", "matsya palan", "मछली पालन", "मत्स्यपालन"], "nic": ["0322"], "sub": [], "icon": "fish"},
-  {"id": "biofloc_ras", "packs": ["livestock_fisheries"], "en": "Biofloc or RAS fish farming (tanks)", "hi": "बायोफ्लॉक या RAS मछली पालन (टैंक)", "mr": "बायोफ्लॉक किंवा RAS मत्स्यपालन (टाकी)", "synonyms": ["biofloc", "RAS", "tank fish", "recirculating aquaculture", "बायोफ्लॉक"], "nic": ["0322"], "sub": [], "icon": "fish"},
-  {"id": "fish_seed_hatchery", "packs": ["livestock_fisheries"], "en": "Fish seed hatchery", "hi": "मछली बीज हैचरी", "mr": "मत्स्यबीज उबवणी केंद्र", "synonyms": ["fish seed", "fingerlings", "machli beej", "jeera", "मछली बीज", "मत्स्यबीज"], "nic": ["0322"], "sub": [], "icon": "fish"},
-  {"id": "ornamental_fish", "packs": ["livestock_fisheries"], "en": "Ornamental (aquarium) fish", "hi": "सजावटी (एक्वेरियम) मछली", "mr": "शोभिवंत (मत्स्यालय) मासे", "synonyms": ["aquarium fish", "ornamental fish", "rangin machli", "रंगीन मछली"], "nic": ["0322"], "sub": [], "icon": "fish"},
-  {"id": "shrimp_coastal", "packs": ["livestock_fisheries"], "en": "Shrimp or coastal aquaculture", "hi": "झींगा या तटीय जलकृषि", "mr": "कोळंबी किंवा किनारी मत्स्यशेती", "synonyms": ["shrimp", "prawn", "jhinga", "kolambi", "vannamei", "झींगा", "कोळंबी"], "nic": ["0321"], "sub": [], "icon": "shrimp"},
-  {"id": "fish_processing", "packs": ["livestock_fisheries", "food"], "en": "Fish drying or processing", "hi": "मछली सुखाना या प्रसंस्करण", "mr": "मासे सुकवणे किंवा प्रक्रिया", "synonyms": ["dry fish", "sukhi machli", "fish processing", "सुखी मछली", "सुके मासे"], "nic": ["1020"], "sub": [], "icon": "fish"},
-  {"id": "fish_retail", "packs": ["livestock_fisheries", "services_retail"], "en": "Fish shop or fish kiosk", "hi": "मछली की दुकान या कियोस्क", "mr": "मासे विक्री दुकान किंवा किऑस्क", "synonyms": ["fish shop", "machli dukan", "fish kiosk", "मछली दुकान", "मासळी विक्री"], "nic": ["4721"], "sub": [], "icon": "store"},
-
-  {"id": "plant_nursery", "packs": ["agri"], "en": "Plant nursery", "hi": "पौध नर्सरी", "mr": "रोपवाटिका", "synonyms": ["nursery", "paudh", "saplings", "ropvatika", "नर्सरी", "रोपवाटिका"], "nic": ["0130"], "sub": [], "icon": "sprout"},
-  {"id": "mushroom", "packs": ["agri"], "en": "Mushroom growing", "hi": "मशरूम की खेती", "mr": "अळिंबी (मशरूम) उत्पादन", "synonyms": ["mushroom", "khumb", "oyster mushroom", "button mushroom", "मशरूम", "अळिंबी"], "nic": ["0113"], "sub": ["01136"], "icon": "mushroom"},
-  {"id": "protected_cultivation", "packs": ["agri"], "en": "Polyhouse or shade-net farming", "hi": "पॉलीहाउस या शेडनेट खेती", "mr": "पॉलीहाऊस किंवा शेडनेट शेती", "synonyms": ["polyhouse", "greenhouse", "shade net", "पॉलीहाउस", "शेडनेट"], "nic": ["0113"], "sub": [], "icon": "greenhouse"},
-  {"id": "custom_hiring_centre", "packs": ["agri"], "en": "Farm machinery on rent (custom hiring centre)", "hi": "किराये पर कृषि यंत्र (कस्टम हायरिंग केंद्र)", "mr": "भाड्याने कृषी यंत्रे (कस्टम हायरिंग केंद्र)", "synonyms": ["tractor rent", "custom hiring", "CHC", "harvester on rent", "ट्रैक्टर किराया", "यंत्र भाड्याने"], "nic": ["0161"], "sub": [], "icon": "tractor"},
-  {"id": "cold_storage", "packs": ["agri"], "en": "Cold storage", "hi": "कोल्ड स्टोरेज", "mr": "शीतगृह (कोल्ड स्टोरेज)", "synonyms": ["cold storage", "cold store", "shitgruh", "कोल्ड स्टोरेज", "शीतगृह"], "nic": ["5210"], "sub": [], "icon": "snowflake"},
-  {"id": "warehouse_godown", "packs": ["agri", "services_retail"], "en": "Warehouse or godown", "hi": "गोदाम या वेयरहाउस", "mr": "गोदाम", "synonyms": ["godown", "warehouse", "gowdown", "storage", "गोदाम"], "nic": ["5210"], "sub": [], "icon": "warehouse"},
-  {"id": "sorting_grading", "packs": ["agri"], "en": "Sorting, grading and packing of produce", "hi": "उपज की छँटाई, ग्रेडिंग और पैकिंग", "mr": "शेतमालाची वर्गवारी, प्रतवारी आणि पॅकिंग", "synonyms": ["grading", "sorting", "pack house", "packhouse", "छँटाई", "प्रतवारी"], "nic": ["0163"], "sub": ["01631"], "icon": "box"},
-  {"id": "beekeeping", "packs": ["agri"], "en": "Beekeeping and honey", "hi": "मधुमक्खी पालन और शहद", "mr": "मधमाशीपालन आणि मध", "synonyms": ["bee keeping", "honey", "shahad", "madhumakkhi", "madh", "मधुमक्खी पालन", "शहद", "मधमाशीपालन"], "nic": ["0149"], "sub": ["01492"], "icon": "bee"},
-  {"id": "sericulture", "packs": ["agri"], "en": "Silkworm rearing (sericulture)", "hi": "रेशम कीट पालन", "mr": "रेशीम शेती", "synonyms": ["sericulture", "silk", "resham", "reshim", "cocoon", "रेशम", "रेशीम"], "nic": ["0149"], "sub": ["01493"], "icon": "leaf"},
-  {"id": "bamboo", "packs": ["agri", "manufacturing"], "en": "Bamboo plantation or bamboo products", "hi": "बाँस की खेती या बाँस उत्पाद", "mr": "बांबू लागवड किंवा बांबू उत्पादने", "synonyms": ["bamboo", "baans", "bambu", "बाँस", "बांबू"], "nic": ["0210", "1629"], "sub": ["16294"], "icon": "bamboo"},
-  {"id": "organic_vegetables", "packs": ["agri"], "en": "Organic vegetables and produce", "hi": "जैविक सब्ज़ियाँ और उपज", "mr": "सेंद्रिय भाजीपाला आणि शेतमाल", "synonyms": ["organic", "jaivik", "sendriya", "vegetables", "sabzi", "जैविक खेती", "सेंद्रिय शेती"], "nic": ["0113"], "sub": [], "icon": "carrot"},
-
-  {"id": "tailoring_garments", "packs": ["manufacturing"], "en": "Tailoring and garment making", "hi": "सिलाई और कपड़े बनाना", "mr": "शिवणकाम आणि कपडे तयार करणे", "synonyms": ["silai", "tailor", "darzi", "stitching", "garments", "shivan", "सिलाई", "दर्जी", "शिवणकाम"], "nic": ["1410"], "sub": ["14105"], "icon": "scissors"},
-  {"id": "handloom_weaving", "packs": ["manufacturing"], "en": "Handloom weaving", "hi": "हथकरघा बुनाई", "mr": "हातमाग विणकाम", "synonyms": ["handloom", "weaver", "bunkar", "hathkargha", "saree weaving", "हथकरघा", "बुनकर", "हातमाग"], "nic": ["1312"], "sub": [], "icon": "loom"},
-  {"id": "embroidery_printing", "packs": ["manufacturing"], "en": "Embroidery and block printing", "hi": "कढ़ाई और ब्लॉक प्रिंटिंग", "mr": "भरतकाम आणि ब्लॉक प्रिंटिंग", "synonyms": ["embroidery", "kadhai", "zari", "block print", "chikan", "bharatkam", "कढ़ाई", "भरतकाम"], "nic": ["1313"], "sub": [], "icon": "needle"},
-  {"id": "carpentry_furniture", "packs": ["manufacturing"], "en": "Carpentry, furniture and wood carving", "hi": "बढ़ईगिरी, फर्नीचर और लकड़ी की नक्काशी", "mr": "सुतारकाम, फर्निचर आणि लाकडी कोरीवकाम", "synonyms": ["carpenter", "badhai", "furniture", "wood carving", "sutar", "बढ़ई", "फर्नीचर", "सुतारकाम"], "nic": ["3100", "1629"], "sub": [], "icon": "hammer"},
-  {"id": "pottery", "packs": ["manufacturing"], "en": "Pottery and terracotta", "hi": "मिट्टी के बर्तन और टेराकोटा", "mr": "मातीची भांडी आणि टेराकोटा", "synonyms": ["pottery", "kumhar", "terracotta", "matka", "diya", "kumbhar", "कुम्हार", "मिट्टी के बर्तन", "कुंभार"], "nic": ["2393"], "sub": [], "icon": "vase"},
-  {"id": "blacksmith_tools", "packs": ["manufacturing"], "en": "Blacksmith and hand tools", "hi": "लोहार और हाथ के औज़ार", "mr": "लोहारकाम आणि हत्यारे", "synonyms": ["lohar", "blacksmith", "tools", "agricultural tools", "लोहार", "लोहारकाम"], "nic": ["2593"], "sub": [], "icon": "anvil"},
-  {"id": "leather_footwear", "packs": ["manufacturing"], "en": "Leather goods and footwear", "hi": "चमड़े का सामान और जूते-चप्पल", "mr": "चामड्याच्या वस्तू आणि पादत्राणे", "synonyms": ["leather", "chamda", "chappal", "kolhapuri", "mochi", "footwear", "चमड़ा", "जूते", "चप्पल"], "nic": ["1512", "1520"], "sub": [], "icon": "shoe"},
-  {"id": "jewellery", "packs": ["manufacturing"], "en": "Jewellery making", "hi": "आभूषण / ज्वेलरी बनाना", "mr": "दागिने घडवणे", "synonyms": ["jewellery", "sonar", "goldsmith", "artificial jewellery", "imitation jewellery", "सुनार", "ज्वेलरी", "दागिने"], "nic": ["3211"], "sub": [], "icon": "gem"},
-  {"id": "soap_cosmetics", "packs": ["manufacturing"], "en": "Soap, detergent and herbal cosmetics", "hi": "साबुन, डिटर्जेंट और हर्बल सौंदर्य उत्पाद", "mr": "साबण, डिटर्जंट आणि हर्बल सौंदर्यप्रसाधने", "synonyms": ["soap", "sabun", "detergent", "phenyl", "cosmetics", "herbal", "साबुन", "साबण"], "nic": ["2023"], "sub": [], "icon": "soap"},
-  {"id": "ayurvedic_products", "packs": ["manufacturing"], "en": "Ayurvedic and herbal medicines", "hi": "आयुर्वेदिक और हर्बल दवाएँ", "mr": "आयुर्वेदिक आणि वनौषधी उत्पादने", "synonyms": ["ayurvedic", "herbal medicine", "churna", "AYUSH", "आयुर्वेदिक", "आयुर्वेद"], "nic": ["2100"], "sub": [], "icon": "leaf"},
-  {"id": "metal_fabrication", "packs": ["manufacturing"], "en": "Fabrication and welding", "hi": "फैब्रिकेशन और वेल्डिंग", "mr": "फॅब्रिकेशन आणि वेल्डिंग", "synonyms": ["fabrication", "welding", "grill", "gate", "shutter", "वेल्डिंग", "फैब्रिकेशन"], "nic": ["2511"], "sub": [], "icon": "flame"},
-  {"id": "auto_parts", "packs": ["manufacturing"], "en": "Auto parts and components", "hi": "ऑटो पार्ट्स", "mr": "ऑटो पार्ट्स", "synonyms": ["auto parts", "spare parts", "components", "ऑटो पार्ट्स"], "nic": ["2930"], "sub": [], "icon": "gear"},
-  {"id": "electrical_assembly", "packs": ["manufacturing"], "en": "Electrical goods assembly", "hi": "बिजली के सामान की असेंबली", "mr": "विद्युत उपकरणांची जुळणी", "synonyms": ["LED", "electrical assembly", "wire", "switch", "fan", "बिजली का सामान"], "nic": ["2790"], "sub": [], "icon": "plug"},
-  {"id": "printing_press", "packs": ["manufacturing"], "en": "Printing press", "hi": "प्रिंटिंग प्रेस", "mr": "छापखाना", "synonyms": ["printing", "press", "offset", "flex printing", "छपाई", "छापखाना"], "nic": ["1811"], "sub": [], "icon": "printer"},
-  {"id": "paper_packaging", "packs": ["manufacturing"], "en": "Paper bags, boxes and packaging", "hi": "कागज़ के थैले, डिब्बे और पैकेजिंग", "mr": "कागदी पिशव्या, खोकी आणि पॅकेजिंग", "synonyms": ["paper bag", "carton", "box", "corrugated", "packaging", "कागज़ का थैला", "पॅकेजिंग"], "nic": ["1702"], "sub": [], "icon": "box"},
-  {"id": "plastic_products", "packs": ["manufacturing"], "en": "Plastic products", "hi": "प्लास्टिक उत्पाद", "mr": "प्लास्टिक उत्पादने", "synonyms": ["plastic", "moulding", "plastic items", "प्लास्टिक"], "nic": ["2220"], "sub": [], "icon": "cube"},
-  {"id": "bricks_blocks", "packs": ["manufacturing"], "en": "Bricks, fly-ash bricks and concrete blocks", "hi": "ईंट, फ्लाई-ऐश ईंट और कंक्रीट ब्लॉक", "mr": "वीट, फ्लाय-ॲश वीट आणि काँक्रीट ब्लॉक", "synonyms": ["bricks", "eent", "fly ash", "bhatta", "paver block", "ईंट भट्टा", "वीटभट्टी"], "nic": ["2392", "2395"], "sub": [], "icon": "bricks"},
-  {"id": "agarbatti_candles", "packs": ["manufacturing"], "en": "Agarbatti, dhoop and candles", "hi": "अगरबत्ती, धूप और मोमबत्ती", "mr": "अगरबत्ती, धूप आणि मेणबत्ती", "synonyms": ["agarbatti", "incense", "dhoop", "candle", "mombatti", "अगरबत्ती", "मोमबत्ती", "मेणबत्ती"], "nic": ["3290"], "sub": [], "icon": "flame"},
-
-  {"id": "kirana_store", "packs": ["services_retail"], "en": "Kirana or general store", "hi": "किराना या जनरल स्टोर", "mr": "किराणा किंवा जनरल स्टोअर", "synonyms": ["kirana", "general store", "grocery", "dukan", "किराना", "किराणा दुकान"], "nic": ["4711"], "sub": [], "icon": "store"},
-  {"id": "wholesale_trading", "packs": ["services_retail"], "en": "Wholesale trading", "hi": "थोक व्यापार", "mr": "घाऊक व्यापार", "synonyms": ["wholesale", "thok", "distributor", "trader", "थोक", "घाऊक"], "nic": ["4690"], "sub": [], "icon": "truck"},
-  {"id": "online_selling", "packs": ["services_retail"], "en": "Selling online (Amazon, Meesho, own website)", "hi": "ऑनलाइन बिक्री (Amazon, Meesho, अपनी वेबसाइट)", "mr": "ऑनलाइन विक्री (Amazon, Meesho, स्वतःची वेबसाइट)", "synonyms": ["online seller", "amazon", "flipkart", "meesho", "ecommerce", "ऑनलाइन बिक्री"], "nic": ["4791"], "sub": [], "icon": "cart"},
-  {"id": "street_vending", "packs": ["services_retail"], "en": "Street vending, thela or stall", "hi": "ठेला, रेहड़ी या स्टॉल", "mr": "हातगाडी, फेरीवाला किंवा स्टॉल", "synonyms": ["thela", "rehdi", "street vendor", "hawker", "stall", "pheriwala", "ठेला", "फेरीवाला"], "nic": ["4789"], "sub": ["47890"], "icon": "cart"},
-  {"id": "beauty_parlour_salon", "packs": ["services_retail"], "en": "Beauty parlour or salon", "hi": "ब्यूटी पार्लर या सैलून", "mr": "ब्युटी पार्लर किंवा सलून", "synonyms": ["beauty parlour", "salon", "parlour", "barber", "nai", "hair cutting", "ब्यूटी पार्लर", "सैलून", "न्हावी"], "nic": ["9602"], "sub": ["96020"], "icon": "sparkle"},
-  {"id": "laundry_dry_cleaning", "packs": ["services_retail"], "en": "Laundry, ironing or dry cleaning", "hi": "लॉन्ड्री, प्रेस या ड्राई क्लीनिंग", "mr": "लॉन्ड्री, इस्त्री किंवा ड्राय क्लीनिंग", "synonyms": ["laundry", "dhobi", "istri", "press wala", "dry clean", "धोबी", "इस्त्री"], "nic": ["9601"], "sub": ["96010"], "icon": "shirt"},
-  {"id": "mobile_electronics_repair", "packs": ["services_retail"], "en": "Mobile and electronics repair", "hi": "मोबाइल और इलेक्ट्रॉनिक्स रिपेयर", "mr": "मोबाइल आणि इलेक्ट्रॉनिक्स दुरुस्ती", "synonyms": ["mobile repair", "phone repair", "TV repair", "electronics", "मोबाइल रिपेयर", "मोबाइल दुरुस्ती"], "nic": ["9512"], "sub": [], "icon": "phone"},
-  {"id": "vehicle_repair", "packs": ["services_retail"], "en": "Bike or car repair garage", "hi": "बाइक या कार रिपेयर गैराज", "mr": "बाईक किंवा कार दुरुस्ती गॅरेज", "synonyms": ["garage", "mechanic", "bike repair", "puncture", "service centre", "मैकेनिक", "गॅरेज"], "nic": ["4520"], "sub": [], "icon": "wrench"},
-  {"id": "appliance_repair", "packs": ["services_retail"], "en": "AC, fridge and appliance repair", "hi": "AC, फ्रिज और घरेलू उपकरण रिपेयर", "mr": "AC, फ्रिज आणि घरगुती उपकरण दुरुस्ती", "synonyms": ["AC repair", "fridge repair", "washing machine repair", "appliance", "एसी रिपेयर"], "nic": ["9522"], "sub": ["95221"], "icon": "fan"},
-  {"id": "goods_transport", "packs": ["services_retail"], "en": "Goods transport (tempo, e-rickshaw, truck)", "hi": "माल ढुलाई (टेम्पो, ई-रिक्शा, ट्रक)", "mr": "माल वाहतूक (टेम्पो, ई-रिक्षा, ट्रक)", "synonyms": ["tempo", "pickup", "truck", "e rickshaw loader", "transport", "maal dhulai", "माल ढुलाई", "माल वाहतूक"], "nic": ["4923"], "sub": [], "icon": "truck"},
-  {"id": "passenger_transport", "packs": ["services_retail"], "en": "Taxi, auto or passenger transport", "hi": "टैक्सी, ऑटो या सवारी वाहन", "mr": "टॅक्सी, रिक्षा किंवा प्रवासी वाहतूक", "synonyms": ["taxi", "auto rickshaw", "e rickshaw", "cab", "टैक्सी", "ऑटो", "रिक्षा"], "nic": ["4922"], "sub": [], "icon": "car"},
-  {"id": "courier_delivery", "packs": ["services_retail"], "en": "Courier and delivery", "hi": "कूरियर और डिलीवरी", "mr": "कुरिअर आणि डिलिव्हरी", "synonyms": ["courier", "delivery", "parcel", "कूरियर", "डिलीवरी"], "nic": ["5320"], "sub": [], "icon": "package"},
-  {"id": "homestay", "packs": ["services_retail"], "en": "Homestay or guesthouse", "hi": "होमस्टे या गेस्टहाउस", "mr": "होमस्टे किंवा अतिथीगृह", "synonyms": ["homestay", "guest house", "lodge", "hotel rooms", "होमस्टे", "अतिथीगृह"], "nic": ["5510"], "sub": [], "icon": "home"},
-  {"id": "travel_agency", "packs": ["services_retail"], "en": "Travel agency or tour operator", "hi": "ट्रैवल एजेंसी या टूर ऑपरेटर", "mr": "ट्रॅव्हल एजन्सी किंवा टूर ऑपरेटर", "synonyms": ["travel agent", "tours", "ticket booking", "ट्रैवल एजेंसी"], "nic": ["7911", "7912"], "sub": [], "icon": "map"},
-  {"id": "clinic_lab", "packs": ["services_retail"], "en": "Clinic or diagnostic lab", "hi": "क्लिनिक या जाँच लैब", "mr": "दवाखाना किंवा निदान प्रयोगशाळा", "synonyms": ["clinic", "dispensary", "pathology", "lab", "dawakhana", "क्लिनिक", "दवाखाना"], "nic": ["8620", "8690"], "sub": [], "icon": "stethoscope"},
-  {"id": "coaching_centre", "packs": ["services_retail"], "en": "Coaching or tuition centre", "hi": "कोचिंग या ट्यूशन सेंटर", "mr": "कोचिंग किंवा शिकवणी वर्ग", "synonyms": ["coaching", "tuition", "classes", "computer classes", "कोचिंग", "ट्यूशन", "शिकवणी"], "nic": ["8549"], "sub": [], "icon": "book"},
-  {"id": "daycare", "packs": ["services_retail"], "en": "Daycare or crèche", "hi": "डे-केयर या क्रेच", "mr": "पाळणाघर", "synonyms": ["daycare", "creche", "playschool", "palna ghar", "पाळणाघर", "क्रेच"], "nic": ["8890"], "sub": [], "icon": "baby"},
-  {"id": "construction_contractor", "packs": ["services_retail"], "en": "Civil or interior contractor", "hi": "सिविल या इंटीरियर ठेकेदार", "mr": "बांधकाम किंवा इंटिरियर कंत्राटदार", "synonyms": ["contractor", "thekedar", "civil work", "interior", "mistri", "ठेकेदार", "कंत्राटदार"], "nic": ["4100", "4330"], "sub": [], "icon": "crane"},
-  {"id": "electrical_contractor", "packs": ["services_retail"], "en": "Electrical contractor or electrician", "hi": "बिजली ठेकेदार या इलेक्ट्रीशियन", "mr": "विद्युत कंत्राटदार किंवा इलेक्ट्रिशियन", "synonyms": ["electrician", "wiring", "electrical contractor", "बिजली मिस्त्री", "इलेक्ट्रिशियन"], "nic": ["4321"], "sub": [], "icon": "bolt"},
-  {"id": "photo_studio", "packs": ["services_retail"], "en": "Photo studio or photography", "hi": "फोटो स्टूडियो या फोटोग्राफी", "mr": "फोटो स्टुडिओ किंवा छायाचित्रण", "synonyms": ["photo studio", "photographer", "wedding photography", "video shooting", "फोटो स्टूडियो"], "nic": ["7420"], "sub": [], "icon": "camera"},
-  {"id": "gym_fitness", "packs": ["services_retail"], "en": "Gym or fitness centre", "hi": "जिम या फिटनेस सेंटर", "mr": "जिम किंवा फिटनेस सेंटर", "synonyms": ["gym", "fitness", "yoga centre", "जिम", "व्यायामशाळा"], "nic": ["9311"], "sub": [], "icon": "dumbbell"},
-
-  {"id": "software_it_services", "packs": ["tech_lite"], "en": "Software or IT services", "hi": "सॉफ्टवेयर या IT सेवाएँ", "mr": "सॉफ्टवेअर किंवा IT सेवा", "synonyms": ["software", "IT services", "web development", "app development", "सॉफ्टवेयर"], "nic": ["6201", "6202"], "sub": [], "icon": "code"},
-  {"id": "app_saas_product", "packs": ["tech_lite"], "en": "App or SaaS product", "hi": "ऐप या SaaS प्रोडक्ट", "mr": "ॲप किंवा SaaS उत्पादन", "synonyms": ["app", "SaaS", "startup", "software product", "ऐप", "स्टार्टअप"], "nic": ["6201"], "sub": [], "icon": "app"},
-  {"id": "online_platform", "packs": ["tech_lite"], "en": "Online platform or marketplace", "hi": "ऑनलाइन प्लेटफ़ॉर्म या मार्केटप्लेस", "mr": "ऑनलाइन प्लॅटफॉर्म किंवा मार्केटप्लेस", "synonyms": ["platform", "marketplace", "portal", "web portal", "aggregator", "प्लेटफ़ॉर्म"], "nic": ["6312"], "sub": ["63122"], "icon": "globe"},
-  {"id": "digital_marketing_design", "packs": ["tech_lite"], "en": "Digital marketing or design studio", "hi": "डिजिटल मार्केटिंग या डिज़ाइन स्टूडियो", "mr": "डिजिटल मार्केटिंग किंवा डिझाइन स्टुडिओ", "synonyms": ["digital marketing", "social media agency", "graphic design", "branding", "advertising", "डिजिटल मार्केटिंग"], "nic": ["7310", "7410"], "sub": [], "icon": "megaphone"},
-  {"id": "professional_consulting", "packs": ["tech_lite"], "en": "Accounting, CA or consulting", "hi": "अकाउंटिंग, CA या कंसल्टिंग", "mr": "लेखा, CA किंवा सल्लागार सेवा", "synonyms": ["CA", "accountant", "tax consultant", "consulting", "consultancy", "सीए", "सल्लागार"], "nic": ["6920", "7020"], "sub": [], "icon": "briefcase"}
+  {
+    "id": "pickles_chutney",
+    "packs": [
+      "food"
+    ],
+    "en": "Pickles and chutney",
+    "hi": "अचार और चटनी",
+    "mr": "लोणचे आणि चटणी",
+    "synonyms": [
+      "achaar",
+      "achar",
+      "pickle",
+      "lonche",
+      "lonacha",
+      "chutney",
+      "अचार",
+      "लोणचं"
+    ],
+    "nic": [
+      "1030"
+    ],
+    "sub": [
+      "10306"
+    ],
+    "icon": "jar"
+  },
+  {
+    "id": "papad_snacks",
+    "packs": [
+      "food"
+    ],
+    "en": "Papad, namkeen and snacks",
+    "hi": "पापड़, नमकीन और स्नैक्स",
+    "mr": "पापड, फरसाण आणि स्नॅक्स",
+    "synonyms": [
+      "papad",
+      "papadum",
+      "namkeen",
+      "farsan",
+      "chips",
+      "bhujia",
+      "snacks",
+      "पापड़",
+      "नमकीन",
+      "फरसाण"
+    ],
+    "nic": [
+      "1079"
+    ],
+    "sub": [
+      "10796"
+    ],
+    "icon": "cookie"
+  },
+  {
+    "id": "spices_masala",
+    "packs": [
+      "food"
+    ],
+    "en": "Spices and masala grinding",
+    "hi": "मसाला पिसाई और पैकिंग",
+    "mr": "मसाला दळणे आणि पॅकिंग",
+    "synonyms": [
+      "masala",
+      "spices",
+      "mirchi powder",
+      "haldi",
+      "masala chakki",
+      "मसाला",
+      "मिरची पावडर"
+    ],
+    "nic": [
+      "1079"
+    ],
+    "sub": [
+      "10795"
+    ],
+    "icon": "pepper"
+  },
+  {
+    "id": "bakery",
+    "packs": [
+      "food"
+    ],
+    "en": "Bakery, biscuits and cakes",
+    "hi": "बेकरी, बिस्कुट और केक",
+    "mr": "बेकरी, बिस्किटे आणि केक",
+    "synonyms": [
+      "bakery",
+      "cake",
+      "biscuit",
+      "rusk",
+      "toast",
+      "pav",
+      "बेकरी",
+      "केक"
+    ],
+    "nic": [
+      "1071"
+    ],
+    "sub": [],
+    "icon": "cake"
+  },
+  {
+    "id": "flour_dal_mill",
+    "packs": [
+      "food",
+      "agri"
+    ],
+    "en": "Flour, dal or rice mill",
+    "hi": "आटा, दाल या चावल मिल",
+    "mr": "पीठ, डाळ किंवा तांदूळ गिरणी",
+    "synonyms": [
+      "atta chakki",
+      "flour mill",
+      "dal mill",
+      "rice mill",
+      "chakki",
+      "girni",
+      "आटा चक्की",
+      "दाल मिल",
+      "गिरणी"
+    ],
+    "nic": [
+      "1061"
+    ],
+    "sub": [],
+    "icon": "wheat"
+  },
+  {
+    "id": "oil_expeller",
+    "packs": [
+      "food",
+      "agri"
+    ],
+    "en": "Edible oil (oil ghani / expeller)",
+    "hi": "खाद्य तेल (कोल्हू / घानी)",
+    "mr": "खाद्यतेल (घाणा / एक्सपेलर)",
+    "synonyms": [
+      "oil ghani",
+      "kolhu",
+      "ghana",
+      "oil mill",
+      "mustard oil",
+      "groundnut oil",
+      "तेल घानी",
+      "घाणा"
+    ],
+    "nic": [
+      "1040"
+    ],
+    "sub": [],
+    "icon": "droplet"
+  },
+  {
+    "id": "dairy_products",
+    "packs": [
+      "food",
+      "livestock_fisheries"
+    ],
+    "en": "Ghee, paneer and milk products",
+    "hi": "घी, पनीर और दूध से बने उत्पाद",
+    "mr": "तूप, पनीर आणि दुग्धजन्य पदार्थ",
+    "synonyms": [
+      "ghee",
+      "paneer",
+      "khoya",
+      "curd",
+      "dahi",
+      "butter",
+      "tup",
+      "घी",
+      "पनीर",
+      "तूप"
+    ],
+    "nic": [
+      "1050"
+    ],
+    "sub": [
+      "10504"
+    ],
+    "icon": "milk"
+  },
+  {
+    "id": "fruit_vegetable_processing",
+    "packs": [
+      "food",
+      "agri"
+    ],
+    "en": "Fruit pulp, jam, juice and dried produce",
+    "hi": "फल गूदा, जैम, जूस और सुखाए उत्पाद",
+    "mr": "फळांचा गर, जॅम, रस आणि वाळवलेले पदार्थ",
+    "synonyms": [
+      "jam",
+      "pulp",
+      "juice",
+      "squash",
+      "dehydrated",
+      "dried mango",
+      "amchur",
+      "जैम",
+      "जूस",
+      "आमचूर"
+    ],
+    "nic": [
+      "1030"
+    ],
+    "sub": [
+      "10304"
+    ],
+    "icon": "apple"
+  },
+  {
+    "id": "sweets_mithai",
+    "packs": [
+      "food"
+    ],
+    "en": "Sweets and mithai",
+    "hi": "मिठाई",
+    "mr": "मिठाई",
+    "synonyms": [
+      "mithai",
+      "sweets",
+      "laddu",
+      "peda",
+      "barfi",
+      "sweet shop",
+      "मिठाई",
+      "लड्डू"
+    ],
+    "nic": [
+      "1073"
+    ],
+    "sub": [
+      "10734"
+    ],
+    "icon": "candy"
+  },
+  {
+    "id": "packaged_water_beverages",
+    "packs": [
+      "food"
+    ],
+    "en": "Packaged drinking water and soft drinks",
+    "hi": "पैकेज्ड पीने का पानी और शीतल पेय",
+    "mr": "पॅकेज्ड पिण्याचे पाणी आणि शीतपेये",
+    "synonyms": [
+      "mineral water",
+      "packaged water",
+      "RO water",
+      "bisleri",
+      "soda",
+      "cold drink",
+      "पानी की बोतल"
+    ],
+    "nic": [
+      "1104"
+    ],
+    "sub": [],
+    "icon": "bottle"
+  },
+  {
+    "id": "animal_feed",
+    "packs": [
+      "food",
+      "livestock_fisheries"
+    ],
+    "en": "Cattle, poultry or fish feed",
+    "hi": "पशु, मुर्गी या मछली आहार",
+    "mr": "जनावरे, कोंबडी किंवा मासे खाद्य",
+    "synonyms": [
+      "cattle feed",
+      "poultry feed",
+      "fish feed",
+      "pashu aahar",
+      "dana",
+      "पशु आहार",
+      "पशुखाद्य"
+    ],
+    "nic": [
+      "1080"
+    ],
+    "sub": [],
+    "icon": "sack"
+  },
+  {
+    "id": "tiffin_catering",
+    "packs": [
+      "food",
+      "services_retail"
+    ],
+    "en": "Tiffin service, cloud kitchen or catering",
+    "hi": "टिफिन सेवा, क्लाउड किचन या कैटरिंग",
+    "mr": "डबा सेवा, क्लाउड किचन किंवा केटरिंग",
+    "synonyms": [
+      "tiffin",
+      "dabba",
+      "cloud kitchen",
+      "catering",
+      "mess",
+      "canteen",
+      "टिफिन",
+      "डबा",
+      "खानावळ"
+    ],
+    "nic": [
+      "5621",
+      "5629"
+    ],
+    "sub": [
+      "56210",
+      "56292"
+    ],
+    "icon": "lunchbox"
+  },
+  {
+    "id": "dhaba_cafe",
+    "packs": [
+      "food",
+      "services_retail"
+    ],
+    "en": "Dhaba, café or small restaurant",
+    "hi": "ढाबा, कैफ़े या छोटा रेस्टोरेंट",
+    "mr": "ढाबा, कॅफे किंवा छोटे हॉटेल",
+    "synonyms": [
+      "dhaba",
+      "cafe",
+      "restaurant",
+      "hotel",
+      "chai stall",
+      "tea stall",
+      "ढाबा",
+      "हॉटेल",
+      "चहा टपरी"
+    ],
+    "nic": [
+      "5610"
+    ],
+    "sub": [],
+    "icon": "cup"
+  },
+  {
+    "id": "dairy_farm",
+    "packs": [
+      "livestock_fisheries"
+    ],
+    "en": "Dairy farm (cows or buffaloes)",
+    "hi": "डेयरी फार्म (गाय या भैंस)",
+    "mr": "दुग्ध व्यवसाय (गाई किंवा म्हशी)",
+    "synonyms": [
+      "dairy",
+      "gau palan",
+      "bhains palan",
+      "cow farm",
+      "buffalo",
+      "dudh",
+      "डेयरी",
+      "गौपालन",
+      "दुग्ध व्यवसाय"
+    ],
+    "nic": [
+      "0141"
+    ],
+    "sub": [],
+    "icon": "cow"
+  },
+  {
+    "id": "milk_collection",
+    "packs": [
+      "livestock_fisheries"
+    ],
+    "en": "Milk collection or chilling centre",
+    "hi": "दूध संग्रह या चिलिंग केंद्र",
+    "mr": "दूध संकलन किंवा शीतकरण केंद्र",
+    "synonyms": [
+      "milk collection",
+      "bulk milk cooler",
+      "BMC",
+      "chilling centre",
+      "doodh sangrah",
+      "दूध संकलन"
+    ],
+    "nic": [
+      "1050"
+    ],
+    "sub": [],
+    "icon": "milk"
+  },
+  {
+    "id": "poultry_broiler",
+    "packs": [
+      "livestock_fisheries"
+    ],
+    "en": "Broiler poultry farm (meat birds)",
+    "hi": "ब्रॉयलर मुर्गी पालन",
+    "mr": "ब्रॉयलर कुक्कुटपालन",
+    "synonyms": [
+      "broiler",
+      "murgi palan",
+      "poultry",
+      "chicken farm",
+      "kombdi palan",
+      "मुर्गी पालन",
+      "कुक्कुटपालन"
+    ],
+    "nic": [
+      "0146"
+    ],
+    "sub": [],
+    "icon": "chicken"
+  },
+  {
+    "id": "poultry_layer",
+    "packs": [
+      "livestock_fisheries"
+    ],
+    "en": "Layer poultry farm (eggs)",
+    "hi": "लेयर मुर्गी पालन (अंडे)",
+    "mr": "लेयर कुक्कुटपालन (अंडी)",
+    "synonyms": [
+      "layer farm",
+      "egg farm",
+      "anda",
+      "ande",
+      "poultry eggs",
+      "अंडा उत्पादन",
+      "अंडी"
+    ],
+    "nic": [
+      "0146"
+    ],
+    "sub": [],
+    "icon": "egg"
+  },
+  {
+    "id": "poultry_backyard",
+    "packs": [
+      "livestock_fisheries"
+    ],
+    "en": "Backyard or desi poultry",
+    "hi": "देसी / घरेलू मुर्गी पालन",
+    "mr": "गावरान / परसबाग कुक्कुटपालन",
+    "synonyms": [
+      "desi murgi",
+      "backyard poultry",
+      "kadaknath",
+      "gavran kombdi",
+      "देसी मुर्गी",
+      "गावरान कोंबडी"
+    ],
+    "nic": [
+      "0146"
+    ],
+    "sub": [],
+    "icon": "chicken"
+  },
+  {
+    "id": "poultry_breeding_hatchery",
+    "packs": [
+      "livestock_fisheries"
+    ],
+    "en": "Poultry breeding farm or hatchery",
+    "hi": "मुर्गी प्रजनन फार्म या हैचरी",
+    "mr": "कुक्कुट पैदास फार्म किंवा हॅचरी",
+    "synonyms": [
+      "hatchery",
+      "parent stock",
+      "chicks",
+      "breeding farm",
+      "चूजे",
+      "हैचरी",
+      "पिल्ले"
+    ],
+    "nic": [
+      "0146"
+    ],
+    "sub": [],
+    "icon": "egg"
+  },
+  {
+    "id": "goat_sheep",
+    "packs": [
+      "livestock_fisheries"
+    ],
+    "en": "Goat or sheep farming",
+    "hi": "बकरी या भेड़ पालन",
+    "mr": "शेळी किंवा मेंढी पालन",
+    "synonyms": [
+      "bakri palan",
+      "goat farm",
+      "sheep",
+      "bhed",
+      "sheli palan",
+      "बकरी पालन",
+      "शेळीपालन",
+      "मेंढीपालन"
+    ],
+    "nic": [
+      "0144"
+    ],
+    "sub": [],
+    "icon": "goat"
+  },
+  {
+    "id": "piggery",
+    "packs": [
+      "livestock_fisheries"
+    ],
+    "en": "Pig farming",
+    "hi": "सूअर पालन",
+    "mr": "डुक्कर पालन",
+    "synonyms": [
+      "piggery",
+      "pig farm",
+      "suar palan",
+      "सूअर पालन",
+      "वराह पालन"
+    ],
+    "nic": [
+      "0145"
+    ],
+    "sub": [],
+    "icon": "pig"
+  },
+  {
+    "id": "pond_fish",
+    "packs": [
+      "livestock_fisheries"
+    ],
+    "en": "Pond fish farming",
+    "hi": "तालाब में मछली पालन",
+    "mr": "तलावातील मत्स्यपालन",
+    "synonyms": [
+      "machli palan",
+      "fish farming",
+      "pond",
+      "talab",
+      "rohu",
+      "katla",
+      "matsya palan",
+      "मछली पालन",
+      "मत्स्यपालन"
+    ],
+    "nic": [
+      "0322"
+    ],
+    "sub": [],
+    "icon": "fish"
+  },
+  {
+    "id": "biofloc_ras",
+    "packs": [
+      "livestock_fisheries"
+    ],
+    "en": "Biofloc or RAS fish farming (tanks)",
+    "hi": "बायोफ्लॉक या RAS मछली पालन (टैंक)",
+    "mr": "बायोफ्लॉक किंवा RAS मत्स्यपालन (टाकी)",
+    "synonyms": [
+      "biofloc",
+      "RAS",
+      "tank fish",
+      "recirculating aquaculture",
+      "बायोफ्लॉक"
+    ],
+    "nic": [
+      "0322"
+    ],
+    "sub": [],
+    "icon": "fish"
+  },
+  {
+    "id": "fish_seed_hatchery",
+    "packs": [
+      "livestock_fisheries"
+    ],
+    "en": "Fish seed hatchery",
+    "hi": "मछली बीज हैचरी",
+    "mr": "मत्स्यबीज उबवणी केंद्र",
+    "synonyms": [
+      "fish seed",
+      "fingerlings",
+      "machli beej",
+      "jeera",
+      "मछली बीज",
+      "मत्स्यबीज"
+    ],
+    "nic": [
+      "0322"
+    ],
+    "sub": [],
+    "icon": "fish"
+  },
+  {
+    "id": "ornamental_fish",
+    "packs": [
+      "livestock_fisheries"
+    ],
+    "en": "Ornamental (aquarium) fish",
+    "hi": "सजावटी (एक्वेरियम) मछली",
+    "mr": "शोभिवंत (मत्स्यालय) मासे",
+    "synonyms": [
+      "aquarium fish",
+      "ornamental fish",
+      "rangin machli",
+      "रंगीन मछली"
+    ],
+    "nic": [
+      "0322"
+    ],
+    "sub": [],
+    "icon": "fish"
+  },
+  {
+    "id": "shrimp_coastal",
+    "packs": [
+      "livestock_fisheries"
+    ],
+    "en": "Shrimp or coastal aquaculture",
+    "hi": "झींगा या तटीय जलकृषि",
+    "mr": "कोळंबी किंवा किनारी मत्स्यशेती",
+    "synonyms": [
+      "shrimp",
+      "prawn",
+      "jhinga",
+      "kolambi",
+      "vannamei",
+      "झींगा",
+      "कोळंबी"
+    ],
+    "nic": [
+      "0321"
+    ],
+    "sub": [],
+    "icon": "shrimp"
+  },
+  {
+    "id": "fish_processing",
+    "packs": [
+      "livestock_fisheries",
+      "food"
+    ],
+    "en": "Fish drying or processing",
+    "hi": "मछली सुखाना या प्रसंस्करण",
+    "mr": "मासे सुकवणे किंवा प्रक्रिया",
+    "synonyms": [
+      "dry fish",
+      "sukhi machli",
+      "fish processing",
+      "सुखी मछली",
+      "सुके मासे"
+    ],
+    "nic": [
+      "1020"
+    ],
+    "sub": [],
+    "icon": "fish"
+  },
+  {
+    "id": "fish_retail",
+    "packs": [
+      "livestock_fisheries",
+      "services_retail"
+    ],
+    "en": "Fish shop or fish kiosk",
+    "hi": "मछली की दुकान या कियोस्क",
+    "mr": "मासे विक्री दुकान किंवा किऑस्क",
+    "synonyms": [
+      "fish shop",
+      "machli dukan",
+      "fish kiosk",
+      "मछली दुकान",
+      "मासळी विक्री"
+    ],
+    "nic": [
+      "4721"
+    ],
+    "sub": [],
+    "icon": "store"
+  },
+  {
+    "id": "plant_nursery",
+    "packs": [
+      "agri"
+    ],
+    "en": "Plant nursery",
+    "hi": "पौध नर्सरी",
+    "mr": "रोपवाटिका",
+    "synonyms": [
+      "nursery",
+      "paudh",
+      "saplings",
+      "ropvatika",
+      "नर्सरी",
+      "रोपवाटिका"
+    ],
+    "nic": [
+      "0130"
+    ],
+    "sub": [],
+    "icon": "sprout"
+  },
+  {
+    "id": "mushroom",
+    "packs": [
+      "agri"
+    ],
+    "en": "Mushroom growing",
+    "hi": "मशरूम की खेती",
+    "mr": "अळिंबी (मशरूम) उत्पादन",
+    "synonyms": [
+      "mushroom",
+      "khumb",
+      "oyster mushroom",
+      "button mushroom",
+      "मशरूम",
+      "अळिंबी"
+    ],
+    "nic": [
+      "0113"
+    ],
+    "sub": [
+      "01136"
+    ],
+    "icon": "mushroom"
+  },
+  {
+    "id": "protected_cultivation",
+    "packs": [
+      "agri"
+    ],
+    "en": "Polyhouse or shade-net farming",
+    "hi": "पॉलीहाउस या शेडनेट खेती",
+    "mr": "पॉलीहाऊस किंवा शेडनेट शेती",
+    "synonyms": [
+      "polyhouse",
+      "greenhouse",
+      "shade net",
+      "पॉलीहाउस",
+      "शेडनेट"
+    ],
+    "nic": [
+      "0113"
+    ],
+    "sub": [],
+    "icon": "greenhouse"
+  },
+  {
+    "id": "custom_hiring_centre",
+    "packs": [
+      "agri"
+    ],
+    "en": "Farm machinery on rent (custom hiring centre)",
+    "hi": "किराये पर कृषि यंत्र (कस्टम हायरिंग केंद्र)",
+    "mr": "भाड्याने कृषी यंत्रे (कस्टम हायरिंग केंद्र)",
+    "synonyms": [
+      "tractor rent",
+      "custom hiring",
+      "CHC",
+      "harvester on rent",
+      "ट्रैक्टर किराया",
+      "यंत्र भाड्याने"
+    ],
+    "nic": [
+      "0161"
+    ],
+    "sub": [],
+    "icon": "tractor"
+  },
+  {
+    "id": "cold_storage",
+    "packs": [
+      "agri"
+    ],
+    "en": "Cold storage",
+    "hi": "कोल्ड स्टोरेज",
+    "mr": "शीतगृह (कोल्ड स्टोरेज)",
+    "synonyms": [
+      "cold storage",
+      "cold store",
+      "shitgruh",
+      "कोल्ड स्टोरेज",
+      "शीतगृह"
+    ],
+    "nic": [
+      "5210"
+    ],
+    "sub": [],
+    "icon": "snowflake"
+  },
+  {
+    "id": "warehouse_godown",
+    "packs": [
+      "agri",
+      "services_retail"
+    ],
+    "en": "Warehouse or godown",
+    "hi": "गोदाम या वेयरहाउस",
+    "mr": "गोदाम",
+    "synonyms": [
+      "godown",
+      "warehouse",
+      "gowdown",
+      "storage",
+      "गोदाम"
+    ],
+    "nic": [
+      "5210"
+    ],
+    "sub": [],
+    "icon": "warehouse"
+  },
+  {
+    "id": "sorting_grading",
+    "packs": [
+      "agri"
+    ],
+    "en": "Sorting, grading and packing of produce",
+    "hi": "उपज की छँटाई, ग्रेडिंग और पैकिंग",
+    "mr": "शेतमालाची वर्गवारी, प्रतवारी आणि पॅकिंग",
+    "synonyms": [
+      "grading",
+      "sorting",
+      "pack house",
+      "packhouse",
+      "छँटाई",
+      "प्रतवारी"
+    ],
+    "nic": [
+      "0163"
+    ],
+    "sub": [
+      "01631"
+    ],
+    "icon": "box"
+  },
+  {
+    "id": "beekeeping",
+    "packs": [
+      "agri"
+    ],
+    "en": "Beekeeping and honey",
+    "hi": "मधुमक्खी पालन और शहद",
+    "mr": "मधमाशीपालन आणि मध",
+    "synonyms": [
+      "bee keeping",
+      "honey",
+      "shahad",
+      "madhumakkhi",
+      "madh",
+      "मधुमक्खी पालन",
+      "शहद",
+      "मधमाशीपालन"
+    ],
+    "nic": [
+      "0149"
+    ],
+    "sub": [
+      "01492"
+    ],
+    "icon": "bee"
+  },
+  {
+    "id": "sericulture",
+    "packs": [
+      "agri"
+    ],
+    "en": "Silkworm rearing (sericulture)",
+    "hi": "रेशम कीट पालन",
+    "mr": "रेशीम शेती",
+    "synonyms": [
+      "sericulture",
+      "silk",
+      "resham",
+      "reshim",
+      "cocoon",
+      "रेशम",
+      "रेशीम"
+    ],
+    "nic": [
+      "0149"
+    ],
+    "sub": [
+      "01493"
+    ],
+    "icon": "leaf"
+  },
+  {
+    "id": "bamboo",
+    "packs": [
+      "agri",
+      "manufacturing"
+    ],
+    "en": "Bamboo plantation or bamboo products",
+    "hi": "बाँस की खेती या बाँस उत्पाद",
+    "mr": "बांबू लागवड किंवा बांबू उत्पादने",
+    "synonyms": [
+      "bamboo",
+      "baans",
+      "bambu",
+      "बाँस",
+      "बांबू"
+    ],
+    "nic": [
+      "0210",
+      "1629"
+    ],
+    "sub": [
+      "16294"
+    ],
+    "icon": "bamboo"
+  },
+  {
+    "id": "organic_vegetables",
+    "packs": [
+      "agri"
+    ],
+    "en": "Organic vegetables and produce",
+    "hi": "जैविक सब्ज़ियाँ और उपज",
+    "mr": "सेंद्रिय भाजीपाला आणि शेतमाल",
+    "synonyms": [
+      "organic",
+      "jaivik",
+      "sendriya",
+      "vegetables",
+      "sabzi",
+      "जैविक खेती",
+      "सेंद्रिय शेती"
+    ],
+    "nic": [
+      "0113"
+    ],
+    "sub": [],
+    "icon": "carrot"
+  },
+  {
+    "id": "tailoring_garments",
+    "packs": [
+      "manufacturing",
+      "artisan"
+    ],
+    "en": "Tailoring and garment making",
+    "hi": "सिलाई और कपड़े बनाना",
+    "mr": "शिवणकाम आणि कपडे तयार करणे",
+    "synonyms": [
+      "silai",
+      "tailor",
+      "darzi",
+      "stitching",
+      "garments",
+      "shivan",
+      "सिलाई",
+      "दर्जी",
+      "शिवणकाम"
+    ],
+    "nic": [
+      "1410"
+    ],
+    "sub": [
+      "14105"
+    ],
+    "icon": "scissors"
+  },
+  {
+    "id": "handloom_weaving",
+    "packs": [
+      "manufacturing",
+      "artisan"
+    ],
+    "en": "Handloom weaving",
+    "hi": "हथकरघा बुनाई",
+    "mr": "हातमाग विणकाम",
+    "synonyms": [
+      "handloom",
+      "weaver",
+      "bunkar",
+      "hathkargha",
+      "saree weaving",
+      "हथकरघा",
+      "बुनकर",
+      "हातमाग"
+    ],
+    "nic": [
+      "1312"
+    ],
+    "sub": [],
+    "icon": "loom"
+  },
+  {
+    "id": "embroidery_printing",
+    "packs": [
+      "manufacturing",
+      "artisan"
+    ],
+    "en": "Embroidery and block printing",
+    "hi": "कढ़ाई और ब्लॉक प्रिंटिंग",
+    "mr": "भरतकाम आणि ब्लॉक प्रिंटिंग",
+    "synonyms": [
+      "embroidery",
+      "kadhai",
+      "zari",
+      "block print",
+      "chikan",
+      "bharatkam",
+      "कढ़ाई",
+      "भरतकाम"
+    ],
+    "nic": [
+      "1313"
+    ],
+    "sub": [],
+    "icon": "needle"
+  },
+  {
+    "id": "carpentry_furniture",
+    "packs": [
+      "manufacturing",
+      "artisan"
+    ],
+    "en": "Carpentry, furniture and wood carving",
+    "hi": "बढ़ईगिरी, फर्नीचर और लकड़ी की नक्काशी",
+    "mr": "सुतारकाम, फर्निचर आणि लाकडी कोरीवकाम",
+    "synonyms": [
+      "carpenter",
+      "badhai",
+      "furniture",
+      "wood carving",
+      "sutar",
+      "बढ़ई",
+      "फर्नीचर",
+      "सुतारकाम"
+    ],
+    "nic": [
+      "3100",
+      "1629"
+    ],
+    "sub": [],
+    "icon": "hammer"
+  },
+  {
+    "id": "pottery",
+    "packs": [
+      "manufacturing",
+      "artisan"
+    ],
+    "en": "Pottery and terracotta",
+    "hi": "मिट्टी के बर्तन और टेराकोटा",
+    "mr": "मातीची भांडी आणि टेराकोटा",
+    "synonyms": [
+      "pottery",
+      "kumhar",
+      "terracotta",
+      "matka",
+      "diya",
+      "kumbhar",
+      "कुम्हार",
+      "मिट्टी के बर्तन",
+      "कुंभार"
+    ],
+    "nic": [
+      "2393"
+    ],
+    "sub": [],
+    "icon": "vase"
+  },
+  {
+    "id": "blacksmith_tools",
+    "packs": [
+      "manufacturing",
+      "artisan"
+    ],
+    "en": "Blacksmith and hand tools",
+    "hi": "लोहार और हाथ के औज़ार",
+    "mr": "लोहारकाम आणि हत्यारे",
+    "synonyms": [
+      "lohar",
+      "blacksmith",
+      "tools",
+      "agricultural tools",
+      "लोहार",
+      "लोहारकाम"
+    ],
+    "nic": [
+      "2593"
+    ],
+    "sub": [],
+    "icon": "anvil"
+  },
+  {
+    "id": "leather_footwear",
+    "packs": [
+      "manufacturing",
+      "artisan"
+    ],
+    "en": "Leather goods and footwear",
+    "hi": "चमड़े का सामान और जूते-चप्पल",
+    "mr": "चामड्याच्या वस्तू आणि पादत्राणे",
+    "synonyms": [
+      "leather",
+      "chamda",
+      "chappal",
+      "kolhapuri",
+      "mochi",
+      "footwear",
+      "चमड़ा",
+      "जूते",
+      "चप्पल"
+    ],
+    "nic": [
+      "1512",
+      "1520"
+    ],
+    "sub": [],
+    "icon": "shoe"
+  },
+  {
+    "id": "jewellery",
+    "packs": [
+      "manufacturing",
+      "artisan"
+    ],
+    "en": "Jewellery making",
+    "hi": "आभूषण / ज्वेलरी बनाना",
+    "mr": "दागिने घडवणे",
+    "synonyms": [
+      "jewellery",
+      "sonar",
+      "goldsmith",
+      "artificial jewellery",
+      "imitation jewellery",
+      "सुनार",
+      "ज्वेलरी",
+      "दागिने"
+    ],
+    "nic": [
+      "3211"
+    ],
+    "sub": [],
+    "icon": "gem"
+  },
+  {
+    "id": "soap_cosmetics",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Soap, detergent and herbal cosmetics",
+    "hi": "साबुन, डिटर्जेंट और हर्बल सौंदर्य उत्पाद",
+    "mr": "साबण, डिटर्जंट आणि हर्बल सौंदर्यप्रसाधने",
+    "synonyms": [
+      "soap",
+      "sabun",
+      "detergent",
+      "phenyl",
+      "cosmetics",
+      "herbal",
+      "साबुन",
+      "साबण"
+    ],
+    "nic": [
+      "2023"
+    ],
+    "sub": [],
+    "icon": "soap"
+  },
+  {
+    "id": "ayurvedic_products",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Ayurvedic and herbal medicines",
+    "hi": "आयुर्वेदिक और हर्बल दवाएँ",
+    "mr": "आयुर्वेदिक आणि वनौषधी उत्पादने",
+    "synonyms": [
+      "ayurvedic",
+      "herbal medicine",
+      "churna",
+      "AYUSH",
+      "आयुर्वेदिक",
+      "आयुर्वेद"
+    ],
+    "nic": [
+      "2100"
+    ],
+    "sub": [],
+    "icon": "leaf"
+  },
+  {
+    "id": "metal_fabrication",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Fabrication and welding",
+    "hi": "फैब्रिकेशन और वेल्डिंग",
+    "mr": "फॅब्रिकेशन आणि वेल्डिंग",
+    "synonyms": [
+      "fabrication",
+      "welding",
+      "grill",
+      "gate",
+      "shutter",
+      "वेल्डिंग",
+      "फैब्रिकेशन"
+    ],
+    "nic": [
+      "2511"
+    ],
+    "sub": [],
+    "icon": "flame"
+  },
+  {
+    "id": "auto_parts",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Auto parts and components",
+    "hi": "ऑटो पार्ट्स",
+    "mr": "ऑटो पार्ट्स",
+    "synonyms": [
+      "auto parts",
+      "spare parts",
+      "components",
+      "ऑटो पार्ट्स"
+    ],
+    "nic": [
+      "2930"
+    ],
+    "sub": [],
+    "icon": "gear"
+  },
+  {
+    "id": "electrical_assembly",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Electrical goods assembly",
+    "hi": "बिजली के सामान की असेंबली",
+    "mr": "विद्युत उपकरणांची जुळणी",
+    "synonyms": [
+      "LED",
+      "electrical assembly",
+      "wire",
+      "switch",
+      "fan",
+      "बिजली का सामान"
+    ],
+    "nic": [
+      "2790"
+    ],
+    "sub": [],
+    "icon": "plug"
+  },
+  {
+    "id": "printing_press",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Printing press",
+    "hi": "प्रिंटिंग प्रेस",
+    "mr": "छापखाना",
+    "synonyms": [
+      "printing",
+      "press",
+      "offset",
+      "flex printing",
+      "छपाई",
+      "छापखाना"
+    ],
+    "nic": [
+      "1811"
+    ],
+    "sub": [],
+    "icon": "printer"
+  },
+  {
+    "id": "paper_packaging",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Paper bags, boxes and packaging",
+    "hi": "कागज़ के थैले, डिब्बे और पैकेजिंग",
+    "mr": "कागदी पिशव्या, खोकी आणि पॅकेजिंग",
+    "synonyms": [
+      "paper bag",
+      "carton",
+      "box",
+      "corrugated",
+      "packaging",
+      "कागज़ का थैला",
+      "पॅकेजिंग"
+    ],
+    "nic": [
+      "1702"
+    ],
+    "sub": [],
+    "icon": "box"
+  },
+  {
+    "id": "plastic_products",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Plastic products",
+    "hi": "प्लास्टिक उत्पाद",
+    "mr": "प्लास्टिक उत्पादने",
+    "synonyms": [
+      "plastic",
+      "moulding",
+      "plastic items",
+      "प्लास्टिक"
+    ],
+    "nic": [
+      "2220"
+    ],
+    "sub": [],
+    "icon": "cube"
+  },
+  {
+    "id": "bricks_blocks",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Bricks, fly-ash bricks and concrete blocks",
+    "hi": "ईंट, फ्लाई-ऐश ईंट और कंक्रीट ब्लॉक",
+    "mr": "वीट, फ्लाय-ॲश वीट आणि काँक्रीट ब्लॉक",
+    "synonyms": [
+      "bricks",
+      "eent",
+      "fly ash",
+      "bhatta",
+      "paver block",
+      "ईंट भट्टा",
+      "वीटभट्टी"
+    ],
+    "nic": [
+      "2392",
+      "2395"
+    ],
+    "sub": [],
+    "icon": "bricks"
+  },
+  {
+    "id": "agarbatti_candles",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Agarbatti, dhoop and candles",
+    "hi": "अगरबत्ती, धूप और मोमबत्ती",
+    "mr": "अगरबत्ती, धूप आणि मेणबत्ती",
+    "synonyms": [
+      "agarbatti",
+      "incense",
+      "dhoop",
+      "candle",
+      "mombatti",
+      "अगरबत्ती",
+      "मोमबत्ती",
+      "मेणबत्ती"
+    ],
+    "nic": [
+      "3290"
+    ],
+    "sub": [],
+    "icon": "flame"
+  },
+  {
+    "id": "kirana_store",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Kirana or general store",
+    "hi": "किराना या जनरल स्टोर",
+    "mr": "किराणा किंवा जनरल स्टोअर",
+    "synonyms": [
+      "kirana",
+      "general store",
+      "grocery",
+      "dukan",
+      "किराना",
+      "किराणा दुकान"
+    ],
+    "nic": [
+      "4711"
+    ],
+    "sub": [],
+    "icon": "store"
+  },
+  {
+    "id": "wholesale_trading",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Wholesale trading",
+    "hi": "थोक व्यापार",
+    "mr": "घाऊक व्यापार",
+    "synonyms": [
+      "wholesale",
+      "thok",
+      "distributor",
+      "trader",
+      "थोक",
+      "घाऊक"
+    ],
+    "nic": [
+      "4690"
+    ],
+    "sub": [],
+    "icon": "truck"
+  },
+  {
+    "id": "online_selling",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Selling online (Amazon, Meesho, own website)",
+    "hi": "ऑनलाइन बिक्री (Amazon, Meesho, अपनी वेबसाइट)",
+    "mr": "ऑनलाइन विक्री (Amazon, Meesho, स्वतःची वेबसाइट)",
+    "synonyms": [
+      "online seller",
+      "amazon",
+      "flipkart",
+      "meesho",
+      "ecommerce",
+      "ऑनलाइन बिक्री"
+    ],
+    "nic": [
+      "4791"
+    ],
+    "sub": [],
+    "icon": "cart"
+  },
+  {
+    "id": "street_vending",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Street vending, thela or stall",
+    "hi": "ठेला, रेहड़ी या स्टॉल",
+    "mr": "हातगाडी, फेरीवाला किंवा स्टॉल",
+    "synonyms": [
+      "thela",
+      "rehdi",
+      "street vendor",
+      "hawker",
+      "stall",
+      "pheriwala",
+      "ठेला",
+      "फेरीवाला"
+    ],
+    "nic": [
+      "4789"
+    ],
+    "sub": [
+      "47890"
+    ],
+    "icon": "cart"
+  },
+  {
+    "id": "beauty_parlour_salon",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Beauty parlour or salon",
+    "hi": "ब्यूटी पार्लर या सैलून",
+    "mr": "ब्युटी पार्लर किंवा सलून",
+    "synonyms": [
+      "beauty parlour",
+      "salon",
+      "parlour",
+      "barber",
+      "nai",
+      "hair cutting",
+      "ब्यूटी पार्लर",
+      "सैलून",
+      "न्हावी"
+    ],
+    "nic": [
+      "9602"
+    ],
+    "sub": [
+      "96020"
+    ],
+    "icon": "sparkle"
+  },
+  {
+    "id": "laundry_dry_cleaning",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Laundry, ironing or dry cleaning",
+    "hi": "लॉन्ड्री, प्रेस या ड्राई क्लीनिंग",
+    "mr": "लॉन्ड्री, इस्त्री किंवा ड्राय क्लीनिंग",
+    "synonyms": [
+      "laundry",
+      "dhobi",
+      "istri",
+      "press wala",
+      "dry clean",
+      "धोबी",
+      "इस्त्री"
+    ],
+    "nic": [
+      "9601"
+    ],
+    "sub": [
+      "96010"
+    ],
+    "icon": "shirt"
+  },
+  {
+    "id": "mobile_electronics_repair",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Mobile and electronics repair",
+    "hi": "मोबाइल और इलेक्ट्रॉनिक्स रिपेयर",
+    "mr": "मोबाइल आणि इलेक्ट्रॉनिक्स दुरुस्ती",
+    "synonyms": [
+      "mobile repair",
+      "phone repair",
+      "TV repair",
+      "electronics",
+      "मोबाइल रिपेयर",
+      "मोबाइल दुरुस्ती"
+    ],
+    "nic": [
+      "9512"
+    ],
+    "sub": [],
+    "icon": "phone"
+  },
+  {
+    "id": "vehicle_repair",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Bike or car repair garage",
+    "hi": "बाइक या कार रिपेयर गैराज",
+    "mr": "बाईक किंवा कार दुरुस्ती गॅरेज",
+    "synonyms": [
+      "garage",
+      "mechanic",
+      "bike repair",
+      "puncture",
+      "service centre",
+      "मैकेनिक",
+      "गॅरेज"
+    ],
+    "nic": [
+      "4520"
+    ],
+    "sub": [],
+    "icon": "wrench"
+  },
+  {
+    "id": "appliance_repair",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "AC, fridge and appliance repair",
+    "hi": "AC, फ्रिज और घरेलू उपकरण रिपेयर",
+    "mr": "AC, फ्रिज आणि घरगुती उपकरण दुरुस्ती",
+    "synonyms": [
+      "AC repair",
+      "fridge repair",
+      "washing machine repair",
+      "appliance",
+      "एसी रिपेयर"
+    ],
+    "nic": [
+      "9522"
+    ],
+    "sub": [
+      "95221"
+    ],
+    "icon": "fan"
+  },
+  {
+    "id": "goods_transport",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Goods transport (tempo, e-rickshaw, truck)",
+    "hi": "माल ढुलाई (टेम्पो, ई-रिक्शा, ट्रक)",
+    "mr": "माल वाहतूक (टेम्पो, ई-रिक्षा, ट्रक)",
+    "synonyms": [
+      "tempo",
+      "pickup",
+      "truck",
+      "e rickshaw loader",
+      "transport",
+      "maal dhulai",
+      "माल ढुलाई",
+      "माल वाहतूक"
+    ],
+    "nic": [
+      "4923"
+    ],
+    "sub": [],
+    "icon": "truck"
+  },
+  {
+    "id": "passenger_transport",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Taxi, auto or passenger transport",
+    "hi": "टैक्सी, ऑटो या सवारी वाहन",
+    "mr": "टॅक्सी, रिक्षा किंवा प्रवासी वाहतूक",
+    "synonyms": [
+      "taxi",
+      "auto rickshaw",
+      "e rickshaw",
+      "cab",
+      "टैक्सी",
+      "ऑटो",
+      "रिक्षा"
+    ],
+    "nic": [
+      "4922"
+    ],
+    "sub": [],
+    "icon": "car"
+  },
+  {
+    "id": "courier_delivery",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Courier and delivery",
+    "hi": "कूरियर और डिलीवरी",
+    "mr": "कुरिअर आणि डिलिव्हरी",
+    "synonyms": [
+      "courier",
+      "delivery",
+      "parcel",
+      "कूरियर",
+      "डिलीवरी"
+    ],
+    "nic": [
+      "5320"
+    ],
+    "sub": [],
+    "icon": "package"
+  },
+  {
+    "id": "homestay",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Homestay or guesthouse",
+    "hi": "होमस्टे या गेस्टहाउस",
+    "mr": "होमस्टे किंवा अतिथीगृह",
+    "synonyms": [
+      "homestay",
+      "guest house",
+      "lodge",
+      "hotel rooms",
+      "होमस्टे",
+      "अतिथीगृह"
+    ],
+    "nic": [
+      "5510"
+    ],
+    "sub": [],
+    "icon": "home"
+  },
+  {
+    "id": "travel_agency",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Travel agency or tour operator",
+    "hi": "ट्रैवल एजेंसी या टूर ऑपरेटर",
+    "mr": "ट्रॅव्हल एजन्सी किंवा टूर ऑपरेटर",
+    "synonyms": [
+      "travel agent",
+      "tours",
+      "ticket booking",
+      "ट्रैवल एजेंसी"
+    ],
+    "nic": [
+      "7911",
+      "7912"
+    ],
+    "sub": [],
+    "icon": "map"
+  },
+  {
+    "id": "clinic_lab",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Clinic or diagnostic lab",
+    "hi": "क्लिनिक या जाँच लैब",
+    "mr": "दवाखाना किंवा निदान प्रयोगशाळा",
+    "synonyms": [
+      "clinic",
+      "dispensary",
+      "pathology",
+      "lab",
+      "dawakhana",
+      "क्लिनिक",
+      "दवाखाना"
+    ],
+    "nic": [
+      "8620",
+      "8690"
+    ],
+    "sub": [],
+    "icon": "stethoscope"
+  },
+  {
+    "id": "coaching_centre",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Coaching or tuition centre",
+    "hi": "कोचिंग या ट्यूशन सेंटर",
+    "mr": "कोचिंग किंवा शिकवणी वर्ग",
+    "synonyms": [
+      "coaching",
+      "tuition",
+      "classes",
+      "computer classes",
+      "कोचिंग",
+      "ट्यूशन",
+      "शिकवणी"
+    ],
+    "nic": [
+      "8549"
+    ],
+    "sub": [],
+    "icon": "book"
+  },
+  {
+    "id": "daycare",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Daycare or crèche",
+    "hi": "डे-केयर या क्रेच",
+    "mr": "पाळणाघर",
+    "synonyms": [
+      "daycare",
+      "creche",
+      "playschool",
+      "palna ghar",
+      "पाळणाघर",
+      "क्रेच"
+    ],
+    "nic": [
+      "8890"
+    ],
+    "sub": [],
+    "icon": "baby"
+  },
+  {
+    "id": "construction_contractor",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Civil or interior contractor",
+    "hi": "सिविल या इंटीरियर ठेकेदार",
+    "mr": "बांधकाम किंवा इंटिरियर कंत्राटदार",
+    "synonyms": [
+      "contractor",
+      "thekedar",
+      "civil work",
+      "interior",
+      "mistri",
+      "ठेकेदार",
+      "कंत्राटदार"
+    ],
+    "nic": [
+      "4100",
+      "4330"
+    ],
+    "sub": [],
+    "icon": "crane"
+  },
+  {
+    "id": "electrical_contractor",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Electrical contractor or electrician",
+    "hi": "बिजली ठेकेदार या इलेक्ट्रीशियन",
+    "mr": "विद्युत कंत्राटदार किंवा इलेक्ट्रिशियन",
+    "synonyms": [
+      "electrician",
+      "wiring",
+      "electrical contractor",
+      "बिजली मिस्त्री",
+      "इलेक्ट्रिशियन"
+    ],
+    "nic": [
+      "4321"
+    ],
+    "sub": [],
+    "icon": "bolt"
+  },
+  {
+    "id": "photo_studio",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Photo studio or photography",
+    "hi": "फोटो स्टूडियो या फोटोग्राफी",
+    "mr": "फोटो स्टुडिओ किंवा छायाचित्रण",
+    "synonyms": [
+      "photo studio",
+      "photographer",
+      "wedding photography",
+      "video shooting",
+      "फोटो स्टूडियो"
+    ],
+    "nic": [
+      "7420"
+    ],
+    "sub": [],
+    "icon": "camera"
+  },
+  {
+    "id": "gym_fitness",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Gym or fitness centre",
+    "hi": "जिम या फिटनेस सेंटर",
+    "mr": "जिम किंवा फिटनेस सेंटर",
+    "synonyms": [
+      "gym",
+      "fitness",
+      "yoga centre",
+      "जिम",
+      "व्यायामशाळा"
+    ],
+    "nic": [
+      "9311"
+    ],
+    "sub": [],
+    "icon": "dumbbell"
+  },
+  {
+    "id": "software_it_services",
+    "packs": [
+      "tech_lite"
+    ],
+    "en": "Software or IT services",
+    "hi": "सॉफ्टवेयर या IT सेवाएँ",
+    "mr": "सॉफ्टवेअर किंवा IT सेवा",
+    "synonyms": [
+      "software",
+      "IT services",
+      "web development",
+      "app development",
+      "सॉफ्टवेयर"
+    ],
+    "nic": [
+      "6201",
+      "6202"
+    ],
+    "sub": [],
+    "icon": "code"
+  },
+  {
+    "id": "app_saas_product",
+    "packs": [
+      "tech_lite"
+    ],
+    "en": "App or SaaS product",
+    "hi": "ऐप या SaaS प्रोडक्ट",
+    "mr": "ॲप किंवा SaaS उत्पादन",
+    "synonyms": [
+      "app",
+      "SaaS",
+      "startup",
+      "software product",
+      "ऐप",
+      "स्टार्टअप"
+    ],
+    "nic": [
+      "6201"
+    ],
+    "sub": [],
+    "icon": "app"
+  },
+  {
+    "id": "online_platform",
+    "packs": [
+      "tech_lite"
+    ],
+    "en": "Online platform or marketplace",
+    "hi": "ऑनलाइन प्लेटफ़ॉर्म या मार्केटप्लेस",
+    "mr": "ऑनलाइन प्लॅटफॉर्म किंवा मार्केटप्लेस",
+    "synonyms": [
+      "platform",
+      "marketplace",
+      "portal",
+      "web portal",
+      "aggregator",
+      "प्लेटफ़ॉर्म"
+    ],
+    "nic": [
+      "6312"
+    ],
+    "sub": [
+      "63122"
+    ],
+    "icon": "globe"
+  },
+  {
+    "id": "digital_marketing_design",
+    "packs": [
+      "tech_lite"
+    ],
+    "en": "Digital marketing or design studio",
+    "hi": "डिजिटल मार्केटिंग या डिज़ाइन स्टूडियो",
+    "mr": "डिजिटल मार्केटिंग किंवा डिझाइन स्टुडिओ",
+    "synonyms": [
+      "digital marketing",
+      "social media agency",
+      "graphic design",
+      "branding",
+      "advertising",
+      "डिजिटल मार्केटिंग"
+    ],
+    "nic": [
+      "7310",
+      "7410"
+    ],
+    "sub": [],
+    "icon": "megaphone"
+  },
+  {
+    "id": "professional_consulting",
+    "packs": [
+      "tech_lite"
+    ],
+    "en": "Accounting, CA or consulting",
+    "hi": "अकाउंटिंग, CA या कंसल्टिंग",
+    "mr": "लेखा, CA किंवा सल्लागार सेवा",
+    "synonyms": [
+      "CA",
+      "accountant",
+      "tax consultant",
+      "consulting",
+      "consultancy",
+      "सीए",
+      "सल्लागार"
+    ],
+    "nic": [
+      "6920",
+      "7020"
+    ],
+    "sub": [],
+    "icon": "briefcase"
+  },
+  {
+    "id": "it_software_services",
+    "packs": [
+      "tech_lite",
+      "services_retail"
+    ],
+    "en": "IT and software services",
+    "hi": "आईटी और सॉफ्टवेयर सेवाएं",
+    "mr": "आयटी आणि सॉफ्टवेअर सेवा",
+    "synonyms": [
+      "it",
+      "software",
+      "it services",
+      "information technology",
+      "tech",
+      "computer",
+      "developer",
+      "programming",
+      "web development",
+      "app development",
+      "coding"
+    ],
+    "nic": [
+      "6201",
+      "6202",
+      "6209"
+    ],
+    "sub": [
+      "62011",
+      "62012",
+      "62013",
+      "62020",
+      "62091",
+      "62092",
+      "62099"
+    ],
+    "icon": "laptop"
+  },
+  {
+    "id": "telecom_services",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Telecom and communication services",
+    "hi": "टेलीकॉम और संचार सेवाएं",
+    "mr": "टेलिकॉम आणि संवाद सेवा",
+    "synonyms": [
+      "telecom",
+      "telecommunication",
+      "mobile",
+      "network",
+      "broadband",
+      "internet service",
+      "phone",
+      "communication"
+    ],
+    "nic": [
+      "6110",
+      "6120",
+      "6190"
+    ],
+    "sub": [
+      "61101",
+      "61200",
+      "61900"
+    ],
+    "icon": "signal"
+  },
+  {
+    "id": "steel_manufacturing",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Steel and metal manufacturing",
+    "hi": "स्टील और धातु निर्माण",
+    "mr": "स्टील आणि धातू उत्पादन",
+    "synonyms": [
+      "steel",
+      "metal",
+      "iron",
+      "bar",
+      "rod",
+      "manufacturing",
+      "foundry",
+      "fabrication",
+      "steel bar",
+      "steel rod"
+    ],
+    "nic": [
+      "2410",
+      "2431",
+      "2511"
+    ],
+    "sub": [
+      "24101",
+      "24310",
+      "25110"
+    ],
+    "icon": "factory"
+  },
+  {
+    "id": "construction_contracting",
+    "packs": [
+      "services_retail",
+      "manufacturing"
+    ],
+    "en": "Construction and contracting",
+    "hi": "निर्माण और ठेकेदारी",
+    "mr": "बांधकाम आणि कंत्राटदारी",
+    "synonyms": [
+      "construction",
+      "contractor",
+      "building",
+      "civil",
+      "plumbing",
+      "electrical",
+      "carpentry",
+      "mason"
+    ],
+    "nic": [
+      "4100",
+      "4210",
+      "4321"
+    ],
+    "sub": [
+      "41001",
+      "42100",
+      "43210"
+    ],
+    "icon": "building"
+  },
+  {
+    "id": "healthcare_services",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Healthcare and medical services",
+    "hi": "स्वास्थ्य और चिकित्सा सेवाएं",
+    "mr": "आरोग्य आणि वैद्यकीय सेवा",
+    "synonyms": [
+      "healthcare",
+      "medical",
+      "clinic",
+      "hospital",
+      "pharmacy",
+      "doctor",
+      "nursing",
+      "diagnostic",
+      "lab"
+    ],
+    "nic": [
+      "8610",
+      "8620",
+      "8690"
+    ],
+    "sub": [
+      "86101",
+      "86200",
+      "86900"
+    ],
+    "icon": "heart"
+  },
+  {
+    "id": "education_services",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Education and training services",
+    "hi": "शिक्षा और प्रशिक्षण सेवाएं",
+    "mr": "शिक्षण आणि प्रशिक्षण सेवा",
+    "synonyms": [
+      "education",
+      "training",
+      "coaching",
+      "school",
+      "tuition",
+      "skill",
+      "teaching",
+      "institute"
+    ],
+    "nic": [
+      "8510",
+      "8521",
+      "8549"
+    ],
+    "sub": [
+      "85101",
+      "85210",
+      "85490"
+    ],
+    "icon": "book"
+  },
+  {
+    "id": "transport_logistics",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Transport and logistics",
+    "hi": "परिवहन और लॉजिस्टिक्स",
+    "mr": "परिवहन आणि लॉजिस्टिक्स",
+    "synonyms": [
+      "transport",
+      "logistics",
+      "truck",
+      "carrier",
+      "courier",
+      "delivery",
+      "goods transport",
+      "freight"
+    ],
+    "nic": [
+      "4921",
+      "4922",
+      "5229"
+    ],
+    "sub": [
+      "49211",
+      "49220",
+      "52290"
+    ],
+    "icon": "truck"
+  },
+  {
+    "id": "nic_01",
+    "packs": [
+      "agri",
+      "livestock_fisheries"
+    ],
+    "en": "Crop and animal production, hunting and related service activities",
+    "hi": "Crop and animal production, hunting and related service activities",
+    "mr": "Crop and animal production, hunting and related service activities",
+    "synonyms": [
+      "crop and animal production, hunting and related service activities",
+      "01",
+      "nic 01"
+    ],
+    "nic": [
+      "0100"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_02",
+    "packs": [
+      "agri"
+    ],
+    "en": "Forestry and logging",
+    "hi": "Forestry and logging",
+    "mr": "Forestry and logging",
+    "synonyms": [
+      "forestry and logging",
+      "02",
+      "nic 02"
+    ],
+    "nic": [
+      "0200"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_03",
+    "packs": [
+      "livestock_fisheries"
+    ],
+    "en": "Fishing and aquaculture",
+    "hi": "Fishing and aquaculture",
+    "mr": "Fishing and aquaculture",
+    "synonyms": [
+      "fishing and aquaculture",
+      "03",
+      "nic 03"
+    ],
+    "nic": [
+      "0300"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_10",
+    "packs": [
+      "food",
+      "manufacturing"
+    ],
+    "en": "Manufacture of food products",
+    "hi": "Manufacture of food products",
+    "mr": "Manufacture of food products",
+    "synonyms": [
+      "manufacture of food products",
+      "10",
+      "nic 10"
+    ],
+    "nic": [
+      "1000"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_11",
+    "packs": [
+      "food",
+      "manufacturing"
+    ],
+    "en": "Manufacture of beverages",
+    "hi": "Manufacture of beverages",
+    "mr": "Manufacture of beverages",
+    "synonyms": [
+      "manufacture of beverages",
+      "11",
+      "nic 11"
+    ],
+    "nic": [
+      "1100"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_12",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Manufacture of tobacco products",
+    "hi": "Manufacture of tobacco products",
+    "mr": "Manufacture of tobacco products",
+    "synonyms": [
+      "manufacture of tobacco products",
+      "12",
+      "nic 12"
+    ],
+    "nic": [
+      "1200"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_13",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Manufacture of textiles",
+    "hi": "Manufacture of textiles",
+    "mr": "Manufacture of textiles",
+    "synonyms": [
+      "manufacture of textiles",
+      "13",
+      "nic 13"
+    ],
+    "nic": [
+      "1300"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_14",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Manufacture of wearing apparel",
+    "hi": "Manufacture of wearing apparel",
+    "mr": "Manufacture of wearing apparel",
+    "synonyms": [
+      "manufacture of wearing apparel",
+      "14",
+      "nic 14"
+    ],
+    "nic": [
+      "1400"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_15",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Manufacture of leather and related products",
+    "hi": "Manufacture of leather and related products",
+    "mr": "Manufacture of leather and related products",
+    "synonyms": [
+      "manufacture of leather and related products",
+      "15",
+      "nic 15"
+    ],
+    "nic": [
+      "1500"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_16",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Manufacture of wood and products of wood and cork",
+    "hi": "Manufacture of wood and products of wood and cork",
+    "mr": "Manufacture of wood and products of wood and cork",
+    "synonyms": [
+      "manufacture of wood and products of wood and cork",
+      "16",
+      "nic 16"
+    ],
+    "nic": [
+      "1600"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_17",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Manufacture of paper and paper products",
+    "hi": "Manufacture of paper and paper products",
+    "mr": "Manufacture of paper and paper products",
+    "synonyms": [
+      "manufacture of paper and paper products",
+      "17",
+      "nic 17"
+    ],
+    "nic": [
+      "1700"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_18",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Printing and reproduction of recorded media",
+    "hi": "Printing and reproduction of recorded media",
+    "mr": "Printing and reproduction of recorded media",
+    "synonyms": [
+      "printing and reproduction of recorded media",
+      "18",
+      "nic 18"
+    ],
+    "nic": [
+      "1800"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_19",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Manufacture of coke and refined petroleum products",
+    "hi": "Manufacture of coke and refined petroleum products",
+    "mr": "Manufacture of coke and refined petroleum products",
+    "synonyms": [
+      "manufacture of coke and refined petroleum products",
+      "19",
+      "nic 19"
+    ],
+    "nic": [
+      "1900"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_20",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Manufacture of chemicals and chemical products",
+    "hi": "Manufacture of chemicals and chemical products",
+    "mr": "Manufacture of chemicals and chemical products",
+    "synonyms": [
+      "manufacture of chemicals and chemical products",
+      "20",
+      "nic 20"
+    ],
+    "nic": [
+      "2000"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_21",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Manufacture of pharmaceuticals, medicinal chemicals",
+    "hi": "Manufacture of pharmaceuticals, medicinal chemicals",
+    "mr": "Manufacture of pharmaceuticals, medicinal chemicals",
+    "synonyms": [
+      "manufacture of pharmaceuticals, medicinal chemicals",
+      "21",
+      "nic 21"
+    ],
+    "nic": [
+      "2100"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_22",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Manufacture of rubber and plastics products",
+    "hi": "Manufacture of rubber and plastics products",
+    "mr": "Manufacture of rubber and plastics products",
+    "synonyms": [
+      "manufacture of rubber and plastics products",
+      "22",
+      "nic 22"
+    ],
+    "nic": [
+      "2200"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_23",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Manufacture of other non-metallic mineral products",
+    "hi": "Manufacture of other non-metallic mineral products",
+    "mr": "Manufacture of other non-metallic mineral products",
+    "synonyms": [
+      "manufacture of other non-metallic mineral products",
+      "23",
+      "nic 23"
+    ],
+    "nic": [
+      "2300"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_24",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Manufacture of basic metals",
+    "hi": "Manufacture of basic metals",
+    "mr": "Manufacture of basic metals",
+    "synonyms": [
+      "manufacture of basic metals",
+      "24",
+      "nic 24"
+    ],
+    "nic": [
+      "2400"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_25",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Manufacture of fabricated metal products",
+    "hi": "Manufacture of fabricated metal products",
+    "mr": "Manufacture of fabricated metal products",
+    "synonyms": [
+      "manufacture of fabricated metal products",
+      "25",
+      "nic 25"
+    ],
+    "nic": [
+      "2500"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_26",
+    "packs": [
+      "manufacturing",
+      "tech_lite"
+    ],
+    "en": "Manufacture of computer, electronic and optical products",
+    "hi": "Manufacture of computer, electronic and optical products",
+    "mr": "Manufacture of computer, electronic and optical products",
+    "synonyms": [
+      "manufacture of computer, electronic and optical products",
+      "26",
+      "nic 26"
+    ],
+    "nic": [
+      "2600"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_27",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Manufacture of electrical equipment",
+    "hi": "Manufacture of electrical equipment",
+    "mr": "Manufacture of electrical equipment",
+    "synonyms": [
+      "manufacture of electrical equipment",
+      "27",
+      "nic 27"
+    ],
+    "nic": [
+      "2700"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_28",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Manufacture of machinery and equipment",
+    "hi": "Manufacture of machinery and equipment",
+    "mr": "Manufacture of machinery and equipment",
+    "synonyms": [
+      "manufacture of machinery and equipment",
+      "28",
+      "nic 28"
+    ],
+    "nic": [
+      "2800"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_29",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Manufacture of motor vehicles, trailers and semi-trailers",
+    "hi": "Manufacture of motor vehicles, trailers and semi-trailers",
+    "mr": "Manufacture of motor vehicles, trailers and semi-trailers",
+    "synonyms": [
+      "manufacture of motor vehicles, trailers and semi-trailers",
+      "29",
+      "nic 29"
+    ],
+    "nic": [
+      "2900"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_30",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Manufacture of other transport equipment",
+    "hi": "Manufacture of other transport equipment",
+    "mr": "Manufacture of other transport equipment",
+    "synonyms": [
+      "manufacture of other transport equipment",
+      "30",
+      "nic 30"
+    ],
+    "nic": [
+      "3000"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_31",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Manufacture of furniture",
+    "hi": "Manufacture of furniture",
+    "mr": "Manufacture of furniture",
+    "synonyms": [
+      "manufacture of furniture",
+      "31",
+      "nic 31"
+    ],
+    "nic": [
+      "3100"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_32",
+    "packs": [
+      "manufacturing"
+    ],
+    "en": "Other manufacturing",
+    "hi": "Other manufacturing",
+    "mr": "Other manufacturing",
+    "synonyms": [
+      "other manufacturing",
+      "32",
+      "nic 32"
+    ],
+    "nic": [
+      "3200"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_33",
+    "packs": [
+      "manufacturing",
+      "services_retail"
+    ],
+    "en": "Repair and installation of machinery and equipment",
+    "hi": "Repair and installation of machinery and equipment",
+    "mr": "Repair and installation of machinery and equipment",
+    "synonyms": [
+      "repair and installation of machinery and equipment",
+      "33",
+      "nic 33"
+    ],
+    "nic": [
+      "3300"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_41",
+    "packs": [
+      "services_retail",
+      "manufacturing"
+    ],
+    "en": "Construction of buildings",
+    "hi": "Construction of buildings",
+    "mr": "Construction of buildings",
+    "synonyms": [
+      "construction of buildings",
+      "41",
+      "nic 41"
+    ],
+    "nic": [
+      "4100"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_42",
+    "packs": [
+      "services_retail",
+      "manufacturing"
+    ],
+    "en": "Civil engineering",
+    "hi": "Civil engineering",
+    "mr": "Civil engineering",
+    "synonyms": [
+      "civil engineering",
+      "42",
+      "nic 42"
+    ],
+    "nic": [
+      "4200"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_43",
+    "packs": [
+      "services_retail",
+      "manufacturing"
+    ],
+    "en": "Specialized construction activities",
+    "hi": "Specialized construction activities",
+    "mr": "Specialized construction activities",
+    "synonyms": [
+      "specialized construction activities",
+      "43",
+      "nic 43"
+    ],
+    "nic": [
+      "4300"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_45",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Wholesale and retail trade and repair of motor vehicles",
+    "hi": "Wholesale and retail trade and repair of motor vehicles",
+    "mr": "Wholesale and retail trade and repair of motor vehicles",
+    "synonyms": [
+      "wholesale and retail trade and repair of motor vehicles",
+      "45",
+      "nic 45"
+    ],
+    "nic": [
+      "4500"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_46",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Wholesale trade, except of motor vehicles",
+    "hi": "Wholesale trade, except of motor vehicles",
+    "mr": "Wholesale trade, except of motor vehicles",
+    "synonyms": [
+      "wholesale trade, except of motor vehicles",
+      "46",
+      "nic 46"
+    ],
+    "nic": [
+      "4600"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_47",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Retail trade, except of motor vehicles",
+    "hi": "Retail trade, except of motor vehicles",
+    "mr": "Retail trade, except of motor vehicles",
+    "synonyms": [
+      "retail trade, except of motor vehicles",
+      "47",
+      "nic 47"
+    ],
+    "nic": [
+      "4700"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_49",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Land transport and transport via pipelines",
+    "hi": "Land transport and transport via pipelines",
+    "mr": "Land transport and transport via pipelines",
+    "synonyms": [
+      "land transport and transport via pipelines",
+      "49",
+      "nic 49"
+    ],
+    "nic": [
+      "4900"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_50",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Water transport",
+    "hi": "Water transport",
+    "mr": "Water transport",
+    "synonyms": [
+      "water transport",
+      "50",
+      "nic 50"
+    ],
+    "nic": [
+      "5000"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_51",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Air transport",
+    "hi": "Air transport",
+    "mr": "Air transport",
+    "synonyms": [
+      "air transport",
+      "51",
+      "nic 51"
+    ],
+    "nic": [
+      "5100"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_52",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Warehousing and support activities for transport",
+    "hi": "Warehousing and support activities for transport",
+    "mr": "Warehousing and support activities for transport",
+    "synonyms": [
+      "warehousing and support activities for transport",
+      "52",
+      "nic 52"
+    ],
+    "nic": [
+      "5200"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_53",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Postal and courier activities",
+    "hi": "Postal and courier activities",
+    "mr": "Postal and courier activities",
+    "synonyms": [
+      "postal and courier activities",
+      "53",
+      "nic 53"
+    ],
+    "nic": [
+      "5300"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_55",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Accommodation",
+    "hi": "Accommodation",
+    "mr": "Accommodation",
+    "synonyms": [
+      "accommodation",
+      "55",
+      "nic 55"
+    ],
+    "nic": [
+      "5500"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_56",
+    "packs": [
+      "services_retail",
+      "food"
+    ],
+    "en": "Food and beverage service activities",
+    "hi": "Food and beverage service activities",
+    "mr": "Food and beverage service activities",
+    "synonyms": [
+      "food and beverage service activities",
+      "56",
+      "nic 56"
+    ],
+    "nic": [
+      "5600"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_58",
+    "packs": [
+      "services_retail",
+      "tech_lite"
+    ],
+    "en": "Publishing activities",
+    "hi": "Publishing activities",
+    "mr": "Publishing activities",
+    "synonyms": [
+      "publishing activities",
+      "58",
+      "nic 58"
+    ],
+    "nic": [
+      "5800"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_59",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Motion picture, video and television programme production",
+    "hi": "Motion picture, video and television programme production",
+    "mr": "Motion picture, video and television programme production",
+    "synonyms": [
+      "motion picture, video and television programme production",
+      "59",
+      "nic 59"
+    ],
+    "nic": [
+      "5900"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_60",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Programming and broadcasting activities",
+    "hi": "Programming and broadcasting activities",
+    "mr": "Programming and broadcasting activities",
+    "synonyms": [
+      "programming and broadcasting activities",
+      "60",
+      "nic 60"
+    ],
+    "nic": [
+      "6000"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_61",
+    "packs": [
+      "services_retail",
+      "tech_lite"
+    ],
+    "en": "Telecommunications",
+    "hi": "Telecommunications",
+    "mr": "Telecommunications",
+    "synonyms": [
+      "telecommunications",
+      "61",
+      "nic 61"
+    ],
+    "nic": [
+      "6100"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_62",
+    "packs": [
+      "services_retail",
+      "tech_lite"
+    ],
+    "en": "Computer programming, consultancy and related activities",
+    "hi": "Computer programming, consultancy and related activities",
+    "mr": "Computer programming, consultancy and related activities",
+    "synonyms": [
+      "computer programming, consultancy and related activities",
+      "62",
+      "nic 62"
+    ],
+    "nic": [
+      "6200"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_63",
+    "packs": [
+      "services_retail",
+      "tech_lite"
+    ],
+    "en": "Information service activities",
+    "hi": "Information service activities",
+    "mr": "Information service activities",
+    "synonyms": [
+      "information service activities",
+      "63",
+      "nic 63"
+    ],
+    "nic": [
+      "6300"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_69",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Legal and accounting activities",
+    "hi": "Legal and accounting activities",
+    "mr": "Legal and accounting activities",
+    "synonyms": [
+      "legal and accounting activities",
+      "69",
+      "nic 69"
+    ],
+    "nic": [
+      "6900"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_70",
+    "packs": [
+      "services_retail",
+      "tech_lite"
+    ],
+    "en": "Activities of head offices; management consultancy",
+    "hi": "Activities of head offices; management consultancy",
+    "mr": "Activities of head offices; management consultancy",
+    "synonyms": [
+      "activities of head offices; management consultancy",
+      "70",
+      "nic 70"
+    ],
+    "nic": [
+      "7000"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_71",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Architecture and engineering activities",
+    "hi": "Architecture and engineering activities",
+    "mr": "Architecture and engineering activities",
+    "synonyms": [
+      "architecture and engineering activities",
+      "71",
+      "nic 71"
+    ],
+    "nic": [
+      "7100"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_72",
+    "packs": [
+      "services_retail",
+      "tech_lite"
+    ],
+    "en": "Scientific research and development",
+    "hi": "Scientific research and development",
+    "mr": "Scientific research and development",
+    "synonyms": [
+      "scientific research and development",
+      "72",
+      "nic 72"
+    ],
+    "nic": [
+      "7200"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_73",
+    "packs": [
+      "services_retail",
+      "tech_lite"
+    ],
+    "en": "Advertising and market research",
+    "hi": "Advertising and market research",
+    "mr": "Advertising and market research",
+    "synonyms": [
+      "advertising and market research",
+      "73",
+      "nic 73"
+    ],
+    "nic": [
+      "7300"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_74",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Other professional, scientific and technical activities",
+    "hi": "Other professional, scientific and technical activities",
+    "mr": "Other professional, scientific and technical activities",
+    "synonyms": [
+      "other professional, scientific and technical activities",
+      "74",
+      "nic 74"
+    ],
+    "nic": [
+      "7400"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_75",
+    "packs": [
+      "services_retail",
+      "livestock_fisheries"
+    ],
+    "en": "Veterinary activities",
+    "hi": "Veterinary activities",
+    "mr": "Veterinary activities",
+    "synonyms": [
+      "veterinary activities",
+      "75",
+      "nic 75"
+    ],
+    "nic": [
+      "7500"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_77",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Rental and leasing activities",
+    "hi": "Rental and leasing activities",
+    "mr": "Rental and leasing activities",
+    "synonyms": [
+      "rental and leasing activities",
+      "77",
+      "nic 77"
+    ],
+    "nic": [
+      "7700"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_78",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Employment activities",
+    "hi": "Employment activities",
+    "mr": "Employment activities",
+    "synonyms": [
+      "employment activities",
+      "78",
+      "nic 78"
+    ],
+    "nic": [
+      "7800"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_79",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Travel agency, tour operator",
+    "hi": "Travel agency, tour operator",
+    "mr": "Travel agency, tour operator",
+    "synonyms": [
+      "travel agency, tour operator",
+      "79",
+      "nic 79"
+    ],
+    "nic": [
+      "7900"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_80",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Security and investigation activities",
+    "hi": "Security and investigation activities",
+    "mr": "Security and investigation activities",
+    "synonyms": [
+      "security and investigation activities",
+      "80",
+      "nic 80"
+    ],
+    "nic": [
+      "8000"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_81",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Services to buildings and landscape activities",
+    "hi": "Services to buildings and landscape activities",
+    "mr": "Services to buildings and landscape activities",
+    "synonyms": [
+      "services to buildings and landscape activities",
+      "81",
+      "nic 81"
+    ],
+    "nic": [
+      "8100"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_82",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Office administrative and other business support",
+    "hi": "Office administrative and other business support",
+    "mr": "Office administrative and other business support",
+    "synonyms": [
+      "office administrative and other business support",
+      "82",
+      "nic 82"
+    ],
+    "nic": [
+      "8200"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_85",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Education",
+    "hi": "Education",
+    "mr": "Education",
+    "synonyms": [
+      "education",
+      "85",
+      "nic 85"
+    ],
+    "nic": [
+      "8500"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_86",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Human health activities",
+    "hi": "Human health activities",
+    "mr": "Human health activities",
+    "synonyms": [
+      "human health activities",
+      "86",
+      "nic 86"
+    ],
+    "nic": [
+      "8600"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_87",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Residential care activities",
+    "hi": "Residential care activities",
+    "mr": "Residential care activities",
+    "synonyms": [
+      "residential care activities",
+      "87",
+      "nic 87"
+    ],
+    "nic": [
+      "8700"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_88",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Social work activities without accommodation",
+    "hi": "Social work activities without accommodation",
+    "mr": "Social work activities without accommodation",
+    "synonyms": [
+      "social work activities without accommodation",
+      "88",
+      "nic 88"
+    ],
+    "nic": [
+      "8800"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_90",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Creative, arts and entertainment activities",
+    "hi": "Creative, arts and entertainment activities",
+    "mr": "Creative, arts and entertainment activities",
+    "synonyms": [
+      "creative, arts and entertainment activities",
+      "90",
+      "nic 90"
+    ],
+    "nic": [
+      "9000"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_91",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Libraries, archives, museums",
+    "hi": "Libraries, archives, museums",
+    "mr": "Libraries, archives, museums",
+    "synonyms": [
+      "libraries, archives, museums",
+      "91",
+      "nic 91"
+    ],
+    "nic": [
+      "9100"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_92",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Gambling and betting activities",
+    "hi": "Gambling and betting activities",
+    "mr": "Gambling and betting activities",
+    "synonyms": [
+      "gambling and betting activities",
+      "92",
+      "nic 92"
+    ],
+    "nic": [
+      "9200"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_93",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Sports activities and amusement",
+    "hi": "Sports activities and amusement",
+    "mr": "Sports activities and amusement",
+    "synonyms": [
+      "sports activities and amusement",
+      "93",
+      "nic 93"
+    ],
+    "nic": [
+      "9300"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_94",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Activities of membership organisations",
+    "hi": "Activities of membership organisations",
+    "mr": "Activities of membership organisations",
+    "synonyms": [
+      "activities of membership organisations",
+      "94",
+      "nic 94"
+    ],
+    "nic": [
+      "9400"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_95",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Repair of computers and personal goods",
+    "hi": "Repair of computers and personal goods",
+    "mr": "Repair of computers and personal goods",
+    "synonyms": [
+      "repair of computers and personal goods",
+      "95",
+      "nic 95"
+    ],
+    "nic": [
+      "9500"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_96",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Other personal service activities",
+    "hi": "Other personal service activities",
+    "mr": "Other personal service activities",
+    "synonyms": [
+      "other personal service activities",
+      "96",
+      "nic 96"
+    ],
+    "nic": [
+      "9600"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_05",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Mining and quarrying (NIC 05)",
+    "hi": "खनन और खदान (NIC 05)",
+    "mr": "खनन व खदान (NIC 05)",
+    "synonyms": [
+      "Mining of coal and lignite",
+      "NIC 05"
+    ],
+    "nic": [
+      "0500"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_06",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Oil and gas extraction (NIC 06)",
+    "hi": "तेल और गैस निकासी (NIC 06)",
+    "mr": "तेल व वायू निष्कर्षण (NIC 06)",
+    "synonyms": [
+      "Extraction of crude petroleum and natural gas",
+      "NIC 06"
+    ],
+    "nic": [
+      "0600"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_07",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Metal ore mining (NIC 07)",
+    "hi": "धातु अयस्क खनन (NIC 07)",
+    "mr": "धातू अयस्क खनन (NIC 07)",
+    "synonyms": [
+      "Mining of metal ores",
+      "NIC 07"
+    ],
+    "nic": [
+      "0700"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_08",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Other mining and quarrying (NIC 08)",
+    "hi": "अन्य खनन और खदान (NIC 08)",
+    "mr": "इतर खनन व खदान (NIC 08)",
+    "synonyms": [
+      "Other mining and quarrying",
+      "NIC 08"
+    ],
+    "nic": [
+      "0800"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_09",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Mining support services (NIC 09)",
+    "hi": "खनन सहायक सेवाएँ (NIC 09)",
+    "mr": "खनन सहायक सेवा (NIC 09)",
+    "synonyms": [
+      "Mining support service activities",
+      "NIC 09"
+    ],
+    "nic": [
+      "0900"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_35",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Electricity and gas supply (NIC 35)",
+    "hi": "बिजली और गैस आपूर्ति (NIC 35)",
+    "mr": "वीज व वायू पुरवठा (NIC 35)",
+    "synonyms": [
+      "Electricity, gas, steam and air conditioning supply",
+      "NIC 35"
+    ],
+    "nic": [
+      "3500"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_36",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Water supply (NIC 36)",
+    "hi": "जल आपूर्ति (NIC 36)",
+    "mr": "पाणी पुरवठा (NIC 36)",
+    "synonyms": [
+      "Water collection, treatment and supply",
+      "NIC 36"
+    ],
+    "nic": [
+      "3600"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_37",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Sewerage (NIC 37)",
+    "hi": "सीवरेज और मलनिस्सारण (NIC 37)",
+    "mr": "सीवरेज व मलनिस्सारण (NIC 37)",
+    "synonyms": [
+      "Sewerage",
+      "NIC 37"
+    ],
+    "nic": [
+      "3700"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_38",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Waste management (NIC 38)",
+    "hi": "कचरा प्रबंधन (NIC 38)",
+    "mr": "कचरा व्यवस्थापन (NIC 38)",
+    "synonyms": [
+      "Waste collection, treatment and disposal activities; materials recovery",
+      "NIC 38"
+    ],
+    "nic": [
+      "3800"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_39",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Remediation services (NIC 39)",
+    "hi": "मरम्मत और सुधार सेवाएँ (NIC 39)",
+    "mr": "दुरुस्ती व सुधार सेवा (NIC 39)",
+    "synonyms": [
+      "Remediation activities and other waste management services",
+      "NIC 39"
+    ],
+    "nic": [
+      "3900"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_64",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Financial services (NIC 64)",
+    "hi": "वित्तीय सेवाएँ (NIC 64)",
+    "mr": "आर्थिक सेवा (NIC 64)",
+    "synonyms": [
+      "Financial service activities, except insurance and pension funding",
+      "NIC 64"
+    ],
+    "nic": [
+      "6400"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_65",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Insurance and pensions (NIC 65)",
+    "hi": "बीमा और पेंशन (NIC 65)",
+    "mr": "विमा व निवृत्तिवेतन (NIC 65)",
+    "synonyms": [
+      "Insurance, reinsurance and pension funding, except compulsory social security",
+      "NIC 65"
+    ],
+    "nic": [
+      "6500"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_66",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Financial support services (NIC 66)",
+    "hi": "वित्तीय सहायक सेवाएँ (NIC 66)",
+    "mr": "आर्थिक सहायक सेवा (NIC 66)",
+    "synonyms": [
+      "Activities auxiliary to financial service and insurance activities",
+      "NIC 66"
+    ],
+    "nic": [
+      "6600"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_68",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Real estate (NIC 68)",
+    "hi": "रियल एस्टेट (NIC 68)",
+    "mr": "रियल एस्टेट (NIC 68)",
+    "synonyms": [
+      "Real estate activities",
+      "NIC 68"
+    ],
+    "nic": [
+      "6800"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_84",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Public administration (NIC 84)",
+    "hi": "सार्वजनिक प्रशासन (NIC 84)",
+    "mr": "सार्वजनिक प्रशासन (NIC 84)",
+    "synonyms": [
+      "Public administration and defence; compulsory social security",
+      "NIC 84"
+    ],
+    "nic": [
+      "8400"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_97",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Household employment (NIC 97)",
+    "hi": "घरेलू कामकाज (NIC 97)",
+    "mr": "घरगुती कामकाज (NIC 97)",
+    "synonyms": [
+      "Activities of households as employers of domestic personnel",
+      "NIC 97"
+    ],
+    "nic": [
+      "9700"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_98",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Household own-use production (NIC 98)",
+    "hi": "घरेलू स्व-उपयोग उत्पादन (NIC 98)",
+    "mr": "घरगुती स्व-वापर उत्पादन (NIC 98)",
+    "synonyms": [
+      "Undifferentiated goods- and services-producing activities of private households for own use",
+      "NIC 98"
+    ],
+    "nic": [
+      "9800"
+    ],
+    "sub": [],
+    "icon": "building"
+  },
+  {
+    "id": "nic_99",
+    "packs": [
+      "services_retail"
+    ],
+    "en": "Extraterritorial bodies (NIC 99)",
+    "hi": "क्षेत्रबाह्य संगठन (NIC 99)",
+    "mr": "क्षेत्रबाह्य संस्था (NIC 99)",
+    "synonyms": [
+      "Activities of extraterritorial organizations and bodies",
+      "NIC 99"
+    ],
+    "nic": [
+      "9900"
+    ],
+    "sub": [],
+    "icon": "building"
+  }
 ]

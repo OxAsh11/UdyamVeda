@@ -7,6 +7,8 @@ export type StepResponse = {
   preview: Record<'A' | 'B' | 'C' | 'D', number>
   factLabels: Record<string, Text>
   answerWords: Record<string, Text>
+  // Stage 1–8 facts that apply to this founder: the progress denominator.
+  coreFactKeys: string[]
 }
 
 export type ActivityItem = Pick<FlowActivity, 'id' | 'label' | 'icon' | 'packIds'>

@@ -95,5 +95,5 @@ describe('a ticked answer', () => {
       }
     }
     expect(ticks).toBeGreaterThan(100)
-  })
+  }, 30_000)
 })

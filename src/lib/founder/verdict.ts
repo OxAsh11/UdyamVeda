@@ -71,9 +71,14 @@ export function verdictFor(
       return plain('go', t(lang, combination.recommended.includes(item.id) ? 'verdictApplyFirst' : 'verdictApply'))
 
     case 'B': {
-      const questions = new Set(item.steps.filter(step => step.kind === 'answer').map(step => step.factKey)).size
-      if (questions === 1) return plain('step', t(lang, 'verdictAnswerOne'))
-      if (questions > 1) return plain('step', t(lang, 'verdictAnswerMany', { count: questions }))
+      // Fall back to the missing facts themselves: a declined answer leaves
+      // no step, but the card still owes the founder the name of the detail.
+      const missing = new Set([
+        ...item.steps.filter(step => step.kind === 'answer').map(step => step.factKey),
+        ...(item.missingFacts ?? []),
+      ]).size
+      if (missing === 1) return plain('step', t(lang, 'verdictAnswerOne'))
+      if (missing > 1) return plain('step', t(lang, 'verdictAnswerMany', { count: missing }))
       const first = item.steps.find(step => step.kind === 'obtain')
       if (first) return plain('step', t(lang, 'stepObtain', { label: labelOf(first.factKey) }))
       return plain('step', t(lang, 'verdictCannotCheck'))

@@ -9,6 +9,14 @@ const NEEDED_BEYOND_RULES = new Set([
   'district', 'needs_loan', 'premises_type', 'premises_owner', 'land_or_pond_status',
   'aadhaar_mobile_linked', 'has_pan', 'has_bank_account', 'gst_registered', 'shop_act_registered', 'fssai_status',
   'own_contribution_band', 'project_cost_exact_inr', 'matches_district_odop',
+  // PRD facts used by readiness, pack follow-ups and derivation even when no
+  // current eligibility rule names them yet.
+  'current_work', 'project_kind', 'investment_plant_machinery_band', 'owners_count_band',
+  'women_ownership_band', 'sc_st_ownership_band', 'family_govt_employee', 'family_prior_schemes',
+  'prior_schemes', 'prior_scheme_within_5_years', 'existing_loan_overdue',
+  // Read by the is_state_resident derivation even before a snapshot rule names it.
+  'permanent_resident_of_state',
+  'collective_member',
 ])
 
 function fieldsIn(node: unknown): string[] {
@@ -83,12 +91,14 @@ describe('the question set', () => {
     }
   })
 
-  it('asks sensitive questions only at the funding stage, with a reason', () => {
+  it('asks sensitive questions before results, with a reason and a way out', () => {
     const sensitive = (factDefinitions as unknown as { key: string; sensitive?: boolean }[]).filter(fact => fact.sensitive).map(fact => fact.key)
     expect(sensitive.length).toBeGreaterThan(0)
     for (const question of seedQuestions.filter(item => item.facts.some(key => sensitive.includes(key)))) {
-      expect(question.stage, question.id).toBe(8)
+      // About-you facts are stage 1 after the reorder; the first result is stage 8.
+      expect(question.stage, question.id).toBeLessThanOrEqual(8)
       for (const help of [question.help_en, question.help_hi, question.help_mr]) expect(help?.trim().length, question.id).toBeGreaterThan(0)
+      for (const why of [question.why_en, question.why_hi, question.why_mr]) expect(why?.trim().length, question.id).toBeGreaterThan(0)
     }
   })
 })
@@ -126,6 +136,20 @@ describe('what each question says it changes', () => {
       .filter(fact => fact.asked_in === 'derived_only').map(fact => fact.key))
     for (const question of seedQuestions) {
       for (const key of question.facts) expect(derived.has(key), `${question.id} asks ${key}`).toBe(false)
+    }
+  })
+
+  it('gates every Stage 9 detail to the work, state or entity it decides for, or to a live scheme waiting on it', () => {
+    // q_exact_cost exists for the engine's project-ceiling step; q_collective
+    // is asked only when membership decides a scheme (see next-screen).
+    const decidedElsewhere = new Set(['q_exact_cost', 'q_collective'])
+    const factByKey = new Map(factDefinitions.map(fact => [fact.key, fact as { packs?: string[] }]))
+    for (const question of seedQuestions.filter(item => item.stage === 9)) {
+      if (decidedElsewhere.has(question.id)) continue
+      const triggers = fieldsIn(question.depends_on)
+      const gatedByAnswer = triggers.some(field => ['activity_codes', 'state', 'entity_type'].includes(field))
+      const gatedByPack = question.facts.every(key => (factByKey.get(key)?.packs ?? []).length > 0)
+      expect(gatedByAnswer || gatedByPack, `${question.id} is shown to founders it cannot decide for`).toBe(true)
     }
   })
 

@@ -2,12 +2,12 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import LanguageSwitch from './LanguageSwitch'
+import CompletionNudge from './CompletionNudge'
 import QuestionField from './QuestionField'
 import { TryAgain } from './StartFlow'
-import VerdictCard from '@/components/founder/VerdictCard'
-import type { RecordResult, ResultsPayload } from '@/lib/opportunities/engine/results'
+import type { ResultsPayload } from '@/lib/opportunities/engine/results'
 import { fetchFounder, fetchResults, fetchStep, saveFounderFacts, type StepResponse } from '@/lib/start/api'
 import { clearDraft, emptyDraft, loadDraft, saveDraft, type Draft } from '@/lib/start/draft'
 import { t, type TextKey } from '@/lib/start/i18n'
@@ -17,19 +17,6 @@ import { draftFromAccount, resolveDraft, shouldSaveDraft } from '@/lib/start/syn
 import type { Lang } from '@/lib/start/types'
 
 type Loaded = { results: ResultsPayload; flow: StepResponse }
-
-function Bucket({ title, description, items, lang, card }: { title: TextKey; description: TextKey; items: RecordResult[]; lang: Lang; card: (item: RecordResult) => ReactNode }) {
-  return (
-    <section>
-      <h2 className="text-base font-extrabold text-slate-900">{t(lang, title)} <span className="text-slate-400">({items.length})</span></h2>
-      <p className="mb-3 text-xs text-slate-500">{t(lang, description)}</p>
-      {items.length === 0 && <p className="rounded-xl border border-dashed border-slate-200 p-4 text-sm text-slate-400">{t(lang, 'nothingHere')}</p>}
-      <div className="flex flex-col gap-3">
-        {items.map(item => card(item))}
-      </div>
-    </section>
-  )
-}
 
 function SaveCard({ lang, signedIn, saved }: { lang: Lang; signedIn: boolean; saved: boolean }) {
   if (signedIn) {
@@ -44,13 +31,14 @@ function SaveCard({ lang, signedIn, saved }: { lang: Lang; signedIn: boolean; sa
     <section className="rounded-xl border border-slate-200 bg-white p-4">
       <h2 className="text-base font-extrabold text-slate-900">{t(lang, 'saveTitle')}</h2>
       <p className="mt-1 text-sm leading-6 text-slate-600">{t(lang, 'saveBody')}</p>
-      <Link href="/login?next=/start/results" className="btn-accent mt-3 px-4 py-2.5 text-sm">{t(lang, 'saveCta')}</Link>
+      <Link href="/login?next=/dashboard" className="btn-accent mt-3 px-4 py-2.5 text-sm">{t(lang, 'saveCta')}</Link>
     </section>
   )
 }
 
 function BestRoute({ results, lang }: { results: ResultsPayload; lang: Lang }) {
-  const names = new Map(results.buckets.A.map(item => [item.id, item.title]))
+  // Alternatives can come from any bucket, so the name index must cover them all.
+  const names = new Map(Object.values(results.buckets).flat().map(item => [item.id, item.title]))
   const nameList = (ids: string[]) => ids.map(id => names.get(id) ?? '').filter(Boolean).join(', ')
   const { recommended, alternatives } = results.combination
 
@@ -60,7 +48,7 @@ function BestRoute({ results, lang }: { results: ResultsPayload; lang: Lang }) {
       {recommended.length === 0 && <p className="mt-1 text-sm text-indigo-900">{t(lang, 'noRouteYet')}</p>}
       {recommended.length > 0 && (
         <>
-          <p className="mt-1 text-xs text-indigo-800">{t(lang, 'bestRouteNote')}</p>
+          <p className="mt-1 text-xs text-indigo-800">{t(lang, recommended.length > 1 ? 'bestRouteNote' : 'bestRouteSingleNote')}</p>
           <ul className="mt-2 list-disc pl-5 text-sm font-bold text-indigo-950">
             {recommended.map(id => <li key={id}>{names.get(id)}</li>)}
           </ul>
@@ -90,7 +78,6 @@ export default function ResultsView() {
   const [loaded, setLoaded] = useState<Loaded | null>(null)
   const [failed, setFailed] = useState(false)
   const [problem, setProblem] = useState<TextKey | null>(null)
-  const [showD, setShowD] = useState(false)
   const [signedIn, setSignedIn] = useState(false)
   const [userId, setUserId] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
@@ -210,20 +197,18 @@ export default function ResultsView() {
     },
   }
   const twoActivities = Array.isArray(draft.facts.activity_codes) && draft.facts.activity_codes.length > 1
-
-  // The questions are answered in the box above, so the card gets no link to answer them.
-  const card = (item: RecordResult) => loaded && (
-    <VerdictCard
-      key={item.id}
-      item={item}
-      combination={loaded.results.combination}
-      lang={lang}
-      labels={loaded.flow.factLabels}
-      answerWords={loaded.flow.answerWords}
-      detailHref={signedIn ? `/dashboard/schemes/${item.slug}` : `/schemes/${item.slug}`}
-      newTab={!signedIn}
-    />
-  )
+  // Progress counts only the Stage 1–8 facts that apply to this founder
+  // (the answer API sends them as coreFactKeys): sector details and
+  // readiness documents the flow never asks for are not "missing answers".
+  const coreKeys = loaded?.flow.coreFactKeys ?? Object.keys(loaded?.flow.factLabels ?? {})
+  const coreSet = new Set(coreKeys)
+  const totalFacts = coreKeys.length
+  const answeredFacts = Object.keys(draft.facts).filter(key => {
+    if (!coreSet.has(key)) return false
+    const value = draft.facts[key]
+    return value !== undefined && value !== null && value !== '' && value !== 'dont_know' && value !== 'prefer_not'
+  }).length
+  const waitingSchemes = loaded ? loaded.results.buckets.B.length : 0
 
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-5 px-4 py-6">
@@ -258,6 +243,7 @@ export default function ResultsView() {
 
           <BestRoute results={loaded.results} lang={lang} />
           <SaveCard lang={lang} signedIn={signedIn} saved={saved} />
+          <CompletionNudge lang={lang} answered={answeredFacts} total={totalFacts} waiting={waitingSchemes} />
           {twoActivities && <p className="rounded-xl border border-slate-200 bg-white p-4 text-xs leading-5 text-slate-600">{t(lang, 'twoActivitiesNote')}</p>}
 
           {refine && (
@@ -272,23 +258,10 @@ export default function ResultsView() {
             </section>
           )}
 
-          <Bucket title="bucketA" description="bucketADesc" items={loaded.results.buckets.A} lang={lang} card={card} />
-          <Bucket title="bucketB" description="bucketBDesc" items={loaded.results.buckets.B} lang={lang} card={card} />
-          <Bucket title="bucketC" description="bucketCDesc" items={loaded.results.buckets.C} lang={lang} card={card} />
-
-          <section>
-            <h2 className="text-base font-extrabold text-slate-900">{t(lang, 'bucketD')} <span className="text-slate-400">({loaded.results.counts.D})</span></h2>
-            <p className="mb-3 text-xs text-slate-500">{t(lang, 'bucketDDesc')}</p>
-            {loaded.results.counts.D > 0 && (
-              <button type="button" aria-expanded={showD} onClick={() => setShowD(value => !value)} className="chip mb-3 min-h-11 px-4">
-                {t(lang, showD ? 'hideList' : 'showList')}
-              </button>
-            )}
-            {showD && (
-              <div className="flex flex-col gap-3">
-                {loaded.results.buckets.D.map(item => card(item))}
-              </div>
-            )}
+          <section className="rounded-xl border border-indigo-200 bg-white p-4">
+            <h2 className="text-base font-extrabold text-indigo-950">{t(lang, 'bucketsDashboardTitle')}</h2>
+            <p className="mt-1 text-sm leading-6 text-slate-600">{t(lang, 'bucketsDashboardBody')}</p>
+            <Link href="/dashboard" className="btn-accent mt-3 px-4 py-2.5 text-sm">{t(lang, 'goDashboard')}</Link>
           </section>
 
           {answered.length > 0 && (
@@ -312,6 +285,16 @@ export default function ResultsView() {
               className="min-h-11 font-semibold text-indigo-700 underline underline-offset-2"
             >
               {t(lang, 'changeAnswers')}
+            </button>
+            <button
+              type="button"
+              onClick={async () => {
+                if (signedIn) await saveFounderFacts(draft.facts)
+                router.push('/dashboard')
+              }}
+              className="min-h-11 font-semibold text-slate-500 underline underline-offset-2"
+            >
+              {t(lang, 'skipForLater')}
             </button>
             <button type="button" onClick={startOver} className="min-h-11 font-semibold text-slate-500 underline underline-offset-2">
               {t(lang, 'startOver')}

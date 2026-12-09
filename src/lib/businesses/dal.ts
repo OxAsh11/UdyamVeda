@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { availableBusinessFactColumns, type OptionalFactColumn } from './fact-columns'
 import { factsForBusiness, type ScopedFactRow } from './fact-scope'
 
 export type BusinessWorkspace = {
@@ -49,16 +50,26 @@ export type BusinessFactRow = ScopedFactRow & {
   updated_at: string
 }
 
-export async function getBusinessFacts(supabase: SupabaseClient, businessId: string) {
-  const columns = 'fact_key, fact_value, verified_at, answer_state, updated_at, business_id, scope, answered_at'
-  const table = () => supabase.from('business_facts').select(columns)
+export async function getBusinessFacts(
+  supabase: SupabaseClient,
+  businessId: string,
+  factColumns?: Set<OptionalFactColumn>,
+) {
+  const available = factColumns ?? await availableBusinessFactColumns(supabase)
+  const columns = ['fact_key', 'fact_value', 'verified_at', 'answer_state', 'updated_at', 'business_id']
+  if (available.has('scope')) columns.push('scope')
+  if (available.has('answered_at')) columns.push('answered_at')
+  const table = () => supabase.from('business_facts').select(columns.join(','))
 
   // Two plain filters rather than one `or` string, so no id is pasted into a
   // filter expression. RLS keeps the person rows to businesses this founder
-  // belongs to.
+  // belongs to. Without the scope column, only this business's rows are safe
+  // to read, so the founder is simply asked again elsewhere.
   const [own, shared] = await Promise.all([
     table().eq('business_id', businessId),
-    table().eq('scope', 'person'),
+    available.has('scope')
+      ? table().eq('scope', 'person')
+      : Promise.resolve({ data: [] as ScopedFactRow[], error: null }),
   ])
   const error = own.error ?? shared.error
   if (error) return { data: null, error }

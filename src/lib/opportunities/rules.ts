@@ -41,7 +41,7 @@ export type RuleEvaluationOptions = {
 
 const comparisonOperators = new Set([
   'equals', 'not_equals', 'greater_than', 'greater_than_or_equal',
-  'less_than', 'less_than_or_equal', 'in', 'not_in', 'contains',
+  'less_than', 'less_than_or_equal', 'in', 'not_in', 'contains', 'not_contains',
   'starts_with', 'exists', 'not_exists',
 ])
 
@@ -79,8 +79,9 @@ function compare(actual: unknown, operator: string, expected: unknown): boolean 
   if (isMissing(actual)) return null
 
   if (isAnyOf(actual)) {
-    if (operator === 'not_equals' || operator === 'not_in') {
-      const positive = compare(actual, operator === 'not_equals' ? 'equals' : 'in', expected)
+    if (operator === 'not_equals' || operator === 'not_in' || operator === 'not_contains') {
+      const positiveOp = operator === 'not_equals' ? 'equals' : operator === 'not_in' ? 'in' : 'contains'
+      const positive = compare(actual, positiveOp, expected)
       return positive === null ? null : !positive
     }
     const results = actual.anyOf.map(item => compare(item, operator, expected))
@@ -105,6 +106,10 @@ function compare(actual: unknown, operator: string, expected: unknown): boolean 
     case 'in': return Array.isArray(expected) ? expected.some(item => Object.is(item, actual)) : null
     case 'not_in': return Array.isArray(expected) ? !expected.some(item => Object.is(item, actual)) : null
     case 'contains': return includesValue(actual, expected)
+    case 'not_contains': {
+      const has = includesValue(actual, expected)
+      return has === null ? null : !has
+    }
     case 'starts_with': return typeof actual === 'string' && typeof expected === 'string' ? actual.toLowerCase().startsWith(expected.toLowerCase()) : null
     default: return null
   }
@@ -140,6 +145,7 @@ function combineAny(children: RuleEvaluation[]): RuleEvaluation {
   return {
     result,
     ...all,
+    blockers: result === true ? merged(passing).blockers : all.blockers,
     failedFields: result === false ? all.failedFields : [],
     missingFacts: alive ? alive.missingFacts : all.missingFacts,
     usedFacts: passing.length > 0 ? merged(passing).usedFacts : alive ? alive.usedFacts : all.usedFacts,

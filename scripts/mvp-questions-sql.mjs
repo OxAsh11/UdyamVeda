@@ -15,7 +15,7 @@ const facts = read('facts.json').facts
 const factKeys = new Set(facts.map(fact => fact.key))
 const sensitiveKeys = new Set(facts.filter(fact => fact.sensitive).map(fact => fact.key))
 const derivedOnly = new Set(facts.filter(fact => fact.asked_in === 'derived_only').map(fact => fact.key))
-const KINDS = new Set(['single', 'multi', 'number', 'band', 'yes_no', 'date', 'text', 'activity_search'])
+const KINDS = new Set(['single', 'multi', 'multi_enum', 'number', 'band', 'yes_no', 'date', 'text', 'activity_search'])
 // Datasets a question's options may come from instead of the fact's own values.
 const OPTION_SOURCES = new Set(['static', 'districts', 'category_options_by_state', 'minority_communities'])
 // Only these decide too much to be skipped (PRD module M4).

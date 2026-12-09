@@ -1,164 +1,1255 @@
 [
-  {"id": "q_activity", "stage": 1, "sort": 1, "kind": "activity_search", "facts": ["activity_codes"], "can_skip": false, "needs_owner_review": true,
-   "en": "What work will you do?", "hi": "आप कौन सा काम करेंगे?", "mr": "तुम्ही कोणता व्यवसाय करणार?",
-   "help_en": "Type in your own words, like achaar, murgi palan or silai. You can choose two.", "help_hi": "अपने शब्दों में लिखें, जैसे अचार, मुर्गी पालन या सिलाई। आप दो काम चुन सकते हैं।", "help_mr": "तुमच्या शब्दांत लिहा, जसे लोणचे, कुक्कुटपालन किंवा शिवणकाम. तुम्ही दोन व्यवसाय निवडू शकता.",
-   "why_en": "This decides which schemes, licences and documents apply to you.", "why_hi": "इससे तय होता है कि कौन सी योजनाएं, लाइसेंस और कागज़ आप पर लागू होंगे।", "why_mr": "यावरून कोणत्या योजना, परवाने आणि कागदपत्रे तुम्हाला लागू होतील हे ठरते."},
-
-  {"id": "q_state", "stage": 2, "sort": 1, "kind": "single", "facts": ["state"], "can_skip": false, "needs_owner_review": true,
-   "en": "Which state will the work be in?", "hi": "आपका काम किस राज्य में होगा?", "mr": "तुमचा व्यवसाय कोणत्या राज्यात असेल?",
-   "why_en": "State schemes are only for that state, and GST limits differ by state.", "why_hi": "राज्य की योजनाएं उसी राज्य के लिए होती हैं, और GST की सीमा भी राज्य के हिसाब से बदलती है।", "why_mr": "राज्याच्या योजना त्याच राज्यासाठी असतात, आणि GST मर्यादाही राज्यानुसार बदलते."},
-  {"id": "q_district", "stage": 2, "sort": 2, "kind": "text", "facts": ["district"], "options_source": "districts", "needs_owner_review": true,
-   "en": "Which district?", "hi": "कौन सा जिला?", "mr": "कोणता जिल्हा?",
-   "help_en": "This helps us find your local offices.", "help_hi": "इससे हम आपके स्थानीय कार्यालय ढूंढ पाते हैं।", "help_mr": "यामुळे तुमची स्थानिक कार्यालये शोधता येतात.",
-   "why_en": "Some districts get a higher subsidy, and your district decides your local office.", "why_hi": "कुछ जिलों में ज्यादा सब्सिडी मिलती है, और आपका जिला यह तय करता है कि दफ्तर कौन सा होगा।", "why_mr": "काही जिल्ह्यांत जास्त अनुदान मिळते, आणि तुमचा जिल्हा कोणते कार्यालय हे ठरवतो."},
-  {"id": "q_area", "stage": 2, "sort": 3, "kind": "single", "facts": ["area_type"], "needs_owner_review": true,
-   "en": "Will it be in a village or a town?", "hi": "काम गांव में होगा या शहर में?", "mr": "व्यवसाय गावात असेल की शहरात?",
-   "help_en": "Many schemes give more subsidy in rural areas.", "help_hi": "कई योजनाएं ग्रामीण क्षेत्र में ज्यादा सब्सिडी देती हैं।", "help_mr": "अनेक योजना ग्रामीण भागात जास्त अनुदान देतात.",
-   "why_en": "In a village the subsidy is often 10% higher than in a town.", "why_hi": "गांव में सब्सिडी अक्सर शहर से 10% ज्यादा होती है।", "why_mr": "गावात अनुदान शहरापेक्षा अनेकदा 10% जास्त असते."},
-
-  {"id": "q_stage", "stage": 3, "sort": 1, "kind": "single", "facts": ["stage"], "needs_owner_review": true,
-   "en": "How far along is your work?", "hi": "आपका काम अभी किस स्तर पर है?", "mr": "तुमचा व्यवसाय सध्या कोणत्या टप्प्यावर आहे?",
-   "why_en": "Some schemes pay only for a brand-new unit, not for one already running.", "why_hi": "कुछ योजनाएं सिर्फ नई इकाई के लिए पैसा देती हैं, पहले से चल रहे काम के लिए नहीं।", "why_mr": "काही योजना फक्त नवीन युनिटसाठी पैसे देतात, आधीच सुरू असलेल्या कामासाठी नाही."},
-  {"id": "q_operating_since", "stage": 3, "sort": 2, "kind": "date", "facts": ["operating_since"], "needs_owner_review": true,
-   "depends_on": {"all": [{"field": "stage", "operator": "equals", "value": "running"}]},
-   "en": "Since when has it been running?", "hi": "यह काम कब से चल रहा है?", "mr": "हा व्यवसाय केव्हापासून सुरू आहे?",
-   "why_en": "Startup schemes are only for a business below a certain age.", "why_hi": "स्टार्टअप योजनाएं सिर्फ तय उम्र से कम के व्यवसाय के लिए होती हैं।", "why_mr": "स्टार्टअप योजना ठरावीक वयापेक्षा कमी वयाच्या व्यवसायासाठीच असतात."},
-
-  {"id": "q_project_cost", "stage": 4, "sort": 1, "kind": "band", "facts": ["project_cost_band"], "needs_owner_review": true,
-   "en": "How much will the whole project cost?", "hi": "पूरे काम में कुल कितना खर्च आएगा?", "mr": "संपूर्ण प्रकल्पाला एकूण किती खर्च येईल?",
-   "help_en": "Machines, shed and first stock together. A rough figure is fine.", "help_hi": "मशीन, शेड और शुरुआती सामान मिलाकर। अंदाज से बताना ठीक है।", "help_mr": "यंत्रे, शेड आणि सुरुवातीचा माल मिळून. अंदाजे सांगितले तरी चालेल.",
-   "why_en": "Every scheme has a top project cost, and the subsidy is worked out on this.", "why_hi": "हर योजना में परियोजना लागत की ऊपरी सीमा होती है, और सब्सिडी इसी पर बनती है।", "why_mr": "प्रत्येक योजनेला प्रकल्प खर्चाची वरची मर्यादा असते, आणि अनुदान याच्यावर ठरते."},
-  {"id": "q_turnover", "stage": 4, "sort": 2, "kind": "band", "facts": ["annual_turnover_band"], "needs_owner_review": true,
-   "en": "How much do you expect to sell in a year?", "hi": "आप साल भर में कितनी बिक्री की उम्मीद करते हैं?", "mr": "वर्षभरात किती विक्री होईल असे वाटते?",
-   "help_en": "A rough guess is fine. This decides your FSSAI type and GST.", "help_hi": "अंदाज से बताना ठीक है। इससे FSSAI का प्रकार और GST तय होता है।", "help_mr": "अंदाजे सांगितले तरी चालेल. यावरून FSSAI चा प्रकार आणि GST ठरतो.",
-   "why_en": "This sets your micro or small status, and whether you need GST.", "why_hi": "इससे आप सूक्ष्म या लघु में आते हैं, और GST लेना है या नहीं, यह तय होता है।", "why_mr": "यावरून तुम्ही सूक्ष्म की लघु ठरता, आणि GST घ्यावा लागेल का हे ठरते."},
-  {"id": "q_workers", "stage": 4, "sort": 3, "kind": "number", "facts": ["workers_count"], "needs_owner_review": true,
-   "en": "How many people will work, including you?", "hi": "आपको मिलाकर कितने लोग काम करेंगे?", "mr": "तुमच्यासह किती लोक काम करतील?",
-   "why_en": "Shop Act, PF and ESIC start once you cross a certain number of workers.", "why_hi": "शॉप एक्ट, PF और ESIC तय संख्या से ज्यादा कर्मचारी होने पर लागू होते हैं।", "why_mr": "शॉप ॲक्ट, PF आणि ESIC ठरावीक संख्येपेक्षा जास्त कामगार झाल्यावर लागू होतात."},
-
-  {"id": "q_own_money", "stage": 5, "sort": 1, "kind": "band", "facts": ["own_contribution_band"], "needs_owner_review": true,
-   "en": "How much money can you put in yourself?", "hi": "आप अपनी तरफ से कितना पैसा लगा सकते हैं?", "mr": "तुम्ही स्वतःचे किती पैसे घालू शकता?",
-   "help_en": "Most schemes need 5–10% from you.", "help_hi": "ज्यादातर योजनाओं में 5–10% अपना पैसा लगता है।", "help_mr": "बहुतेक योजनांमध्ये 5–10% स्वतःचे पैसे लागतात.",
-   "why_en": "Schemes need 5–10% of the cost from you, so this shows what you can reach.", "why_hi": "योजनाओं में लागत का 5–10% आपका होना चाहिए, इससे पता चलता है कि कितना संभव है।", "why_mr": "योजनांमध्ये खर्चाच्या 5–10% तुमचे असावे लागते, यावरून किती शक्य आहे ते कळते."},
-  {"id": "q_needs_loan", "stage": 5, "sort": 2, "kind": "yes_no", "facts": ["needs_loan"], "needs_owner_review": true,
-   "en": "Will you need a loan?", "hi": "क्या आपको लोन चाहिए?", "mr": "तुम्हाला कर्ज हवे आहे का?",
-   "why_en": "It decides whether we show you grants, bank loans, or both.", "why_hi": "इससे तय होता है कि हम अनुदान दिखाएं, बैंक लोन दिखाएं, या दोनों।", "why_mr": "यावरून आम्ही अनुदान दाखवायचे, बँक कर्ज दाखवायचे, की दोन्ही हे ठरते."},
-
-  {"id": "q_premises", "stage": 6, "sort": 1, "kind": "single", "facts": ["premises_type"], "needs_owner_review": true,
-   "en": "Where will the work happen?", "hi": "काम कहां होगा?", "mr": "व्यवसाय कुठे चालेल?",
-   "why_en": "Your licences and the papers you need depend on where the work happens.", "why_hi": "आपके लाइसेंस और जरूरी कागज़ इस पर निर्भर करते हैं कि काम कहां होगा।", "why_mr": "तुमचे परवाने आणि आवश्यक कागदपत्रे काम कुठे होईल यावर अवलंबून असतात."},
-  {"id": "q_premises_owner", "stage": 6, "sort": 2, "kind": "single", "facts": ["premises_owner"], "needs_owner_review": true,
-   "depends_on": {"all": [{"field": "premises_type", "operator": "in", "value": ["home", "rented_shop", "own_shop", "farm_land", "pond_water"]}]},
-   "en": "Who owns that place?", "hi": "वह जगह किसके नाम पर है?", "mr": "ती जागा कोणाच्या नावावर आहे?",
-   "help_en": "If it belongs to family, you may need a simple consent letter.", "help_hi": "अगर जगह परिवार के नाम पर है, तो एक सहमति पत्र लग सकता है।", "help_mr": "जागा कुटुंबाच्या नावावर असल्यास संमतीपत्र लागू शकते.",
-   "why_en": "If the place is not in your name, you will need a consent letter or rent agreement.", "why_hi": "अगर जगह आपके नाम पर नहीं है, तो सहमति पत्र या किरायानामा लगेगा।", "why_mr": "जागा तुमच्या नावावर नसेल, तर संमतीपत्र किंवा भाडेकरार लागेल."},
-  {"id": "q_land_pond", "stage": 6, "sort": 3, "kind": "single", "facts": ["land_or_pond_status"], "needs_owner_review": true,
-   "en": "Is the land or pond yours?", "hi": "क्या जमीन या तालाब आपका है?", "mr": "जमीन किंवा तळे तुमचे आहे का?",
-   "help_en": "Many farm and fish schemes need ownership or a registered lease.", "help_hi": "कई खेती और मछली योजनाओं में मालिकाना हक या रजिस्टर्ड लीज चाहिए।", "help_mr": "अनेक शेती आणि मत्स्य योजनांसाठी मालकी किंवा नोंदणीकृत भाडेकरार लागतो.",
-   "why_en": "Farm, dairy and fish schemes need ownership or a registered lease, not an informal one.", "why_hi": "खेती, डेयरी और मछली योजनाओं में मालिकाना हक या रजिस्टर्ड लीज चाहिए, मौखिक लीज नहीं चलती।", "why_mr": "शेती, दुग्ध आणि मत्स्य योजनांना मालकी किंवा नोंदणीकृत भाडेकरार लागतो, तोंडी करार चालत नाही."},
-
-  {"id": "q_entity", "stage": 7, "sort": 1, "kind": "single", "facts": ["entity_type"], "needs_owner_review": true,
-   "en": "What form is your business in?", "hi": "आपका व्यवसाय किस रूप में है?", "mr": "तुमचा व्यवसाय कोणत्या स्वरूपात आहे?",
-   "help_en": "Not registered yet is fine. A home business rarely needs a company.", "help_hi": "अभी पंजीकरण नहीं हुआ तो भी ठीक है। घरेलू काम के लिए कंपनी की जरूरत कम ही होती है।", "help_mr": "अजून नोंदणी नसली तरी चालेल. घरगुती व्यवसायाला कंपनीची गरज क्वचितच असते.",
-   "why_en": "A few schemes are only for a company, FPO or society; most are open to anyone.", "why_hi": "कुछ योजनाएं सिर्फ कंपनी, FPO या सोसायटी के लिए हैं; ज्यादातर सबके लिए खुली हैं।", "why_mr": "काही योजना फक्त कंपनी, FPO किंवा संस्थेसाठी आहेत; बहुतेक सर्वांसाठी खुल्या आहेत."},
-  {"id": "q_have", "stage": 7, "sort": 2, "kind": "multi", "facts": ["aadhaar_mobile_linked", "has_pan", "has_bank_account", "udyam_registered", "gst_registered", "shop_act_registered", "training_certificate", "dpiit_recognized"], "needs_owner_review": true,
-   "en": "Tick what you already have", "hi": "जो आपके पास पहले से है, उस पर टिक करें", "mr": "तुमच्याकडे आधीच जे आहे त्यावर खूण करा",
-   "help_en": "We never ask for the numbers, only whether you have them.", "help_hi": "हम नंबर कभी नहीं पूछते, सिर्फ यह कि आपके पास है या नहीं।", "help_mr": "आम्ही क्रमांक कधीच विचारत नाही, फक्त तुमच्याकडे आहे की नाही.",
-   "why_en": "Some schemes need Udyam or DPIIT first, so this shows which step is left.", "why_hi": "कुछ योजनाओं के लिए पहले उद्यम या DPIIT चाहिए, इससे पता चलता है कौन सा कदम बाकी है।", "why_mr": "काही योजनांसाठी आधी उद्यम किंवा DPIIT लागते, यावरून कोणते पाऊल बाकी आहे ते कळते."},
-  {"id": "q_fssai", "stage": 7, "sort": 3, "kind": "single", "facts": ["fssai_status"], "needs_owner_review": true,
-   "en": "Do you have a food licence (FSSAI)?", "hi": "क्या आपके पास खाद्य लाइसेंस (FSSAI) है?", "mr": "तुमच्याकडे अन्न परवाना (FSSAI) आहे का?",
-   "why_en": "Food work cannot be sold legally without the right FSSAI registration.", "why_hi": "सही FSSAI पंजीकरण के बिना खाने का सामान कानूनी तौर पर नहीं बेचा जा सकता।", "why_mr": "योग्य FSSAI नोंदणीशिवाय अन्नपदार्थ कायदेशीर विकता येत नाहीत."},
-
-  {"id": "q_age", "stage": 8, "sort": 1, "kind": "number", "facts": ["applicant_age_years"], "needs_owner_review": true,
-   "en": "How old are you?", "hi": "आपकी उम्र कितनी है?", "mr": "तुमचे वय किती आहे?",
-   "help_en": "Many schemes have age limits, such as 18–40 or 18–50.", "help_hi": "कई योजनाओं में उम्र की सीमा होती है, जैसे 18–40 या 18–50।", "help_mr": "अनेक योजनांना वयोमर्यादा असते, जसे 18–40 किंवा 18–50.",
-   "why_en": "Many schemes have age limits, like 18–40 or 18–45.", "why_hi": "कई योजनाओं में उम्र की सीमा होती है, जैसे 18–40 या 18–45।", "why_mr": "अनेक योजनांना वयोमर्यादा असते, जसे 18–40 किंवा 18–45."},
-  {"id": "q_education", "stage": 8, "sort": 2, "kind": "single", "facts": ["education_level"], "needs_owner_review": true,
-   "en": "How far have you studied?", "hi": "आपने कहां तक पढ़ाई की है?", "mr": "तुमचे शिक्षण किती झाले आहे?",
-   "help_en": "Some schemes need Class 8 or Class 10 pass.", "help_hi": "कुछ योजनाओं में 8वीं या 10वीं पास होना जरूरी है।", "help_mr": "काही योजनांसाठी 8 वी किंवा 10 वी उत्तीर्ण असणे आवश्यक आहे.",
-   "why_en": "Above a certain project cost, some schemes need Class 8, 10 or 12 pass.", "why_hi": "तय लागत से ऊपर कुछ योजनाओं में 8वीं, 10वीं या 12वीं पास होना जरूरी है।", "why_mr": "ठरावीक खर्चापेक्षा जास्त असल्यास काही योजनांसाठी 8 वी, 10 वी किंवा 12 वी उत्तीर्ण लागते."},
-  {"id": "q_gender", "stage": 8, "sort": 3, "kind": "single", "facts": ["gender"], "needs_owner_review": true,
-   "en": "Are you a woman, a man or transgender?", "hi": "आप महिला हैं, पुरुष हैं या ट्रांसजेंडर?", "mr": "तुम्ही महिला, पुरुष की तृतीयपंथी आहात?",
-   "help_en": "Women get higher subsidy under many schemes. You can choose not to say.", "help_hi": "कई योजनाओं में महिलाओं को ज्यादा सब्सिडी मिलती है। आप न बताना भी चुन सकते हैं।", "help_mr": "अनेक योजनांमध्ये महिलांना जास्त अनुदान मिळते. तुम्ही न सांगणेही निवडू शकता.",
-   "why_en": "Women and transgender founders get a higher subsidy in several schemes.", "why_hi": "कई योजनाओं में महिला और ट्रांसजेंडर उद्यमियों को ज्यादा सब्सिडी मिलती है।", "why_mr": "अनेक योजनांमध्ये महिला आणि तृतीयपंथी उद्योजकांना जास्त अनुदान मिळते."},
-  {"id": "q_category", "stage": 8, "sort": 4, "kind": "single", "facts": ["social_category"], "options_source": "category_options_by_state", "needs_owner_review": true,
-   "en": "Which category do you belong to?", "hi": "आप किस वर्ग से हैं?", "mr": "तुम्ही कोणत्या प्रवर्गातील आहात?",
-   "help_en": "Several schemes give SC, ST, OBC or EBC founders a higher subsidy or a reserved quota. You can choose not to say.", "help_hi": "कई योजनाएं SC, ST, OBC या EBC को ज्यादा सब्सिडी या आरक्षित कोटा देती हैं। आप न बताना भी चुन सकते हैं।", "help_mr": "अनेक योजना SC, ST, OBC किंवा EBC उद्योजकांना जास्त अनुदान किंवा राखीव कोटा देतात. तुम्ही न सांगणेही निवडू शकता.",
-   "why_en": "SC, ST, OBC and some state groups get a higher subsidy or a reserved share.", "why_hi": "SC, ST, OBC और कुछ राज्य वर्गों को ज्यादा सब्सिडी या आरक्षित हिस्सा मिलता है।", "why_mr": "SC, ST, OBC आणि काही राज्य प्रवर्गांना जास्त अनुदान किंवा राखीव हिस्सा मिळतो."},
-  {"id": "q_minority", "stage": 8, "sort": 5, "kind": "single", "facts": ["minority_community"], "needs_owner_review": true,
-   "en": "Do you belong to a notified minority community (Muslim, Christian, Sikh, Buddhist, Jain or Parsi)?", "hi": "क्या आप अधिसूचित अल्पसंख्यक समुदाय (मुस्लिम, ईसाई, सिख, बौद्ध, जैन या पारसी) से हैं?", "mr": "तुम्ही अधिसूचित अल्पसंख्याक समुदायातील (मुस्लिम, ख्रिश्चन, शीख, बौद्ध, जैन किंवा पारशी) आहात का?",
-   "help_en": "Some loans and state schemes are only for minority communities. You can choose not to say.", "help_hi": "कुछ लोन और राज्य योजनाएं केवल अल्पसंख्यक समुदाय के लिए हैं। आप न बताना भी चुन सकते हैं।", "help_mr": "काही कर्जे आणि राज्य योजना फक्त अल्पसंख्याक समुदायासाठी आहेत. तुम्ही न सांगणेही निवडू शकता.",
-   "why_en": "Some loans, and PMEGP's higher rate, include minority founders.", "why_hi": "कुछ लोन और PMEGP की ऊंची दर में अल्पसंख्यक उद्यमी शामिल हैं।", "why_mr": "काही कर्जे आणि PMEGP चा जास्त दर अल्पसंख्याक उद्योजकांना लागू होतो."},
-  {"id": "q_ex_serviceman", "stage": 8, "sort": 6, "kind": "yes_no", "facts": ["ex_serviceman"], "needs_owner_review": true,
-   "en": "Have you served in the armed forces?", "hi": "क्या आपने सेना में सेवा की है?", "mr": "तुम्ही सशस्त्र दलात सेवा केली आहे का?",
-   "help_en": "Ex-servicemen get special rates under some schemes.", "help_hi": "कुछ योजनाओं में पूर्व सैनिकों को विशेष दर मिलती है।", "help_mr": "काही योजनांमध्ये माजी सैनिकांना विशेष दर मिळतो.",
-   "why_en": "Ex-servicemen get special rates and five more years on the age limit.", "why_hi": "पूर्व सैनिकों को विशेष दर और उम्र सीमा में पांच साल की छूट मिलती है।", "why_mr": "माजी सैनिकांना विशेष दर आणि वयोमर्यादेत पाच वर्षांची सवलत मिळते."},
-  {"id": "q_disability", "stage": 8, "sort": 7, "kind": "yes_no", "facts": ["has_disability"], "needs_owner_review": true,
-   "en": "Do you have a disability?", "hi": "क्या आपको कोई दिव्यांगता है?", "mr": "तुम्हाला दिव्यांगत्व आहे का?",
-   "help_en": "Persons with disability get special rates under several schemes. You can choose not to say.", "help_hi": "कई योजनाओं में दिव्यांगजन को विशेष दर मिलती है। आप न बताना भी चुन सकते हैं।", "help_mr": "अनेक योजनांमध्ये दिव्यांग व्यक्तींना विशेष दर मिळतो. तुम्ही न सांगणेही निवडू शकता.",
-   "why_en": "Persons with disability get the higher rate in several schemes.", "why_hi": "कई योजनाओं में दिव्यांगजन को ऊंची दर मिलती है।", "why_mr": "अनेक योजनांमध्ये दिव्यांग व्यक्तींना जास्त दर मिळतो."},
-  {"id": "q_income", "stage": 8, "sort": 8, "kind": "band", "facts": ["annual_family_income_band"], "needs_owner_review": true,
-   "en": "What is your family's yearly income?", "hi": "आपके परिवार की सालाना आय कितनी है?", "mr": "तुमच्या कुटुंबाचे वार्षिक उत्पन्न किती आहे?",
-   "help_en": "Some schemes are only for families below an income limit. You can choose not to say.", "help_hi": "कुछ योजनाएं केवल तय आय सीमा से नीचे के परिवारों के लिए हैं। आप न बताना भी चुन सकते हैं।", "help_mr": "काही योजना ठरावीक उत्पन्न मर्यादेखालील कुटुंबांसाठीच आहेत. तुम्ही न सांगणेही निवडू शकता.",
-   "why_en": "Some state schemes are only for families below an income limit.", "why_hi": "कुछ राज्य योजनाएं केवल तय आय सीमा से नीचे के परिवारों के लिए हैं।", "why_mr": "काही राज्य योजना ठरावीक उत्पन्न मर्यादेखालील कुटुंबांसाठीच आहेत."},
-  {"id": "q_prior_subsidy", "stage": 8, "sort": 9, "kind": "yes_no", "facts": ["received_govt_subsidy_before"], "needs_owner_review": true,
-   "en": "Have you taken a government subsidy before?", "hi": "क्या आपने पहले कोई सरकारी सब्सिडी ली है?", "mr": "तुम्ही यापूर्वी सरकारी अनुदान घेतले आहे का?",
-   "help_en": "Several schemes do not allow a second subsidy.", "help_hi": "कई योजनाओं में दूसरी बार सब्सिडी नहीं मिलती।", "help_mr": "अनेक योजनांमध्ये दुसऱ्यांदा अनुदान मिळत नाही.",
-   "why_en": "Most schemes give a subsidy only once in a lifetime.", "why_hi": "ज्यादातर योजनाओं में जीवन में एक ही बार सब्सिडी मिलती है।", "why_mr": "बहुतेक योजनांमध्ये आयुष्यात एकदाच अनुदान मिळते."},
-
-  {"id": "q_exact_cost", "stage": 9, "sort": 1, "kind": "number", "facts": ["project_cost_exact_inr"], "needs_owner_review": true,
-   "depends_on": {"all": [{"field": "project_cost_band", "operator": "exists"}]},
-   "en": "What is the exact project cost, in rupees?", "hi": "काम की सही लागत कितने रुपये है?", "mr": "प्रकल्पाचा नेमका खर्च किती रुपये आहे?",
-   "help_en": "This decides whether your project is within the scheme's limit.", "help_hi": "इससे तय होता है कि आपका काम योजना की सीमा में है या नहीं।", "help_mr": "यावरून तुमचा प्रकल्प योजनेच्या मर्यादेत आहे की नाही हे ठरते.",
-   "why_en": "A rough figure can sit on both sides of a scheme's limit; an exact one settles it.", "why_hi": "अंदाजी रकम योजना की सीमा के दोनों तरफ हो सकती है; सही रकम से यह तय हो जाता है।", "why_mr": "अंदाजे रक्कम योजनेच्या मर्यादेच्या दोन्ही बाजूला असू शकते; नेमकी रक्कम ते निश्चित करते."},
-  {"id": "q_matches_odop", "stage": 9, "sort": 2, "kind": "yes_no", "facts": ["matches_district_odop"], "needs_owner_review": true,
-   "depends_on": {"all": [{"field": "state", "operator": "equals", "value": "uttar_pradesh"}]},
-   "en": "Is what you make one of your district's ODOP products?", "hi": "क्या आप जो बनाते हैं वह आपके जिले के ODOP उत्पादों में से एक है?", "mr": "तुम्ही जे बनवता ते तुमच्या जिल्ह्याच्या ODOP उत्पादनांपैकी एक आहे का?",
-   "help_en": "Most UP districts have more than one chosen product, such as locks and metal craft in Aligarh. You can check on odopup.in.", "help_hi": "UP के ज्यादातर जिलों में एक से ज्यादा चुने हुए उत्पाद हैं, जैसे अलीगढ़ में ताले और धातु शिल्प। आप odopup.in पर देख सकते हैं।", "help_mr": "UP मधील बहुतेक जिल्ह्यांत एकापेक्षा जास्त निवडलेली उत्पादने आहेत, जसे अलीगडमध्ये कुलपे आणि धातुकाम. तुम्ही odopup.in वर पाहू शकता.",
-   "why_en": "UP's ODOP scheme only funds the products chosen for your own district.", "why_hi": "UP की ODOP योजना सिर्फ आपके जिले के लिए चुने गए उत्पादों को पैसा देती है।", "why_mr": "UP ची ODOP योजना फक्त तुमच्या जिल्ह्यासाठी निवडलेल्या उत्पादनांना पैसे देते."},
-  {"id": "q_exports", "stage": 9, "sort": 3, "kind": "yes_no", "facts": ["exports"], "needs_owner_review": true,
-   "en": "Will you sell outside India?", "hi": "क्या आप भारत के बाहर बेचेंगे?", "mr": "तुम्ही भारताबाहेर विक्री करणार का?",
-   "why_en": "Exporters need an IEC code, and some schemes are only for them.", "why_hi": "निर्यातकों को IEC कोड चाहिए, और कुछ योजनाएं सिर्फ उनके लिए हैं।", "why_mr": "निर्यातदारांना IEC क्रमांक लागतो, आणि काही योजना फक्त त्यांच्यासाठी आहेत."},
-  {"id": "q_sells_packaged", "stage": 9, "sort": 4, "kind": "yes_no", "facts": ["sells_packaged"], "needs_owner_review": true,
-   "en": "Will you sell in sealed packets?", "hi": "क्या आप सीलबंद पैकेट में बेचेंगे?", "mr": "तुम्ही बंद पाकिटात विक्री करणार का?",
-   "why_en": "Sealed packets must carry a legal label, which loose goods need not.", "why_hi": "सीलबंद पैकेट पर कानूनी लेबल जरूरी है, खुले सामान पर नहीं।", "why_mr": "बंद पाकिटावर कायदेशीर लेबल आवश्यक असते, सुट्या मालावर नसते."},
-  {"id": "q_poultry_unit", "stage": 9, "sort": 5, "kind": "single", "facts": ["poultry_unit_type"], "needs_owner_review": true,
-   "depends_on": {"any": [{"field": "activity_codes", "operator": "contains", "value": "poultry_broiler"}, {"field": "activity_codes", "operator": "contains", "value": "poultry_layer"}, {"field": "activity_codes", "operator": "contains", "value": "poultry_backyard"}, {"field": "activity_codes", "operator": "contains", "value": "poultry_breeding_hatchery"}]},
-   "en": "What kind of poultry unit is it?", "hi": "मुर्गी पालन की इकाई किस तरह की है?", "mr": "कुक्कुटपालन युनिट कोणत्या प्रकारचे आहे?",
-   "why_en": "The livestock scheme pays for breeding and hatchery units, not for meat sheds.", "why_hi": "पशुधन योजना प्रजनन और हैचरी इकाई को पैसा देती है, मांस के शेड को नहीं।", "why_mr": "पशुधन योजना पैदास आणि उबवणी युनिटला पैसे देते, मांस शेडला नाही."},
-  {"id": "q_poultry_birds", "stage": 9, "sort": 6, "kind": "number", "facts": ["poultry_bird_count"], "needs_owner_review": true,
-   "depends_on": {"any": [{"field": "activity_codes", "operator": "contains", "value": "poultry_broiler"}, {"field": "activity_codes", "operator": "contains", "value": "poultry_layer"}, {"field": "activity_codes", "operator": "contains", "value": "poultry_backyard"}, {"field": "activity_codes", "operator": "contains", "value": "poultry_breeding_hatchery"}]},
-   "en": "How many birds will you keep?", "hi": "आप कितनी मुर्गियां रखेंगे?", "mr": "तुम्ही किती पक्षी ठेवणार?",
-   "help_en": "For a breeding unit, count the parent birds.", "help_hi": "प्रजनन इकाई के लिए पैरेंट पक्षी गिनें।", "help_mr": "पैदास युनिटसाठी पालक पक्षी मोजा.",
-   "why_en": "The scheme sets a smallest and largest unit by number of birds.", "why_hi": "योजना में पक्षियों की संख्या से इकाई की न्यूनतम और अधिकतम सीमा तय होती है।", "why_mr": "योजनेत पक्ष्यांच्या संख्येवरून युनिटची किमान आणि कमाल मर्यादा ठरते."},
-  {"id": "q_goat_females", "stage": 9, "sort": 7, "kind": "number", "facts": ["small_ruminant_females"], "needs_owner_review": true,
-   "depends_on": {"all": [{"field": "activity_codes", "operator": "contains", "value": "goat_sheep"}]},
-   "en": "How many female goats or sheep will you keep for breeding?", "hi": "प्रजनन के लिए कितनी मादा बकरी या भेड़ रखेंगे?", "mr": "पैदाशीसाठी किती माद्या शेळ्या किंवा मेंढ्या ठेवणार?",
-   "why_en": "The scheme's unit size is counted in breeding females, not the whole flock.", "why_hi": "योजना में इकाई का आकार प्रजनन मादाओं से गिना जाता है, पूरे झुंड से नहीं।", "why_mr": "योजनेत युनिटचा आकार पैदाशीच्या माद्यांवरून मोजला जातो, संपूर्ण कळपावरून नाही."},
-  {"id": "q_goat_males", "stage": 9, "sort": 8, "kind": "number", "facts": ["small_ruminant_males"], "needs_owner_review": true,
-   "depends_on": {"all": [{"field": "activity_codes", "operator": "contains", "value": "goat_sheep"}]},
-   "en": "How many male goats or sheep will you keep for breeding?", "hi": "प्रजनन के लिए कितने नर बकरे या भेड़ रखेंगे?", "mr": "पैदाशीसाठी किती नर बोकड किंवा मेंढे ठेवणार?",
-   "why_en": "The scheme fixes how many males a unit must have for the females it keeps.", "why_hi": "योजना तय करती है कि मादाओं की संख्या के हिसाब से कितने नर होने चाहिए।", "why_mr": "योजना ठरवते की माद्यांच्या संख्येनुसार किती नर असावेत."},
-  {"id": "q_sows", "stage": 9, "sort": 9, "kind": "number", "facts": ["sow_count"], "needs_owner_review": true,
-   "depends_on": {"all": [{"field": "activity_codes", "operator": "contains", "value": "piggery"}]},
-   "en": "How many sows will you keep?", "hi": "आप कितनी मादा सूअर रखेंगे?", "mr": "तुम्ही किती माद्या डुकरे ठेवणार?",
-   "why_en": "The piggery unit size is counted in breeding sows.", "why_hi": "सूअर पालन इकाई का आकार प्रजनन मादाओं से गिना जाता है।", "why_mr": "वराहपालन युनिटचा आकार पैदाशीच्या माद्यांवरून मोजला जातो."},
-  {"id": "q_boars", "stage": 9, "sort": 10, "kind": "number", "facts": ["boar_count"], "needs_owner_review": true,
-   "depends_on": {"all": [{"field": "activity_codes", "operator": "contains", "value": "piggery"}]},
-   "en": "How many boars will you keep?", "hi": "आप कितने नर सूअर रखेंगे?", "mr": "तुम्ही किती नर डुकरे ठेवणार?",
-   "why_en": "The scheme fixes how many boars a unit must have for its sows.", "why_hi": "योजना तय करती है कि मादाओं के हिसाब से कितने नर सूअर होने चाहिए।", "why_mr": "योजना ठरवते की माद्यांच्या प्रमाणात किती नर डुकरे असावीत."},
-  {"id": "q_artisan_trade", "stage": 9, "sort": 11, "kind": "single", "facts": ["artisan_trade"], "needs_owner_review": true,
-   "en": "What is your trade?", "hi": "आपका हुनर या पेशा क्या है?", "mr": "तुमचा व्यवसाय किंवा कौशल्य कोणते आहे?",
-   "help_en": "PM Vishwakarma covers 18 traditional trades.", "help_hi": "PM विश्वकर्मा में 18 पारंपरिक पेशे शामिल हैं।", "help_mr": "PM विश्वकर्मामध्ये 18 पारंपरिक व्यवसाय येतात.",
-   "why_en": "PM Vishwakarma covers 18 named trades, and no others.", "why_hi": "PM विश्वकर्मा में 18 तय पेशे आते हैं, उनके अलावा कोई नहीं।", "why_mr": "PM विश्वकर्मामध्ये 18 ठरलेले व्यवसाय येतात, त्याशिवाय इतर नाहीत."},
-  {"id": "q_rooms", "stage": 9, "sort": 12, "kind": "number", "facts": ["rooms_count"], "needs_owner_review": true,
-   "depends_on": {"all": [{"field": "activity_codes", "operator": "contains", "value": "homestay"}]},
-   "en": "How many rooms will guests use?", "hi": "मेहमानों के लिए कितने कमरे होंगे?", "mr": "पाहुण्यांसाठी किती खोल्या असतील?",
-   "why_en": "Homestay schemes stop applying above a certain number of rooms.", "why_hi": "होमस्टे योजनाएं तय कमरों से ज्यादा होने पर लागू नहीं होतीं।", "why_mr": "ठरावीक खोल्यांपेक्षा जास्त असल्यास होमस्टे योजना लागू होत नाहीत."},
-  {"id": "q_innovative", "stage": 9, "sort": 13, "kind": "yes_no", "facts": ["has_innovative_product"], "needs_owner_review": true,
-   "en": "Is your product new, or built on your own technology?", "hi": "क्या आपका उत्पाद नया है या आपकी अपनी तकनीक पर बना है?", "mr": "तुमचे उत्पादन नवीन आहे की तुमच्या स्वतःच्या तंत्रज्ञानावर आधारित आहे?",
-   "why_en": "Startup and innovation funds are only for something new or improved.", "why_hi": "स्टार्टअप और इनोवेशन फंड सिर्फ नई या बेहतर चीज के लिए हैं।", "why_mr": "स्टार्टअप आणि नवोपक्रम निधी फक्त नवीन किंवा सुधारित गोष्टीसाठी आहे."},
-  {"id": "q_incorporation", "stage": 9, "sort": 14, "kind": "date", "facts": ["incorporation_date"], "needs_owner_review": true,
-   "en": "When was your company registered?", "hi": "आपकी कंपनी कब पंजीकृत हुई?", "mr": "तुमची कंपनी केव्हा नोंदणीकृत झाली?",
-   "why_en": "DPIIT recognition and the tax holiday both have limits on company age.", "why_hi": "DPIIT मान्यता और टैक्स छूट, दोनों में कंपनी की उम्र की सीमा है।", "why_mr": "DPIIT मान्यता आणि करसवलत, दोन्हींना कंपनीच्या वयाची मर्यादा आहे."}
+  {
+    "id": "q_age",
+    "stage": 1,
+    "sort": 1,
+    "kind": "number",
+    "facts": [
+      "applicant_age_years"
+    ],
+    "needs_owner_review": true,
+    "en": " How old are you?",
+    "hi": " आपकी उम्र कितनी है?",
+    "mr": " तुमचे वय किती आहे?",
+    "help_en": " Many schemes have age limits, such as 18–40 or 18–50.",
+    "help_hi": " कई योजनाओं में उम्र की सीमा होती है, जैसे 18–40 या 18–50।",
+    "help_mr": " अनेक योजनांना वयोमर्यादा असते, जसे 18–40 किंवा 18–50.",
+    "why_en": " Many schemes have age limits, like 18–40 or 18–45.",
+    "why_hi": " कई योजनाओं में उम्र की सीमा होती है, जैसे 18–40 या 18–45।",
+    "why_mr": " अनेक योजनांना वयोमर्यादा असते, जसे 18–40 किंवा 18–45."
+  },
+  {
+    "id": "q_education",
+    "stage": 1,
+    "sort": 2,
+    "kind": "single",
+    "facts": [
+      "education_level"
+    ],
+    "needs_owner_review": true,
+    "en": " How far have you studied?",
+    "hi": " आपने कहां तक पढ़ाई की है?",
+    "mr": " तुमचे शिक्षण किती झाले आहे?",
+    "help_en": " Some schemes need Class 8 or Class 10 pass.",
+    "help_hi": " कुछ योजनाओं में 8वीं या 10वीं पास होना जरूरी है।",
+    "help_mr": " काही योजनांसाठी 8 वी किंवा 10 वी उत्तीर्ण असणे आवश्यक आहे.",
+    "why_en": " Above a certain project cost, some schemes need Class 8, 10 or 12 pass.",
+    "why_hi": " तय लागत से ऊपर कुछ योजनाओं में 8वीं, 10वीं या 12वीं पास होना जरूरी है।",
+    "why_mr": " ठरावीक खर्चापेक्षा जास्त असल्यास काही योजनांसाठी 8 वी, 10 वी किंवा 12 वी उत्तीर्ण लागते."
+  },
+  {
+    "id": "q_gender",
+    "stage": 1,
+    "sort": 3,
+    "kind": "single",
+    "facts": [
+      "gender"
+    ],
+    "needs_owner_review": true,
+    "en": " Are you a woman, a man or transgender?",
+    "hi": " आप महिला हैं, पुरुष हैं या ट्रांसजेंडर?",
+    "mr": " तुम्ही महिला, पुरुष की तृतीयपंथी आहात?",
+    "help_en": " Women get higher subsidy under many schemes. You can choose not to say.",
+    "help_hi": " कई योजनाओं में महिलाओं को ज्यादा सब्सिडी मिलती है। आप न बताना भी चुन सकते हैं।",
+    "help_mr": " अनेक योजनांमध्ये महिलांना जास्त अनुदान मिळते. तुम्ही न सांगणेही निवडू शकता.",
+    "why_en": " Women and transgender founders get a higher subsidy in several schemes.",
+    "why_hi": " कई योजनाओं में महिला और ट्रांसजेंडर उद्यमियों को ज्यादा सब्सिडी मिलती है।",
+    "why_mr": " अनेक योजनांमध्ये महिला आणि तृतीयपंथी उद्योजकांना जास्त अनुदान मिळते."
+  },
+  {
+    "id": "q_category",
+    "stage": 1,
+    "sort": 4,
+    "kind": "single",
+    "facts": [
+      "social_category"
+    ],
+    "needs_owner_review": true,
+    "options_source": "category_options_by_state",
+    "en": " Which category do you belong to?",
+    "hi": " आप किस वर्ग से हैं?",
+    "mr": " तुम्ही कोणत्या प्रवर्गातील आहात?",
+    "help_en": " Several schemes give SC, ST, OBC or EBC founders a higher subsidy or a reserved quota. You can choose not to say.",
+    "help_hi": " कई योजनाएं SC, ST, OBC या EBC को ज्यादा सब्सिडी या आरक्षित कोटा देती हैं। आप न बताना भी चुन सकते हैं।",
+    "help_mr": " अनेक योजना SC, ST, OBC किंवा EBC उद्योजकांना जास्त अनुदान किंवा राखीव कोटा देतात. तुम्ही न सांगणेही निवडू शकता.",
+    "why_en": " SC, ST, OBC and some state groups get a higher subsidy or a reserved share.",
+    "why_hi": " SC, ST, OBC और कुछ राज्य वर्गों को ज्यादा सब्सिडी या आरक्षित हिस्सा मिलता है।",
+    "why_mr": " SC, ST, OBC आणि काही राज्य प्रवर्गांना जास्त अनुदान किंवा राखीव हिस्सा मिळतो."
+  },
+  {
+    "id": "q_minority",
+    "stage": 1,
+    "sort": 5,
+    "kind": "single",
+    "facts": [
+      "minority_community"
+    ],
+    "needs_owner_review": true,
+    "en": " Do you belong to a notified minority community (Muslim, Christian, Sikh, Buddhist, Jain or Parsi)?",
+    "hi": " क्या आप अधिसूचित अल्पसंख्यक समुदाय (मुस्लिम, ईसाई, सिख, बौद्ध, जैन या पारसी) से हैं?",
+    "mr": " तुम्ही अधिसूचित अल्पसंख्याक समुदायातील (मुस्लिम, ख्रिश्चन, शीख, बौद्ध, जैन किंवा पारशी) आहात का?",
+    "help_en": " Some loans and state schemes are only for minority communities. You can choose not to say.",
+    "help_hi": " कुछ लोन और राज्य योजनाएं केवल अल्पसंख्यक समुदाय के लिए हैं। आप न बताना भी चुन सकते हैं।",
+    "help_mr": " काही कर्जे आणि राज्य योजना फक्त अल्पसंख्याक समुदायासाठी आहेत. तुम्ही न सांगणेही निवडू शकता.",
+    "why_en": " Some loans, and PMEGP's higher rate, include minority founders.",
+    "why_hi": " कुछ लोन और PMEGP की ऊंची दर में अल्पसंख्यक उद्यमी शामिल हैं।",
+    "why_mr": " काही कर्जे आणि PMEGP चा जास्त दर अल्पसंख्याक उद्योजकांना लागू होतो."
+  },
+  {
+    "id": "q_ex_serviceman",
+    "stage": 1,
+    "sort": 6,
+    "kind": "yes_no",
+    "facts": [
+      "ex_serviceman"
+    ],
+    "needs_owner_review": true,
+    "en": " Have you served in the armed forces?",
+    "hi": " क्या आपने सेना में सेवा की है?",
+    "mr": " तुम्ही सशस्त्र दलात सेवा केली आहे का?",
+    "help_en": " Ex-servicemen get special rates under some schemes.",
+    "help_hi": " कुछ योजनाओं में पूर्व सैनिकों को विशेष दर मिलती है।",
+    "help_mr": " काही योजनांमध्ये माजी सैनिकांना विशेष दर मिळतो.",
+    "why_en": " Ex-servicemen get special rates and five more years on the age limit.",
+    "why_hi": " पूर्व सैनिकों को विशेष दर और उम्र सीमा में पांच साल की छूट मिलती है।",
+    "why_mr": " माजी सैनिकांना विशेष दर आणि वयोमर्यादेत पाच वर्षांची सवलत मिळते."
+  },
+  {
+    "id": "q_disability",
+    "stage": 1,
+    "sort": 7,
+    "kind": "yes_no",
+    "facts": [
+      "has_disability"
+    ],
+    "needs_owner_review": true,
+    "en": " Do you have a disability?",
+    "hi": " क्या आपको कोई दिव्यांगता है?",
+    "mr": " तुम्हाला दिव्यांगत्व आहे का?",
+    "help_en": " Persons with disability get special rates under several schemes. You can choose not to say.",
+    "help_hi": " कई योजनाओं में दिव्यांगजन को विशेष दर मिलती है। आप न बताना भी चुन सकते हैं।",
+    "help_mr": " अनेक योजनांमध्ये दिव्यांग व्यक्तींना विशेष दर मिळतो. तुम्ही न सांगणेही निवडू शकता.",
+    "why_en": " Persons with disability get the higher rate in several schemes.",
+    "why_hi": " कई योजनाओं में दिव्यांगजन को ऊंची दर मिलती है।",
+    "why_mr": " अनेक योजनांमध्ये दिव्यांग व्यक्तींना जास्त दर मिळतो."
+  },
+  {
+    "id": "q_income",
+    "stage": 1,
+    "sort": 8,
+    "kind": "band",
+    "facts": [
+      "annual_family_income_band"
+    ],
+    "needs_owner_review": true,
+    "en": " What is your family's yearly income?",
+    "hi": " आपके परिवार की सालाना आय कितनी है?",
+    "mr": " तुमच्या कुटुंबाचे वार्षिक उत्पन्न किती आहे?",
+    "help_en": " Some schemes are only for families below an income limit. You can choose not to say.",
+    "help_hi": " कुछ योजनाएं केवल तय आय सीमा से नीचे के परिवारों के लिए हैं। आप न बताना भी चुन सकते हैं।",
+    "help_mr": " काही योजना ठरावीक उत्पन्न मर्यादेखालील कुटुंबांसाठीच आहेत. तुम्ही न सांगणेही निवडू शकता.",
+    "why_en": " Some state schemes are only for families below an income limit.",
+    "why_hi": " कुछ राज्य योजनाएं केवल तय आय सीमा से नीचे के परिवारों के लिए हैं।",
+    "why_mr": " काही राज्य योजना ठरावीक उत्पन्न मर्यादेखालील कुटुंबांसाठीच आहेत."
+  },
+  {
+    "id": "q_prior_subsidy",
+    "stage": 1,
+    "sort": 9,
+    "kind": "yes_no",
+    "facts": [
+      "received_govt_subsidy_before"
+    ],
+    "needs_owner_review": true,
+    "en": " Have you taken a government subsidy before?",
+    "hi": " क्या आपने पहले कोई सरकारी सब्सिडी ली है?",
+    "mr": " तुम्ही यापूर्वी सरकारी अनुदान घेतले आहे का?",
+    "help_en": " Several schemes do not allow a second subsidy.",
+    "help_hi": " कई योजनाओं में दूसरी बार सब्सिडी नहीं मिलती।",
+    "help_mr": " अनेक योजनांमध्ये दुसऱ्यांदा अनुदान मिळत नाही.",
+    "why_en": " Most schemes give a subsidy only once in a lifetime.",
+    "why_hi": " ज्यादातर योजनाओं में जीवन में एक ही बार सब्सिडी मिलती है।",
+    "why_mr": " बहुतेक योजनांमध्ये आयुष्यात एकदाच अनुदान मिळते."
+  },
+  {
+    "id": "q_current_work",
+    "stage": 1,
+    "sort": 10,
+    "kind": "single",
+    "facts": [
+      "current_work"
+    ],
+    "needs_owner_review": true,
+    "en": " What do you do right now?",
+    "hi": " आप अभी क्या करते हैं?",
+    "mr": " तुम्ही सध्या काय करता?",
+    "help_en": " Choose what best describes your main work today.",
+    "help_hi": " आज के आपके मुख्य काम का सबसे नजदीकी विकल्प चुनें।",
+    "help_mr": " आजच्या तुमच्या मुख्य कामाचा सर्वात जवळचा पर्याय निवडा.",
+    "why_en": " Some schemes exclude government employees, while a few are only for students.",
+    "why_hi": " कुछ योजनाओं से सरकारी कर्मचारी बाहर हैं, जबकि कुछ सिर्फ विद्यार्थियों के लिए हैं।",
+    "why_mr": " काही योजनांमधून सरकारी कर्मचारी वगळले आहेत, तर काही फक्त विद्यार्थ्यांसाठी आहेत."
+  },
+  {
+    "id": "q_prior_schemes",
+    "stage": 1,
+    "sort": 11,
+    "kind": "multi_enum",
+    "facts": [
+      "prior_schemes"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "all": [
+        {
+          "field": "received_govt_subsidy_before",
+          "operator": "equals",
+          "value": true
+        }
+      ]
+    },
+    "en": " Which schemes did you use before?",
+    "hi": " आपने पहले किन योजनाओं का लाभ लिया था?",
+    "mr": " तुम्ही आधी कोणत्या योजनांचा लाभ घेतला होता?",
+    "help_en": " Tick every scheme loan or subsidy you or your business received.",
+    "help_hi": " हर योजना का ऋण या सब्सिडी चुनें जो आपको या आपके व्यवसाय को मिली थी।",
+    "help_mr": " प्रत्येक योजनेचा कर्ज किंवा अनुदान निवडा जे तुम्हाला किंवा तुमच्या व्यवसायाला मिळाले होते.",
+    "why_en": " Most schemes give a subsidy only once, so past support changes what is still open.",
+    "why_hi": " ज्यादातर योजनाएं सब्सिडी सिर्फ एक बार देती हैं, इसलिए पिछली मदद बाकी पात्रता बदलती है।",
+    "why_mr": " बहुतेक योजना अनुदान फक्त एकदा देतात, म्हणून मागील मदद उरलेली पात्रता बदलते."
+  },
+  {
+    "id": "q_prior_when",
+    "stage": 1,
+    "sort": 12,
+    "kind": "yes_no",
+    "facts": [
+      "prior_scheme_within_5_years"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "all": [
+        {
+          "field": "prior_schemes",
+          "operator": "exists"
+        }
+      ]
+    },
+    "en": " Was it in the last 5 years?",
+    "hi": " क्या यह पिछले 5 साल में हुआ था?",
+    "mr": " हे गेल्या 5 वर्षांत झाले होते का?",
+    "help_en": " Count from the date you received the loan or subsidy.",
+    "help_hi": " ऋण या सब्सिडी मिलने की तारीख से गिनें।",
+    "help_mr": " कर्ज किंवा अनुदान मिळाल्याच्या तारखेपासून मोजा.",
+    "why_en": " PM Vishwakarma checks similar loans taken in the last five years.",
+    "why_hi": " PM विश्वकर्मा पिछले पांच साल में लिए गए ऐसे ऋण देखता है।",
+    "why_mr": " PM विश्वकर्मा गेल्या पाच वर्षांत घेतलेली तशीच कर्जे तपासते."
+  },
+  {
+    "id": "q_activity",
+    "stage": 2,
+    "sort": 1,
+    "kind": "activity_search",
+    "facts": [
+      "activity_codes"
+    ],
+    "needs_owner_review": true,
+    "can_skip": false,
+    "en": " What work will you do?",
+    "hi": " आप कौन सा काम करेंगे?",
+    "mr": " तुम्ही कोणता व्यवसाय करणार?",
+    "help_en": " Type in your own words. You can choose up to two kinds of work if your business does more than one.",
+    "help_hi": " अपने शब्दों में लिखें। अगर आपका काम एक से ज्यादा तरह का है, तो दो तक चुन सकते हैं।",
+    "help_mr": " तुमच्या शब्दांत लिहा. तुमचा व्यवसाय एकापेक्षा जास्त प्रकारचा असल्यास, दोनपर्यंत निवडू शकता.",
+    "why_en": " This decides which schemes, licences and documents apply to you. If you do two kinds of work, we check both.",
+    "why_hi": " इससे तय होता है कि कौन सी योजनाएं, लाइसेंस और कागज़ आप पर लागू होंगे। अगर आप दो तरह का काम करते हैं, हम दोनों जांचते हैं।",
+    "why_mr": " यावरून कोणत्या योजना, परवाने आणि कागदपत्रे तुम्हाला लागू होतील हे ठरते. तुम्ही दोन प्रकारचे काम करत असल्यास, आम्ही दोन्ही तपासतो."
+  },
+  {
+    "id": "q_state",
+    "stage": 3,
+    "sort": 1,
+    "kind": "single",
+    "facts": [
+      "state"
+    ],
+    "needs_owner_review": true,
+    "can_skip": false,
+    "en": " Which state will the work be in?",
+    "hi": " आपका काम किस राज्य में होगा?",
+    "mr": " तुमचा व्यवसाय कोणत्या राज्यात असेल?",
+    "why_en": " State schemes are only for that state, and GST limits differ by state.",
+    "why_hi": " राज्य की योजनाएं उसी राज्य के लिए होती हैं, और GST की सीमा भी राज्य के हिसाब से बदलती है।",
+    "why_mr": " राज्याच्या योजना त्याच राज्यासाठी असतात, आणि GST मर्यादाही राज्यानुसार बदलते."
+  },
+  {
+    "id": "q_district",
+    "stage": 3,
+    "sort": 2,
+    "kind": "text",
+    "facts": [
+      "district"
+    ],
+    "needs_owner_review": true,
+    "options_source": "districts",
+    "en": " Which district?",
+    "hi": " कौन सा जिला?",
+    "mr": " कोणता जिल्हा?",
+    "help_en": " This helps us find your local offices.",
+    "help_hi": " इससे हम आपके स्थानीय कार्यालय ढूंढ पाते हैं।",
+    "help_mr": " यामुळे तुमची स्थानिक कार्यालये शोधता येतात.",
+    "why_en": " Some districts get a higher subsidy, and your district decides your local office.",
+    "why_hi": " कुछ जिलों में ज्यादा सब्सिडी मिलती है, और आपका जिला यह तय करता है कि दफ्तर कौन सा होगा।",
+    "why_mr": " काही जिल्ह्यांत जास्त अनुदान मिळते, आणि तुमचा जिल्हा कोणते कार्यालय हे ठरवतो."
+  },
+  {
+    "id": "q_area",
+    "stage": 3,
+    "sort": 3,
+    "kind": "single",
+    "facts": [
+      "area_type"
+    ],
+    "needs_owner_review": true,
+    "en": " Area classification",
+    "hi": " क्षेत्र का वर्गीकरण",
+    "mr": " क्षेत्र वर्गीकरण",
+    "help_en": " We derive this from your district using the government classification. Change it only if the classification is wrong.",
+    "help_hi": " हम इसे आपके जिले के सरकारी वर्गीकरण से निकालते हैं। गलत होने पर ही बदलें।",
+    "help_mr": " आम्ही हे तुमच्या जिल्ह्याच्या सरकारी वर्गीकरणातून काढतो. चुकल्यासच बदला.",
+    "why_en": " Rural areas often get a higher subsidy, so the classification changes what you may qualify for.",
+    "why_hi": " ग्रामीण क्षेत्रों को अक्सर ज्यादा सब्सिडी मिलती है, इसलिए वर्गीकरण पात्रता बदलता है।",
+    "why_mr": " ग्रामीण भागात अनेकदा जास्त अनुदान मिळते, म्हणून वर्गीकरण पात्रता बदलते."
+  },
+  {
+    "id": "q_permanent_resident",
+    "stage": 3,
+    "sort": 4,
+    "kind": "yes_no",
+    "facts": [
+      "permanent_resident_of_state"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "all": [
+        {
+          "field": "state",
+          "operator": "exists"
+        }
+      ]
+    },
+    "en": "Are you a permanent resident of this state?",
+    "hi": "क्या आप इस राज्य के स्थायी निवासी हैं?",
+    "mr": "तुम्ही या राज्याचे कायमचे रहिवासी आहात का?",
+    "help_en": "This is the state where your work will be. Answer yes if you normally live here.",
+    "help_hi": "यही वह राज्य है जहां आपका काम होगा। अगर आप सामान्यतः यहीं रहते हैं तो हाँ कहें।",
+    "help_mr": "तुमचे काम ज्या राज्यात असेल तेच हे राज्य आहे. तुम्ही सहसा येथे राहत असाल तर हो म्हणा.",
+    "why_en": "Many state schemes are only for permanent residents of that state.",
+    "why_hi": "कई राज्य योजनाएं सिर्फ उस राज्य के स्थायी निवासियों के लिए हैं।",
+    "why_mr": "अनेक राज्य योजना फक्त त्या राज्याच्या कायमच्या रहिवाशांसाठीच आहेत."
+  },
+  {
+    "id": "q_stage",
+    "stage": 4,
+    "sort": 1,
+    "kind": "single",
+    "facts": [
+      "stage"
+    ],
+    "needs_owner_review": true,
+    "en": " How far along is your work?",
+    "hi": " आपका काम अभी किस स्तर पर है?",
+    "mr": " तुमचा व्यवसाय सध्या कोणत्या टप्प्यावर आहे?",
+    "why_en": " Some schemes pay only for a brand-new unit, not for one already running.",
+    "why_hi": " कुछ योजनाएं सिर्फ नई इकाई के लिए पैसा देती हैं, पहले से चल रहे काम के लिए नहीं।",
+    "why_mr": " काही योजना फक्त नवीन युनिटसाठी पैसे देतात, आधीच सुरू असलेल्या कामासाठी नाही."
+  },
+  {
+    "id": "q_operating_since",
+    "stage": 4,
+    "sort": 2,
+    "kind": "date",
+    "facts": [
+      "operating_since"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "all": [
+        {
+          "field": "stage",
+          "operator": "equals",
+          "value": "running"
+        }
+      ]
+    },
+    "en": " Since when has it been running?",
+    "hi": " यह काम कब से चल रहा है?",
+    "mr": " हा व्यवसाय केव्हापासून सुरू आहे?",
+    "why_en": " Startup schemes are only for a business below a certain age.",
+    "why_hi": " स्टार्टअप योजनाएं सिर्फ तय उम्र से कम के व्यवसाय के लिए होती हैं।",
+    "why_mr": " स्टार्टअप योजना ठरावीक वयापेक्षा कमी वयाच्या व्यवसायासाठीच असतात."
+  },
+  {
+    "id": "q_project_kind",
+    "stage": 4,
+    "sort": 3,
+    "kind": "single",
+    "facts": [
+      "project_kind"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "all": [
+        {
+          "field": "stage",
+          "operator": "in",
+          "value": [
+            "setting_up",
+            "running"
+          ]
+        }
+      ]
+    },
+    "en": " What is this project?",
+    "hi": " यह प्रोजेक्ट किस तरह का है?",
+    "mr": " हा प्रकल्प कोणत्या प्रकारचा आहे?",
+    "help_en": " A new unit, a growing business, new machines, or taking one over.",
+    "help_hi": " नई इकाई, बढ़ता व्यवसाय, नई मशीनें या कोई व्यवसाय लेना।",
+    "help_mr": " नवीन घटक, वाढता व्यवसाय, नवीन यंत्रे किंवा व्यवसाय ताब्यात घेणे.",
+    "why_en": " PMEGP and Stand-Up India fund new units, not every kind of expansion.",
+    "why_hi": " PMEGP और Stand-Up India नई इकाइयों को फंड करते हैं, हर तरह के विस्तार को नहीं।",
+    "why_mr": " PMEGP आणि Stand-Up India नवीन घटकांना निधी देतात, प्रत्येक प्रकारच्या विस्ताराला नाही."
+  },
+  {
+    "id": "q_project_cost",
+    "stage": 5,
+    "sort": 1,
+    "kind": "band",
+    "facts": [
+      "project_cost_band"
+    ],
+    "needs_owner_review": true,
+    "en": " How much will the whole project cost?",
+    "hi": " पूरे काम में कुल कितना खर्च आएगा?",
+    "mr": " संपूर्ण प्रकल्पाला एकूण किती खर्च येईल?",
+    "help_en": " Machines, shed and first stock together. A rough figure is fine.",
+    "help_hi": " मशीन, शेड और शुरुआती सामान मिलाकर। अंदाज से बताना ठीक है।",
+    "help_mr": " यंत्रे, शेड आणि सुरुवातीचा माल मिळून. अंदाजे सांगितले तरी चालेल.",
+    "why_en": " Every scheme has a top project cost, and the subsidy is worked out on this.",
+    "why_hi": " हर योजना में परियोजना लागत की ऊपरी सीमा होती है, और सब्सिडी इसी पर बनती है।",
+    "why_mr": " प्रत्येक योजनेला प्रकल्प खर्चाची वरची मर्यादा असते, आणि अनुदान याच्यावर ठरते."
+  },
+  {
+    "id": "q_turnover",
+    "stage": 5,
+    "sort": 2,
+    "kind": "band",
+    "facts": [
+      "annual_turnover_band"
+    ],
+    "needs_owner_review": true,
+    "en": " How much do you expect to sell in a year?",
+    "hi": " आप साल भर में कितनी बिक्री की उम्मीद करते हैं?",
+    "mr": " वर्षभरात किती विक्री होईल असे वाटते?",
+    "help_en": " A rough guess is fine. This decides your FSSAI type and GST.",
+    "help_hi": " अंदाज से बताना ठीक है। इससे FSSAI का प्रकार और GST तय होता है।",
+    "help_mr": " अंदाजे सांगितले तरी चालेल. यावरून FSSAI चा प्रकार आणि GST ठरतो.",
+    "why_en": " This sets your micro or small status, and whether you need GST.",
+    "why_hi": " इससे आप सूक्ष्म या लघु में आते हैं, और GST लेना है या नहीं, यह तय होता है।",
+    "why_mr": " यावरून तुम्ही सूक्ष्म की लघु ठरता, आणि GST घ्यावा लागेल का हे ठरते."
+  },
+  {
+    "id": "q_workers",
+    "stage": 5,
+    "sort": 3,
+    "kind": "number",
+    "facts": [
+      "workers_count"
+    ],
+    "needs_owner_review": true,
+    "en": " How many people will work, including you?",
+    "hi": " आपको मिलाकर कितने लोग काम करेंगे?",
+    "mr": " तुमच्यासह किती लोक काम करतील?",
+    "why_en": " Shop Act, PF and ESIC start once you cross a certain number of workers.",
+    "why_hi": " शॉप एक्ट, PF और ESIC तय संख्या से ज्यादा कर्मचारी होने पर लागू होते हैं।",
+    "why_mr": " शॉप ॲक्ट, PF आणि ESIC ठरावीक संख्येपेक्षा जास्त कामगार झाल्यावर लागू होतात."
+  },
+  {
+    "id": "q_investment_pm",
+    "stage": 5,
+    "sort": 4,
+    "kind": "band",
+    "facts": [
+      "investment_plant_machinery_band"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "any": [
+        {
+          "field": "annual_turnover_band",
+          "operator": "in",
+          "value": [
+            "10cr_100cr",
+            "above_100cr"
+          ]
+        },
+        {
+          "field": "project_cost_band",
+          "operator": "in",
+          "value": [
+            "25l_50l",
+            "50l_1cr",
+            "1cr_2cr",
+            "above_2cr"
+          ]
+        }
+      ]
+    },
+    "en": " How much is invested in machines and equipment?",
+    "hi": " मशीन और उपकरणों में कितना निवेश है?",
+    "mr": " यंत्रे व साधनांमध्ये किती गुंतवणूक आहे?",
+    "help_en": " Include money already spent and what you plan to spend.",
+    "help_hi": " खर्च किया हुआ और आगे खर्च करने वाला पैसा दोनों जोड़ें।",
+    "help_mr": " खर्च केलेला आणि पुढे खर्च करायचा पैसा दोन्ही मोजा.",
+    "why_en": " MSME size uses both turnover and investment in plant and machinery.",
+    "why_hi": " MSME का आकार कारोबार और संयंत्र व मशीनरी दोनों से तय होता है।",
+    "why_mr": " MSME आकार हा उलाढाल व संयंत्र-यंत्र गुंतवणूक यावरून ठरतो."
+  },
+  {
+    "id": "q_own_money",
+    "stage": 6,
+    "sort": 1,
+    "kind": "band",
+    "facts": [
+      "own_contribution_band"
+    ],
+    "needs_owner_review": true,
+    "en": " How much money can you put in yourself?",
+    "hi": " आप अपनी तरफ से कितना पैसा लगा सकते हैं?",
+    "mr": " तुम्ही स्वतःचे किती पैसे घालू शकता?",
+    "help_en": " Most schemes need 5–10% from you.",
+    "help_hi": " ज्यादातर योजनाओं में 5–10% अपना पैसा लगता है।",
+    "help_mr": " बहुतेक योजनांमध्ये 5–10% स्वतःचे पैसे लागतात.",
+    "why_en": " Schemes need 5–10% of the cost from you, so this shows what you can reach.",
+    "why_hi": " योजनाओं में लागत का 5–10% आपका होना चाहिए, इससे पता चलता है कि कितना संभव है।",
+    "why_mr": " योजनांमध्ये खर्चाच्या 5–10% तुमचे असावे लागते, यावरून किती शक्य आहे ते कळते."
+  },
+  {
+    "id": "q_needs_loan",
+    "stage": 6,
+    "sort": 2,
+    "kind": "yes_no",
+    "facts": [
+      "needs_loan"
+    ],
+    "needs_owner_review": true,
+    "en": " Will you need a loan?",
+    "hi": " क्या आपको लोन चाहिए?",
+    "mr": " तुम्हाला कर्ज हवे आहे का?",
+    "why_en": " It decides whether we show you grants, bank loans, or both.",
+    "why_hi": " इससे तय होता है कि हम अनुदान दिखाएं, बैंक लोन दिखाएं, या दोनों।",
+    "why_mr": " यावरून आम्ही अनुदान दाखवायचे, बँक कर्ज दाखवायचे, की दोन्ही हे ठरते."
+  },
+  {
+    "id": "q_premises",
+    "stage": 7,
+    "sort": 1,
+    "kind": "single",
+    "facts": [
+      "premises_type"
+    ],
+    "needs_owner_review": true,
+    "en": " Where will the work happen?",
+    "hi": " काम कहां होगा?",
+    "mr": " व्यवसाय कुठे चालेल?",
+    "why_en": " Your licences and the papers you need depend on where the work happens.",
+    "why_hi": " आपके लाइसेंस और जरूरी कागज़ इस पर निर्भर करते हैं कि काम कहां होगा।",
+    "why_mr": " तुमचे परवाने आणि आवश्यक कागदपत्रे काम कुठे होईल यावर अवलंबून असतात."
+  },
+  {
+    "id": "q_premises_owner",
+    "stage": 7,
+    "sort": 2,
+    "kind": "single",
+    "facts": [
+      "premises_owner"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "all": [
+        {
+          "field": "premises_type",
+          "operator": "in",
+          "value": [
+            "home",
+            "rented_shop",
+            "own_shop",
+            "farm_land",
+            "pond_water"
+          ]
+        }
+      ]
+    },
+    "en": " Who owns that place?",
+    "hi": " वह जगह किसके नाम पर है?",
+    "mr": " ती जागा कोणाच्या नावावर आहे?",
+    "help_en": " If it belongs to family, you may need a simple consent letter.",
+    "help_hi": " अगर जगह परिवार के नाम पर है, तो एक सहमति पत्र लग सकता है।",
+    "help_mr": " जागा कुटुंबाच्या नावावर असल्यास संमतीपत्र लागू शकते.",
+    "why_en": " If the place is not in your name, you will need a consent letter or rent agreement.",
+    "why_hi": " अगर जगह आपके नाम पर नहीं है, तो सहमति पत्र या किरायानामा लगेगा।",
+    "why_mr": " जागा तुमच्या नावावर नसेल, तर संमतीपत्र किंवा भाडेकरार लागेल."
+  },
+  {
+    "id": "q_land_pond",
+    "stage": 7,
+    "sort": 3,
+    "kind": "single",
+    "facts": [
+      "land_or_pond_status"
+    ],
+    "needs_owner_review": true,
+    "en": " Is the land or pond yours?",
+    "hi": " क्या जमीन या तालाब आपका है?",
+    "mr": " जमीन किंवा तळे तुमचे आहे का?",
+    "help_en": " Some schemes need proof of land or premises ownership, or a registered lease.",
+    "help_hi": " कुछ योजनाओं को जमीन या परिसर के मालिकाना हक या पंजीकृत लीज का सबूत चाहिए।",
+    "help_mr": " काही योजनांना जमिनीचे किंवा परिसराचे मालकी हक्क किंवा नोंदणीकृत लीजचा पुरावा लागतो.",
+    "why_en": " Some schemes need ownership or a registered lease, not an informal one.",
+    "why_hi": " कुछ योजनाओं को मालिकाना हक या पंजीकृत लीज चाहिए, अनौपचारिक नहीं।",
+    "why_mr": " काही योजनांना मालकी हक्क किंवा नोंदणीकृत लीज लागते, अनौपचारिक नाही."
+  },
+  {
+    "id": "q_entity",
+    "stage": 8,
+    "sort": 1,
+    "kind": "single",
+    "facts": [
+      "entity_type"
+    ],
+    "needs_owner_review": true,
+    "en": " What form is your business in?",
+    "hi": " आपका व्यवसाय किस रूप में है?",
+    "mr": " तुमचा व्यवसाय कोणत्या स्वरूपात आहे?",
+    "help_en": " Not registered yet is fine. A home business rarely needs a company.",
+    "help_hi": " अभी पंजीकरण नहीं हुआ तो भी ठीक है। घरेलू काम के लिए कंपनी की जरूरत कम ही होती है।",
+    "help_mr": " अजून नोंदणी नसली तरी चालेल. घरगुती व्यवसायाला कंपनीची गरज क्वचितच असते.",
+    "why_en": " A few schemes are only for a company, FPO or society; most are open to anyone.",
+    "why_hi": " कुछ योजनाएं सिर्फ कंपनी, FPO या सोसायटी के लिए हैं; ज्यादातर सबके लिए खुली हैं।",
+    "why_mr": " काही योजना फक्त कंपनी, FPO किंवा संस्थेसाठी आहेत; बहुतेक सर्वांसाठी खुल्या आहेत."
+  },
+  {
+    "id": "q_have",
+    "stage": 8,
+    "sort": 2,
+    "kind": "multi",
+    "facts": [
+      "aadhaar_mobile_linked",
+      "has_pan",
+      "has_bank_account",
+      "udyam_registered",
+      "gst_registered",
+      "shop_act_registered",
+      "training_certificate",
+      "dpiit_recognized"
+    ],
+    "needs_owner_review": true,
+    "en": " Tick what you already have",
+    "hi": " जो आपके पास पहले से है, उस पर टिक करें",
+    "mr": " तुमच्याकडे आधीच जे आहे त्यावर खूण करा",
+    "help_en": " We never ask for the numbers, only whether you have them.",
+    "help_hi": " हम नंबर कभी नहीं पूछते, सिर्फ यह कि आपके पास है या नहीं।",
+    "help_mr": " आम्ही क्रमांक कधीच विचारत नाही, फक्त तुमच्याकडे आहे की नाही.",
+    "why_en": " Some schemes need Udyam or DPIIT first, so this shows which step is left.",
+    "why_hi": " कुछ योजनाओं के लिए पहले उद्यम या DPIIT चाहिए, इससे पता चलता है कौन सा कदम बाकी है।",
+    "why_mr": " काही योजनांसाठी आधी उद्यम किंवा DPIIT लागते, यावरून कोणते पाऊल बाकी आहे ते कळते."
+  },
+  {
+    "id": "q_fssai",
+    "stage": 8,
+    "sort": 3,
+    "kind": "single",
+    "facts": [
+      "fssai_status"
+    ],
+    "needs_owner_review": true,
+    "en": " Do you have a food licence (FSSAI)?",
+    "hi": " क्या आपके पास खाद्य लाइसेंस (FSSAI) है?",
+    "mr": " तुमच्याकडे अन्न परवाना (FSSAI) आहे का?",
+    "why_en": " Food work cannot be sold legally without the right FSSAI registration.",
+    "why_hi": " सही FSSAI पंजीकरण के बिना खाने का सामान कानूनी तौर पर नहीं बेचा जा सकता।",
+    "why_mr": " योग्य FSSAI नोंदणीशिवाय अन्नपदार्थ कायदेशीर विकता येत नाहीत."
+  },
+  {
+    "id": "q_owners_count",
+    "stage": 8,
+    "sort": 4,
+    "kind": "single",
+    "facts": [
+      "owners_count_band"
+    ],
+    "needs_owner_review": true,
+    "en": " How many people own this business?",
+    "hi": " इस व्यवसाय के कितने मालिक हैं?",
+    "mr": " या व्यवसायाचे किती मालक आहेत?",
+    "help_en": " Count everyone who has a share, even if the business is not registered.",
+    "help_hi": " जिसका भी हिस्सा है, हर व्यक्ति को गिनें, भले ही व्यवसाय पंजीकृत न हो।",
+    "help_mr": " ज्या प्रत्येकाचा वाटा आहे तो सर्वजण मोजा, व्यवसाय नोंदणीकृत नसला तरी.",
+    "why_en": " Women and SC/ST ownership shares only matter when there is more than one owner.",
+    "why_hi": " महिलाओं और SC/ST मालिकों का हिस्सा सिर्फ तब मायने रखता है जब एक से अधिक मालिक हों।",
+    "why_mr": " महिला व SC/ST मालकांचा वाटा फक्त एकाहून अधिक मालक असल्यासच महत्त्वाचा असतो."
+  },
+  {
+    "id": "q_women_share",
+    "stage": 8,
+    "sort": 5,
+    "kind": "single",
+    "facts": [
+      "women_ownership_band"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "all": [
+        {
+          "field": "owners_count_band",
+          "operator": "in",
+          "value": [
+            "two_to_five",
+            "more"
+          ]
+        }
+      ]
+    },
+    "en": " How much of the business is owned by women?",
+    "hi": " व्यवसाय में महिलाओं की हिस्सेदारी कितनी है?",
+    "mr": " व्यवसायात महिलांचा वाटा किती आहे?",
+    "help_en": " Include women who own a share and take part in decisions.",
+    "help_hi": " हिस्सा रखने वाली और निर्णयों में हिस्सा लेने वाली महिलाओं को जोड़ें।",
+    "help_mr": " वाटा असणाऱ्या व निर्णयात सहभागी महिलांचा समावेश करा.",
+    "why_en": " Stand-Up India and some procurement targets need at least 51% women ownership with control.",
+    "why_hi": " Stand-Up India और कुछ खरीद लक्ष्यों के लिए 51% महिला मालिकाना और नियंत्रण चाहिए।",
+    "why_mr": " Stand-Up India व काही खरेदी लक्ष्यांसाठी 51% महिला मालकी व नियंत्रण आवश्यक आहे."
+  },
+  {
+    "id": "q_scst_share",
+    "stage": 8,
+    "sort": 6,
+    "kind": "single",
+    "facts": [
+      "sc_st_ownership_band"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "all": [
+        {
+          "field": "owners_count_band",
+          "operator": "in",
+          "value": [
+            "two_to_five",
+            "more"
+          ]
+        }
+      ]
+    },
+    "en": " How much is owned by SC or ST owners?",
+    "hi": " SC या ST मालिकों की हिस्सेदारी कितनी है?",
+    "mr": " SC किंवा ST मालकांचा वाटा किती आहे?",
+    "help_en": " You can prefer not to say. This only checks reserved ownership targets.",
+    "help_hi": " आप उत्तर देना नहीं चाहें तो छोड़ सकते हैं। यह सिर्फ आरक्षित मालिकाना लक्ष्यों के लिए है।",
+    "help_mr": " तुम्ही उत्तर देऊ इच्छित नसल्यास सोडू शकता. हे फक्त राखीव मालकी लक्ष्यांसाठी आहे.",
+    "why_en": " Stand-Up India and procurement sub-targets look at SC/ST ownership.",
+    "why_hi": " Stand-Up India और खरीद के उप-लक्ष्य SC/ST मालिकाना देखते हैं।",
+    "why_mr": " Stand-Up India व खरेदीची उप-लक्ष्ये SC/ST मालकी पाहतात."
+  },
+  {
+    "id": "q_family_govt",
+    "stage": 8,
+    "sort": 7,
+    "kind": "single",
+    "facts": [
+      "family_govt_employee"
+    ],
+    "needs_owner_review": true,
+    "en": " Does anyone in your family work for the government?",
+    "hi": " क्या आपके परिवार में कोई सरकारी नौकरी करता है?",
+    "mr": " तुमच्या कुटुंबात कोणी सरकारी नोकरी करतो का?",
+    "help_en": " Include a spouse, parents or children. You can prefer not to say.",
+    "help_hi": " पति/पत्नी, माता-पिता या बच्चे शामिल करें। आप उत्तर देना नहीं चाहें तो छोड़ सकते हैं।",
+    "help_mr": " जोडीदार, पालक किंवा मुले यांचा समावेश करा. उत्तर देऊ नये असे वाटल्यास सोडू शकता.",
+    "why_en": " PM Vishwakarma is not for government employees or their families.",
+    "why_hi": " PM विश्वकर्मा सरकारी कर्मचारियों और उनके परिवार के लिए नहीं है।",
+    "why_mr": " PM विश्वकर्मा सरकारी कर्मचारी व त्यांच्या कुटुंबासाठी नाही."
+  },
+  {
+    "id": "q_family_schemes",
+    "stage": 8,
+    "sort": 8,
+    "kind": "multi_enum",
+    "facts": [
+      "family_prior_schemes"
+    ],
+    "needs_owner_review": true,
+    "en": " Has your spouse already taken a similar subsidy?",
+    "hi": " क्या आपके पति/पत्नी पहले ऐसी सब्सिडी ले चुके हैं?",
+    "mr": " तुमच्या जोडीदाराने आधी अशी अनुदान घेतली आहे का?",
+    "help_en": " Choose none if this does not apply. You can prefer not to say.",
+    "help_hi": " अगर लागू नहीं तो none चुनें। आप उत्तर देना नहीं चाहें तो छोड़ सकते हैं।",
+    "help_mr": " लागू नसल्यास none निवडा. उत्तर देऊ नये असे वाटल्यास सोडू शकता.",
+    "why_en": " Only one person per family can get PMEGP or CMEGP subsidy.",
+    "why_hi": " PMEGP या CMEGP की सब्सिडी एक परिवार में सिर्फ एक व्यक्ति ले सकता है।",
+    "why_mr": " PMEGP किंवा CMEGP अनुदान एक कुटुंबातील फक्त एकाच व्यक्तीला मिळू शकते."
+  },
+  {
+    "id": "q_loan_overdue",
+    "stage": 8,
+    "sort": 9,
+    "kind": "single",
+    "facts": [
+      "existing_loan_overdue"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "all": [
+        {
+          "field": "needs_loan",
+          "operator": "equals",
+          "value": true
+        }
+      ]
+    },
+    "en": " Do you have a loan that is overdue right now?",
+    "hi": " क्या अभी आपका कोई ऋण बकाया है?",
+    "mr": " सध्या तुमचे कोणते कर्ज थकबाकी आहे का?",
+    "help_en": " Only answer yes if a payment is already late. You can prefer not to say.",
+    "help_hi": " सिर्फ तब हाँ कहें जब भुगतान पहले से देर से है। आप उत्तर देना नहीं चाहें तो छोड़ सकते हैं।",
+    "help_mr": " फक्त जेव्हा हप्ता आधीच उशिरा आहे तेव्हाच हो निवडा. उत्तर देऊ नये असे वाटल्यास सोडू शकता.",
+    "why_en": " Banks check overdue loans first, so we can show routes that still work.",
+    "why_hi": " बैंक पहले बकाया ऋण देखते हैं, इसलिए हम काम करने वाले रास्ते दिखा सकते हैं।",
+    "why_mr": " बँका थकबाकी कर्जे आधी तपासतात, म्हणून आम्ही उपलब्ध मार्ग दाखवू शकतो."
+  },
+  {
+    "id": "q_exact_cost",
+    "stage": 9,
+    "sort": 1,
+    "kind": "number",
+    "facts": [
+      "project_cost_exact_inr"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "all": [
+        {
+          "field": "project_cost_band",
+          "operator": "exists"
+        }
+      ]
+    },
+    "en": " What is the exact project cost, in rupees?",
+    "hi": " काम की सही लागत कितने रुपये है?",
+    "mr": " प्रकल्पाचा नेमका खर्च किती रुपये आहे?",
+    "help_en": " This decides whether your project is within the scheme's limit.",
+    "help_hi": " इससे तय होता है कि आपका काम योजना की सीमा में है या नहीं।",
+    "help_mr": " यावरून तुमचा प्रकल्प योजनेच्या मर्यादेत आहे की नाही हे ठरते.",
+    "why_en": " A rough figure can sit on both sides of a scheme's limit; an exact one settles it.",
+    "why_hi": " अंदाजी रकम योजना की सीमा के दोनों तरफ हो सकती है; सही रकम से यह तय हो जाता है।",
+    "why_mr": " अंदाजे रक्कम योजनेच्या मर्यादेच्या दोन्ही बाजूला असू शकते; नेमकी रक्कम ते निश्चित करते."
+  },
+  {
+    "id": "q_matches_odop",
+    "stage": 9,
+    "sort": 2,
+    "kind": "yes_no",
+    "facts": [
+      "matches_district_odop"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "all": [
+        {
+          "field": "state",
+          "operator": "equals",
+          "value": "uttar_pradesh"
+        }
+      ]
+    },
+    "en": " Is what you make one of your district's ODOP products?",
+    "hi": " क्या आप जो बनाते हैं वह आपके जिले के ODOP उत्पादों में से एक है?",
+    "mr": " तुम्ही जे बनवता ते तुमच्या जिल्ह्याच्या ODOP उत्पादनांपैकी एक आहे का?",
+    "help_en": " Most UP districts have more than one chosen product, such as locks and metal craft in Aligarh. You can check on odopup.in.",
+    "help_hi": " UP के ज्यादातर जिलों में एक से ज्यादा चुने हुए उत्पाद हैं, जैसे अलीगढ़ में ताले और धातु शिल्प। आप odopup.in पर देख सकते हैं।",
+    "help_mr": " UP मधील बहुतेक जिल्ह्यांत एकापेक्षा जास्त निवडलेली उत्पादने आहेत, जसे अलीगडमध्ये कुलपे आणि धातुकाम. तुम्ही odopup.in वर पाहू शकता.",
+    "why_en": " UP's ODOP scheme only funds the products chosen for your own district.",
+    "why_hi": " UP की ODOP योजना सिर्फ आपके जिले के लिए चुने गए उत्पादों को पैसा देती है।",
+    "why_mr": " UP ची ODOP योजना फक्त तुमच्या जिल्ह्यासाठी निवडलेल्या उत्पादनांना पैसे देते."
+  },
+  {
+    "id": "q_exports",
+    "stage": 9,
+    "sort": 3,
+    "kind": "yes_no",
+    "facts": [
+      "exports"
+    ],
+    "needs_owner_review": true,
+    "en": " Will you sell outside India?",
+    "hi": " क्या आप भारत के बाहर बेचेंगे?",
+    "mr": " तुम्ही भारताबाहेर विक्री करणार का?",
+    "why_en": " Exporters need an IEC code, and some schemes are only for them.",
+    "why_hi": " निर्यातकों को IEC कोड चाहिए, और कुछ योजनाएं सिर्फ उनके लिए हैं।",
+    "why_mr": " निर्यातदारांना IEC क्रमांक लागतो, आणि काही योजना फक्त त्यांच्यासाठी आहेत."
+  },
+  {
+    "id": "q_sells_packaged",
+    "stage": 9,
+    "sort": 4,
+    "kind": "yes_no",
+    "facts": [
+      "sells_packaged"
+    ],
+    "needs_owner_review": true,
+    "en": " Will you sell in sealed packets?",
+    "hi": " क्या आप सीलबंद पैकेट में बेचेंगे?",
+    "mr": " तुम्ही बंद पाकिटात विक्री करणार का?",
+    "why_en": " Sealed packets must carry a legal label, which loose goods need not.",
+    "why_hi": " सीलबंद पैकेट पर कानूनी लेबल जरूरी है, खुले सामान पर नहीं।",
+    "why_mr": " बंद पाकिटावर कायदेशीर लेबल आवश्यक असते, सुट्या मालावर नसते."
+  },
+  {
+    "id": "q_poultry_unit",
+    "stage": 9,
+    "sort": 5,
+    "kind": "single",
+    "facts": [
+      "poultry_unit_type"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "any": [
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "poultry_broiler"
+        },
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "poultry_layer"
+        },
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "poultry_backyard"
+        },
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "poultry_breeding_hatchery"
+        }
+      ]
+    },
+    "en": " What kind of poultry unit is it?",
+    "hi": " मुर्गी पालन की इकाई किस तरह की है?",
+    "mr": " कुक्कुटपालन युनिट कोणत्या प्रकारचे आहे?",
+    "why_en": " The livestock scheme pays for breeding and hatchery units, not for meat sheds.",
+    "why_hi": " पशुधन योजना प्रजनन और हैचरी इकाई को पैसा देती है, मांस के शेड को नहीं।",
+    "why_mr": " पशुधन योजना पैदास आणि उबवणी युनिटला पैसे देते, मांस शेडला नाही."
+  },
+  {
+    "id": "q_poultry_birds",
+    "stage": 9,
+    "sort": 6,
+    "kind": "number",
+    "facts": [
+      "poultry_bird_count"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "any": [
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "poultry_broiler"
+        },
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "poultry_layer"
+        },
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "poultry_backyard"
+        },
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "poultry_breeding_hatchery"
+        }
+      ]
+    },
+    "en": " How many birds will you keep?",
+    "hi": " आप कितनी मुर्गियां रखेंगे?",
+    "mr": " तुम्ही किती पक्षी ठेवणार?",
+    "help_en": " For a breeding unit, count the parent birds.",
+    "help_hi": " प्रजनन इकाई के लिए पैरेंट पक्षी गिनें।",
+    "help_mr": " पैदास युनिटसाठी पालक पक्षी मोजा.",
+    "why_en": " The scheme sets a smallest and largest unit by number of birds.",
+    "why_hi": " योजना में पक्षियों की संख्या से इकाई की न्यूनतम और अधिकतम सीमा तय होती है।",
+    "why_mr": " योजनेत पक्ष्यांच्या संख्येवरून युनिटची किमान आणि कमाल मर्यादा ठरते."
+  },
+  {
+    "id": "q_goat_females",
+    "stage": 9,
+    "sort": 7,
+    "kind": "number",
+    "facts": [
+      "small_ruminant_females"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "all": [
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "goat_sheep"
+        }
+      ]
+    },
+    "en": " How many female goats or sheep will you keep for breeding?",
+    "hi": " प्रजनन के लिए कितनी मादा बकरी या भेड़ रखेंगे?",
+    "mr": " पैदाशीसाठी किती माद्या शेळ्या किंवा मेंढ्या ठेवणार?",
+    "why_en": " The scheme's unit size is counted in breeding females, not the whole flock.",
+    "why_hi": " योजना में इकाई का आकार प्रजनन मादाओं से गिना जाता है, पूरे झुंड से नहीं।",
+    "why_mr": " योजनेत युनिटचा आकार पैदाशीच्या माद्यांवरून मोजला जातो, संपूर्ण कळपावरून नाही."
+  },
+  {
+    "id": "q_goat_males",
+    "stage": 9,
+    "sort": 8,
+    "kind": "number",
+    "facts": [
+      "small_ruminant_males"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "all": [
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "goat_sheep"
+        }
+      ]
+    },
+    "en": " How many male goats or sheep will you keep for breeding?",
+    "hi": " प्रजनन के लिए कितने नर बकरे या भेड़ रखेंगे?",
+    "mr": " पैदाशीसाठी किती नर बोकड किंवा मेंढे ठेवणार?",
+    "why_en": " The scheme fixes how many males a unit must have for the females it keeps.",
+    "why_hi": " योजना तय करती है कि मादाओं की संख्या के हिसाब से कितने नर होने चाहिए।",
+    "why_mr": " योजना ठरवते की माद्यांच्या संख्येनुसार किती नर असावेत."
+  },
+  {
+    "id": "q_sows",
+    "stage": 9,
+    "sort": 9,
+    "kind": "number",
+    "facts": [
+      "sow_count"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "all": [
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "piggery"
+        }
+      ]
+    },
+    "en": " How many sows will you keep?",
+    "hi": " आप कितनी मादा सूअर रखेंगे?",
+    "mr": " तुम्ही किती माद्या डुकरे ठेवणार?",
+    "why_en": " The piggery unit size is counted in breeding sows.",
+    "why_hi": " सूअर पालन इकाई का आकार प्रजनन मादाओं से गिना जाता है।",
+    "why_mr": " वराहपालन युनिटचा आकार पैदाशीच्या माद्यांवरून मोजला जातो."
+  },
+  {
+    "id": "q_boars",
+    "stage": 9,
+    "sort": 10,
+    "kind": "number",
+    "facts": [
+      "boar_count"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "all": [
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "piggery"
+        }
+      ]
+    },
+    "en": " How many boars will you keep?",
+    "hi": " आप कितने नर सूअर रखेंगे?",
+    "mr": " तुम्ही किती नर डुकरे ठेवणार?",
+    "why_en": " The scheme fixes how many boars a unit must have for its sows.",
+    "why_hi": " योजना तय करती है कि मादाओं के हिसाब से कितने नर सूअर होने चाहिए।",
+    "why_mr": " योजना ठरवते की माद्यांच्या प्रमाणात किती नर डुकरे असावीत."
+  },
+  {
+    "id": "q_artisan_trade",
+    "stage": 9,
+    "sort": 11,
+    "kind": "single",
+    "facts": [
+      "artisan_trade"
+    ],
+    "needs_owner_review": true,
+    "en": " What is your trade?",
+    "hi": " आपका हुनर या पेशा क्या है?",
+    "mr": " तुमचा व्यवसाय किंवा कौशल्य कोणते आहे?",
+    "help_en": " PM Vishwakarma covers 18 traditional trades.",
+    "help_hi": " PM विश्वकर्मा में 18 पारंपरिक पेशे शामिल हैं।",
+    "help_mr": " PM विश्वकर्मामध्ये 18 पारंपरिक व्यवसाय येतात.",
+    "why_en": " PM Vishwakarma covers 18 named trades, and no others.",
+    "why_hi": " PM विश्वकर्मा में 18 तय पेशे आते हैं, उनके अलावा कोई नहीं।",
+    "why_mr": " PM विश्वकर्मामध्ये 18 ठरलेले व्यवसाय येतात, त्याशिवाय इतर नाहीत.",
+    "depends_on": {
+      "any": [
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "tailoring_garments"
+        },
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "handloom_weaving"
+        },
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "embroidery_printing"
+        },
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "carpentry_furniture"
+        },
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "pottery"
+        },
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "blacksmith_tools"
+        },
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "leather_footwear"
+        },
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "jewellery"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q_rooms",
+    "stage": 9,
+    "sort": 12,
+    "kind": "number",
+    "facts": [
+      "rooms_count"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "all": [
+        {
+          "field": "activity_codes",
+          "operator": "contains",
+          "value": "homestay"
+        }
+      ]
+    },
+    "en": " How many rooms will guests use?",
+    "hi": " मेहमानों के लिए कितने कमरे होंगे?",
+    "mr": " पाहुण्यांसाठी किती खोल्या असतील?",
+    "why_en": " Homestay schemes stop applying above a certain number of rooms.",
+    "why_hi": " होमस्टे योजनाएं तय कमरों से ज्यादा होने पर लागू नहीं होतीं।",
+    "why_mr": " ठरावीक खोल्यांपेक्षा जास्त असल्यास होमस्टे योजना लागू होत नाहीत."
+  },
+  {
+    "id": "q_innovative",
+    "stage": 9,
+    "sort": 13,
+    "kind": "yes_no",
+    "facts": [
+      "has_innovative_product"
+    ],
+    "needs_owner_review": true,
+    "en": " Is your product new, or built on your own technology?",
+    "hi": " क्या आपका उत्पाद नया है या आपकी अपनी तकनीक पर बना है?",
+    "mr": " तुमचे उत्पादन नवीन आहे की तुमच्या स्वतःच्या तंत्रज्ञानावर आधारित आहे?",
+    "why_en": " Startup and innovation funds are only for something new or improved.",
+    "why_hi": " स्टार्टअप और इनोवेशन फंड सिर्फ नई या बेहतर चीज के लिए हैं।",
+    "why_mr": " स्टार्टअप आणि नवोपक्रम निधी फक्त नवीन किंवा सुधारित गोष्टीसाठी आहे."
+  },
+  {
+    "id": "q_incorporation",
+    "stage": 9,
+    "sort": 14,
+    "kind": "date",
+    "facts": [
+      "incorporation_date"
+    ],
+    "needs_owner_review": true,
+    "depends_on": {
+      "all": [
+        {
+          "field": "entity_type",
+          "operator": "in",
+          "value": [
+            "llp",
+            "private_limited",
+            "opc",
+            "fpo",
+            "cooperative",
+            "trust_society"
+          ]
+        }
+      ]
+    },
+    "en": " When was your company registered?",
+    "hi": " आपकी कंपनी कब पंजीकृत हुई?",
+    "mr": " तुमची कंपनी केव्हा नोंदणीकृत झाली?",
+    "why_en": " DPIIT recognition and the tax holiday both have limits on company age.",
+    "why_hi": " DPIIT मान्यता और टैक्स छूट, दोनों में कंपनी की उम्र की सीमा है।",
+    "why_mr": " DPIIT मान्यता आणि करसवलत, दोन्हींना कंपनीच्या वयाची मर्यादा आहे."
+  },
+  {
+    "id": "q_collective",
+    "stage": 9,
+    "sort": 17,
+    "kind": "multi_enum",
+    "facts": [
+      "collective_member"
+    ],
+    "needs_owner_review": true,
+    "en": " Are you a member of an FPO, cooperative or SHG?",
+    "hi": " क्या आप FPO, सहकारी समिति या SHG के सदस्य हैं?",
+    "mr": " तुम्ही FPO, सहकारी संस्था किंवा बचत गटाचे सदस्य आहात का?",
+    "help_en": " Tick every group you belong to, or choose none.",
+    "help_hi": " हर समूह चुनें जिसके आप सदस्य हैं, या none चुनें।",
+    "help_mr": " ज्या प्रत्येक गटाचे सदस्य आहात ते निवडा, किंवा none निवडा.",
+    "why_en": " NRLM, FPO and cooperative routes give different support to members.",
+    "why_hi": " NRLM, FPO और सहकारी मार्ग सदस्यों को अलग मदद देते हैं।",
+    "why_mr": " NRLM, FPO व सहकारी मार्ग सदस्यांना वेगळी मदत देतात."
+  }
 ]

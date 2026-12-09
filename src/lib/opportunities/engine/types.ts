@@ -81,4 +81,8 @@ export type RecordVerdict = {
   decidedBy: string[]
   // Founder facts behind a "not for you".
   failedFacts: string[]
+  // Canonical facts the rules still need, even when the matching answer
+  // step was filtered out (for example the founder declined to answer).
+  // Pages name these so "one step away" always says what is missing.
+  missingFacts?: string[]
 }

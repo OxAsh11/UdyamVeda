@@ -46,7 +46,12 @@ export default function ActivityPicker({ lang, chosen, onChange }: Props) {
     setFinding(false)
   }
 
-  const listed = (results ?? []).filter(item => !chosen.some(existing => existing.id === item.id))
+  // Only show results once the founder has typed something; an empty search
+  // shows no fixed list, so the founder is never presented with a hard-coded
+  // set of activities that may not match their work.
+  const listed = query.trim()
+    ? (results ?? []).filter(item => !chosen.some(existing => existing.id === item.id))
+    : []
   const state = pickerState(query, results)
 
   return (
@@ -76,6 +81,9 @@ export default function ActivityPicker({ lang, chosen, onChange }: Props) {
             autoComplete="off"
             className="glass-input w-full px-4 py-3 text-base"
           />
+          {!query.trim() && (
+            <p className="text-xs text-slate-500">{t(lang, 'searchLabel')}</p>
+          )}
 
           <ul className="flex flex-col gap-2">
             {listed.map(item => (

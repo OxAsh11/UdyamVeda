@@ -326,3 +326,13 @@ describe('status and windows', () => {
     expect(classifyRecord(record(passes, { windows }), maharashtra, context, now).bucket).toBe('A')
   })
 })
+
+describe('naming what is still missing', () => {
+  it('carries the missing canonical facts onto a B verdict', () => {
+    const needsTraining = { all: [inMaharashtra, hasTraining] }
+    const verdict = classifyRecord(record(needsTraining), maharashtra, context, now)
+    expect(verdict.bucket).toBe('B')
+    expect(verdict.missingFacts).toEqual(['training_certificate'])
+    expect(verdict.steps).toEqual([{ kind: 'answer', factKey: 'training_certificate' }])
+  })
+})

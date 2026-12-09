@@ -68,6 +68,7 @@ function from(table: string) {
   const operation: Operation = { table, op: 'select', filters: {}, inList: null, payload: null }
   const builder = {
     select: () => builder,
+    limit: () => builder,
     eq: (column: string, value: unknown) => {
       operation.filters[column] = value
       return builder
