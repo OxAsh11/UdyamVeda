@@ -13,8 +13,8 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 ## Catalog totals
 
-- Schemes: **272** — by status: active 228, paused 18, closed 18, pending_renewal 8.
-- Freshness at generation: fresh ≤30d **138**, amber 31–60d **53**, stale >60d **81**, never checked **0**.
+- Schemes: **272** — by status: active 231, paused 18, closed 15, pending_renewal 8.
+- Freshness at generation: fresh ≤30d **143**, amber 31–60d **50**, stale >60d **79**, never checked **0**.
 - Machine criteria (distinct scheme×field): **1040**. Decidable from Stage 1–8 facts alone: **447 (43%)**.
 - Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **50**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
@@ -23,7 +23,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 - Most central-scheme criteria are **bank/department checks (572 of 1040)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
-- **81 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
+- **79 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
 ### Most frequent bank-check fields (conversion candidates)
 
@@ -104,7 +104,7 @@ None.
 | Financial Assistance to CBG Producers for Biomass Aggregation Machinery (BAM) (`mopng-cbg-biomass-aggregation-machinery`) | Ministry of Petroleum and Natural Gas - CBG/BAM | paused | 2026-09-09 | [source](https://mopng.gov.in/files/natural-gas/policies-and-guidelines/Revised-scheme-guideline.pdf) |
 | Promotion of MSMEs in North Eastern Region and Sikkim (`msme-promotion-north-eastern-region-sikkim-infrastructure`) | Ministry of Micro, Small and Medium Enterprises - Promotion of MSMEs in NER and Sikkim | active | 2026-09-09 | [source](https://ner-promotion.msme.gov.in/NERegion/NERLoginNew.aspx) |
 
-…and 41 more stale schemes (see the full table below).
+…and 39 more stale schemes (see the full table below).
 
 ## Web spot-checks (2026-12-09)
 
@@ -129,7 +129,7 @@ None.
 | Amma Two Wheeler Scheme for Working Women, Tamil Nadu (`amma-two-wheeler-scheme-tamil-nadu`) | Social Welfare and Women Empowerment Department, Government of Tamil Nadu | state (tamil_nadu) | active | fresh (0d) | 7 / 6 / 0 / 1 / 0 | — |
 | Animal Husbandry Infrastructure Development Fund (AHIDF) (`animal-husbandry-infrastructure-development-fund-ahidf`) | Department of Animal Husbandry and Dairying - AHIDF | central (India) | pending_renewal | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
 | Antariksh Venture Capital Fund (AVCF) (`antariksh-venture-capital-fund`) | Indian National Space Promotion and Authorisation Centre (IN-SPACe) | central (India) | active | amber (52d) | 5 / 1 / 0 / 4 / 0 | — |
-| APEDA BHARATI Export Enablement Acceleration (`apeda-bharati-export-enablement-acceleration`) | Agricultural and Processed Food Products Export Development Authority (APEDA) | central (India) | closed | amber (52d) | 7 / 0 / 0 / 7 / 0 | — |
+| APEDA BHARATI Export Enablement Acceleration (`apeda-bharati-export-enablement-acceleration`) | Agricultural and Processed Food Products Export Development Authority (APEDA) | central (India) | active | fresh (0d) | 7 / 0 / 0 / 7 / 0 | — |
 | Artificial Limbs / Assistive Equipments Scheme, Uttar Pradesh (`artificial-limbs-assistive-equipments-up`) | Empowerment of Persons with Disabilities Department, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Ambedkar Social Innovation and Incubation Mission (ASIIM) (`asiim-ambedkar-social-innovation-incubation-mission`) | Department of Social Justice and Empowerment (VCF-SC / IFCI Venture Capital Funds) | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | A Scheme for Promoting Innovation, Rural Industry and Entrepreneurship (ASPIRE) (`aspire-innovation-rural-industry-entrepreneurship`) | Ministry of Micro, Small and Medium Enterprises - ASPIRE | central (India) | active | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
@@ -254,7 +254,7 @@ None.
 | Micro and Small Enterprises Cluster Development Programme (MSE-CDP) (`micro-and-small-enterprises-cluster-development-programme`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | Micro Credit Finance Scheme, Maharashtra (LIDCOM) (`micro-credit-finance-lidcom-maharashtra`) | Leather Industries Development Corporation (LIDCOM), Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Micro Credit Finance Scheme (NSFDC) (`micro-credit-finance-nsfdc`) | National Scheduled Castes Finance and Development Corporation (NSFDC) | central (India) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
-| Scheme for Promotion of Surface Coal/Lignite Gasification Projects (2026 RFP) (`ministry-of-coal-surface-coal-lignite-gasification`) | Ministry of Coal - Surface Coal/Lignite Gasification | central (India) | closed | amber (52d) | 6 / 1 / 0 / 5 / 0 | — |
+| Scheme for Promotion of Surface Coal/Lignite Gasification Projects (2026 RFP) (`ministry-of-coal-surface-coal-lignite-gasification`) | Ministry of Coal - Surface Coal/Lignite Gasification | central (India) | active | fresh (0d) | 6 / 1 / 0 / 5 / 0 | — |
 | Production Linked Incentive Scheme for Drones and Drone Components (Closed) (`moca-production-linked-incentive-drones-components-closed`) | Ministry of Civil Aviation - Drone PLI | central (India) | closed | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | MoEFCC Environmental Clearance through PARIVESH (`moefcc-parivesh-environmental-clearance`) | Ministry of Environment, Forest and Climate Change - Environmental Impact Assessment | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Creation of Infrastructure for Agro Processing Clusters (APC) (`mofpi-agro-processing-cluster-pmksy`) | Ministry of Food Processing Industries - PMKSY | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
@@ -333,14 +333,14 @@ None.
 | PRIP Component B - Industry, Startup and MSME Pharma-MedTech R&D Projects (`prip-component-b-industry-startup-rd-projects`) | Department of Pharmaceuticals | central (India) | active | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | Procurement and Marketing Support (PMS) Scheme (`procurement-and-marketing-support-pms`) | Office of the Development Commissioner (MSME) - PMS | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | Production Linked Incentive Scheme 2.0 for IT Hardware (`production-linked-incentive-2-it-hardware`) | Ministry of Electronics and Information Technology - IPHW Division | central (India) | active | STALE (91d) | 5 / 2 / 0 / 3 / 0 | — |
-| Production Linked Incentive Scheme for Automobile and Auto Component Industry (`production-linked-incentive-automobile-auto-components`) | Ministry of Heavy Industries | central (India) | closed | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
+| Production Linked Incentive Scheme for Automobile and Auto Component Industry (`production-linked-incentive-automobile-auto-components`) | Ministry of Heavy Industries | central (India) | closed | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | Production Linked Incentive Scheme for Bulk Drugs (KSMs, DIs and APIs) (`production-linked-incentive-bulk-drugs-ksm-di-api`) | Department of Pharmaceuticals | central (India) | closed | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
 | Production Linked Incentive Scheme for Promoting Domestic Manufacturing of Medical Devices (`production-linked-incentive-medical-devices`) | Department of Pharmaceuticals | central (India) | closed | amber (52d) | 4 / 1 / 0 / 3 / 0 | — |
 | Production Linked Incentive Scheme for Pharmaceuticals (`production-linked-incentive-pharmaceuticals`) | Department of Pharmaceuticals | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
-| Production Linked Incentive Scheme for Specialty Steel (`production-linked-incentive-specialty-steel`) | Ministry of Steel | central (India) | closed | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
+| Production Linked Incentive Scheme for Specialty Steel (`production-linked-incentive-specialty-steel`) | Ministry of Steel | central (India) | closed | fresh (0d) | 5 / 0 / 0 / 5 / 0 | — |
 | Production Linked Incentive Scheme for Telecom and Networking Products (`production-linked-incentive-telecom-networking-products`) | Department of Telecommunications | central (India) | closed | amber (52d) | 3 / 1 / 0 / 2 / 0 | — |
 | Production Linked Incentive (PLI) Scheme for Textiles - Existing Participant Added-Product Track (`production-linked-incentive-textiles-existing-participants-added-products`) | Ministry of Textiles - PLI Textiles | central (India) | active | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
-| Production Linked Incentive (PLI) Scheme for Textiles - New Applicant Track (`production-linked-incentive-textiles-new-applicants`) | Ministry of Textiles - PLI Textiles | central (India) | closed | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
+| Production Linked Incentive (PLI) Scheme for Textiles - New Applicant Track (`production-linked-incentive-textiles-new-applicants`) | Ministry of Textiles - PLI Textiles | central (India) | active | fresh (0d) | 5 / 0 / 0 / 5 / 0 | — |
 | Promotion of Medical Device Parks (`promotion-of-medical-device-parks`) | Department of Pharmaceuticals | central (India) | closed | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Assistance for Protected Cultivation, Gujarat (`protected-cultivation-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Public Procurement Policy for Micro and Small Enterprises (MSEs) (`public-procurement-policy-for-micro-and-small-enterprises`) | Ministry of Micro, Small and Medium Enterprises | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
@@ -395,7 +395,7 @@ None.
 
 ### Agricultural and Processed Food Products Export Development Authority (APEDA)
 
-#### APEDA BHARATI Export Enablement Acceleration (`apeda-bharati-export-enablement-acceleration`) — closed, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### APEDA BHARATI Export Enablement Acceleration (`apeda-bharati-export-enablement-acceleration`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** applicant must apply under only one BHARATI category relevant to the business or solution; startup, exporter and FPC routes must satisfy the applicable Indian-registration and category conditions on the current APEDA page; a startup must generally be a private limited company, registered partnership or LLP, be no more than 5 years old, have not exceeded INR 10 crore turnover in any financial year, not be formed by splitting or reconstruction, and pursue innovation or a scalable model; participants must demonstrate export intent focused on international markets, APEDA scheduled agri-food products, export-enabling technology or SPS risk/compliance solutions; high-value agri-food and export-enabling technology applicants must have an MVP or commercialized product; SPS solution applicants may qualify with an idea, research paper, MVP or validated solution under the stated category; shortlisted or selected non-APEDA applicants must obtain the applicable APEDA RCMC before the acceleration phase; individual SPS solution applicants are expressly exempt from the merchant RCMC requirement; screening, business challenge, cohort selection and APEDA discretion are required; submission is not acceptance
 - **Exclusions:** The pilot application window has closed, and dates for later phases are yet to be announced.; BHARATI does not provide or guarantee direct funding, grants, investment or automatic access to other Government schemes; the 120-hour acceleration, 3 one-hour mentorship sessions, trade events, buyer connections, exposure visits and investor interactions are programme opportunities subject to selection, participation, availability and stated terms; only one category may be selected and a maximum of one representative may participate for an entity; APEDA may require INR 5,000 for the optional personalized one-to-one mentorship sessions; participants otherwise receive only the common acceleration content; applicants bear application, travel, attendance, infrastructure and related participation costs and must satisfy attendance, conduct, reporting, data-use and disclosure conditions
@@ -2076,7 +2076,7 @@ None.
 
 ### Ministry of Coal - Surface Coal/Lignite Gasification
 
-#### Scheme for Promotion of Surface Coal/Lignite Gasification Projects (2026 RFP) (`ministry-of-coal-surface-coal-lignite-gasification`) — closed, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### Scheme for Promotion of Surface Coal/Lignite Gasification Projects (2026 RFP) (`ministry-of-coal-surface-coal-lignite-gasification`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the applicant must set up a new surface coal/lignite gasification project in India; the project must produce an eligible Product under the RFP; the applicant must arrange coal/lignite, other raw materials and product offtake; the application must pass the RFP's technical, financial, responsiveness and selection process
 - **Machine criteria:** 6 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 5, unmapped: 0.
@@ -2282,7 +2282,7 @@ None.
 
 ### Ministry of Heavy Industries
 
-#### Production Linked Incentive Scheme for Automobile and Auto Component Industry (`production-linked-incentive-automobile-auto-components`) — closed, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### Production Linked Incentive Scheme for Automobile and Auto Component Industry (`production-linked-incentive-automobile-auto-components`) — closed, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** applicant must satisfy the applicable Indian company and manufacturer criteria; product must be an eligible Advanced Automotive Technology product or component under the current guidelines; global-group revenue, domestic investment, sales, domestic value addition and other track conditions must be evidenced; the applicant must satisfy the applicable scheme approval, testing, localization, reporting and claim conditions; the official implementation and application route must be followed
 - **Exclusions:** products outside the current eligible AAT list; claims based only on the scheme budgetary outlay; applications or claims that ignore current amendments, approval conditions or performance milestones; businesses unable to evidence the relevant manufacturing, investment and sales conditions
@@ -2673,7 +2673,7 @@ None.
 
 ### Ministry of Steel
 
-#### Production Linked Incentive Scheme for Specialty Steel (`production-linked-incentive-specialty-steel`) — closed, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Production Linked Incentive Scheme for Specialty Steel (`production-linked-incentive-specialty-steel`) — closed, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the applicant is an eligible Indian company or participating group/JV route under the current PLI documents; the proposed product falls within the applicable specialty-steel target segment or PLI 1.2 product sub-category; the company can demonstrate the committed investment, capacity, production, sales, technology and other scheme evidence required by the applicable round; the company has been selected or a current official application invitation is open; the current record does not assume a new window; claims are made only after the applicable investment and production commitments and verification conditions are satisfied
 - **Exclusions:** the scheme outlay, committed investment, capacity or employment figures are not an applicant benefit ceiling; a company not selected under a concluded round must not be told that it can apply through this record without a current official invitation; incentive is performance-linked and depends on approved product, investment, production, sales, reporting and verification conditions; ordinary steel products outside the applicable target categories are excluded; loan, grant, subsidy, reimbursement and PLI values must not be combined into one eligible-value figure; MoU, claim, audit, quality, environmental, labour, tax and other statutory obligations remain separate
@@ -2708,7 +2708,7 @@ None.
   - `current_notified_hsn_code_match` → bank (The bank or department will check: current notified hsn code match)
   - `fresh_investment_threshold_met` → bank (The bank or department will check: fresh investment threshold)
 
-#### Production Linked Incentive (PLI) Scheme for Textiles - New Applicant Track (`production-linked-incentive-textiles-new-applicants`) — closed, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Production Linked Incentive (PLI) Scheme for Textiles - New Applicant Track (`production-linked-incentive-textiles-new-applicants`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** applicant manufactures products in the notified product lists and maintains the required product and accounting evidence; for subsequent rounds, the applicant satisfies the applicable amended minimum plan investment threshold: INR 150 crore for Part I or INR 50 crore for Part II, excluding land and administrative-building cost; the project or separate project unit satisfies the applicable company, distinct-books, investment, turnover and GST invoice conditions; the participant achieves the prescribed threshold turnover and applicable incremental-turnover condition in the performance year; only notified products manufactured by the registered participant and invoiced with the relevant 8-digit HS code are counted
 - **Exclusions:** trading, job work, non-notified products, captive consumption or related transactions that do not satisfy the applicable rules; turnover or investment presented as a guarantee of incentive payment; claims that use the original 2021 thresholds without reconciling subsequent amendments; new applications after the latest verified application deadline or outside the notified portal route; land and administrative-building cost counted as eligible plan investment
