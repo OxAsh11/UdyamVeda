@@ -32,6 +32,20 @@ for (const record of data.new_records ?? []) {
     if (!String(source.anchor ?? '').trim()) problems.push(`${record.slug}: primary source has no anchor`)
   }
 }
+
+// The pack insert joins on o.slug = x.slug, so a pack_map key that matches no
+// published slug drops its rows silently with no error. Batch 4 lost 4 rows to
+// a one-character typo this way.
+const publishedSlugs = new Set([
+  ...(data.new_records ?? []).map(record => record.slug),
+  ...(data.corrections ?? []).map(correction => correction.slug ?? correction),
+])
+for (const slug of Object.keys(data.packs ?? {})) {
+  if (!publishedSlugs.has(slug)) {
+    problems.push(`packs key "${slug}" matches no published slug — its pack rows would be dropped silently`)
+  }
+}
+
 if (problems.length) {
   console.error(`Seed validation failed:\n- ${problems.join('\n- ')}`)
   process.exit(1)

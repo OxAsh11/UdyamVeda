@@ -4,7 +4,7 @@
   "packs": {
     "mukhyamantri-gram-parivahan-yojana": ["services_retail"],
     "chief-minister-divyangjan-empowerment-scheme-sambal": ["food", "livestock_fisheries", "agri", "manufacturing", "services_retail"],
-    "mahila-samridhi-yojana-maharashtra": ["artisan", "manufacturing", "services_retail", "agri"],
+    "mahila-samriddhi-yojana-maharashtra": ["artisan", "manufacturing", "services_retail", "agri"],
     "kisan-samriddhi-yojana-jharkhand": ["agri", "livestock_fisheries"],
     "bhausaheb-fundkar-falbag-lagvad-yojana": ["agri"],
     "beej-masaale-ki-yojana": ["agri"],
