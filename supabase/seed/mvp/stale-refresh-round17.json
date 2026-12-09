@@ -1,0 +1,30 @@
+{
+  "_note": "Stale-queue refresh round 17 (2026-12-09): paused-status audit (16 paused records; 3 fresh excluded — Bihar Laghu Udyami, MMUY Bihar, E-YUVA refreshed round 16). Firecrawl-verified flips paused -> active: BIRAC AcE Fund (operating fund-of-funds: partners listed, funded-startup registry on birac.nic.in), MoFPI Integrated Cold Chain (409 approved projects as on 30.06.2026; status list as on 27.10.2026; 35%/50% storage-infrastructure and 50%/75% value-addition grants), RPTUAS (pharma-dept index: revamped guidelines 11.03.2024 + modification 21.03.2026), National Startup Awards (NSA 6.0 launched 27.10.2026 per PIB; applications 27.10-20.11.2026; Rs 25 lakh per category), GREAT scheme (PIB: 24 startups approved at Rs 12.16 crore total cost, max Rs 50 lakh per proposal; revised guidelines published). Note-only: MoFPI APC (umbrella PMKSY page lists it as a continuing component — discontinued list covers Mega Food Parks/BFL/HR-promotional/Skill-HACCP only; APC page: 35%/50% credit-linked grants to Rs 10 crore). Deferred paused audits: LEAP + SITARE (empty JS renders), C2S, DRDO TDF, ADITI (tunnel failure), CBG-BAM, RKVY SAMRIDDHI + NAVODAYA (not attempted this round).",
+  "_reason": "claude-code:stale-refresh-round17-2026-12-09",
+  "corrections": [
+    {
+      "slug": "birac-ace-fund-biotech-fund-of-funds",
+      "changes": { "status": "active", "application": { "window_note": "Status corrected from paused: the AcE Fund page (birac.nic.in, scraped Dec 2026) lists operating fund partners (SEBI Category I/II AIFs), investment commitments vs actuals, and a registry of startups/SMEs funded by daughter funds, which commit 2x BIRAC's investment into biotech startups. Access is through AcE fund partners — amber-band refresh at 46 days." } }
+    },
+    {
+      "slug": "mofpi-integrated-cold-chain-value-addition-pmksy",
+      "changes": { "status": "active", "application": { "window_note": "Status corrected from paused: the Cold Chain Scheme page (mofpi.gov.in/schemes/cold-chain-scheme, scraped Dec 2026) lists 409 approved cold-chain projects as on 30.06.2026 with implementation status as on 27.10.2026; grants of 35% (general) / 50% (NE-Himalayan-ITDP-Islands) for storage infrastructure and 50%/75% for value-addition/processing infrastructure. Projects are set up by firms, cooperatives, SHGs and FPOs against notified EoIs." } }
+    },
+    {
+      "slug": "revamped-pharmaceutical-technology-upgradation-assistance-scheme",
+      "changes": { "status": "active", "application": { "window_note": "Status corrected from paused: pharma-dept.gov.in lists RPTUAS revamped guidelines dated 11.03.2024 and a further modification of scheme clauses dated 21.03.2026 (amber-edge refresh at 52 days). The revamped PTUAS supports pharmaceutical units' technology upgradation — confirm the current application window on the department schemes page." } }
+    },
+    {
+      "slug": "national-startup-awards",
+      "changes": { "status": "active", "application": { "window_note": "Status corrected from paused: DPIIT launched National Startup Awards 6.0 on 27.10.2026 (PIB) with applications open 27.10-20.11.2026 across 20 sectoral and 3 special categories, Rs 25 lakh cash prize per winning category. Editions run annually — watch startupindia.gov.in for the next NSA call." } }
+    },
+    {
+      "slug": "great-technical-textiles-startup-grant",
+      "changes": { "status": "active", "application": { "window_note": "Status corrected from paused: PIB records 24 startups approved under GREAT (National Technical Textiles Mission) at total cost Rs 12.16 crore (GoI share Rs 10.79 crore), with maximum support of Rs 50 lakh per approved proposal and revised guidelines published (amber-edge refresh at 52 days). Apply through empanelled incubators under the current GREAT guidelines." } }
+    },
+    {
+      "slug": "mofpi-agro-processing-cluster-pmksy",
+      "changes": { "application": { "window_note": "APC page is current at mofpi.gov.in/schemes/agro-processing-cluster (scraped Dec 2026): grants-in-aid at 35% general / 50% NE-Himalayan-ITDP-Islands-SC/ST of eligible project cost, capped at Rs 10 crore, credit-linked (not back-ended), for clusters with basic enabling + core infrastructure and at least 5 processing units (min Rs 25 crore investment). The PMKSY umbrella page confirms APC continues (the 15th-FC discontinuation list covers Mega Food Parks, backward/forward linkages and HR-promotional components, not APC). Note the older /en/announcements/ URL now 404s." } }
+    }
+  ]
+}
