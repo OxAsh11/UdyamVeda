@@ -1,0 +1,489 @@
+{
+  "_note": "Batch 10 expansion (2026-12-09): PM-KISAN, PMFBY and general KCC (genuinely missing central flagships, verified from scheme guidelines/scrape detail), plus state parents Pocra (Maharashtra climate-resilient agriculture project subsidies for FPOs/SHGs/farmer groups), Bihar Rajya Fasal Sahayata (crop-loss assistance Rs 7,500-10,000/ha up to 2 ha), Jharkhand Rajya Fasal Rahat (Rs 3,000-4,000/acre by loss band, Raiyat/Bataidaar small/marginal farmers), and Gujarat AGR remainders (on-farm storage sorting-grading 50% caps, medicinal/aromatic crops 75% up to Rs 11,250/ha, dragon fruit 50%/75% SC-ST up to Rs 3-4.5 lakh/ha). afaefc skipped as duplicate of Batch 8 fruit-crop expansion (identical benefit text).",
+  "_reason": "claude-code:catalog-batch10-2026-12-09",
+  "packs": {
+    "pm-kisan": ["agri", "livestock_fisheries"],
+    "pmfby": ["agri"],
+    "kisan-credit-card": ["agri", "livestock_fisheries", "food"],
+    "nanaji-deshmukh-krishi-sanjivani-pocra": ["agri", "livestock_fisheries"],
+    "bihar-rajya-fasal-sahayata-yojana": ["agri"],
+    "jharkhand-rajya-fasal-rahat-yojana": ["agri"],
+    "on-farm-storage-sorting-grading-gujarat": ["agri"],
+    "medicinal-aromatic-crops-assistance-gujarat": ["agri"],
+    "dragon-fruit-cultivation-assistance-gujarat": ["agri"]
+  },
+  "new_records": [
+    {
+      "slug": "pm-kisan",
+      "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "central",
+      "locations": ["India"],
+      "canonical_url": "https://fw.pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf",
+      "authority": { "name": "Department of Agriculture and Farmers Welfare", "level": "central", "department": "Ministry of Agriculture and Farmers Welfare", "official_url": "https://fw.pmkisan.gov.in" },
+      "version": {
+        "title": "PM-KISAN — income support for landholding farmer families",
+        "summary": "Rs 6,000 per year paid in three equal instalments of Rs 2,000 directly to landholding farmer families (husband, wife and minor children) with cultivable land in their names.",
+        "objective": "Supplement the financial needs of landholding farmer families across the country through direct income support.",
+        "legal_basis": "Central Sector Scheme of the Department of Agriculture and Farmers Welfare (PM-KISAN operational guidelines).",
+        "eligibility": {
+          "conditions": [
+            "All landholding farmers' families with cultivable land holding in their names (as on the notified cut-off)"
+          ],
+          "exclusions": [
+            "Institutional landholders and farmer families with members in higher economic status categories (income-tax payers, constitutional post holders, government employees (excluding MTS/Group D/multi-tasking staff), professionals such as doctors/engineers/lawyers/chartered accountants, and pensioners drawing more than Rs 10,000/month) as per PM-KISAN guidelines"
+          ]
+        },
+        "application": { "route": "Enrol on the PM-KISAN portal / through CSCs with land records, Aadhaar seeding and e-KYC; instalments are paid by DBT to the Aadhaar-seeded bank account.", "fees": "No application fee.", "portal": "https://fw.pmkisan.gov.in", "window_note": "e-KYC (OTP/biometric/face) is mandatory to keep instalments flowing; land seeding must be complete." },
+        "fine_print": { "amount": "Rs 6,000/- per year in 3 equal installments of Rs 2,000/- every four months to each eligible family." },
+        "benefit_summary": { "summary": "Rs 6,000/year (3 instalments of Rs 2,000) by DBT to eligible landholding farmer families nationwide.", "headline": "Rs 6,000/year income support for landholding farmer families", "types": ["subsidy"] },
+        "completeness": 0.96
+      },
+      "benefits": [{ "benefit_type": "subsidy", "label": "Rs 6,000 per year in three instalments of Rs 2,000 by DBT", "amount_max": 6000 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Land records (khata/khatauni) seeded on the PM-KISAN portal", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar with Aadhaar-seeded bank account and completed e-KYC", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Register on the PM-KISAN portal with land documents" },
+        { "step_number": 2, "title": "Complete land seeding and e-KYC" },
+        { "step_number": 3, "title": "Receive Rs 2,000 instalments by DBT every four months" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Instalments on the PM-KISAN cycle; e-KYC mandatory." }],
+      "sources": [
+        { "url": "https://fw.pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf", "kind": "guideline", "title": "PM-KISAN Operational Guidelines", "anchor": "An amount of Rs 6,000/- per year in 3 equal installments of Rs 2,000/- every four months is provided to each eligible family", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "current_work", "operator": "in", "value": ["farmer", "self_employed"] },
+          { "field": "land_record_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "pmfby",
+      "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "central",
+      "locations": ["India"],
+      "canonical_url": "https://pmfby.gov.in/",
+      "authority": { "name": "Department of Agriculture and Farmers Welfare", "level": "central", "department": "Ministry of Agriculture and Farmers Welfare", "official_url": "https://pmfby.gov.in" },
+      "version": {
+        "title": "PMFBY — crop insurance with subsidised farmer premium",
+        "summary": "Crop insurance for notified crops in notified areas: farmer premium capped at 2% (kharif food/oilseeds), 1.5% (rabi food/oilseeds) and 5% (commercial/horticultural annual crops), with the balance premium subsidised by government and comprehensive yield-loss cover.",
+        "objective": "Insure farmers against crop failure from natural calamities so that cultivation remains viable and credit continues.",
+        "legal_basis": "Central Sector Scheme of the Department of Agriculture and Farmers Welfare (PMFBY operational guidelines, state-notified crops/areas).",
+        "eligibility": {
+          "conditions": [
+            "All farmers including tenant farmers and sharecroppers growing notified crops in notified areas, with an insurable interest in the crop",
+            "Valid/authenticated land ownership certificate or land tenure agreement; apply within the prescribed window (usually within 2 weeks of sowing-season start)"
+          ],
+          "exclusions": [
+            "Crop losses in non-notified areas and losses outside the crop cycle generally not covered; no duplicate compensation for the same loss"
+          ]
+        },
+        "application": { "route": "Enrol through banks, CSCs or the PMFBY portal before the season cut-off with land/tenancy documents; claims are assessed by the implementing insurance company under the scheme.", "fees": "Farmer premium share is capped (2% kharif, 1.5% rabi, 5% commercial/horticultural); balance subsidised by government.", "portal": "https://pmfby.gov.in", "window_note": "Enrolment closes seasonally (usually within 2 weeks of sowing start) — check your state's notified crops/areas and cut-off dates." },
+        "fine_print": { "premium": "Farmer premium capped at 2% for kharif food & oilseeds, 1.5% for rabi food & oilseeds, 5% for yearly commercial/horticultural crops; for North-Eastern states, J&K and Himachal Pradesh the government also pays the entire premium. Remaining premium is government-subsidised." },
+        "benefit_summary": { "summary": "Crop insurance at a capped farmer premium (1.5–5% of sum insured) with government-subsidised balance premium and yield-loss cover.", "headline": "Crop insurance at 1.5–5% farmer premium with full yield-loss cover", "types": ["subsidy", "insurance"] },
+        "completeness": 0.96
+      },
+      "benefits": [{ "benefit_type": "subsidy", "label": "Premium subsidy: farmer pays capped 1.5% (rabi) / 2% (kharif) / 5% (commercial-horticultural) of sum insured; balance subsidised by government" }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Land ownership certificate or valid land-tenure agreement for the insured crop", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar and bank account", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Enrol before the season cut-off through a bank/CSC/PMFBY portal with land documents" },
+        { "step_number": 2, "title": "Pay the capped farmer premium share" },
+        { "step_number": 3, "title": "Claim assessed on yield loss in notified areas" }
+      ],
+      "windows": [{ "window_type": "seasonal", "label": "Seasonal enrolment windows notified by states (kharif/rabi)." }],
+      "sources": [
+        { "url": "https://pmfby.gov.in/", "kind": "agency", "title": "PMFBY portal (Department of Agriculture and Farmers Welfare)", "anchor": "Maximum premium payable by the farmer will be 2% for Kharif food and oilseed crops, 1.5% for rabi food and oilseeds and 5% for yearly commercial or horticultural crops; remaining premium subsidized by government", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "current_work", "operator": "in", "value": ["farmer", "self_employed"] },
+          { "field": "land_record_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "kisan-credit-card",
+      "name": "Kisan Credit Card (crop and general)",
+      "opportunity_type": "loan",
+      "status": "active",
+      "coverage": "central",
+      "locations": ["India"],
+      "canonical_url": "https://www.nabard.org/",
+      "authority": { "name": "National Bank for Agriculture and Rural Development (NABARD)", "level": "central", "department": "Department of Financial Services / RBI KCC framework", "official_url": "https://www.nabard.org" },
+      "version": {
+        "title": "Kisan Credit Card — crop production credit through banks",
+        "summary": "Bank crop loans under KCC limits set by the District Level Technical Committee (scale of finance × area, plus post-harvest/household and repairs/maintenance components and insurance), with interest subvention on prompt repayment under the prevailing scheme.",
+        "objective": "Provide adequate and timely credit to farmers for cultivation, post-harvest expenses, maintenance of farm assets and allied activities through a single card.",
+        "legal_basis": "KCC scheme framework of the Government of India/RBI implemented by banks with NABARD refinance (general crop KCC; the animal-husbandry/fisheries variant is a separate record).",
+        "eligibility": {
+          "conditions": [
+            "Individual/joint borrower farmer who is an owner cultivator",
+            "Tenant farmers, oral lessees and sharecroppers",
+            "Self-help groups or joint liability groups of farmers including tenant farmers and sharecroppers"
+          ],
+          "exclusions": []
+        },
+        "application": { "route": "Apply at your bank branch (or via JanSamarth) with land/tenancy documents, KCC application and KYC; the card limit is fixed by the DLTC scale of finance for your crop and area.", "fees": "Processing charges, if any, are set by the bank.", "portal": "https://www.nabard.org" },
+        "fine_print": { "limit_components": "First-year limit = scale of finance × area cultivated + 10% towards post-harvest/household-consumption + 20% towards repairs/maintenance of farm assets + crop/asset insurance components; subsequent-year limits follow renewal norms." },
+        "benefit_summary": {
+          "summary": "Crop-production working-capital credit under DLTC-determined KCC limits for owner cultivators, tenants, sharecroppers, SHGs and JLGs.",
+          "headline": "Kisan Credit Card crop loans up to DLTC-determined limits",
+          "types": ["loan"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "loan", "label": "KCC crop-production credit limit per DLTC scale of finance (with post-harvest, maintenance and insurance components)" }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Land/tenancy documents for the cultivated area", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar and bank account details", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Apply at your bank branch with land/tenancy documents" },
+        { "step_number": 2, "title": "Bank fixes the KCC limit per DLTC scale of finance" },
+        { "step_number": 3, "title": "Draw crop loans within the limit each season" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Available through the year at banks." }],
+      "sources": [
+        { "url": "https://www.nabard.org/", "kind": "agency", "title": "NABARD: Kisan Credit Card (crop loans framework)", "anchor": "Eligible: individual/joint borrower owner cultivators; tenant farmers, oral lessees and share croppers; Self Help Groups or Joint Liability Groups of farmers", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
+          {
+            "any": [
+              { "field": "current_work", "operator": "in", "value": ["farmer", "self_employed"] },
+              { "field": "entity_type", "operator": "in", "value": ["shg", "self_help_group", "cooperative", "cooperative_society"] }
+            ]
+          },
+          { "field": "land_record_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "nanaji-deshmukh-krishi-sanjivani-pocra",
+      "name": "Nanaji Deshmukh Krishi Sanjivani Prakalp (POCRA), Maharashtra",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["maharashtra"],
+      "canonical_url": "https://mahapocra.gov.in/",
+      "authority": { "name": "Agriculture Department, Government of Maharashtra", "level": "state", "department": "Project Management Unit, POCRA (World Bank assisted)", "official_url": "https://mahapocra.gov.in" },
+      "version": {
+        "title": "POCRA — climate-resilient agriculture subsidies (Maharashtra project districts)",
+        "summary": "Back-ended subsidies for climate-resilient farm investments — protected cultivation (polyhouse/poly tunnels), drip/sprinkler and farm-pond water conservation, climate-resilient seed production — for farmer groups, FPOs and SHGs in POCRA project districts/villages.",
+        "objective": "Build climate resilience in dryland agriculture through farm investments, water budgeting and producer collectives in project villages.",
+        "legal_basis": "Government of Maharashtra project (World Bank assisted), implemented by the Agriculture Department through project districts.",
+        "eligibility": {
+          "conditions": [
+            "Farmer producer companies (minimum 100 farmer members from the district) for agribusiness components; registered farmer groups/SHGs in project villages",
+            "Eligible groups of interested/qualified farmers, women or landless individuals registered with a government department (ATMA/MAVIM/MSRLM etc.) selected in the village"
+          ],
+          "exclusions": []
+        },
+        "application": { "route": "Apply through the village/cluster selection under POCRA via the Agriculture Department/DBT portal for the component you qualify for.", "fees": "No application fee is stated.", "portal": "https://dbt.mahapocra.gov.in", "window_note": "Project-village and district eligibility applies — confirm your village/district is a POCRA project area before applying." },
+        "fine_print": { "components": "Back-ended subsidies for climate-resilient initiatives (protected cultivation, on-farm water conservation incl. drip/sprinklers/farm ponds and linings, climate-resilient seed production), with special assistance for FPOs and SHGs." },
+        "benefit_summary": {
+          "summary": "Back-ended subsidies for climate-resilient farm investments (polyhouse, drip/sprinkler, farm ponds, seed production) for groups/FPOs in POCRA project villages.",
+          "headline": "Back-ended subsidies for climate-resilient farm investments (project districts)",
+          "types": ["capital_subsidy"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "capital_subsidy", "label": "Back-ended subsidy for climate-resilient farm investments (protected cultivation, drip/sprinkler, farm ponds, seed production) as per component norms" }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Group/FPO registration and member details; land records for farm investments", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar and bank details of the applicant/group", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Confirm your village/district is a POCRA project area" },
+        { "step_number": 2, "title": "Apply through the Agriculture Department/DBT portal for the component" },
+        { "step_number": 3, "title": "Establish the investment and receive the back-ended subsidy" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Component-wise calls in project districts." }],
+      "sources": [
+        { "url": "https://mahapocra.gov.in/", "kind": "agency", "title": "Maharashtra POCRA portal", "anchor": "Back ended financial subsidies for Farmers to adopt climate resilient agricultural initiatives in their farms", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "maharashtra" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          {
+            "any": [
+              { "field": "current_work", "operator": "in", "value": ["farmer", "self_employed"] },
+              { "field": "entity_type", "operator": "in", "value": ["shg", "self_help_group", "fpo", "farmer_producer_company", "cooperative", "cooperative_society"] }
+            ]
+          }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "bihar-rajya-fasal-sahayata-yojana",
+      "name": "Bihar Rajya Fasal Sahayata Yojna",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["bihar"],
+      "canonical_url": "https://dbtagriculture.bihar.gov.in/",
+      "authority": { "name": "Co-operative Department, Government of Bihar", "level": "state", "official_url": "https://dbtagriculture.bihar.gov.in" },
+      "version": {
+        "title": "Bihar Rajya Fasal Sahayata — crop-loss assistance",
+        "summary": "Assistance of Rs 7,500/hectare (up to 2 hectares, max Rs 15,000) for a 20% yield shortfall and Rs 10,000/hectare (max Rs 20,000) for shortfalls above 20% versus threshold yield, for Bihar farmers cultivating own or others' land.",
+        "objective": "Relieve crop losses from yield shortfalls against threshold yields for Bihar farmers, including tenants and sharecroppers.",
+        "legal_basis": "State crop-relief scheme of the Co-operative Department, Government of Bihar (DBT agriculture portal).",
+        "eligibility": {
+          "conditions": [
+            "Farmer cultivating own land, others' land, or both",
+            "DBT-portal registration with land/tenancy documentation as applicable"
+          ],
+          "exclusions": []
+        },
+        "application": { "route": "Apply on the Bihar agriculture DBT portal with land/tenancy documents; assistance follows yield-loss assessment against threshold yield.", "fees": "No application fee is stated.", "portal": "https://dbtagriculture.bihar.gov.in" },
+        "fine_print": { "rates": "20% shortfall vs threshold yield: Rs 7,500/hectare up to 2 ha (max Rs 15,000). Above 20% shortfall: Rs 10,000/hectare up to 2 ha (max Rs 20,000)." },
+        "benefit_summary": {
+          "summary": "Crop-loss assistance of Rs 7,500–10,000 per hectare (max Rs 15,000–20,000) for Bihar farmers with 20%+ yield shortfall.",
+          "headline": "Rs 7,500–10,000/hectare crop-loss assistance (max 2 hectares)",
+          "types": ["subsidy"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "subsidy", "label": "Crop-loss assistance Rs 7,500/ha (20% shortfall) to Rs 10,000/ha (above 20% shortfall), max 2 hectares", "amount_max": 20000 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Land/tenancy documents and DBT registration", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar-linked bank account", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Register on the DBT agriculture portal" },
+        { "step_number": 2, "title": "Apply with land/tenancy documents for the season" },
+        { "step_number": 3, "title": "Assistance paid by DBT after yield-loss assessment" }
+      ],
+      "windows": [{ "window_type": "seasonal", "label": "Seasonal applications through the DBT agriculture portal." }],
+      "sources": [
+        { "url": "https://dbtagriculture.bihar.gov.in/", "kind": "agency", "title": "Bihar Agriculture DBT: Rajya Fasal Sahayata Yojana", "anchor": "20% reduction in actual yield rate: total assistance Rs 15,000 at Rs 7,500 per hectare up to maximum two hectares; above 20% reduction: Rs 20,000 at Rs 10,000 per hectare", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "bihar" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "current_work", "operator": "in", "value": ["farmer", "self_employed"] },
+          { "field": "land_record_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "jharkhand-rajya-fasal-rahat-yojana",
+      "name": "Jharkhand Rajya Fasal Rahat Yojana",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["jharkhand"],
+      "canonical_url": "https://jrfry.jharkhand.gov.in/",
+      "authority": { "name": "Agriculture, Animal Husbandry and Co-operative Department, Government of Jharkhand", "level": "state", "official_url": "https://jrfry.jharkhand.gov.in" },
+      "version": {
+        "title": "Fasal Rahat — assured crop-loss assistance (Jharkhand)",
+        "summary": "Assured assistance of Rs 3,000/acre for 30–50% crop loss and Rs 4,000/acre for above 50% loss (up to 5 acres) for small/marginal Raiyat and Bataidaar farmers in Jharkhand, kharif and rabi.",
+        "objective": "Provide assured crop-loss relief without intermediaries to small and marginal farmers in Jharkhand.",
+        "legal_basis": "Government of Jharkhand scheme of the Agriculture, Animal Husbandry and Co-operative Department.",
+        "eligibility": {
+          "conditions": [
+            "Permanent resident small/marginal farmer (Raiyat or Bataidaar/sharecropper), aged 18+, with Aadhaar",
+            "Agricultural land between 10 decimals and 5 acres with requisite land papers (LPC/land receipts); government/non-majurua land with lease/settlement documents also eligible"
+          ],
+          "exclusions": []
+        },
+        "application": { "route": "Apply on the JRFY portal with land papers and Aadhaar; assistance follows assessed crop loss (kharif paddy/maize and rabi wheat/mustard/gram/potato).", "fees": "No application fee is stated.", "portal": "https://jrfry.jharkhand.gov.in" },
+        "fine_print": { "rates": "30–50% loss: Rs 3,000/acre (max 5 acres). Above 50% loss: Rs 4,000/acre (max 5 acres). No intermediary/insurance-company role." },
+        "benefit_summary": {
+          "summary": "Rs 3,000–4,000 per acre (max 5 acres) crop-loss assistance for small/marginal Raiyat/Bataidaar farmers in Jharkhand.",
+          "headline": "Rs 3,000–4,000/acre crop-loss assistance (max 5 acres)",
+          "types": ["subsidy"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "subsidy", "label": "Crop-loss assistance Rs 3,000/acre (30–50% loss) to Rs 4,000/acre (>50% loss), max 5 acres", "amount_max": 20000 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Land papers (LPC/land receipts, 10 decimals–5 acres) and Aadhaar", "required": true },
+        { "requirement_type": "identity", "name": "Bank details for payment", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Apply on the JRFY portal with land papers" },
+        { "step_number": 2, "title": "Crop-loss assessment for the season" },
+        { "step_number": 3, "title": "Assistance paid per acre by loss band" }
+      ],
+      "windows": [{ "window_type": "seasonal", "label": "Seasonal applications on the JRFY portal (kharif and rabi)." }],
+      "sources": [
+        { "url": "https://jrfry.jharkhand.gov.in/", "kind": "agency", "title": "Jharkhand Fasal Rahat Yojana portal", "anchor": "30-50% loss: Rs 3,000/- per acre maximum up to 5 acres; above 50% loss: Rs 4,000/- per acre maximum up to 5 acres", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "jharkhand" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
+          { "field": "current_work", "operator": "in", "value": ["farmer", "self_employed"] },
+          { "field": "land_record_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "on-farm-storage-sorting-grading-gujarat",
+      "name": "On-Farm Storage for Sorting-Grading Assistance, Gujarat",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["gujarat"],
+      "canonical_url": "https://ikhedut.gujarat.gov.in/",
+      "authority": { "name": "Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat", "level": "state", "official_url": "https://dag.gujarat.gov.in" },
+      "version": {
+        "title": "On-farm storage infrastructure for sorting-grading (Gujarat)",
+        "summary": "50% assistance up to Rs 1,50,000 per unit for on-farm storage infrastructure construction, and 50% up to Rs 50,000 per unit for sorting-grading machinery/equipment, for Gujarat farmers.",
+        "objective": "Build on-farm storage and sorting-grading capacity for Gujarat farmers to reduce post-harvest losses.",
+        "legal_basis": "Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat scheme (i-Khedut portal).",
+        "eligibility": { "conditions": ["Resident farmer of Gujarat"], "exclusions": [] },
+        "application": { "route": "Apply on the i-Khedut portal with farmer/land documents and structure/machinery estimates.", "fees": "No application fee is stated.", "portal": "https://ikhedut.gujarat.gov.in" },
+        "fine_print": { "assistance": "Construction: 50% of unit cost or Rs 1,50,000/unit, whichever is lower. Machinery/equipment: 50% of actual cost up to Rs 50,000/unit." },
+        "benefit_summary": { "summary": "50% assistance up to Rs 1.5 lakh (infrastructure) / Rs 50,000 (machinery) per unit for on-farm sorting-grading storage in Gujarat.", "headline": "50% assistance up to Rs 1.5 lakh for on-farm storage infrastructure", "types": ["capital_subsidy"] },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "capital_subsidy", "label": "50% assistance up to Rs 1,50,000/unit for storage construction; 50% up to Rs 50,000/unit for machinery", "amount_max": 150000, "percentage": 50 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Farmer registration, land documents and cost estimates/quotations", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar and bank details", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Apply on i-Khedut with farmer/land documents" },
+        { "step_number": 2, "title": "Construct/purchase the storage or machinery" },
+        { "step_number": 3, "title": "Assistance released against verified completion" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through i-Khedut during announced rounds." }],
+      "sources": [
+        { "url": "https://ikhedut.gujarat.gov.in/", "kind": "agency", "title": "i-Khedut (Gujarat): On-Farm Storage Sorting-Grading Assistance", "anchor": "For Construction of On-Farm Infrastructure: financial aid 50% of unit cost or Rs 1,50,000/- per unit; machinery 50% up to Rs 50,000/- per unit", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "gujarat" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "current_work", "operator": "in", "value": ["farmer", "self_employed"] }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "medicinal-aromatic-crops-assistance-gujarat",
+      "name": "Assistance for Cultivation of Medicinal/Aromatic Crops, Gujarat",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["gujarat"],
+      "canonical_url": "https://ikhedut.gujarat.gov.in/",
+      "authority": { "name": "Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat", "level": "state", "official_url": "https://dag.gujarat.gov.in" },
+      "version": {
+        "title": "Medicinal and aromatic crops cultivation assistance (Gujarat)",
+        "summary": "Assistance up to 75% of cost or Rs 11,250 per hectare, whichever is lower, for medicinal/aromatic crop cultivation on 0.20–4 hectares for Gujarat farmers.",
+        "objective": "Promote medicinal and aromatic crop cultivation in Gujarat with per-hectare assistance.",
+        "legal_basis": "Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat scheme (i-Khedut portal).",
+        "eligibility": {
+          "conditions": [
+            "Farmer resident of Gujarat with cultivable land between 0.20 and 4 hectares"
+          ],
+          "exclusions": []
+        },
+        "application": { "route": "Apply on the i-Khedut portal with farmer/land documents for the medicinal/aromatic crop being planted.", "fees": "No application fee is stated.", "portal": "https://ikhedut.gujarat.gov.in" },
+        "fine_print": { "assistance": "Financial assistance up to 75% of cost or Rs 11,250/- per hectare, whichever is lower (land 0.20–4 hectares)." },
+        "benefit_summary": { "summary": "75% assistance up to Rs 11,250/hectare for medicinal/aromatic crops on 0.20–4 hectares in Gujarat.", "headline": "75% assistance up to Rs 11,250/hectare for medicinal/aromatic crops", "types": ["capital_subsidy"] },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "capital_subsidy", "label": "Assistance up to 75% of cost or Rs 11,250 per hectare (land 0.20–4 ha)", "amount_max": 11250, "percentage": 75 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Farmer registration and land documents (0.20–4 ha)", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar and bank details", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Apply on i-Khedut with farmer/land documents" },
+        { "step_number": 2, "title": "Plant the medicinal/aromatic crop" },
+        { "step_number": 3, "title": "Assistance released against verified cultivation" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through i-Khedut during announced rounds." }],
+      "sources": [
+        { "url": "https://ikhedut.gujarat.gov.in/", "kind": "agency", "title": "i-Khedut (Gujarat): Medicinal/Aromatic Crops Assistance", "anchor": "Financial assistance up to 75% of the cost or Rs 11,250/- per hectare, whichever is lower; land 0.20 to 4 hectares", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "gujarat" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "current_work", "operator": "in", "value": ["farmer", "self_employed"] },
+          { "field": "land_record_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "dragon-fruit-cultivation-assistance-gujarat",
+      "name": "Assistance for Cultivation of Lotus Fruit (Dragon Fruit), Gujarat",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["gujarat"],
+      "canonical_url": "https://ikhedut.gujarat.gov.in/",
+      "authority": { "name": "Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat", "level": "state", "official_url": "https://dag.gujarat.gov.in" },
+      "version": {
+        "title": "Dragon fruit (lotus fruit) cultivation assistance (Gujarat)",
+        "summary": "Assistance of 50% up to Rs 3,00,000/hectare (general) and 75% up to Rs 4,50,000/hectare (SC/ST) for dragon-fruit plantation on 0.20–1 hectare with quality planting material from nurseries.",
+        "objective": "Promote dragon-fruit cultivation in Gujarat with category-linked plantation assistance.",
+        "legal_basis": "Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat scheme (i-Khedut portal).",
+        "eligibility": {
+          "conditions": [
+            "Farmer resident of Gujarat with minimum land between 0.20 ha and 1 ha",
+            "Quality planting material procured from a nursery and plantation started (preference to small-scale and women farmers)"
+          ],
+          "exclusions": []
+        },
+        "application": { "route": "Apply on the i-Khedut portal with farmer/land documents and nursery purchase documents.", "fees": "No application fee is stated.", "portal": "https://ikhedut.gujarat.gov.in" },
+        "fine_print": { "rates": "General: 50% assistance up to Rs 3,00,000/ha. SC/ST: 75% up to Rs 4,50,000/ha. Year-1 components include cement poles (1,111 units @ Rs 300) and planting material (4,444 units @ Rs 35) against notified cost norms totalling Rs 4,88,840/ha." },
+        "benefit_summary": {
+          "summary": "50% (general, up to Rs 3 lakh/ha) to 75% (SC/ST, up to Rs 4.5 lakh/ha) assistance for dragon-fruit plantation on 0.20–1 hectare in Gujarat.",
+          "headline": "50–75% assistance up to Rs 3–4.5 lakh/hectare for dragon fruit",
+          "types": ["capital_subsidy"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "capital_subsidy", "label": "50% assistance up to Rs 3,00,000/ha (general) / 75% up to Rs 4,50,000/ha (SC/ST) for dragon-fruit plantation", "amount_max": 450000, "percentage": 75 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Farmer registration, land documents (0.20–1 ha) and nursery purchase bills", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar and bank details", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Apply on i-Khedut with farmer/land documents" },
+        { "step_number": 2, "title": "Procure quality planting material and establish the plantation (trellis year 1)" },
+        { "step_number": 3, "title": "Assistance released against verified plantation" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through i-Khedut during announced rounds." }],
+      "sources": [
+        { "url": "https://ikhedut.gujarat.gov.in/", "kind": "agency", "title": "i-Khedut (Gujarat): Dragon Fruit Cultivation Assistance", "anchor": "General category 50% assistance up to Rs 3,00,000/- per hectare; SC/ST 75% up to Rs 4,50,000/- per hectare; land minimum 0.20 ha to 1 ha", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "gujarat" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "current_work", "operator": "in", "value": ["farmer", "self_employed"] },
+          { "field": "land_record_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    }
+  ],
+  "corrections": []
+}

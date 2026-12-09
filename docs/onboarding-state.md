@@ -195,7 +195,12 @@ M2 reference data (districts, flags, ODOP, category options, place classificatio
 
 - State continuation, seed `supabase/seed/mvp/batch7-catalog.json`: 8 new records — Tin Stall Gatai Kamgar (MH), Saksham Jharkhand Kaushal Vikas (free training+stipend), Craftsman Training stipend (MH ITI), AGR-50 Tractor Assistance (Gujarat), AGR-2 Farm Mechanization (Gujarat non-SC/ST), Jharkhand Migrant Labourers Rehabilitation (accident relief Rs 1–1.5L), Mukhyamantri Jan-Van (Jharkhand per-plant incentives), Mukhyamantri Nijee Nalkup (Bihar borewell Rs 600–900/m + pump). New state coverage: Gujarat.
 - Generator validation caught `benefit_type: stipend` (not in `opportunity_benefits_benefit_type_check`; correct value `stipend_support`) before any SQL was emitted.
-- 1 new bank mapping (migrant worker registration); `land_record_verified` reused from Batch 4. Apply order: `20261209191000_rule_field_mappings_v9.sql` → `20261209192000_source_registry_batch7.sql` → `20261209193000_batch7_catalog_expansion.sql`. Personas: `batch7-personas.test.ts` (17 cases).
+- 1 new bank mapping (migrant worker registration); `land_record_verified` reused from Batch 4. Apply order: `20261209191000_rule_field_mappings_v9.sql` → `20261209192000_source_registry_batch7.sql` → `20261209193000_batch7_catalog_expansion.sql`. Personas: `batch7-personas.test.ts` (17 cases). **Applied and verified live 2026-12-09: 242 schemes.**
+
+## 29. Batch 10 executed (2026-12-09, pending remote apply)
+
+- Mega-batch attempt within the consolidated cadence, seed `supabase/seed/mvp/batch10-catalog.json`: 9 records — PM-KISAN, PMFBY, general Kisan Credit Card (all genuinely missing flagships), POCRA Maharashtra, Bihar Rajya Fasal Sahayata, Jharkhand Rajya Fasal Rahat, and Gujarat AGR remainders (on-farm storage, medicinal/aromatic crops, dragon fruit). Honest sizing note: the remaining genuine-parent pool is thinner than 25 — most of the 425 loose candidates are components, training stipends or welfare transfers.
+- No new mappings (land_record_verified reused). Registry generator now dedupes against the live registry (verified: PM-KISAN guidelines URL and i-Khedut URL already registered, correctly skipped — expected delta +5). Apply order: `20261209212000_source_registry_batch10.sql` → `20261209213000_batch10_catalog_expansion.sql`. Personas: `batch10-personas.test.ts` (16 cases).
 
 ## 25. Stale-queue refresh round 1 (2026-12-09, pending remote apply)
 
