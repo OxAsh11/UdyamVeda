@@ -1,0 +1,30 @@
+{
+  "_note": "Stale-queue refresh round 12 (2026-12-09): Firecrawl-assisted stale tranche, all note-only (statuses unchanged), all targets from the 91-day stale cohort. MSME Technology Centres: dcmsme.gov.in scheme page current with Technology Centres booklet and Annual Reports 2024-25 for the 18 TCs (10 tool rooms + 8 product-specific technology development centres). Startup India MAARG: maarg.startupindia.gov.in live with Become a Mentor / Get a Mentor / Cohorts routes (scraped Dec 2026). MoFPI CEFPPC: ministry site moved to /schemes/... (old /en/Schemes/ path 404s); page shows scheme guidelines dated 22.01.2025, EoI Jan-Mar 2025, and approved-projects status as on 01.07.2026; assistance 35% general / 50% NE-Himalayan-ITDP-Islands up to Rs 5 crore per project. Deferred this round: CEG-SC (socialjustice.gov.in returns 503 maintenance page), Railways-DPIIT (IREPS homepage current but carries no DPIIT-startup content), NMDFC Virasat and SAMRIDH (navigation-listing only, no body evidence), NSTFDC TRIFED-artisan page (all engines failed), CPCB E-waste EPR (TLS certificate error on cpcb.nic.in even via Firecrawl), MoFPI APC (new /schemes/ page is JS-only), MSE-CDP (transport), NER Promotion (login-only portal). Bundled apply: drone PLI slug rename 20261209225000.",
+  "_reason": "claude-code:stale-refresh-round12-2026-12-09",
+  "corrections": [
+    {
+      "slug": "msme-technology-centres-tool-rooms-extension-centres",
+      "changes": {
+        "application": {
+          "window_note": "Technology Centres scheme page is current on dcmsme.gov.in (scraped Dec 2026): 18 Technology Centres (10 tool rooms for tool/die/mould design and manufacture plus 8 product-specific technology development centres), with Annual Reports 2024-25 linked. TCs provide MSMEs technical services, technology/process/product upgradation and manpower training — contact the nearest TC for services and training calendars."
+        }
+      }
+    },
+    {
+      "slug": "startup-india-maarg-mentorship",
+      "changes": {
+        "application": {
+          "window_note": "MAARG portal (maarg.startupindia.gov.in) is live with Become a Mentor, Get a Mentor and Cohorts routes (scraped Dec 2026). DPIIT-recognised startups can seek mentorship matching through MAARG cohorts — register on the portal for the current cohort."
+        }
+      }
+    },
+    {
+      "slug": "mofpi-cefppc-food-processing-preservation-capacities-pmksy",
+      "changes": {
+        "application": {
+          "window_note": "Scheme page has moved to mofpi.gov.in/schemes/creation-expansion-of-food-processing-preservation-capacities-unit-scheme (old /en/Schemes/ URL 404s; scraped Dec 2026): guidelines dated 22.01.2025, EoI invited Jan-Mar 2025, and approved-project status as on 01.07.2026 are listed. Assistance is grants-in-aid at 35% of eligible project cost in general areas and 50% in North East/Himalayan/ITDP/island areas, capped at Rs 5 crore per project, released in two instalments. Apply only against a notified EoI on the ministry portal."
+        }
+      }
+    }
+  ]
+}
