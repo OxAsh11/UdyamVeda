@@ -15,6 +15,27 @@ if (!seedRel || !outRel) {
 }
 const data = JSON.parse(fs.readFileSync(path.join(root, seedRel), 'utf8'))
 const reason = data._reason ?? 'claude-code:catalog-batch-2026-12-09'
+
+// Publication invariants, enforced at generation time so a bad batch fails
+// here instead of in SQL Editor: completeness >= 0.95, and every new record
+// needs a primary source with an allowlisted kind, an https URL and an anchor.
+const SOURCE_KINDS = new Set(['gazette', 'guideline', 'ministry', 'agency'])
+const problems = []
+for (const record of data.new_records ?? []) {
+  const completeness = record.version?.completeness ?? 1
+  if (completeness < 0.95) problems.push(`${record.slug}: completeness ${completeness} < 0.95`)
+  const primaries = (record.sources ?? []).filter(source => source.is_primary)
+  if (!primaries.length) problems.push(`${record.slug}: no primary source`)
+  for (const source of primaries) {
+    if (!SOURCE_KINDS.has(source.kind)) problems.push(`${record.slug}: primary kind "${source.kind}" not in gazette/guideline/ministry/agency`)
+    if (!String(source.url ?? '').startsWith('https://')) problems.push(`${record.slug}: primary url is not https: ${source.url}`)
+    if (!String(source.anchor ?? '').trim()) problems.push(`${record.slug}: primary source has no anchor`)
+  }
+}
+if (problems.length) {
+  console.error(`Seed validation failed:\n- ${problems.join('\n- ')}`)
+  process.exit(1)
+}
 const q = s => `'${String(s).replace(/'/g, "''")}'`
 const j = v => `${q(JSON.stringify(v))}::jsonb`
 
