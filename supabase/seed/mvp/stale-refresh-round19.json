@@ -1,0 +1,22 @@
+{
+  "_note": "Stale-queue refresh round 19 (2026-12-09): paused audit completed except DRDO TDF + iDEX ADITI (drdo.gov.in/tdf.drdo.gov.in and idex.gov.in tunnel failures on every fetch path; statuses unchanged, not guessed). Flips paused -> active: CBG-BAM (MoP&NG BAM portal bam.eil.co.in live with revised scheme guidelines and 09.07.2025 scheme documents), RKVY SAMRIDDHI seed-stage funding (MANAGE-CIA PM-RKVY page lists seed-stage funding of R-ABI incubatees with eligibility criteria; current programme page), RKVY NAVODAYA orientation (same MANAGE page lists Agripreneurship Orientation component executing under PM-RKVY; amber-edge at 52 days). SITARE confirmed paused note-only: BIRAC CFP page for SITARE-Appreciation Grant shows announcement 12.11.2021 with last submission 31.03.2022 and no successor call evidenced — paused status is correct (amber-edge refresh at 52 days). Paused tally after this round: 12 of 14 audited records were live (86%); only E-YUVA (retained paused round 16 on thinner evidence) and SITARE are confirmed-paused among audited, plus 3 fresh-verified paused (Bihar Laghu Udyami, MMUY Bihar) and 2 unaudited blocked (TDF, ADITI).",
+  "_reason": "claude-code:stale-refresh-round19-2026-12-09",
+  "corrections": [
+    {
+      "slug": "mopng-cbg-biomass-aggregation-machinery",
+      "changes": { "status": "active", "application": { "window_note": "Status corrected from paused: the MoP&NG BAM portal (bam.eil.co.in) is live with the revised BAM scheme guideline, FAQ and July 2025 scheme documents (scraped Dec 2026). Financial assistance supports CBG producers procuring biomass aggregation machinery — apply/confirm the current window on the BAM portal." } }
+    },
+    {
+      "slug": "pm-rkvy-raftaar-samriddhi-startup-incubation",
+      "changes": { "status": "active", "application": { "window_note": "Status corrected from paused: MANAGE-CIA's PM-RKVY page (scraped Dec 2026) lists seed-stage funding of R-ABI incubatees as an executing component — eligible incubates are Indian startups (DPIIT-recognised) with at least two months' R-ABI residency, evaluated by the RIC; a startup supported once cannot reapply for seed support. Apply through an R-ABI incubator's PM-RKVY cohort." } }
+    },
+    {
+      "slug": "pm-rkvy-raftaar-navodaya-agripreneurship-orientation",
+      "changes": { "status": "active", "application": { "window_note": "Status corrected from paused: MANAGE-CIA's PM-RKVY page (scraped Dec 2026) lists Agripreneurship Orientation among the components executing under PM-RKVY alongside R-ABI strengthening and seed funding (amber-edge refresh at 52 days). Orientation runs through R-ABI incubators — check the current cohort on the MANAGE-CIA PM-RKVY pages." } }
+    },
+    {
+      "slug": "birac-sitare-student-innovation",
+      "changes": { "application": { "window_note": "Paused status confirmed Dec 2026: BIRAC's SITARE-Appreciation Grant CFP page shows announcement 12.11.2021 with last submission 31.03.2022 (up to Rs 1 lakh grants via Biotech Innovation Ignition School workshops), and no successor call is evidenced on birac.nic.in. This record stays paused; student-innovation support currently runs through E-YUVA channels." } }
+    }
+  ]
+}
