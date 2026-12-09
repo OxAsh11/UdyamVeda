@@ -14,7 +14,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 ## Catalog totals
 
 - Schemes: **272** — by status: active 224, paused 18, closed 22, pending_renewal 8.
-- Freshness at generation: fresh ≤30d **114**, amber 31–60d **53**, stale >60d **105**, never checked **0**.
+- Freshness at generation: fresh ≤30d **124**, amber 31–60d **53**, stale >60d **95**, never checked **0**.
 - Machine criteria (distinct scheme×field): **1040**. Decidable from Stage 1–8 facts alone: **447 (43%)**.
 - Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **50**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
@@ -23,7 +23,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 - Most central-scheme criteria are **bank/department checks (572 of 1040)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
-- **105 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
+- **95 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
 ### Most frequent bank-check fields (conversion candidates)
 
@@ -63,8 +63,6 @@ None.
 
 | Scheme | Authority | Status | Last checked | Official source |
 |---|---|---|---|---|
-| Export Promotion Capital Goods (EPCG) Scheme (`dgft-export-promotion-capital-goods-epcg`) | Directorate General of Foreign Trade - EPCG | active | 2026-09-08 | [source](https://content.dgft.gov.in/Website/dgftprod/62a8184d-a7c6-42c5-8711-f7964ab7b2ba/FTP2023_Chapter05.pdf) |
-| Special Economic Zone Unit Approval and Authorized-Operations Benefits (`commerce-special-economic-zone-unit-approval-and-authorized-operations`) | Department of Commerce - Special Economic Zones | active | 2026-09-08 | [source](https://sezindia.gov.in/facilities-and-incentives) |
 | Indian Railways Procurement Access for DPIIT-Recognized Startups (`railways-dpiit-startup-procurement-access`) | Ministry of Railways - Railway Board Procurement | active | 2026-09-08 | [source](https://www.ireps.gov.in/) |
 | Credit Enhancement Guarantee Scheme for Scheduled Castes (`credit-enhancement-guarantee-sc`) | Credit Enhancement Guarantee Scheme for Scheduled Castes (SCs) | active | 2026-09-08 | [source](https://socialjustice.gov.in/schemes/32) |
 | Pradhan Mantri Janjatiya Vikas Mission (PMJVM) (`pmjvm-tribal-value-chain`) | Ministry of Tribal Affairs - PMJVM | active | 2026-09-08 | [source](https://tribal.gov.in/Livelihood.aspx) |
@@ -74,15 +72,11 @@ None.
 | AYUSH Super-Speciality Hospital and Day-Care Centre Infrastructure Support (`ayush-super-speciality-hospital-day-care-infrastructure`) | Ministry of AYUSH | closed | 2026-09-09 | [source](https://ngo.ayush.gov.in/) |
 | IITF 2026 under Procurement and Marketing Support Scheme (`iitf-2026-pms-domestic-trade-fair`) | Office of the Development Commissioner (MSME) - PMS | closed | 2026-09-09 | [source](https://pms.dcmsme.gov.in/view-all-event) |
 | International Cooperation (IC) Scheme (`msme-international-cooperation-scheme`) | Ministry of Micro, Small and Medium Enterprises - International Cooperation | closed | 2026-09-09 | [source](https://ic.msme.gov.in/) |
-| MSME Innovative (Incubation, Design and IPR) (`msme-innovative-incubation-design-ipr`) | Office of the Development Commissioner (MSME) - Innovative | active | 2026-09-09 | [source](https://innovative.msme.gov.in/) |
 | National Scheduled Caste and Scheduled Tribe Hub (NSSH) (`national-scheduled-caste-scheduled-tribe-hub`) | Ministry of Micro, Small and Medium Enterprises - National SC-ST Hub | closed | 2026-09-09 | [source](https://sclcss.msme.gov.in/Manual/Guidelines.pdf) |
 | Special Credit Linked Capital Subsidy Scheme (SCLCSS) (`special-credit-linked-capital-subsidy-scheme-sclcss`) | National SC-ST Hub - SCLCSS | closed | 2026-09-09 | [source](https://sclcss.msme.gov.in/) |
-| A Scheme for Promoting Innovation, Rural Industry and Entrepreneurship (ASPIRE) (`aspire-innovation-rural-industry-entrepreneurship`) | Ministry of Micro, Small and Medium Enterprises - ASPIRE | active | 2026-09-09 | [source](https://aspire.msme.gov.in/WriteReadData/DocumentFile/ASPIRE_NEW.pdf) |
-| BIRAC Biotechnology Industry Partnership Programme (BIPP) (`birac-bipp-biotechnology-industry-partnership-programme`) | Biotechnology Industry Research Assistance Council (BIRAC) | active | 2026-09-09 | [source](https://www.birac.nic.in/bipp.php?scheme=1) |
 | BIS Registration of Jewellers for Sale of Hallmarked Gold and Silver Articles (`bis-hallmarking-jeweller-registration`) | Bureau of Indian Standards - Hallmarking | active | 2026-09-09 | [source](https://www.bis.gov.in/hallmarking-jewellers/?lang=en) |
 | BIS Foreign Manufacturers Certification Scheme (FMCS) (`bis-fmcs-foreign-manufacturer-licence`) | Bureau of Indian Standards - Foreign Manufacturers Certification Scheme | active | 2026-09-09 | [source](https://www.bis.gov.in/fmcs/fmcs-overview/?lang=en) |
 | BIS Compulsory Registration Scheme (CRS) for Electronics and IT Products (`bis-crs-electronics-it-registration`) | Bureau of Indian Standards - Compulsory Registration Scheme | active | 2026-09-09 | [source](https://www.crsbis.in/BIS/about-crs.do) |
-| Chemicals Promotion and Development Scheme (`chemicals-promotion-development-scheme`) | Department of Chemicals and Petrochemicals | active | 2026-09-09 | [source](https://chemicals.gov.in/cpds) |
 | Financial Assistance for Allied Cultural Activities (`financial-assistance-allied-cultural-activities`) | Ministry of Culture - Allied Cultural Activities | active | 2026-09-09 | [source](https://culture.gov.in/financial-assistance-allied-cultural-activities) |
 | Financial Assistance for Building Grants including Studio Theatres (`financial-assistance-building-grants-studio-theatres`) | Ministry of Culture - Building Grants including Studio Theatres | active | 2026-09-09 | [source](https://culture.gov.in/offering/schemes-services/financial-assistance-building-grants-including-studio-theatres) |
 | Cultural Function and Production Grant (CFPG) (`cultural-function-and-production-grant-cfpg`) | Ministry of Culture - Cultural Function and Production Grant | active | 2026-09-09 | [source](https://culture.gov.in/cultural-function-and-production-grant-cfpg) |
@@ -90,21 +84,27 @@ None.
 | Financial Assistance for Tagore Cultural Complexes (TCC) (`financial-assistance-tagore-cultural-complexes`) | Ministry of Culture - Tagore Cultural Complexes | active | 2026-09-09 | [source](https://culture.gov.in/offering/schemes-services/financial-assistance-tagore-cultural-complexes-tcc) |
 | Digital Communication Innovation Square (DCIS) (`digital-communication-innovation-square-dcis`) | Department of Telecommunications | closed | 2026-09-09 | [source](https://dcis.dot.gov.in/) |
 | iDEX Open Challenge 2026 (`idex-open-challenge-2026`) | Defence Innovation Organisation - iDEX | active | 2026-09-09 | [source](https://idex.gov.in/open-challenge/) |
-| Design Linked Incentive (DLI) Scheme (`design-linked-incentive-semiconductor-design`) | Ministry of Electronics and Information Technology (MeitY) | active | 2026-09-09 | [source](https://chips-dli.gov.in/DLI/HomePage) |
 | DSIR PRISM Innovation Support for Individuals, Start-ups and MSMEs (`dsir-prism-innovation-support`) | Department of Scientific and Industrial Research | closed | 2026-09-09 | [source](https://www.dsir.gov.in/promoting-innovations-individuals-start-ups-and-msmes-prism) |
-| NIDHI Centres of Excellence (NIDHI-CoE) (`dst-nidhi-centres-of-excellence`) | Department of Science and Technology - NIDHI | active | 2026-09-09 | [source](https://nidhi.dst.gov.in/nidhicoe/) |
 | NIDHI Seed Support Program (NIDHI-SSP) (`dst-nidhi-seed-support-program`) | Department of Science and Technology - NIDHI | active | 2026-09-09 | [source](https://nidhi.dst.gov.in/nidhissp/) |
 | CPCB E-Waste Extended Producer Responsibility Registration (`cpcb-e-waste-epr-producer-registration`) | Central Pollution Control Board - E-Waste EPR | active | 2026-09-09 | [source](https://cpcb.nic.in/rules-7/) |
 | MoEFCC Environmental Clearance through PARIVESH (`moefcc-parivesh-environmental-clearance`) | Ministry of Environment, Forest and Climate Change - Environmental Impact Assessment | active | 2026-09-09 | [source](https://parivesh.nic.in/) |
-| Export Promotion Mission (Niryat Protsahan and Niryat Disha) (`export-promotion-mission-niryat-protsahan-niryat-disha`) | Department of Commerce - Export Promotion Mission | active | 2026-09-09 | [source](https://www.commerce.gov.in/) |
 | Pradhan Mantri Matsya Kisan Samridhi Sah-Yojana (PM-MKSSY) (`pradhan-mantri-matsya-kisan-samridhi-sah-yojana`) | Department of Fisheries - PM-MKSSY | active | 2026-09-09 | [source](https://pmmsy.dof.gov.in/) |
 | GeM Startup Runway (`gem-startup-runway-public-procurement`) | Government e-Marketplace (GeM) | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/public_procurement.html) |
 | National Handicrafts Development Programme - Skill Development in Handicraft Sector (`nhdp-skill-development-handicraft-sector`) | Office of Development Commissioner (Handicrafts) - NHDP | active | 2026-09-09 | [source](https://handicrafts.nic.in/schemes.aspx) |
-| Importer Exporter Code (IEC) (`importer-exporter-code-iec`) | Directorate General of Foreign Trade (DGFT) | active | 2026-09-09 | [source](https://www.dgft.gov.in/) |
 | PAN and TAN Allocation Readiness (`pan-tan-allocation-readiness`) | Income Tax Department and Ministry of Corporate Affairs | active | 2026-09-09 | [source](https://www.incometax.gov.in/iec/foportal/) |
 | Company Incorporation through SPICe+ (`company-incorporation-spice-plus`) | Ministry of Corporate Affairs (MCA) | active | 2026-09-09 | [source](https://www.mca.gov.in/) |
+| FSSAI Food Business Registration or Licence (`fssai-food-business-registration-licensing`) | Food Safety and Standards Authority of India (FSSAI) | active | 2026-09-09 | [source](https://fssai.gov.in/business/registration) |
+| DST Technology Business Incubator (TBI) (`dst-technology-business-incubator`) | Department of Science and Technology - Technology Business Incubator | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/incubator-schemes.html) |
+| BIRAC BioNEST Incubation Support (`birac-bionest-incubation-support`) | Biotechnology Industry Research Assistance Council - BioNEST | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/incubator-schemes.html) |
+| Atal Incubation Centres (AIC) (`atal-incubation-centres`) | Atal Innovation Mission - NITI Aayog | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/incubator-schemes.html) |
+| MeitY TIDE 2.0 Incubation Centres (`meity-tide-2-incubation-centres`) | Ministry of Electronics and Information Technology - TIDE 2.0 | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/incubator-schemes.html) |
+| Startup Accelerator of MeitY for Product Innovation, Development and Growth (SAMRIDH) (`startup-accelerator-meity-samridh`) | MeitY Startup Hub - SAMRIDH | active | 2026-09-09 | [source](https://msh.meity.gov.in/schemes/samridh) |
+| NIDHI PRAYAS 2.0 (`nidhi-prayas-2-0`) | Department of Science and Technology - NIDHI PRAYAS | active | 2026-09-09 | [source](https://nidhi.dst.gov.in/prayas2-0/) |
+| Biotechnology Ignition Grant (BIG) (`biotechnology-ignition-grant-big`) | Biotechnology Industry Research Assistance Council (BIRAC) | active | 2026-09-09 | [source](https://www.birac.nic.in/big.php) |
+| IN-SPACe Seed Fund Scheme (`in-space-seed-fund`) | Indian National Space Promotion and Authorisation Centre (IN-SPACe) | active | 2026-09-09 | [source](https://www.inspace.gov.in/) |
+| Startup India Investor Connect (`startup-india-investor-connect`) | Department for Promotion of Industry and Internal Trade - Startup India | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/about-startup-india-initiative.html) |
 
-…and 65 more stale schemes (see the full table below).
+…and 55 more stale schemes (see the full table below).
 
 ## Web spot-checks (2026-12-09)
 
@@ -132,7 +132,7 @@ None.
 | APEDA BHARATI Export Enablement Acceleration (`apeda-bharati-export-enablement-acceleration`) | Agricultural and Processed Food Products Export Development Authority (APEDA) | central (India) | closed | amber (52d) | 7 / 0 / 0 / 7 / 0 | — |
 | Artificial Limbs / Assistive Equipments Scheme, Uttar Pradesh (`artificial-limbs-assistive-equipments-up`) | Empowerment of Persons with Disabilities Department, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Ambedkar Social Innovation and Incubation Mission (ASIIM) (`asiim-ambedkar-social-innovation-incubation-mission`) | Department of Social Justice and Empowerment (VCF-SC / IFCI Venture Capital Funds) | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
-| A Scheme for Promoting Innovation, Rural Industry and Entrepreneurship (ASPIRE) (`aspire-innovation-rural-industry-entrepreneurship`) | Ministry of Micro, Small and Medium Enterprises - ASPIRE | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
+| A Scheme for Promoting Innovation, Rural Industry and Entrepreneurship (ASPIRE) (`aspire-innovation-rural-industry-entrepreneurship`) | Ministry of Micro, Small and Medium Enterprises - ASPIRE | central (India) | active | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
 | Assistance to Training Institutions (ATI) (`assistance-to-training-institutions-ati`) | Ministry of Micro, Small and Medium Enterprises - ATI | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | Atal Incubation Centres (AIC) (`atal-incubation-centres`) | Atal Innovation Mission - NITI Aayog | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | AYUSH Super-Speciality Hospital and Day-Care Centre Infrastructure Support (`ayush-super-speciality-hospital-day-care-infrastructure`) | Ministry of AYUSH | central (India) | closed | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
@@ -147,7 +147,7 @@ None.
 | Biotechnology Ignition Grant (BIG) (`biotechnology-ignition-grant-big`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIRAC AcE Fund (Accelerating Entrepreneurs) (`birac-ace-fund-biotech-fund-of-funds`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (46d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIRAC BioNEST Incubation Support (`birac-bionest-incubation-support`) | Biotechnology Industry Research Assistance Council - BioNEST | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
-| BIRAC Biotechnology Industry Partnership Programme (BIPP) (`birac-bipp-biotechnology-industry-partnership-programme`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
+| BIRAC Biotechnology Industry Partnership Programme (BIPP) (`birac-bipp-biotechnology-industry-partnership-programme`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | E-YUVA - Empowering Youth for Undertaking Value Added Innovative Translational Research (`birac-eyuva-student-research-innovation`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | LEAP Fund - Launching Entrepreneurial Driven Affordable Products Fund (`birac-leap-fund-biotech-startup-equity`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
 | PACE - Promoting Academic Research Conversion to Enterprise (`birac-pace-academic-research-conversion-to-enterprise`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
@@ -160,14 +160,14 @@ None.
 | Buffalo Entrepreneurship Development Scheme, Odisha (`buffalo-entrepreneurship-development-odisha`) | Fisheries and Animal Resources Development Department, Government of Odisha | state (odisha) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Assistance for Cattleshed, Gaman, Water Tank and Bucket (SC), Gujarat (`cattleshed-assistance-sc-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Charmashilpa Scheme (LIDKAR), Karnataka (`charmashilpa-scheme-karnataka`) | Karnataka Leather Industries Development Corporation (LIDKAR), Government of Karnataka | state (karnataka) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
-| Chemicals Promotion and Development Scheme (`chemicals-promotion-development-scheme`) | Department of Chemicals and Petrochemicals | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
+| Chemicals Promotion and Development Scheme (`chemicals-promotion-development-scheme`) | Department of Chemicals and Petrochemicals | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | Chief Minister Divyangjan Empowerment Scheme (Sambal), Bihar (`chief-minister-divyangjan-empowerment-scheme-sambal`) | Social Welfare Department, Government of Bihar | state (bihar) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Chips to Startup (C2S) Programme (`chips-to-startup-c2s`) | Ministry of Electronics and Information Technology (MeitY) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | Mukhyamantri Yuva Udyami Vikas Abhiyan (CM-YUVA), Uttar Pradesh (`cm-yuva-uttar-pradesh`) | Department of MSME and Export Promotion, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 7 / 7 / 0 / 0 / 0 | — |
 | Chief Minister Employment Generation Programme (CMEGP), Maharashtra (`cmegp-maharashtra`) | Directorate of Industries, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 9 / 9 / 0 / 0 / 0 | — |
 | Coir Udyami Yojana (`coir-udyami-yojana`) | Coir Board, Ministry of Micro, Small and Medium Enterprises | central (India) | active | fresh (0d) | 7 / 7 / 0 / 0 / 0 | — |
 | Coir Vikas Yojana (CVY) (`coir-vikas-yojana`) | Coir Board - Ministry of Micro, Small and Medium Enterprises | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
-| Special Economic Zone Unit Approval and Authorized-Operations Benefits (`commerce-special-economic-zone-unit-approval-and-authorized-operations`) | Department of Commerce - Special Economic Zones | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
+| Special Economic Zone Unit Approval and Authorized-Operations Benefits (`commerce-special-economic-zone-unit-approval-and-authorized-operations`) | Department of Commerce - Special Economic Zones | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | Company Incorporation through SPICe+ (`company-incorporation-spice-plus`) | Ministry of Corporate Affairs (MCA) | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | CPCB E-Waste Extended Producer Responsibility Registration (`cpcb-e-waste-epr-producer-registration`) | Central Pollution Control Board - E-Waste EPR | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | CPCB Plastic Packaging Extended Producer Responsibility Registration (`cpcb-plastic-packaging-epr-registration`) | Central Pollution Control Board - Plastic Packaging EPR | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
@@ -179,8 +179,8 @@ None.
 | Cycle Sahayata Yojana, Jharkhand (JBOCWW) (`cycle-sahayata-yojana-jharkhand`) | Jharkhand Building and Other Construction Workers Welfare Board | state (jharkhand) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Dairy Farming Scheme (HSFDC), Haryana (`dairy-farming-scheme-hsfdc-haryana`) | Haryana Scheduled Castes Finance and Development Corporation, Government of Haryana | state (haryana) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Dairy Sahakar - Cooperative Dairy Business and Infrastructure Support (`dairy-sahakar-cooperative-dairy-business-support`) | National Cooperative Development Corporation - Dairy Sahakar | central (India) | active | fresh (0d) | 5 / 1 / 0 / 4 / 0 | — |
-| Design Linked Incentive (DLI) Scheme (`design-linked-incentive-semiconductor-design`) | Ministry of Electronics and Information Technology (MeitY) | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
-| Export Promotion Capital Goods (EPCG) Scheme (`dgft-export-promotion-capital-goods-epcg`) | Directorate General of Foreign Trade - EPCG | central (India) | active | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
+| Design Linked Incentive (DLI) Scheme (`design-linked-incentive-semiconductor-design`) | Ministry of Electronics and Information Technology (MeitY) | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
+| Export Promotion Capital Goods (EPCG) Scheme (`dgft-export-promotion-capital-goods-epcg`) | Directorate General of Foreign Trade - EPCG | central (India) | active | fresh (0d) | 5 / 0 / 0 / 5 / 0 | — |
 | Digital Communication Innovation Square (DCIS) (`digital-communication-innovation-square-dcis`) | Department of Telecommunications | central (India) | closed | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | Direct Loan Scheme (LIDKAR), Karnataka (`direct-loan-scheme-lidkar-karnataka`) | Karnataka Leather Industries Development Corporation (LIDKAR), Government of Karnataka | state (karnataka) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
 | Reimbursement of Testing and Certification Charges for Telecom Start-ups and MSEs (`dot-telecom-testing-certification-reimbursement-startups-mses`) | Department of Telecommunications - Telecom Engineering Centre | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
@@ -188,7 +188,7 @@ None.
 | Assistance for Cultivation of Lotus Fruit (Dragon Fruit), Gujarat (`dragon-fruit-cultivation-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | DRDO Technology Development Fund (TDF) for Startups and MSMEs (`drdo-technology-development-fund-startup-msme`) | Defence Research and Development Organisation - Technology Development Fund | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | DSIR PRISM Innovation Support for Individuals, Start-ups and MSMEs (`dsir-prism-innovation-support`) | Department of Scientific and Industrial Research | central (India) | closed | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
-| NIDHI Centres of Excellence (NIDHI-CoE) (`dst-nidhi-centres-of-excellence`) | Department of Science and Technology - NIDHI | central (India) | active | STALE (91d) | 3 / 0 / 1 / 2 / 0 | What you will do; Builds a new or improved product or process |
+| NIDHI Centres of Excellence (NIDHI-CoE) (`dst-nidhi-centres-of-excellence`) | Department of Science and Technology - NIDHI | central (India) | active | fresh (0d) | 3 / 0 / 1 / 2 / 0 | What you will do; Builds a new or improved product or process |
 | NIDHI Entrepreneur-in-Residence (EIR) Fellowship (`dst-nidhi-entrepreneur-in-residence-fellowship`) | Department of Science and Technology (DST) | central (India) | active | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
 | NIDHI Seed Support Program (NIDHI-SSP) (`dst-nidhi-seed-support-program`) | Department of Science and Technology - NIDHI | central (India) | active | STALE (91d) | 3 / 0 / 1 / 2 / 0 | What you will do; Builds a new or improved product or process |
 | DST Technology Business Incubator (TBI) (`dst-technology-business-incubator`) | Department of Science and Technology - Technology Business Incubator | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
@@ -196,7 +196,7 @@ None.
 | Entrepreneurship and Skill Development Programme (ESDP) (`entrepreneurship-and-skill-development-programme-esdp`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | EPFO Establishment Registration and Employer Compliance (`epfo-establishment-registration`) | Employees' Provident Fund Organisation (EPFO) | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
 | ESIC Employer Registration (`esic-employer-registration`) | Employees' State Insurance Corporation (ESIC) | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
-| Export Promotion Mission (Niryat Protsahan and Niryat Disha) (`export-promotion-mission-niryat-protsahan-niryat-disha`) | Department of Commerce - Export Promotion Mission | central (India) | active | STALE (91d) | 3 / 0 / 1 / 2 / 0 | Will sell outside India |
+| Export Promotion Mission (Niryat Protsahan and Niryat Disha) (`export-promotion-mission-niryat-protsahan-niryat-disha`) | Department of Commerce - Export Promotion Mission | central (India) | active | fresh (0d) | 3 / 0 / 1 / 2 / 0 | Will sell outside India |
 | Financial Assistance for Allied Cultural Activities (`financial-assistance-allied-cultural-activities`) | Ministry of Culture - Allied Cultural Activities | central (India) | active | STALE (91d) | 6 / 1 / 0 / 5 / 0 | — |
 | Financial Assistance for Building Grants including Studio Theatres (`financial-assistance-building-grants-studio-theatres`) | Ministry of Culture - Building Grants including Studio Theatres | central (India) | active | STALE (91d) | 6 / 1 / 0 / 5 / 0 | — |
 | Financial Assistance to Cultural Organizations with National Presence (`financial-assistance-cultural-organizations-national-presence`) | Ministry of Culture - Cultural Organizations with National Presence | central (India) | closed | STALE (91d) | 6 / 0 / 0 / 6 / 0 | — |
@@ -221,7 +221,7 @@ None.
 | iDEX ADITI Critical and Strategic Defence Technologies (`idex-aditi-critical-technologies`) | Defence Innovation Organisation - ADITI | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | iDEX Open Challenge 2026 (`idex-open-challenge-2026`) | Defence Innovation Organisation - iDEX | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | IITF 2026 under Procurement and Marketing Support Scheme (`iitf-2026-pms-domestic-trade-fair`) | Office of the Development Commissioner (MSME) - PMS | central (India) | closed | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
-| Importer Exporter Code (IEC) (`importer-exporter-code-iec`) | Directorate General of Foreign Trade (DGFT) | central (India) | active | STALE (91d) | 2 / 1 / 1 / 0 / 0 | Will sell outside India |
+| Importer Exporter Code (IEC) (`importer-exporter-code-iec`) | Directorate General of Foreign Trade (DGFT) | central (India) | active | fresh (0d) | 2 / 1 / 1 / 0 / 0 | Will sell outside India |
 | IN-SPACe Seed Fund Scheme (`in-space-seed-fund`) | Indian National Space Promotion and Authorisation Centre (IN-SPACe) | central (India) | active | STALE (91d) | 6 / 1 / 0 / 5 / 0 | — |
 | Incentive Scheme for Production of Foreign Films in India and Official Co-productions (`incentive-scheme-foreign-films-official-coproduction-india`) | India Cine Hub - Foreign Film Incentive | central (India) | active | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | Incredible India Bed & Breakfast / Homestay Classification (`incredible-india-bed-breakfast-homestay-classification`) | Ministry of Tourism - NIDHI+ | central (India) | active | STALE (91d) | 5 / 1 / 1 / 3 / 0 | Rooms for guests |
@@ -269,7 +269,7 @@ None.
 | MSE Scheme on Online Dispute Resolution (MSE-ODR) (`mse-online-dispute-resolution-scheme`) | Ministry of Micro, Small and Medium Enterprises - RAMP | central (India) | active | STALE (91d) | 3 / 2 / 0 / 1 / 0 | — |
 | MSE Scheme for Promotion and Investment in Circular Economy (MSE SPICE) (`mse-scheme-for-promotion-and-investment-in-circular-economy`) | Ministry of Micro, Small and Medium Enterprises - RAMP | central (India) | active | STALE (91d) | 4 / 2 / 0 / 2 / 0 | — |
 | MSME Competitive (LEAN) Scheme (`msme-competitive-lean-scheme`) | Ministry of Micro, Small and Medium Enterprises - MSME Competitive LEAN | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
-| MSME Innovative (Incubation, Design and IPR) (`msme-innovative-incubation-design-ipr`) | Office of the Development Commissioner (MSME) - Innovative | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
+| MSME Innovative (Incubation, Design and IPR) (`msme-innovative-incubation-design-ipr`) | Office of the Development Commissioner (MSME) - Innovative | central (India) | active | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
 | International Cooperation (IC) Scheme (`msme-international-cooperation-scheme`) | Ministry of Micro, Small and Medium Enterprises - International Cooperation | central (India, international) | closed | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | Promotion of MSMEs in North Eastern Region and Sikkim (`msme-promotion-north-eastern-region-sikkim-infrastructure`) | Ministry of Micro, Small and Medium Enterprises - Promotion of MSMEs in NER and Sikkim | central (India, North Eastern Region, Sikkim) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | MSME Samadhaan - Delayed Payment Assistance (`msme-samadhaan-delayed-payment-assistance`) | Ministry of Micro, Small and Medium Enterprises - MSME Samadhaan | central (India) | active | amber (52d) | 3 / 2 / 0 / 1 / 0 | — |
@@ -643,7 +643,7 @@ None.
   - `current_ace_partner_route_verified` → bank (The bank or department will check: current ace partner route)
   - `aif_diligence_ready` → bank (The bank or department will check: aif diligence)
 
-#### BIRAC Biotechnology Industry Partnership Programme (BIPP) (`birac-bipp-biotechnology-industry-partnership-programme`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### BIRAC Biotechnology Industry Partnership Programme (BIPP) (`birac-bipp-biotechnology-industry-partnership-programme`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the applicant is an Indian company or LLP or an eligible consortium with an academic/research collaborator; at least 51% of company shares are held by Indian citizens, or the applicable LLP partner condition is met; the applicant has adequate in-house capability or is incubated at a recognised facility; the proposal is high-risk and transformational rather than incremental development; the project ends at TRL 7 or above for the advanced technology route and fits a BIPP category; the applicant is not in a disqualifying default, duplicate-funding or prior-project irregularity state
 - **Machine criteria:** 4 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
@@ -1121,7 +1121,7 @@ None.
 
 ### Department of Chemicals and Petrochemicals
 
-#### Chemicals Promotion and Development Scheme (`chemicals-promotion-development-scheme`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Chemicals Promotion and Development Scheme (`chemicals-promotion-development-scheme`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** applicant organization must satisfy the registration, governance and financial conditions in the current guidelines; proposal must promote or develop the chemicals and petrochemicals sector and fit an eligible CPDS activity; audited accounts, activity plan, budget, outputs and utilization evidence must be provided as required; activities and assistance are subject to official approval, sanction and grant conditions; participating companies may benefit indirectly through an approved association activity but are not automatically grant recipients
 - **Exclusions:** individual businesses applying for a direct CPDS subsidy without an eligible association route; activities outside the approved sector-promotion and development scope; claims that participation guarantees procurement, finance, sales or reimbursement; proposals without the required governance, financial, activity and utilization evidence
@@ -1132,7 +1132,7 @@ None.
 
 ### Department of Commerce - Export Promotion Mission
 
-#### Export Promotion Mission (Niryat Protsahan and Niryat Disha) (`export-promotion-mission-niryat-protsahan-niryat-disha`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Export Promotion Mission (Niryat Protsahan and Niryat Disha) (`export-promotion-mission-niryat-protsahan-niryat-disha`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** current Niryat Protsahan or Niryat Disha route must be available; IEC and export documentation requirements apply where relevant; sub-scheme and lender-specific conditions apply
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 1, never-asked: 0, bank checks: 2, unmapped: 0.
@@ -1162,7 +1162,7 @@ None.
 
 ### Department of Commerce - Special Economic Zones
 
-#### Special Economic Zone Unit Approval and Authorized-Operations Benefits (`commerce-special-economic-zone-unit-approval-and-authorized-operations`) — active, central, India, checked 2026-09-08 (STALE (91d)), packs: —
+#### Special Economic Zone Unit Approval and Authorized-Operations Benefits (`commerce-special-economic-zone-unit-approval-and-authorized-operations`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the applicant must propose an authorized operation in an available/notified SEZ; the unit must obtain the applicable Development Commissioner/Approval Committee approval and Letter of Approval; the unit must achieve positive Net Foreign Exchange cumulatively over the prescribed five-year period from commencement of production; duty-free imports/domestic procurement apply to authorized operations and require current customs/SEZ documentation; supplies to SEZ units or developers require the current zero-rated IGST route and supporting evidence; state-level approvals, levies, land/lease terms and sector restrictions remain separately applicable
 - **Machine criteria:** 4 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
@@ -1444,7 +1444,7 @@ None.
 
 ### Department of Science and Technology - NIDHI
 
-#### NIDHI Centres of Excellence (NIDHI-CoE) (`dst-nidhi-centres-of-excellence`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### NIDHI Centres of Excellence (NIDHI-CoE) (`dst-nidhi-centres-of-excellence`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** institutional applicants use the DST e-PMS route when a relevant call is open; startups and innovators apply to one of the supported CoEs through periodic calls; CoE support includes incubation, product/prototype, validation, IP, mentoring and acceleration access
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 1, never-asked: 0, bank checks: 2, unmapped: 0.
@@ -1557,7 +1557,7 @@ None.
 
 ### Directorate General of Foreign Trade (DGFT)
 
-#### Importer Exporter Code (IEC) (`importer-exporter-code-iec`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: food, livestock_fisheries, agri, manufacturing, services_retail, tech_lite
+#### Importer Exporter Code (IEC) (`importer-exporter-code-iec`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: food, livestock_fisheries, agri, manufacturing, services_retail, tech_lite
 
 - **Conditions:** business intends to undertake import or export activity; current policy and statutory exceptions must be checked before concluding that IEC is required; applicant identity, PAN, address, bank and authorised-person information must match the current DGFT form
 - **Machine criteria:** 2 total — Stage 1–8: 1, Stage 9: 1, never-asked: 0, bank checks: 0, unmapped: 0.
@@ -1566,7 +1566,7 @@ None.
 
 ### Directorate General of Foreign Trade - EPCG
 
-#### Export Promotion Capital Goods (EPCG) Scheme (`dgft-export-promotion-capital-goods-epcg`) — active, central, India, checked 2026-09-08 (STALE (91d)), packs: —
+#### Export Promotion Capital Goods (EPCG) Scheme (`dgft-export-promotion-capital-goods-epcg`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** manufacturer exporters may apply with or without supporting manufacturers; merchant exporters must be tied to supporting manufacturers; service providers are covered subject to the policy and HBP; supporting manufacturers must be endorsed before installation where applicable; restricted imports or exports require the prescribed DGFT approval route; IEC-linked DGFT account, digital signature/e-sign, GST branch details and current RCMC/application evidence may be required by the live route
 - **Machine criteria:** 5 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 5, unmapped: 0.
@@ -2173,7 +2173,7 @@ None.
   - `project_is_relevant_to_semiconductor_design_or_c2s_scope` → bank (The bank or department will check: project is relevant to semiconductor design or c2s scope)
   - `required_infrastructure_and_team_evidence_available` → bank (The bank or department will check: required infrastructure and team evidence)
 
-#### Design Linked Incentive (DLI) Scheme (`design-linked-incentive-semiconductor-design`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Design Linked Incentive (DLI) Scheme (`design-linked-incentive-semiconductor-design`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the applicant must be a domestic company, startup or MSME under the applicable current definition; the applicant must be engaged in eligible semiconductor design for ICs, chipsets, SoCs, systems and IP cores or semiconductor-linked design; a domestic company must satisfy the applicable resident-Indian ownership condition; the proposal must satisfy the relevant product-design or deployment-linked component and milestone conditions; approved applicants must retain the required domestic status after claiming incentives
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -2364,7 +2364,7 @@ None.
 
 ### Ministry of Micro, Small and Medium Enterprises - ASPIRE
 
-#### A Scheme for Promoting Innovation, Rural Industry and Entrepreneurship (ASPIRE) (`aspire-innovation-rural-industry-entrepreneurship`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### A Scheme for Promoting Innovation, Rural Industry and Entrepreneurship (ASPIRE) (`aspire-innovation-rural-industry-entrepreneurship`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** institutional eligibility and approval route apply; current availability and component rules must be verified
 - **Machine criteria:** 2 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 2, unmapped: 0.
@@ -3047,7 +3047,7 @@ None.
 
 ### Office of the Development Commissioner (MSME) - Innovative
 
-#### MSME Innovative (Incubation, Design and IPR) (`msme-innovative-incubation-design-ipr`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### MSME Innovative (Incubation, Design and IPR) (`msme-innovative-incubation-design-ipr`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** component-specific eligibility must be met; Udyam registration may be required for MSME applicants
 - **Machine criteria:** 2 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 2, unmapped: 0.
