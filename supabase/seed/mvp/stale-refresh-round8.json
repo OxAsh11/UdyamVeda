@@ -1,0 +1,38 @@
+{
+  "_note": "Stale-queue refresh round 8 (2026-12-09): stale-first active tranche, all four targets taken from the >60d stale list. Note-only corrections (statuses unchanged). NIDHI PRAYAS 2.0 page (nidhi.dst.gov.in, updated 20.05.2026): prototype funding up to Rs 20 lakh via PRAYAS Centres and Rs 40 lakh via Advance PRAYAS Centres for deep-tech, PMU SINE IIT Bombay. BIRAC BioNEST page (site updated 02.12.2026): 74 bio-incubators supported, APEX committee meeting Nov 2025, stepwise application guide live. DST NIDHI-TBI page: startups apply directly to listed TBIs which announce periodic calls; new TBIs via e-PMS calls (page last updated Feb 2025). Atal Incubation Centres: AIM homepage (content through Oct 2026) lists 72 AICs but banners that application portals for ATL/AIC/ACIC are not currently open — note-only refresh recording that existing AICs continue incubation while new-centre applications are window-gated. Closed-record audit retries this round all failed on portal access: pharmaceuticals.gov.in transport error (Bulk Drugs PLI, Medical Devices PLI, Medical Device Parks), commerce.gov.in 403 (MAI, TIES), dsir.gov.in 403 (PRISM), seedfund.startupindia.gov.in shell (SISFS), ngo.ayush.gov.in transport (AYUSH infra), pms.dcmsme.gov.in shell (IITF), pli.dot.gov.in transport (Telecom PLI), Drone PLI and Tagore Cultural Complexes not re-fetched this round. These 12 closed records remain unaudited; none were guessed.",
+  "_reason": "claude-code:stale-refresh-round8-2026-12-09",
+  "corrections": [
+    {
+      "slug": "nidhi-prayas-2-0",
+      "changes": {
+        "application": {
+          "window_note": "NIDHI PRAYAS 2.0 is listed as a current DST programme (nidhi.dst.gov.in, page updated 20.05.2026): prototype funding up to Rs 20,00,000 per innovator/startup through PRAYAS Centres and up to Rs 40,00,000 for deep-tech through Advance PRAYAS Centres, with fabrication labs, mentorship and IP/legal support. Apply through a PRAYAS Centre when its call opens (PMU: SINE, IIT Bombay)."
+        }
+      }
+    },
+    {
+      "slug": "birac-bionest-incubation-support",
+      "changes": {
+        "application": {
+          "window_note": "BioNEST is a current BIRAC programme (site last updated 02.12.2026): 74 bio-incubators supported (11,02,430 sq ft, 3,157 incubatees), with a stepwise application guide on the BioNEST page and an APEX Committee meeting held 29.11.2025. Startups apply for incubation space/services through listed BioNEST incubators."
+        }
+      }
+    },
+    {
+      "slug": "dst-technology-business-incubator",
+      "changes": {
+        "application": {
+          "window_note": "NIDHI-TBI is listed among DST's current NIDHI programmes (nidhi.dst.gov.in): DST-supported TBIs provide incubation services (typically capacity for 30+ ventures) and admit startups directly — apply to a listed TBI when its periodic call opens. New TBIs are established through DST e-PMS calls for proposals; confirm the current call on the portal (page last updated Feb 2025)."
+        }
+      }
+    },
+    {
+      "slug": "atal-incubation-centres",
+      "changes": {
+        "application": {
+          "window_note": "AIM's homepage (aim.gov.in, content through Oct 2026) lists 72 Atal Incubation Centres and banners that the application portals for ATL, AIC and ACIC are not currently open. Existing AICs continue to incubate startups through their own admission routes — new-centre applications are window-gated, so check aim.gov.in for the next AIC call."
+        }
+      }
+    }
+  ]
+}
