@@ -260,4 +260,9 @@ M2 reference data (districts, flags, ODOP, category options, place classificatio
 ## 35. Stale-queue refresh round 8 (2026-12-09, pending remote apply)
 
 - Stale-first tranche (all four targets from the >60d list), seed `supabase/seed/mvp/stale-refresh-round8.json`, apply `20261209221000_stale_refresh_round8.sql`: NIDHI PRAYAS 2.0 (Rs 20L/40L prototype funding, page updated 20.05.2026), BIRAC BioNEST (74 incubators, site updated 02.12.2026), DST NIDHI-TBI (startups apply directly to listed TBIs), Atal Incubation Centres (72 AICs listed; homepage banners application portals not currently open — recorded honestly, existing AICs continue).
-- Closed-audit retries failed on portal access again (pharma transport, commerce 403, DSIR 403, SISFS/AYUSH/IITF shells-or-transport): 12 closed records remain unaudited (Bulk Drugs PLI, Medical Devices PLI, Medical Device Parks, Telecom PLI, Drone PLI, MAI, TIES, SISFS, AYUSH infra, IITF-2026 PMS, PRISM, TCC). None guessed.
+- Closed-audit retries failed on portal access again (pharma transport, commerce 403, DSIR 403, SISFS/AYUSH/IITF shells-or-transport): 12 closed records remain unaudited (Bulk Drugs PLI, Medical Devices PLI, Medical Device Parks, Telecom PLI, Drone PLI, MAI, TIES, SISFS, AYUSH infra, IITF-2026 PMS, PRISM, TCC). None guessed. **Applied and verified live 2026-12-09: 4/4, stale 79→75 exactly (all targets 91d stale) — committed `b824385`; fresh now outnumbers stale 147:75.**
+
+## 36. Stale-queue refresh round 9 (2026-12-09, pending remote apply)
+
+- 4 stale-first note-only corrections, seed `supabase/seed/mvp/stale-refresh-round9.json`, apply `20261209222000_stale_refresh_round9.sql`: Legal Metrology PCR Rule 27 + Importer Reg. Sec. 19 (lm.doca.gov.in portals live Dec 2026), MSME Competitive LEAN (portal live, 71,300 units registered), TEC testing/certification reimbursement (page updated 09.12.2026; 75%/60%/50% reimbursements, revenue/funding caps).
+- Deferred: LM Model Approval (404 at recorded path), NSIC Consortia (403), MoFPI CEFPPC/APC pages (404s), MSE-CDP (transport). Closed-record audit still blocked on the same 12 portals (round 8 list); search backend still empty.

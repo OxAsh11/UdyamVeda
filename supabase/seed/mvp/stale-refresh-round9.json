@@ -1,0 +1,38 @@
+{
+  "_note": "Stale-queue refresh round 9 (2026-12-09): stale-first tranche, all note-only (statuses unchanged). Legal Metrology portals live Dec 2026 (lm.doca.gov.in packaged-commodity registration and importer/weights-and-measures registration login portals, Department of Consumer Affairs). MSME Competitive LEAN portal live with registrations open (71,300 MSME units registered, 20,534 basic certificates; lean.msme.gov.in, (c) 2026). TEC testing/certification reimbursement page last reviewed and updated 09.12.2026 with APPLY HERE live: reimbursement 75% for DPIIT startups, 60% micro, 50% small enterprises for TEC/NCCS/NABL telecom testing and certification, subject to annual revenue <= Rs 5 crore and funds raised <= Rs 10 crore. Deferred this round: Legal Metrology Model Approval (lm.doca.gov.in/model 404 at the recorded path), NSIC Consortia/Tender Marketing (msme.gov.in 403), MoFPI CEFPPC and APC scheme pages (404 at recorded paths), MSE-CDP cluster form (transport error). Closed-record audit remains blocked on the same 12 portals as round 8 (pharma transport, commerce 403, DSIR 403, shells) — not retried successfully; none guessed.",
+  "_reason": "claude-code:stale-refresh-round9-2026-12-09",
+  "corrections": [
+    {
+      "slug": "legal-metrology-packaged-commodities-registration-rule-27",
+      "changes": {
+        "application": {
+          "window_note": "Packaged-commodity registration portal is live on lm.doca.gov.in (Department of Consumer Affairs, (c) 2026; checked Dec 2026), with sign-up via the National Single Window System. Rule 27 registration remains the route for packers/importers of packaged commodities — complete registration on the portal before packing/importing for sale."
+        }
+      }
+    },
+    {
+      "slug": "legal-metrology-importer-registration-weights-measures-section-19",
+      "changes": {
+        "application": {
+          "window_note": "Weights-and-measures importer registration portal is live on lm.doca.gov.in (Department of Consumer Affairs; checked Dec 2026), with login/sign-up for Section 19 importer registration. Importers of weights and measures must hold this registration before import — verify the current registration category on the portal."
+        }
+      }
+    },
+    {
+      "slug": "msme-competitive-lean-scheme",
+      "changes": {
+        "application": {
+          "window_note": "LEAN portal (lean.msme.gov.in, (c) 2026) is live with MSME registration open — dashboard shows 71,300 registered units and 20,534 basic certificates issued (checked Dec 2026). The scheme runs Basic/Intermediate/Advanced lean levels through QCI/NPC implementation agencies; register as an MSME unit or consultant on the portal."
+        }
+      }
+    },
+    {
+      "slug": "dot-telecom-testing-certification-reimbursement-startups-mses",
+      "changes": {
+        "application": {
+          "window_note": "TEC scheme page last reviewed and updated 09.12.2026 with APPLY HERE live: reimbursement of telecom testing and certification charges at TEC/NCCS-designated or NABL labs — 75% for DPIIT-recognised startups, 60% for micro and 50% for small enterprises — subject to annual revenue not exceeding Rs 5 crore and (for startups) funds raised up to Rs 10 crore. Apply through the online portal linked on tec.gov.in/tcrs."
+        }
+      }
+    }
+  ]
+}
