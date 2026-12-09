@@ -207,7 +207,7 @@ M2 reference data (districts, flags, ODOP, category options, place classificatio
 
 - Note-only refreshes (statuses unchanged, verified live on official portals 2026-12-09): India Post Franchise Outlet + Postal Agent (franchise page current, updated 30.11.2026), NSTFDC Term Loan (listed among current lending schemes), Dairy Sahakar (NCDC dairy channel listed current; terms to confirm). Pre-checked live: all 4 current versions completeness=1 with valid primaries.
 - Deferred (official pages unreachable this round — search backend empty, portals 403/transport): PM-MKSSY, Export Promotion Mission, Credit Enhancement Guarantee for SCs, Railways-DPIIT procurement. Retry next round; do not guess statuses.
-- Apply: `20261209201000_stale_refresh_round2.sql` (single file, generator now fails loud on missing slugs).
+- Apply: `20261209201000_stale_refresh_round2.sql` (single file, generator now fails loud on missing slugs). **Applied and verified live 2026-12-09 (all 4 v2, active).** Content fix in round 3 (`20261209202000_stale_refresh_round3.sql`, pending): postal-agent note no longer cites the franchise page — agents are appointed through divisional offices, a separate arrangement from franchise outlets.
 
 ## 24. Batch 8 executed (2026-12-09, pending remote apply)
 

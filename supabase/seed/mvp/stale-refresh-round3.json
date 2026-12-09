@@ -1,0 +1,14 @@
+{
+  "_note": "Postal-agent note correction (2026-12-09): round 2's window note for india-post-postal-agent described the franchise-outlet page, which is a different arrangement. This correction replaces it with agent-specific wording (divisional appointment route) without claiming franchise-page verification.",
+  "_reason": "claude-code:stale-refresh-round3-2026-12-09",
+  "corrections": [
+    {
+      "slug": "india-post-postal-agent",
+      "changes": {
+        "application": {
+          "window_note": "Postal agent appointments are made through divisional postal offices against local requirement — check the current divisional notice/circular with your divisional office before applying. (Distinct from franchise outlets, which are covered under the separate franchise scheme.)"
+        }
+      }
+    }
+  ]
+}

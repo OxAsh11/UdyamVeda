@@ -152,7 +152,7 @@ function snapshotSchemes(): { rows: SchemeRow[]; source: string } {
   }
   // Pending flagship/freshness corrections, applied in the SQL Editor after
   // generation; the offline map reflects them so the backlog stays visible.
-  for (const file of ['flagship-corrections.json', 'freshness-corrections.json', 'stale-refresh-round1.json', 'stale-refresh-round2.json']) {
+  for (const file of ['flagship-corrections.json', 'freshness-corrections.json', 'stale-refresh-round1.json', 'stale-refresh-round2.json', 'stale-refresh-round3.json']) {
     const extra = readJson<{ corrections?: { slug: string; changes?: { rules?: unknown; status?: string } }[] }>(`supabase/seed/mvp/${file}`)
     for (const correction of extra.corrections ?? []) {
       const row = bySlug.get(correction.slug)

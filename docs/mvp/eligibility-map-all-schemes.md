@@ -13,8 +13,8 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 ## Catalog totals
 
-- Schemes: **242** — by status: active 194, paused 18, closed 22, pending_renewal 8.
-- Freshness at generation: fresh ≤30d **80**, amber 31–60d **53**, stale >60d **109**, never checked **0**.
+- Schemes: **242** — by status: paused 18, closed 22, active 194, pending_renewal 8.
+- Freshness at generation: fresh ≤30d **84**, amber 31–60d **53**, stale >60d **105**, never checked **0**.
 - Machine criteria (distinct scheme×field): **924**. Decidable from Stage 1–8 facts alone: **351 (38%)**.
 - Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **40**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
@@ -23,7 +23,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 - Most central-scheme criteria are **bank/department checks (552 of 924)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
-- **109 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
+- **105 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
 ### Most frequent bank-check fields (conversion candidates)
 
@@ -36,11 +36,11 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 | `charmakar_community_verified` | 4 |
 | `applicant_role` | 3 |
 | `driving_license_verified` | 3 |
+| `participating_r_abi_current_route_verified` | 2 |
+| `current_cohort_window_verified` | 2 |
 | `applicant_or_entity_form_eligible` | 2 |
 | `postal_division_route_available` | 2 |
 | `serving_postal_employee_family_same_division` | 2 |
-| `participating_r_abi_current_route_verified` | 2 |
-| `current_cohort_window_verified` | 2 |
 | `is_registered_indian_manufacturer` | 2 |
 | `greenfield_project_confirmed` | 2 |
 | `biotech_or_life_science_fit_verified` | 2 |
@@ -66,13 +66,10 @@ None.
 | Export Promotion Capital Goods (EPCG) Scheme (`dgft-export-promotion-capital-goods-epcg`) | Directorate General of Foreign Trade - EPCG | active | 2026-09-08 | [source](https://content.dgft.gov.in/Website/dgftprod/62a8184d-a7c6-42c5-8711-f7964ab7b2ba/FTP2023_Chapter05.pdf) |
 | Special Economic Zone Unit Approval and Authorized-Operations Benefits (`commerce-special-economic-zone-unit-approval-and-authorized-operations`) | Department of Commerce - Special Economic Zones | active | 2026-09-08 | [source](https://sezindia.gov.in/facilities-and-incentives) |
 | Indian Railways Procurement Access for DPIIT-Recognized Startups (`railways-dpiit-startup-procurement-access`) | Ministry of Railways - Railway Board Procurement | active | 2026-09-08 | [source](https://www.ireps.gov.in/) |
-| India Post Postal Agent (`india-post-postal-agent`) | Department of Posts - India Post Franchise Scheme | active | 2026-09-08 | [source](https://www.indiapost.gov.in/vacancies/franchise) |
-| India Post Franchise Outlet (`india-post-franchise-outlet`) | Department of Posts - India Post Franchise Scheme | active | 2026-09-08 | [source](https://www.indiapost.gov.in/vacancies/franchise) |
 | Credit Enhancement Guarantee Scheme for Scheduled Castes (`credit-enhancement-guarantee-sc`) | Credit Enhancement Guarantee Scheme for Scheduled Castes (SCs) | active | 2026-09-08 | [source](https://socialjustice.gov.in/schemes/32) |
 | Pradhan Mantri Janjatiya Vikas Mission (PMJVM) (`pmjvm-tribal-value-chain`) | Ministry of Tribal Affairs - PMJVM | active | 2026-09-08 | [source](https://tribal.gov.in/Livelihood.aspx) |
 | Venture Capital Fund for Scheduled Tribes (VCF-ST) (`vcf-st-tribal-startups`) | Ministry of Tribal Affairs - VCF-ST | active | 2026-09-08 | [source](https://tribal.gov.in/Livelihood.aspx) |
 | NMDFC Virasat Credit Scheme for Craftpersons (`nmdfc-virasat-artisan-credit`) | National Minorities Development and Finance Corporation - Virasat Scheme | active | 2026-09-09 | [source](https://www.nmdfc.org/nmdfcschemes) |
-| NSTFDC Term Loan Scheme for Scheduled Tribe Entrepreneurs (`nstfdc-term-loan-st-entrepreneurs`) | National Scheduled Tribes Finance and Development Corporation - Term Loan Scheme | active | 2026-09-09 | [source](https://nstfdc.tribal.gov.in/) |
 | NSTFDC Assistance for TRIFED-empanelled Tribal Artisans (`nstfdc-trifed-empanelled-artisan-credit`) | National Scheduled Tribes Finance and Development Corporation - TRIFED Empanelled Artisan Assistance | active | 2026-09-09 | [source](https://trifed.tribal.gov.in/en/node/950) |
 | AYUSH Super-Speciality Hospital and Day-Care Centre Infrastructure Support (`ayush-super-speciality-hospital-day-care-infrastructure`) | Ministry of AYUSH | closed | 2026-09-09 | [source](https://ngo.ayush.gov.in/) |
 | IITF 2026 under Procurement and Marketing Support Scheme (`iitf-2026-pms-domestic-trade-fair`) | Office of the Development Commissioner (MSME) - PMS | closed | 2026-09-09 | [source](https://pms.dcmsme.gov.in/view-all-event) |
@@ -91,7 +88,6 @@ None.
 | Cultural Function and Production Grant (CFPG) (`cultural-function-and-production-grant-cfpg`) | Ministry of Culture - Cultural Function and Production Grant | active | 2026-09-09 | [source](https://culture.gov.in/cultural-function-and-production-grant-cfpg) |
 | Financial Assistance to Cultural Organizations with National Presence (`financial-assistance-cultural-organizations-national-presence`) | Ministry of Culture - Cultural Organizations with National Presence | closed | 2026-09-09 | [source](https://culture.gov.in/offering/schemes-services/financial-assistance-cultural-organizations-national-presence) |
 | Financial Assistance for Tagore Cultural Complexes (TCC) (`financial-assistance-tagore-cultural-complexes`) | Ministry of Culture - Tagore Cultural Complexes | active | 2026-09-09 | [source](https://culture.gov.in/offering/schemes-services/financial-assistance-tagore-cultural-complexes-tcc) |
-| Dairy Sahakar - Cooperative Dairy Business and Infrastructure Support (`dairy-sahakar-cooperative-dairy-business-support`) | National Cooperative Development Corporation - Dairy Sahakar | active | 2026-09-09 | [source](https://www.ncdc.in/documents/downloads/5615200923Dairy-Sahakar-English.pdf) |
 | Digital Communication Innovation Square (DCIS) (`digital-communication-innovation-square-dcis`) | Department of Telecommunications | closed | 2026-09-09 | [source](https://dcis.dot.gov.in/) |
 | iDEX Open Challenge 2026 (`idex-open-challenge-2026`) | Defence Innovation Organisation - iDEX | active | 2026-09-09 | [source](https://idex.gov.in/open-challenge/) |
 | Design Linked Incentive (DLI) Scheme (`design-linked-incentive-semiconductor-design`) | Ministry of Electronics and Information Technology (MeitY) | active | 2026-09-09 | [source](https://chips-dli.gov.in/DLI/HomePage) |
@@ -103,8 +99,12 @@ None.
 | Export Promotion Mission (Niryat Protsahan and Niryat Disha) (`export-promotion-mission-niryat-protsahan-niryat-disha`) | Department of Commerce - Export Promotion Mission | active | 2026-09-09 | [source](https://www.commerce.gov.in/) |
 | Pradhan Mantri Matsya Kisan Samridhi Sah-Yojana (PM-MKSSY) (`pradhan-mantri-matsya-kisan-samridhi-sah-yojana`) | Department of Fisheries - PM-MKSSY | active | 2026-09-09 | [source](https://pmmsy.dof.gov.in/) |
 | GeM Startup Runway (`gem-startup-runway-public-procurement`) | Government e-Marketplace (GeM) | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/public_procurement.html) |
+| National Handicrafts Development Programme - Skill Development in Handicraft Sector (`nhdp-skill-development-handicraft-sector`) | Office of Development Commissioner (Handicrafts) - NHDP | active | 2026-09-09 | [source](https://handicrafts.nic.in/schemes.aspx) |
+| Importer Exporter Code (IEC) (`importer-exporter-code-iec`) | Directorate General of Foreign Trade (DGFT) | active | 2026-09-09 | [source](https://www.dgft.gov.in/) |
+| PAN and TAN Allocation Readiness (`pan-tan-allocation-readiness`) | Income Tax Department and Ministry of Corporate Affairs | active | 2026-09-09 | [source](https://www.incometax.gov.in/iec/foportal/) |
+| Company Incorporation through SPICe+ (`company-incorporation-spice-plus`) | Ministry of Corporate Affairs (MCA) | active | 2026-09-09 | [source](https://www.mca.gov.in/) |
 
-…and 69 more stale schemes (see the full table below).
+…and 65 more stale schemes (see the full table below).
 
 ## Web spot-checks (2026-12-09)
 
@@ -170,7 +170,7 @@ None.
 | Credit Guarantee Scheme for Startups (`credit-guarantee-scheme-for-startups`) | Department for Promotion of Industry and Internal Trade - Startup India | central (India) | active | STALE (91d) | 4 / 2 / 0 / 2 / 0 | — |
 | Cultural Function and Production Grant (CFPG) (`cultural-function-and-production-grant-cfpg`) | Ministry of Culture - Cultural Function and Production Grant | central (India) | active | STALE (91d) | 5 / 1 / 0 / 4 / 0 | — |
 | Cycle Sahayata Yojana, Jharkhand (JBOCWW) (`cycle-sahayata-yojana-jharkhand`) | Jharkhand Building and Other Construction Workers Welfare Board | state (jharkhand) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
-| Dairy Sahakar - Cooperative Dairy Business and Infrastructure Support (`dairy-sahakar-cooperative-dairy-business-support`) | National Cooperative Development Corporation - Dairy Sahakar | central (India) | active | STALE (91d) | 5 / 1 / 0 / 4 / 0 | — |
+| Dairy Sahakar - Cooperative Dairy Business and Infrastructure Support (`dairy-sahakar-cooperative-dairy-business-support`) | National Cooperative Development Corporation - Dairy Sahakar | central (India) | active | fresh (0d) | 5 / 1 / 0 / 4 / 0 | — |
 | Design Linked Incentive (DLI) Scheme (`design-linked-incentive-semiconductor-design`) | Ministry of Electronics and Information Technology (MeitY) | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Export Promotion Capital Goods (EPCG) Scheme (`dgft-export-promotion-capital-goods-epcg`) | Directorate General of Foreign Trade - EPCG | central (India) | active | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
 | Digital Communication Innovation Square (DCIS) (`digital-communication-innovation-square-dcis`) | Department of Telecommunications | central (India) | closed | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
@@ -209,8 +209,8 @@ None.
 | IN-SPACe Seed Fund Scheme (`in-space-seed-fund`) | Indian National Space Promotion and Authorisation Centre (IN-SPACe) | central (India) | active | STALE (91d) | 6 / 1 / 0 / 5 / 0 | — |
 | Incentive Scheme for Production of Foreign Films in India and Official Co-productions (`incentive-scheme-foreign-films-official-coproduction-india`) | India Cine Hub - Foreign Film Incentive | central (India) | active | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
 | Incredible India Bed & Breakfast / Homestay Classification (`incredible-india-bed-breakfast-homestay-classification`) | Ministry of Tourism - NIDHI+ | central (India) | active | STALE (91d) | 5 / 1 / 1 / 3 / 0 | Rooms for guests |
-| India Post Franchise Outlet (`india-post-franchise-outlet`) | Department of Posts - India Post Franchise Scheme | central (India) | active | STALE (91d) | 6 / 1 / 0 / 5 / 0 | — |
-| India Post Postal Agent (`india-post-postal-agent`) | Department of Posts - India Post Franchise Scheme | central (India) | active | STALE (91d) | 5 / 1 / 0 / 4 / 0 | — |
+| India Post Franchise Outlet (`india-post-franchise-outlet`) | Department of Posts - India Post Franchise Scheme | central (India) | active | fresh (0d) | 6 / 1 / 0 / 5 / 0 | — |
+| India Post Postal Agent (`india-post-postal-agent`) | Department of Posts - India Post Franchise Scheme | central (India) | active | fresh (0d) | 5 / 1 / 0 / 4 / 0 | — |
 | Jharkhand State Migrant Labourers Survey and Rehabilitation Scheme (`jharkhand-migrant-labourers-rehabilitation-scheme`) | Labour, Employment, Training and Skill Development Department, Government of Jharkhand | state (jharkhand) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Jharkhand Mukhyamantri Gram Gadi Yojana (`jharkhand-mukhyamantri-gram-gadi-yojana`) | Transport Department, Government of Jharkhand | state (jharkhand) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Jute Design Resource Centre Scheme (`jute-design-resource-centre-scheme`) | National Jute Board | central (India) | active | fresh (0d) | 1 / 1 / 0 / 0 / 0 | — |
@@ -284,7 +284,7 @@ None.
 | NMDFC Virasat Credit Scheme for Craftpersons (`nmdfc-virasat-artisan-credit`) | National Minorities Development and Finance Corporation - Virasat Scheme | central (India) | active | STALE (91d) | 4 / 3 / 0 / 1 / 0 | — |
 | NSFDC Income-Generating Credit Schemes (`nsfdc-income-generating-credit`) | National Scheduled Castes Finance and Development Corporation | central (India) | active | amber (51d) | 4 / 1 / 0 / 3 / 0 | — |
 | NSIC Consortia & Tender Marketing Scheme (`nsic-consortia-and-tender-marketing-scheme`) | National Small Industries Corporation - Ministry of Micro, Small and Medium Enterprises | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
-| NSTFDC Term Loan Scheme for Scheduled Tribe Entrepreneurs (`nstfdc-term-loan-st-entrepreneurs`) | National Scheduled Tribes Finance and Development Corporation - Term Loan Scheme | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
+| NSTFDC Term Loan Scheme for Scheduled Tribe Entrepreneurs (`nstfdc-term-loan-st-entrepreneurs`) | National Scheduled Tribes Finance and Development Corporation - Term Loan Scheme | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | NSTFDC Assistance for TRIFED-empanelled Tribal Artisans (`nstfdc-trifed-empanelled-artisan-credit`) | National Scheduled Tribes Finance and Development Corporation - TRIFED Empanelled Artisan Assistance | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | ODOP Financial Assistance (Margin Money) Scheme, Uttar Pradesh (`odop-margin-money-uttar-pradesh`) | Department of MSME and Export Promotion, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 2 / 1 / 1 / 0 / 0 | Product is the district's ODOP product |
 | PAN and TAN Allocation Readiness (`pan-tan-allocation-readiness`) | Income Tax Department and Ministry of Corporate Affairs | central (India) | active | STALE (91d) | 1 / 0 / 0 / 1 / 0 | — |
@@ -1199,7 +1199,7 @@ None.
 
 ### Department of Posts - India Post Franchise Scheme
 
-#### India Post Franchise Outlet (`india-post-franchise-outlet`) — active, central, India, checked 2026-09-08 (STALE (91d)), packs: —
+#### India Post Franchise Outlet (`india-post-franchise-outlet`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** applicant must be an individual or eligible local shop, institution, organization or other entity able to manage and market the service range; individual applicant must be above 18 years with no upper age limit; individual applicant must be at least 8th-class pass under the scheme document; suitable and accessible premises must be available and maintained with approved signage; applicant must be willing to invest, provide operating hours, business plan, local reference and proposed service/marketing details; family members of serving postal employees are excluded from taking the franchise in the same Division; selection is by the concerned Postal Divisional authority and requires a Department agreement; minimum security deposit is ₹5,000 in NSC form, with the actual amount based on expected daily transactions
 - **Machine criteria:** 6 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 5, unmapped: 0.
@@ -1210,7 +1210,7 @@ None.
   - `serving_postal_employee_family_same_division` → bank (No serving postal employee in your family in the same postal division)
   - `security_deposit_inr` → bank (The bank or department will check: security deposit (₹))
 
-#### India Post Postal Agent (`india-post-postal-agent`) — active, central, India, checked 2026-09-08 (STALE (91d)), packs: —
+#### India Post Postal Agent (`india-post-postal-agent`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** applicant may be an individual or eligible local shop, institution, organization or other entity; individual applicant must be above 18 years with no upper age limit; no prescribed educational qualification is stated for postal agents; proper premises/shop/outlet must be available with adequate stamps and stationery and approved signage; family members of serving postal employees are excluded from taking a postal-agent route in the same Division; selection is by the concerned Divisional Head on receipt of the prescribed application; postal agents do not sign a Memorandum of Agreement and do not provide a security deposit under the scheme document
 - **Machine criteria:** 5 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
@@ -2513,7 +2513,7 @@ None.
 
 ### National Cooperative Development Corporation - Dairy Sahakar
 
-#### Dairy Sahakar - Cooperative Dairy Business and Infrastructure Support (`dairy-sahakar-cooperative-dairy-business-support`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Dairy Sahakar - Cooperative Dairy Business and Infrastructure Support (`dairy-sahakar-cooperative-dairy-business-support`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the applicant is registered under a State or Multi-State Cooperative Societies Act with suitable bye-law provisions; the project fits dairy production, procurement, processing, quality, value addition, branding, packaging, marketing, transport, storage, export or an eligible supporting activity; the project satisfies current NCDC project assessment, contribution, statutory, security and financing-route requirements
 - **Exclusions:** a private dairy company, LLP or individual cannot use this cooperative-only record without an eligible cooperative applicant; credit linkage does not guarantee sanction, grant, subsidy, sales or export approval; food safety, animal husbandry, veterinary, environmental, factory, building, labour and local permissions remain separate requirements; subsidy or interest subvention from another scheme retains its own eligibility and approval conditions; project cost, loan rates, funding pattern, security and current NCDC terms may change
@@ -2660,7 +2660,7 @@ None.
 
 ### National Scheduled Tribes Finance and Development Corporation - Term Loan Scheme
 
-#### NSTFDC Term Loan Scheme for Scheduled Tribe Entrepreneurs (`nstfdc-term-loan-st-entrepreneurs`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### NSTFDC Term Loan Scheme for Scheduled Tribe Entrepreneurs (`nstfdc-term-loan-st-entrepreneurs`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** applicant or required share of cooperative membership must belong to the Scheduled Tribes community; project must be viable and income-generating; application is routed through an NSTFDC State Channelising Agency or approved partner; project cost, finance share, promoter contribution/subsidy, income ceiling and beneficiary rate must be reconciled against the current scheme; security, repayment and monitoring terms are determined under the current appraisal
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
