@@ -1,0 +1,14 @@
+{
+  "_note": "Stale-queue refresh round 18 (2026-12-09): paused-audit continues (11 paused remain after round 17; 3 fresh excluded). Two amber-edge flips paused -> active, both at 52 days: BIRAC LEAP Fund (birac.nic.in/leapFundNew.php via direct fetch: 6 LEAP partner incubators, 47 startups supported with Rs 30 crore equity, partners receive Rs 500 lakh/cycle grant-in-aid — operating partner route like SEED) and MeitY Chips to Startup (PIB 18.01.2026: ~400 organisations incl. 305 academic institutions under C2S, Rs 250 crore/5 years; c2s.gov.in eligibility/support pages live). Deferred paused audits: SITARE (no standalone current page found; scheme appears folded into E-YUVA notices), DRDO TDF (drdo.gov.in tunnel failures via both fetch paths), iDEX ADITI (idex.gov.in tunnel failure; ADITI 2.0 signals are third-party), CBG-BAM, RKVY SAMRIDDHI + NAVODAYA (not attempted this round).",
+  "_reason": "claude-code:stale-refresh-round18-2026-12-09",
+  "corrections": [
+    {
+      "slug": "birac-leap-fund-biotech-startup-equity",
+      "changes": { "status": "active", "application": { "window_note": "Status corrected from paused: the LEAP Fund page (birac.nic.in/leapFundNew.php) lists 6 LEAP Fund partner BioNEST incubators, 47 startups supported with Rs 30 crore equity investment, and partners receiving Rs 500,00,000 grant-in-aid per cycle to deploy in biotech startups from PoC to pilot stage (amber-edge refresh at 52 days). Apply through a LEAP Fund partner incubator." } }
+    },
+    {
+      "slug": "chips-to-startup-c2s",
+      "changes": { "status": "active", "application": { "window_note": "Status corrected from paused: PIB (18.01.2026) records the C2S Programme implemented by MeitY with about 400 organisations including 305 academic institutions (Rs 250 crore over five years from 2022; EDA tool support, SMART labs and incubation of 25 startups envisioned), and c2s.gov.in eligibility/support pages are live (amber-edge refresh at 52 days). Institutions/startups apply through C2S calls on the portal." } }
+    }
+  ]
+}
