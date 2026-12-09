@@ -13,8 +13,8 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 ## Catalog totals
 
-- Schemes: **272** — by status: active 236, paused 16, closed 12, pending_renewal 8.
-- Freshness at generation: fresh ≤30d **194**, amber 31–60d **38**, stale >60d **40**, never checked **0**.
+- Schemes: **272** — by status: active 241, paused 11, closed 12, pending_renewal 8.
+- Freshness at generation: fresh ≤30d **200**, amber 31–60d **35**, stale >60d **37**, never checked **0**.
 - Machine criteria (distinct scheme×field): **1040**. Decidable from Stage 1–8 facts alone: **447 (43%)**.
 - Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **50**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
@@ -23,7 +23,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 - Most central-scheme criteria are **bank/department checks (572 of 1040)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
-- **40 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
+- **37 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
 ### Most frequent bank-check fields (conversion candidates)
 
@@ -81,8 +81,6 @@ None.
 | Legal Metrology Model Approval for Weights and Measures (Section 22) (`legal-metrology-model-approval-weights-measures-section-22`) | Department of Consumer Affairs - Legal Metrology | active | 2026-09-09 | [source](https://lm.doca.gov.in/model/) |
 | NSIC Consortia & Tender Marketing Scheme (`nsic-consortia-and-tender-marketing-scheme`) | National Small Industries Corporation - Ministry of Micro, Small and Medium Enterprises | active | 2026-09-09 | [source](https://www.msme.gov.in/offerings) |
 | GEN-NEXT Support for Innovative Startups (GENESIS) (`meity-genesis-gen-next-support-for-innovative-startups`) | Ministry of Electronics and Information Technology - GENESIS | active | 2026-09-09 | [source](https://msh.meity.gov.in/schemes/genesis) |
-| Integrated Cold Chain and Value Addition Infrastructure (PMKSY) (`mofpi-integrated-cold-chain-value-addition-pmksy`) | Ministry of Food Processing Industries - PMKSY | paused | 2026-09-09 | [source](https://mofpi.gov.in/en/Schemes/cold-chain/pattern-assistance-0) |
-| Creation of Infrastructure for Agro Processing Clusters (APC) (`mofpi-agro-processing-cluster-pmksy`) | Ministry of Food Processing Industries - PMKSY | active | 2026-09-09 | [source](https://www.mofpi.gov.in/en/announcements/operational-guidelines-scheme-creation-infrastructure-agro-processing-clusters-apc) |
 | Financial Assistance to CBG Producers for Biomass Aggregation Machinery (BAM) (`mopng-cbg-biomass-aggregation-machinery`) | Ministry of Petroleum and Natural Gas - CBG/BAM | paused | 2026-09-09 | [source](https://mopng.gov.in/files/natural-gas/policies-and-guidelines/Revised-scheme-guideline.pdf) |
 | Promotion of MSMEs in North Eastern Region and Sikkim (`msme-promotion-north-eastern-region-sikkim-infrastructure`) | Ministry of Micro, Small and Medium Enterprises - Promotion of MSMEs in NER and Sikkim | active | 2026-09-09 | [source](https://ner-promotion.msme.gov.in/NERegion/NERLoginNew.aspx) |
 | Nandini Sahakar - Women Cooperative Enterprise and Credit Support (`nandini-sahakar-women-cooperative-enterprise-support`) | National Cooperative Development Corporation - Nandini Sahakar | active | 2026-09-09 | [source](https://ncdc.in/documents/other/Nandini-Sahakar-Scheme-Eng-01.11.2021.pdf) |
@@ -96,7 +94,6 @@ None.
 | Credit Guarantee Scheme for Startups (`credit-guarantee-scheme-for-startups`) | Department for Promotion of Industry and Internal Trade - Startup India | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/credit-guarantee-scheme-for-startups.html) |
 | Startup India Fund of Funds 2.0 (`startup-india-fund-of-funds-2`) | Department for Promotion of Industry and Internal Trade - Startup India | active | 2026-09-09 | [source](https://www.dpiit.gov.in/static/uploads/2026/04/8949d8e0dabf11cb9291b00ec1d1f727.pdf) |
 | Bharat Startup Grand Challenge (`bharat-startup-grand-challenge`) | DPIIT - Startup India | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/bharat-startup-grand-challenge.html) |
-| National Startup Awards (`national-startup-awards`) | DPIIT - Startup India | paused | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/nsa-landing.html) |
 | Coir Vikas Yojana (CVY) (`coir-vikas-yojana`) | Coir Board - Ministry of Micro, Small and Medium Enterprises | active | 2026-09-09 | [source](https://coirboard.gov.in/) |
 | MSME Tool Rooms and Technology Centres (`msme-tool-rooms-and-technology-centres`) | Ministry of Micro, Small and Medium Enterprises - Tool Rooms and Technology Centres | active | 2026-09-09 | [source](https://dashboard.msme.gov.in/tool_rooms.aspx) |
 | Incredible India Bed & Breakfast / Homestay Classification (`incredible-india-bed-breakfast-homestay-classification`) | Ministry of Tourism - NIDHI+ | active | 2026-09-09 | [source](https://nidhi.tourism.gov.in/index.html) |
@@ -143,7 +140,7 @@ None.
 | Bihar Laghu Udyami Yojana (`bihar-laghu-udyami-yojana`) | Industries Department, Government of Bihar | state (bihar) | paused | fresh (0d) | 5 / 5 / 0 / 0 / 0 | — |
 | Bihar Rajya Fasal Sahayata Yojna (`bihar-rajya-fasal-sahayata-yojana`) | Co-operative Department, Government of Bihar | state (bihar) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Biotechnology Ignition Grant (BIG) (`biotechnology-ignition-grant-big`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
-| BIRAC AcE Fund (Accelerating Entrepreneurs) (`birac-ace-fund-biotech-fund-of-funds`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (46d) | 4 / 0 / 0 / 4 / 0 | — |
+| BIRAC AcE Fund (Accelerating Entrepreneurs) (`birac-ace-fund-biotech-fund-of-funds`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIRAC BioNEST Incubation Support (`birac-bionest-incubation-support`) | Biotechnology Industry Research Assistance Council - BioNEST | central (India) | active | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
 | BIRAC Biotechnology Industry Partnership Programme (BIPP) (`birac-bipp-biotechnology-industry-partnership-programme`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | E-YUVA - Empowering Youth for Undertaking Value Added Innovative Translational Research (`birac-eyuva-student-research-innovation`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
@@ -211,7 +208,7 @@ None.
 | 25% Subsidy for Self-Employed, Goa (`goa-25-percent-subsidy-self-employed`) | Commercial Taxes Department, Government of Goa | state (goa) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Goa Tribal Employment Generation Programme (GTEGP) (`goa-tribal-employment-generation-programme`) | Goa State Scheduled Tribe Finance and Development Corporation, Government of Goa | state (goa) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Grant for Purchase of Tools (BBOCWWB), Bihar (`grant-for-purchase-of-tools-bbocwwb`) | Bihar Building and Other Construction Workers Welfare Board | state (bihar) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
-| GREAT - Grant for Research and Entrepreneurship across Aspiring Innovators in Technical Textiles (`great-technical-textiles-startup-grant`) | Ministry of Textiles (MoT) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
+| GREAT - Grant for Research and Entrepreneurship across Aspiring Innovators in Technical Textiles (`great-technical-textiles-startup-grant`) | Ministry of Textiles (MoT) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | Green Business Scheme (NSKDC) (`green-business-scheme`) | National Safai Karamcharis Finance and Development Corporation (NSKDC) | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | GST Registration (`gst-registration`) | Goods and Services Tax Network (GSTN) | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | Marketing Incentive under Handloom Marketing Assistance (NHDP) (`handloom-marketing-assistance`) | Office of the Development Commissioner (Handlooms) | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
@@ -255,9 +252,9 @@ None.
 | Scheme for Promotion of Surface Coal/Lignite Gasification Projects (2026 RFP) (`ministry-of-coal-surface-coal-lignite-gasification`) | Ministry of Coal - Surface Coal/Lignite Gasification | central (India) | active | fresh (0d) | 6 / 1 / 0 / 5 / 0 | — |
 | Production Linked Incentive Scheme for Drones and Drone Components (Closed) (`moca-production-linked-incentive-drones-components`) | Ministry of Civil Aviation - Drone PLI | central (India) | closed | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | MoEFCC Environmental Clearance through PARIVESH (`moefcc-parivesh-environmental-clearance`) | Ministry of Environment, Forest and Climate Change - Environmental Impact Assessment | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
-| Creation of Infrastructure for Agro Processing Clusters (APC) (`mofpi-agro-processing-cluster-pmksy`) | Ministry of Food Processing Industries - PMKSY | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
+| Creation of Infrastructure for Agro Processing Clusters (APC) (`mofpi-agro-processing-cluster-pmksy`) | Ministry of Food Processing Industries - PMKSY | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | Creation/Expansion of Food Processing and Preservation Capacities (CEFPPC) (`mofpi-cefppc-food-processing-preservation-capacities-pmksy`) | Ministry of Food Processing Industries - PMKSY | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
-| Integrated Cold Chain and Value Addition Infrastructure (PMKSY) (`mofpi-integrated-cold-chain-value-addition-pmksy`) | Ministry of Food Processing Industries - PMKSY | central (India) | paused | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
+| Integrated Cold Chain and Value Addition Infrastructure (PMKSY) (`mofpi-integrated-cold-chain-value-addition-pmksy`) | Ministry of Food Processing Industries - PMKSY | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | PM-eBus Sewa: PPP Urban Electric Bus and Mobility Procurement Access (`mohua-pm-ebus-sewa-ppp-urban-transport-access`) | Ministry of Housing and Urban Affairs (MoHUA) | central (India) | active | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
 | ADEETIE - Assistance for Deployment of Energy Efficient Technologies in MSMEs (`mop-adeetie-energy-efficiency-msme`) | Ministry of Power - Bureau of Energy Efficiency (ADEETIE) | central (India) | active | amber (52d) | 7 / 1 / 0 / 6 / 0 | — |
 | Financial Assistance to CBG Producers for Biomass Aggregation Machinery (BAM) (`mopng-cbg-biomass-aggregation-machinery`) | Ministry of Petroleum and Natural Gas - CBG/BAM | central (India) | paused | STALE (91d) | 6 / 0 / 0 / 6 / 0 | — |
@@ -291,7 +288,7 @@ None.
 | National Livestock Mission (NLM) - Entrepreneurship Development (`national-livestock-mission-entrepreneurship-development`) | Department of Animal Husbandry and Dairying - National Livestock Mission | central (India) | active | fresh (0d) | 9 / 1 / 6 / 2 / 0 | Type of poultry unit; Number of birds; Breeding female goats or sheep; Breeding male goats or sheep; Breeding sows; Breeding boars |
 | National Quantum Mission Startup Support (`national-quantum-mission-startup-support`) | Department of Science and Technology - National Quantum Mission | central (India) | active | amber (52d) | 5 / 1 / 0 / 4 / 0 | — |
 | National Scheduled Caste and Scheduled Tribe Hub (NSSH) (`national-scheduled-caste-scheduled-tribe-hub`) | Ministry of Micro, Small and Medium Enterprises - National SC-ST Hub | central (India) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
-| National Startup Awards (`national-startup-awards`) | DPIIT - Startup India | central (India) | paused | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
+| National Startup Awards (`national-startup-awards`) | DPIIT - Startup India | central (India) | active | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
 | General Term Loan Scheme (NBCFDC) (`nbcfdc-general-loan-scheme`) | National Backward Classes Finance and Development Corporation (NBCFDC) | central (India) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | New Swarnima Scheme for Women (NBCFDC) (`new-swarnima-scheme-for-women`) | National Backward Classes Finance and Development Corporation (NBCFDC) | central (India) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | National Handicrafts Development Programme - Marketing Support and Services (`nhdp-marketing-support-services-handicrafts`) | Office of Development Commissioner (Handicrafts) - NHDP | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
@@ -344,7 +341,7 @@ None.
 | Public Procurement Policy for Micro and Small Enterprises (MSEs) (`public-procurement-policy-for-micro-and-small-enterprises`) | Ministry of Micro, Small and Medium Enterprises | central (India) | active | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
 | Indian Railways Procurement Access for DPIIT-Recognized Startups (`railways-dpiit-startup-procurement-access`) | Ministry of Railways - Railway Board Procurement | central (India) | active | STALE (91d) | 6 / 2 / 1 / 3 / 0 | Date of incorporation; Running since |
 | Remission of Duties and Taxes on Exported Products (RoDTEP) (`remission-of-duties-and-taxes-on-exported-products-rodtep`) | Department of Commerce - RoDTEP | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
-| Revamped Pharmaceutical Technology Upgradation Assistance Scheme (RPTUAS) (`revamped-pharmaceutical-technology-upgradation-assistance-scheme`) | Department of Pharmaceuticals - RPTUAS | central (India) | paused | amber (52d) | 5 / 1 / 0 / 4 / 0 | — |
+| Revamped Pharmaceutical Technology Upgradation Assistance Scheme (RPTUAS) (`revamped-pharmaceutical-technology-upgradation-assistance-scheme`) | Department of Pharmaceuticals - RPTUAS | central (India) | active | fresh (0d) | 5 / 1 / 0 / 4 / 0 | — |
 | Saksham Jharkhand Kaushal Vikas Yojana (`saksham-jharkhand-kaushal-vikas-yojana`) | Jharkhand Skill Development Mission Society | state (jharkhand) | active | fresh (0d) | 6 / 6 / 0 / 0 / 0 | — |
 | Scheme of Fund for Regeneration of Traditional Industries (SFURTI) (`scheme-for-fund-for-regeneration-of-traditional-industries-sfurti`) | Ministry of Micro, Small and Medium Enterprises - SFURTI | central (India) | pending_renewal | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
 | Scheme for Promotion of MSMEs in Defence (`scheme-for-promotion-of-msmes-in-defence`) | Department of Defence Production (DDP) | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
@@ -631,7 +628,7 @@ None.
   - `current_big_call_open` → bank (The bank or department will check: current big call open)
   - `prior_big_award` → bank (No earlier BIRAC BIG award)
 
-#### BIRAC AcE Fund (Accelerating Entrepreneurs) (`birac-ace-fund-biotech-fund-of-funds`) — paused, central, India, checked 2026-10-24 (amber (46d)), packs: —
+#### BIRAC AcE Fund (Accelerating Entrepreneurs) (`birac-ace-fund-biotech-fund-of-funds`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the startup must be sourced and selected by an AcE Fund Partner or daughter AIF; BIRAC does not directly select individual startup applicants through this route; the startup should have biotech or life-science fit and growth potential, with the daughter funds targeting early or growth-stage businesses that may be ready for pre-Series-A or Series-A funding; the selected fund must apply its own investment, diligence, securities, valuation and portfolio-company process; the portfolio investment must count toward the partner's obligation to invest at least twice BIRAC's commitment in biotech or life-science startups over the daughter-fund term; Indian ownership and any applicable contribution-agreement conditions must be verified before matching; the official FAQ explains the 51% as-converted Indian ownership requirement in the contribution terms
 - **Exclusions:** an individual or ordinary business cannot apply to BIRAC as though AcE were a direct grant or loan; BIRAC's maximum commitment to a daughter fund is not the startup's guaranteed investment amount; the partner's 2x investment commitment is a fund-level obligation, not an entitlement for every matched startup; investment is equity or equity-linked through the AIF and depends on private-fund selection, diligence, valuation, dilution and investment committee approval; BIRAC's fund commitment and a partner fund's corpus are not the amount a startup receives; the investment is set by the partner fund.; Partner lists and lists of previously supported startups are not open calls; apply through a partner fund when it is accepting proposals.
@@ -875,7 +872,7 @@ None.
   - `startup_exists` → stage18: Business stage (`stage`, stage 4) (Derived from stage)
   - `active_challenge_problem_match` → bank (The bank or department will check: active challenge problem match)
 
-#### National Startup Awards (`national-startup-awards`) — paused, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### National Startup Awards (`national-startup-awards`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** current edition categories and eligibility must be satisfied; the official programme page currently highlights DPIIT-recognized startups for NSA 5.0
 - **Machine criteria:** 3 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 2, unmapped: 0.
@@ -1395,7 +1392,7 @@ None.
 
 ### Department of Pharmaceuticals - RPTUAS
 
-#### Revamped Pharmaceutical Technology Upgradation Assistance Scheme (RPTUAS) (`revamped-pharmaceutical-technology-upgradation-assistance-scheme`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### Revamped Pharmaceutical Technology Upgradation Assistance Scheme (RPTUAS) (`revamped-pharmaceutical-technology-upgradation-assistance-scheme`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** Existing pharmaceutical manufacturing unit with a proven operating track record; Average turnover for the preceding three years must be below INR 500 crore; Unit must be upgrading toward Revised Schedule M and/or WHO-GMP standards; Eligible expenditure must be incurred after 01 January 2024; Current scheme intake and shortlisted-applicant status must be confirmed from the Department/SIDBI route; CA-certified expenditure and the applicable regulatory certificate are required for staged claims
 - **Machine criteria:** 5 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
@@ -2251,7 +2248,7 @@ None.
 
 ### Ministry of Food Processing Industries - PMKSY
 
-#### Creation of Infrastructure for Agro Processing Clusters (APC) (`mofpi-agro-processing-cluster-pmksy`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: food, agri
+#### Creation of Infrastructure for Agro Processing Clusters (APC) (`mofpi-agro-processing-cluster-pmksy`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: food, agri
 
 - **Conditions:** the proposal must establish or strengthen a cluster with common enabling or core processing infrastructure; the project must link producers or farmers with processors and markets and satisfy current cluster design requirements; applications depend on an active MoFPI EOI and project-level appraisal; common infrastructure grant support must not be presented as an individual-unit cash entitlement
 - **Machine criteria:** 4 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
@@ -2269,7 +2266,7 @@ None.
   - `current_cefppc_eoi_open_or_route_verified` → bank (The bank or department will check: current cefppc eoi open or route)
   - `project_and_finance_documents_ready` → bank (The bank or department will check: project and finance documents)
 
-#### Integrated Cold Chain and Value Addition Infrastructure (PMKSY) (`mofpi-integrated-cold-chain-value-addition-pmksy`) — paused, central, India, checked 2026-09-09 (STALE (91d)), packs: food, agri
+#### Integrated Cold Chain and Value Addition Infrastructure (PMKSY) (`mofpi-integrated-cold-chain-value-addition-pmksy`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: food, agri
 
 - **Conditions:** the proposal must fit the current component and eligible project-cost definition; promoter contribution, term-loan and project-execution evidence are required for grant release; the relevant EOI must be open and the proposed facility must satisfy current technical and food-safety requirements; the irradiation deadline applies only to the specified multiproduct irradiation EOI, not to every cold-chain project
 - **Machine criteria:** 4 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
@@ -2684,7 +2681,7 @@ None.
 
 ### Ministry of Textiles (MoT)
 
-#### GREAT - Grant for Research and Entrepreneurship across Aspiring Innovators in Technical Textiles (`great-technical-textiles-startup-grant`) — paused, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### GREAT - Grant for Research and Entrepreneurship across Aspiring Innovators in Technical Textiles (`great-technical-textiles-startup-grant`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the proposal must translate an idea or prototype into a technical-textiles technology or product with commercialization potential; an individual applicant must be an Indian citizen aged at least 21 on the application date and must be incubated or have identified an associated incubator; an individual applicant who is a promoter or shareholder of a technical-textiles startup cannot apply as an individual and must use the startup route if eligible; an individual must have a registered company or startup before release of the grant; a startup must be incorporated as a private limited company, registered partnership or LLP, be registered under Indian company law, have turnover below INR 100 crore in any previous financial year, and be no more than 5 years old at application; at least 51% of startup capital must be owned by resident Indian citizens or ultimately Indian-owned and controlled Indian companies; the startup must have an adequate functional R&D facility or be associated/incubated at an incubator; the project leader and any current employment, NOC, full-time commitment and incubator agreement requirements must be satisfied under the controlling guideline; the application must pass the applicable call, incubator and Empowered Programme Committee review
 - **Exclusions:** There is no open call right now; apply when the Ministry of Textiles (NTTM) announces a new GREAT call.; the maximum support is a ceiling for an approved startup and not a guaranteed entitlement; the 10% amount described for incubators is an incubator incentive, not additional startup cash; the incubatee must contribute a minimum 10% of funding in two equal installments under the announced guidelines; an individual promoter/shareholder route is excluded even if the shareholding percentage is small; a promoter holding at least 20% in the applicant startup who is also a co-promoter or partner of another ineligible startup is excluded under the extracted criteria; selection, grant release, milestones, monitoring, eligible costs and commercialization outcomes remain committee- and guideline-controlled
