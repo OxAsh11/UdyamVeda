@@ -14,7 +14,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 ## Catalog totals
 
 - Schemes: **272** — by status: active 234, paused 18, closed 12, pending_renewal 8.
-- Freshness at generation: fresh ≤30d **168**, amber 31–60d **44**, stale >60d **60**, never checked **0**.
+- Freshness at generation: fresh ≤30d **181**, amber 31–60d **44**, stale >60d **47**, never checked **0**.
 - Machine criteria (distinct scheme×field): **1040**. Decidable from Stage 1–8 facts alone: **447 (43%)**.
 - Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **50**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
@@ -23,7 +23,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 - Most central-scheme criteria are **bank/department checks (572 of 1040)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
-- **60 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
+- **47 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
 ### Most frequent bank-check fields (conversion candidates)
 
@@ -80,7 +80,6 @@ None.
 | IN-SPACe Seed Fund Scheme (`in-space-seed-fund`) | Indian National Space Promotion and Authorisation Centre (IN-SPACe) | active | 2026-09-09 | [source](https://www.inspace.gov.in/) |
 | Startup India Investor Connect (`startup-india-investor-connect`) | Department for Promotion of Industry and Internal Trade - Startup India | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/about-startup-india-initiative.html) |
 | Legal Metrology Model Approval for Weights and Measures (Section 22) (`legal-metrology-model-approval-weights-measures-section-22`) | Department of Consumer Affairs - Legal Metrology | active | 2026-09-09 | [source](https://lm.doca.gov.in/model/) |
-| Micro and Small Enterprises Cluster Development Programme (MSE-CDP) (`micro-and-small-enterprises-cluster-development-programme`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | active | 2026-09-09 | [source](https://www.my.msme.gov.in/MyMsme/Reg/COM_ClusterForm.aspx) |
 | NSIC Consortia & Tender Marketing Scheme (`nsic-consortia-and-tender-marketing-scheme`) | National Small Industries Corporation - Ministry of Micro, Small and Medium Enterprises | active | 2026-09-09 | [source](https://www.msme.gov.in/offerings) |
 | GEN-NEXT Support for Innovative Startups (GENESIS) (`meity-genesis-gen-next-support-for-innovative-startups`) | Ministry of Electronics and Information Technology - GENESIS | active | 2026-09-09 | [source](https://msh.meity.gov.in/schemes/genesis) |
 | Integrated Cold Chain and Value Addition Infrastructure (PMKSY) (`mofpi-integrated-cold-chain-value-addition-pmksy`) | Ministry of Food Processing Industries - PMKSY | paused | 2026-09-09 | [source](https://mofpi.gov.in/en/Schemes/cold-chain/pattern-assistance-0) |
@@ -88,23 +87,24 @@ None.
 | Financial Assistance to CBG Producers for Biomass Aggregation Machinery (BAM) (`mopng-cbg-biomass-aggregation-machinery`) | Ministry of Petroleum and Natural Gas - CBG/BAM | paused | 2026-09-09 | [source](https://mopng.gov.in/files/natural-gas/policies-and-guidelines/Revised-scheme-guideline.pdf) |
 | Promotion of MSMEs in North Eastern Region and Sikkim (`msme-promotion-north-eastern-region-sikkim-infrastructure`) | Ministry of Micro, Small and Medium Enterprises - Promotion of MSMEs in NER and Sikkim | active | 2026-09-09 | [source](https://ner-promotion.msme.gov.in/NERegion/NERLoginNew.aspx) |
 | Nandini Sahakar - Women Cooperative Enterprise and Credit Support (`nandini-sahakar-women-cooperative-enterprise-support`) | National Cooperative Development Corporation - Nandini Sahakar | active | 2026-09-09 | [source](https://ncdc.in/documents/other/Nandini-Sahakar-Scheme-Eng-01.11.2021.pdf) |
-| PRIP Component A - NIPER Centres of Excellence (`prip-component-a-niper-centres-of-excellence`) | Department of Pharmaceuticals | active | 2026-09-09 | [source](https://pharma-dept.gov.in/schemes/scheme-promotion-research-and-innovation-pharma-medtech-sector-prip) |
-| SMDI - Medical Device Clinical Studies Support Scheme (`smdi-medical-device-clinical-studies-support`) | Department of Pharmaceuticals | active | 2026-09-09 | [source](https://pharma-dept.gov.in/schemes/scheme-strengthening-medical-device-industry) |
-| SMDI - Marginal Investment Scheme for Reducing Import Dependence (`smdi-marginal-investment-reducing-import-dependence`) | Department of Pharmaceuticals | active | 2026-09-09 | [source](https://pharma-dept.gov.in/schemes/scheme-strengthening-medical-device-industry) |
-| SMDI - Capacity Building and Skill Development for Medical Devices (`smdi-capacity-building-skill-development-medical-devices`) | Department of Pharmaceuticals | active | 2026-09-09 | [source](https://pharma-dept.gov.in/schemes/scheme-strengthening-medical-device-industry) |
-| SMDI - Common Facilities for Medical Device Clusters (`smdi-common-facilities-medical-device-clusters`) | Department of Pharmaceuticals | active | 2026-09-09 | [source](https://pharma-dept.gov.in/schemes/scheme-strengthening-medical-device-industry) |
-| SMDI - Medical Device Promotion Scheme (`smdi-medical-device-promotion-scheme`) | Department of Pharmaceuticals | active | 2026-09-09 | [source](https://pharma-dept.gov.in/schemes/scheme-strengthening-medical-device-industry) |
-| Production Linked Incentive Scheme 2.0 for IT Hardware (`production-linked-incentive-2-it-hardware`) | Ministry of Electronics and Information Technology - IPHW Division | active | 2026-09-09 | [source](https://www.pliwg.dpiit.gov.in/) |
-| Pradhan Mantri Viksit Bharat Rozgar Yojana - Part A First-Time Employees (`pm-viksit-bharat-rozgar-yojana-part-a-first-timers`) | Ministry of Labour and Employment | active | 2026-09-09 | [source](https://pmvbry.epfindia.gov.in/) |
-| Pradhan Mantri Viksit Bharat Rozgar Yojana - Part B Employer Incentive (`pm-viksit-bharat-rozgar-yojana-part-b-employer-incentive`) | Ministry of Labour and Employment | active | 2026-09-09 | [source](https://pmvbry.epfindia.gov.in/) |
-| Performance and Credit Rating Scheme for Micro and Small Enterprises (`performance-and-credit-rating-scheme-for-micro-and-small-enterprises`) | National Small Industries Corporation - Ministry of Micro, Small and Medium Enterprises | active | 2026-09-09 | [source](https://my.msme.gov.in/MyMsmeMob/MsmeScheme/Pages/1_2_0.html) |
-| Public Procurement Policy for Micro and Small Enterprises (MSEs) (`public-procurement-policy-for-micro-and-small-enterprises`) | Ministry of Micro, Small and Medium Enterprises | active | 2026-09-09 | [source](https://my.msme.gov.in/MyMsme/Reg/PPP_Home.aspx) |
-| MSME Trade Enablement and Marketing (TEAM) Initiative (`msme-trade-enablement-and-marketing-team-initiative`) | Ministry of Micro, Small and Medium Enterprises - RAMP | active | 2026-09-09 | [source](https://ramp.msme.gov.in/ramp/RAMP-initiative/msme-team-initiative/msme-team-initiative) |
 | MSE Scheme on Online Dispute Resolution (MSE-ODR) (`mse-online-dispute-resolution-scheme`) | Ministry of Micro, Small and Medium Enterprises - RAMP | active | 2026-09-09 | [source](https://ramp.msme.gov.in/ramp/index.php/RAMP-initiative/mse-odr/mse-odr-scheme) |
 | MSE Scheme for Promotion and Investment in Circular Economy (MSE SPICE) (`mse-scheme-for-promotion-and-investment-in-circular-economy`) | Ministry of Micro, Small and Medium Enterprises - RAMP | active | 2026-09-09 | [source](https://ramp.msme.gov.in/ramp/RAMP-initiative/mse-spice/mse-spice) |
 | MSE Green Investment and Financing for Transformation (MSE GIFT) (`mse-green-investment-and-financing-for-transformation`) | Ministry of Micro, Small and Medium Enterprises - RAMP | active | 2026-09-09 | [source](https://ramp.msme.gov.in/ramp/RAMP-initiative/mse-gift/gift-risk-sharing-facility-coverage-rsf) |
+| DPIIT Startup Recognition (`dpiit-startup-recognition`) | Department for Promotion of Industry and Internal Trade (DPIIT) | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/startupgov/startup_recognition_page.html) |
+| GST Registration (`gst-registration`) | Goods and Services Tax Network (GSTN) | active | 2026-09-09 | [source](https://www.gst.gov.in/) |
+| RKVY-RAFTAAR SAMRIDDHI Startup Agribusiness Incubation (`pm-rkvy-raftaar-samriddhi-startup-incubation`) | Department of Agricultural Research and Education (DARE) | paused | 2026-09-09 | [source](https://www.ivri.nic.in/Rabi/samridhi.aspx) |
+| Shipbuilding Development Scheme - Greenfield Shipbuilding Cluster Development (`shipbuilding-development-scheme-greenfield-cluster`) | Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission | active | 2026-09-09 | [source](https://shipmin.gov.in/en/content/guidelines-greenfield-shipbuilding-cluster-development-under-shipbuilding-development-0) |
+| Shipbuilding Development Scheme - Brownfield Capacity Expansion (`shipbuilding-development-scheme-brownfield-capacity-expansion`) | Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission | active | 2026-09-09 | [source](https://shipmin.gov.in/en/content/guidelines-brownfield-capacity-expansion-under-shipbuilding-development-scheme-sbds) |
+| Shipbuilding Development Scheme - Shipbuilding Risk Coverage (`shipbuilding-development-scheme-risk-coverage`) | Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission | active | 2026-09-09 | [source](https://shipmin.gov.in/en/content/guidelines-shipbuilding-risk-coverage-under-shipbuilding-development-scheme-sbds-0) |
+| Shipbuilding Financial Assistance Scheme (SBFAS) (`shipbuilding-financial-assistance-scheme-sbfas`) | Ministry of Ports, Shipping and Waterways | active | 2026-09-09 | [source](https://shipmin.gov.in/en/content/modified-guidelines-implementation-shipbuilding-financial-assistance-scheme-sbfas) |
+| EPFO Establishment Registration and Employer Compliance (`epfo-establishment-registration`) | Employees' Provident Fund Organisation (EPFO) | active | 2026-09-09 | [source](https://www.epfindia.gov.in/site_en/EODB.php) |
+| ESIC Employer Registration (`esic-employer-registration`) | Employees' State Insurance Corporation (ESIC) | active | 2026-09-09 | [source](https://esic.gov.in/) |
+| Self-Reliant India (SRI) Fund (`self-reliant-india-sri-fund-msme-growth-capital`) | Ministry of Micro, Small and Medium Enterprises - SRI Fund / NVCFL | active | 2026-09-09 | [source](https://www.nvcfl.co.in/Scheme) |
+| Credit Guarantee Scheme for Startups (`credit-guarantee-scheme-for-startups`) | Department for Promotion of Industry and Internal Trade - Startup India | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/credit-guarantee-scheme-for-startups.html) |
+| Startup India Fund of Funds 2.0 (`startup-india-fund-of-funds-2`) | Department for Promotion of Industry and Internal Trade - Startup India | active | 2026-09-09 | [source](https://www.dpiit.gov.in/static/uploads/2026/04/8949d8e0dabf11cb9291b00ec1d1f727.pdf) |
+| Bharat Startup Grand Challenge (`bharat-startup-grand-challenge`) | DPIIT - Startup India | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/bharat-startup-grand-challenge.html) |
 
-…and 20 more stale schemes (see the full table below).
+…and 7 more stale schemes (see the full table below).
 
 ## Web spot-checks (2026-12-09)
 
@@ -251,7 +251,7 @@ None.
 | GEN-NEXT Support for Innovative Startups (GENESIS) (`meity-genesis-gen-next-support-for-innovative-startups`) | Ministry of Electronics and Information Technology - GENESIS | central (India) | active | STALE (91d) | 3 / 0 / 1 / 2 / 0 | What you will do; Builds a new or improved product or process |
 | MeitY TIDE 2.0 Incubation Centres (`meity-tide-2-incubation-centres`) | Ministry of Electronics and Information Technology - TIDE 2.0 | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | PM E-DRIVE: EV Public Charging Station deployment support (`mhi-pm-e-drive-ev-public-charging-stations`) | Ministry of Heavy Industries (MoHI) | central (India) | active | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
-| Micro and Small Enterprises Cluster Development Programme (MSE-CDP) (`micro-and-small-enterprises-cluster-development-programme`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
+| Micro and Small Enterprises Cluster Development Programme (MSE-CDP) (`micro-and-small-enterprises-cluster-development-programme`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | central (India) | active | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
 | Micro Credit Finance Scheme, Maharashtra (LIDCOM) (`micro-credit-finance-lidcom-maharashtra`) | Leather Industries Development Corporation (LIDCOM), Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Micro Credit Finance Scheme (NSFDC) (`micro-credit-finance-nsfdc`) | National Scheduled Castes Finance and Development Corporation (NSFDC) | central (India) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Scheme for Promotion of Surface Coal/Lignite Gasification Projects (2026 RFP) (`ministry-of-coal-surface-coal-lignite-gasification`) | Ministry of Coal - Surface Coal/Lignite Gasification | central (India) | active | fresh (0d) | 6 / 1 / 0 / 5 / 0 | — |
@@ -276,7 +276,7 @@ None.
 | MSME Sustainable (ZED) Certification (`msme-sustainable-zed-certification`) | Office of the Development Commissioner (MSME) - ZED | central (India) | pending_renewal | fresh (0d) | 2 / 2 / 0 / 0 / 0 | — |
 | MSME Technology Centres, Tool Rooms and Extension Centres (`msme-technology-centres-tool-rooms-extension-centres`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | MSME Tool Rooms and Technology Centres (`msme-tool-rooms-and-technology-centres`) | Ministry of Micro, Small and Medium Enterprises - Tool Rooms and Technology Centres | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
-| MSME Trade Enablement and Marketing (TEAM) Initiative (`msme-trade-enablement-and-marketing-team-initiative`) | Ministry of Micro, Small and Medium Enterprises - RAMP | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
+| MSME Trade Enablement and Marketing (TEAM) Initiative (`msme-trade-enablement-and-marketing-team-initiative`) | Ministry of Micro, Small and Medium Enterprises - RAMP | central (India) | active | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
 | Mukhyamantri Gram Parivahan Yojana, Bihar (`mukhyamantri-gram-parivahan-yojana`) | Transport Department, Government of Bihar | state (bihar) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
 | Mukhyamantri Jan-Van Scheme, Jharkhand (`mukhyamantri-jan-van-scheme-jharkhand`) | Department of Forest, Environment and Climate Change, Government of Jharkhand | state (jharkhand) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Mukhyamantri Nijee Nalkup Yojana, Bihar (`mukhyamantri-nijee-nalkup-yojana-bihar`) | Minor Water Resources Department, Government of Bihar | state (bihar) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
@@ -309,7 +309,7 @@ None.
 | ODOP Financial Assistance (Margin Money) Scheme, Uttar Pradesh (`odop-margin-money-uttar-pradesh`) | Department of MSME and Export Promotion, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 2 / 1 / 1 / 0 / 0 | Product is the district's ODOP product |
 | On-Farm Storage for Sorting-Grading Assistance, Gujarat (`on-farm-storage-sorting-grading-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | PAN and TAN Allocation Readiness (`pan-tan-allocation-readiness`) | Income Tax Department and Ministry of Corporate Affairs | central (India) | active | STALE (91d) | 1 / 0 / 0 / 1 / 0 | — |
-| Performance and Credit Rating Scheme for Micro and Small Enterprises (`performance-and-credit-rating-scheme-for-micro-and-small-enterprises`) | National Small Industries Corporation - Ministry of Micro, Small and Medium Enterprises | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
+| Performance and Credit Rating Scheme for Micro and Small Enterprises (`performance-and-credit-rating-scheme-for-micro-and-small-enterprises`) | National Small Industries Corporation - Ministry of Micro, Small and Medium Enterprises | central (India) | active | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
 | 90% Assistance for Planting Material of Horticultural Fruit Crops, Gujarat (`planting-material-assistance-horticulture-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Pradhan Mantri Dakshta Aur Kushalta Sampann Hitgrahi (PM-DAKSH) (`pm-daksh`) | Department of Social Justice and Empowerment | central (India) | pending_renewal | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Pradhan Mantri Formalisation of Micro Food Processing Enterprises (PMFME) (`pm-formalisation-micro-food-processing-enterprises`) | Ministry of Food Processing Industries - PMFME | central (India) | pending_renewal | fresh (0d) | 9 / 8 / 1 / 0 / 0 | Product is the district's ODOP product |
@@ -317,8 +317,8 @@ None.
 | RKVY-RAFTAAR NAVODAYA Agripreneurship Orientation (`pm-rkvy-raftaar-navodaya-agripreneurship-orientation`) | Department of Agricultural Research and Education (DARE) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | RKVY-RAFTAAR SAMRIDDHI Startup Agribusiness Incubation (`pm-rkvy-raftaar-samriddhi-startup-incubation`) | Department of Agricultural Research and Education (DARE) | central (India) | paused | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
 | Prime Minister Street Vendors AtmaNirbhar Nidhi (PM SVANidhi) (`pm-street-vendors-atmanirbhar-nidhi-pm-svanidhi`) | Ministry of Housing and Urban Affairs - PM SVANidhi | central (India) | active | fresh (0d) | 5 / 3 / 0 / 2 / 0 | — |
-| Pradhan Mantri Viksit Bharat Rozgar Yojana - Part A First-Time Employees (`pm-viksit-bharat-rozgar-yojana-part-a-first-timers`) | Ministry of Labour and Employment | central (India) | active | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
-| Pradhan Mantri Viksit Bharat Rozgar Yojana - Part B Employer Incentive (`pm-viksit-bharat-rozgar-yojana-part-b-employer-incentive`) | Ministry of Labour and Employment | central (India) | active | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
+| Pradhan Mantri Viksit Bharat Rozgar Yojana - Part A First-Time Employees (`pm-viksit-bharat-rozgar-yojana-part-a-first-timers`) | Ministry of Labour and Employment | central (India) | active | fresh (0d) | 5 / 0 / 0 / 5 / 0 | — |
+| Pradhan Mantri Viksit Bharat Rozgar Yojana - Part B Employer Incentive (`pm-viksit-bharat-rozgar-yojana-part-b-employer-incentive`) | Ministry of Labour and Employment | central (India) | active | fresh (0d) | 5 / 0 / 0 / 5 / 0 | — |
 | PM Vishwakarma (`pm-vishwakarma`) | Ministry of Micro, Small and Medium Enterprises - PM Vishwakarma | central (India) | active | fresh (0d) | 6 / 4 / 2 / 0 / 0 | Your traditional trade |
 | Pradhan Mantri Fasal Bima Yojana (PMFBY) (`pmfby`) | Department of Agriculture and Farmers Welfare | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | Pradhan Mantri Janjatiya Vikas Mission (PMJVM) (`pmjvm-tribal-value-chain`) | Ministry of Tribal Affairs - PMJVM | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
@@ -329,10 +329,10 @@ None.
 | Pradhan Mantri Matsya Kisan Samridhi Sah-Yojana (PM-MKSSY) (`pradhan-mantri-matsya-kisan-samridhi-sah-yojana`) | Department of Fisheries - PM-MKSSY | central (India) | active | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
 | Pradhan Mantri MUDRA Yojana (`pradhan-mantri-mudra-yojana`) | Department of Financial Services | central (India) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
 | Prime Minister's Employment Generation Programme (`prime-ministers-employment-generation-programme`) | Khadi and Village Industries Commission (KVIC) | central (India) | pending_renewal | fresh (0d) | 6 / 6 / 0 / 0 / 0 | — |
-| PRIP Component A - NIPER Centres of Excellence (`prip-component-a-niper-centres-of-excellence`) | Department of Pharmaceuticals | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
+| PRIP Component A - NIPER Centres of Excellence (`prip-component-a-niper-centres-of-excellence`) | Department of Pharmaceuticals | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | PRIP Component B - Industry, Startup and MSME Pharma-MedTech R&D Projects (`prip-component-b-industry-startup-rd-projects`) | Department of Pharmaceuticals | central (India) | active | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | Procurement and Marketing Support (PMS) Scheme (`procurement-and-marketing-support-pms`) | Office of the Development Commissioner (MSME) - PMS | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
-| Production Linked Incentive Scheme 2.0 for IT Hardware (`production-linked-incentive-2-it-hardware`) | Ministry of Electronics and Information Technology - IPHW Division | central (India) | active | STALE (91d) | 5 / 2 / 0 / 3 / 0 | — |
+| Production Linked Incentive Scheme 2.0 for IT Hardware (`production-linked-incentive-2-it-hardware`) | Ministry of Electronics and Information Technology - IPHW Division | central (India) | active | fresh (0d) | 5 / 2 / 0 / 3 / 0 | — |
 | Production Linked Incentive Scheme for Automobile and Auto Component Industry (`production-linked-incentive-automobile-auto-components`) | Ministry of Heavy Industries | central (India) | closed | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | Production Linked Incentive Scheme for Bulk Drugs (KSMs, DIs and APIs) (`production-linked-incentive-bulk-drugs-ksm-di-api`) | Department of Pharmaceuticals | central (India) | active | fresh (0d) | 5 / 0 / 0 / 5 / 0 | — |
 | Production Linked Incentive Scheme for Promoting Domestic Manufacturing of Medical Devices (`production-linked-incentive-medical-devices`) | Department of Pharmaceuticals | central (India) | active | fresh (0d) | 4 / 1 / 0 / 3 / 0 | — |
@@ -343,7 +343,7 @@ None.
 | Production Linked Incentive (PLI) Scheme for Textiles - New Applicant Track (`production-linked-incentive-textiles-new-applicants`) | Ministry of Textiles - PLI Textiles | central (India) | active | fresh (0d) | 5 / 0 / 0 / 5 / 0 | — |
 | Promotion of Medical Device Parks (`promotion-of-medical-device-parks`) | Department of Pharmaceuticals | central (India) | closed | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | Assistance for Protected Cultivation, Gujarat (`protected-cultivation-assistance-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
-| Public Procurement Policy for Micro and Small Enterprises (MSEs) (`public-procurement-policy-for-micro-and-small-enterprises`) | Ministry of Micro, Small and Medium Enterprises | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
+| Public Procurement Policy for Micro and Small Enterprises (MSEs) (`public-procurement-policy-for-micro-and-small-enterprises`) | Ministry of Micro, Small and Medium Enterprises | central (India) | active | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
 | Indian Railways Procurement Access for DPIIT-Recognized Startups (`railways-dpiit-startup-procurement-access`) | Ministry of Railways - Railway Board Procurement | central (India) | active | STALE (91d) | 6 / 2 / 1 / 3 / 0 | Date of incorporation; Running since |
 | Remission of Duties and Taxes on Exported Products (RoDTEP) (`remission-of-duties-and-taxes-on-exported-products-rodtep`) | Department of Commerce - RoDTEP | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
 | Revamped Pharmaceutical Technology Upgradation Assistance Scheme (RPTUAS) (`revamped-pharmaceutical-technology-upgradation-assistance-scheme`) | Department of Pharmaceuticals - RPTUAS | central (India) | paused | amber (52d) | 5 / 1 / 0 / 4 / 0 | — |
@@ -362,11 +362,11 @@ None.
 | Shop and Establishment registration, Jharkhand (`shop-establishment-jharkhand`) | Labour, Employment, Training and Skill Development Department, Government of Jharkhand | state (jharkhand) | active | amber (45d) | 1 / 1 / 0 / 0 / 0 | — |
 | Shop and Establishment registration, Maharashtra (`shop-establishment-maharashtra`) | Labour Department, Government of Maharashtra | state (maharashtra) | active | amber (45d) | 1 / 1 / 0 / 0 / 0 | — |
 | Shop and Establishment registration, Uttar Pradesh (`shop-establishment-uttar-pradesh`) | Labour Department, Government of Uttar Pradesh | state (uttar_pradesh) | active | amber (45d) | 1 / 1 / 0 / 0 / 0 | — |
-| SMDI - Capacity Building and Skill Development for Medical Devices (`smdi-capacity-building-skill-development-medical-devices`) | Department of Pharmaceuticals | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
-| SMDI - Common Facilities for Medical Device Clusters (`smdi-common-facilities-medical-device-clusters`) | Department of Pharmaceuticals | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
-| SMDI - Marginal Investment Scheme for Reducing Import Dependence (`smdi-marginal-investment-reducing-import-dependence`) | Department of Pharmaceuticals | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
-| SMDI - Medical Device Clinical Studies Support Scheme (`smdi-medical-device-clinical-studies-support`) | Department of Pharmaceuticals | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
-| SMDI - Medical Device Promotion Scheme (`smdi-medical-device-promotion-scheme`) | Department of Pharmaceuticals | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
+| SMDI - Capacity Building and Skill Development for Medical Devices (`smdi-capacity-building-skill-development-medical-devices`) | Department of Pharmaceuticals | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
+| SMDI - Common Facilities for Medical Device Clusters (`smdi-common-facilities-medical-device-clusters`) | Department of Pharmaceuticals | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
+| SMDI - Marginal Investment Scheme for Reducing Import Dependence (`smdi-marginal-investment-reducing-import-dependence`) | Department of Pharmaceuticals | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
+| SMDI - Medical Device Clinical Studies Support Scheme (`smdi-medical-device-clinical-studies-support`) | Department of Pharmaceuticals | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
+| SMDI - Medical Device Promotion Scheme (`smdi-medical-device-promotion-scheme`) | Department of Pharmaceuticals | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | Special Credit Linked Capital Subsidy Scheme (SCLCSS) (`special-credit-linked-capital-subsidy-scheme-sclcss`) | National SC-ST Hub - SCLCSS | central (India) | active | fresh (0d) | 4 / 2 / 0 / 2 / 0 | — |
 | Assistance for Area Expansion of Spice Crops, Gujarat (`spice-crop-area-expansion-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Stand Up India Scheme (`stand-up-india-scheme`) | Department of Financial Services - Stand Up India | central (India) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
@@ -1302,7 +1302,7 @@ None.
 
 ### Department of Pharmaceuticals
 
-#### PRIP Component A - NIPER Centres of Excellence (`prip-component-a-niper-centres-of-excellence`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### PRIP Component A - NIPER Centres of Excellence (`prip-component-a-niper-centres-of-excellence`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the proposal is within a NIPER Centre of Excellence or an eligible approved collaboration route; the work fits an identified PRIP priority area and approved CoE programme; the project has research, infrastructure, collaboration, milestones and reporting evidence; a private company or startup participates only through the approved collaboration/partner route
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -1355,7 +1355,7 @@ None.
   - `selected_medical_device_park_identified` → bank (The bank or department will check: selected medical device park)
   - `current_park_access_route_confirmed` → bank (The bank or department will check: current park access route)
 
-#### SMDI - Capacity Building and Skill Development for Medical Devices (`smdi-capacity-building-skill-development-medical-devices`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### SMDI - Capacity Building and Skill Development for Medical Devices (`smdi-capacity-building-skill-development-medical-devices`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the institution and course are eligible under current operational guidelines; the course has industry-relevant curriculum, faculty, facilities and outcome plan; short-term or diploma routes meet NCVET and current modification conditions where applicable; the proposal follows the current Department/PMA call and reporting route
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -1363,7 +1363,7 @@ None.
   - `eligible_course_and_industry_linkage_confirmed` → bank (The bank or department will check: eligible course and industry linkage)
   - `current_smdi_call_confirmed` → bank (The bank or department will check: current smdi call)
 
-#### SMDI - Common Facilities for Medical Device Clusters (`smdi-common-facilities-medical-device-clusters`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### SMDI - Common Facilities for Medical Device Clusters (`smdi-common-facilities-medical-device-clusters`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the proposal serves an identified medical-device cluster or qualifying testing facility; the applicant is eligible under the current operational guidelines and call; the project has the required facility, equipment, cost, co-funding, technical and implementation evidence; the grant is used for eligible common or testing facilities and not ordinary company capex; the current Department/PMA call and proposal route is open or otherwise permits the action
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -1371,7 +1371,7 @@ None.
   - `common_or_testing_facility_identified` → bank (The bank or department will check: common or testing facility)
   - `current_smdi_call_confirmed` → bank (The bank or department will check: current smdi call)
 
-#### SMDI - Marginal Investment Scheme for Reducing Import Dependence (`smdi-marginal-investment-reducing-import-dependence`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### SMDI - Marginal Investment Scheme for Reducing Import Dependence (`smdi-marginal-investment-reducing-import-dependence`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the applicant manufactures an eligible key component, raw material or accessory; the proposed investment reduces identified import dependence and fits the current product/technology list; the applicant satisfies the current project, investment, domestic-manufacturing and regulatory conditions; the proposal is submitted through the current Department/PMA call and is approved before subsidy claim
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -1379,7 +1379,7 @@ None.
   - `domestic_manufacturing_project_confirmed` → bank (The bank or department will check: domestic manufacturing project)
   - `current_smdi_call_confirmed` → bank (The bank or department will check: current smdi call)
 
-#### SMDI - Medical Device Clinical Studies Support Scheme (`smdi-medical-device-clinical-studies-support`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### SMDI - Medical Device Clinical Studies Support Scheme (`smdi-medical-device-clinical-studies-support`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the device and study are eligible under current clinical-studies guidelines; the applicant has the regulatory, ethics, site, protocol, investigator and safety arrangements required for the study; the study is an eligible animal study, clinical investigation or post-market follow-up; the proposal uses the current Department/PMA route and follows the 23 February 2026 modification
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -1387,7 +1387,7 @@ None.
   - `protocol_and_regulatory_readiness_confirmed` → bank (The bank or department will check: protocol and regulatory readiness)
   - `current_smdi_clinical_guideline_confirmed` → bank (The bank or department will check: current smdi clinical guideline)
 
-#### SMDI - Medical Device Promotion Scheme (`smdi-medical-device-promotion-scheme`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### SMDI - Medical Device Promotion Scheme (`smdi-medical-device-promotion-scheme`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the proposal supports medical-device industry promotion and fits an eligible activity; the applicant and event/study/database/mission plan meet the current guideline; the proposal is approved through the Department route and provides outputs, budget and reporting evidence
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -2193,7 +2193,7 @@ None.
 
 ### Ministry of Electronics and Information Technology - IPHW Division
 
-#### Production Linked Incentive Scheme 2.0 for IT Hardware (`production-linked-incentive-2-it-hardware`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Production Linked Incentive Scheme 2.0 for IT Hardware (`production-linked-incentive-2-it-hardware`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** manufacturing must be carried out at one or more locations in India; the applicant must submit the prescribed application to MeitY or the Project Management Agency; qualification criteria, investment, sales, localization and claim requirements apply
 - **Exclusions:** the portal's approximate average percentage is not an applicant-specific entitlement; eligible production, net incremental sales, localization, base year, product scope and audit evidence must be established under the current parameters; application-window, migration, contract-manufacturing and subsequent-amendment conditions must be confirmed
@@ -2330,7 +2330,7 @@ None.
 
 ### Ministry of Labour and Employment
 
-#### Pradhan Mantri Viksit Bharat Rozgar Yojana - Part A First-Time Employees (`pm-viksit-bharat-rozgar-yojana-part-a-first-timers`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Pradhan Mantri Viksit Bharat Rozgar Yojana - Part A First-Time Employees (`pm-viksit-bharat-rozgar-yojana-part-a-first-timers`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** employee joins an EPFO-covered or eligible exempted establishment during 01 August 2025 to 31 July 2027; employee was not a contributing EPFO or exempted-trust member before commencement of the scheme; gross wages at joining are up to INR 100000; establishment files ECRs with contributions for six continuous completed months, subject to the seasonal-industry rule; UAN is authenticated through Face Authentication Technology on the UMANG App; for the second instalment, twelve completed months' ECRs are filed within eighteen months of joining and the employee completes the financial-literacy programme
 - **Exclusions:** re-joiners or employees with prior contributory EPFO or exempted-trust membership are not first timers for Part A; employees above the INR 100000 gross-wage threshold at joining; claims without the required ECR filings or contribution receipt; records that treat this employee incentive as an employer subsidy or add it to Part B
@@ -2341,7 +2341,7 @@ None.
   - `establishment_epfo_covered` → bank (The bank or department will check: establishment epfo covered)
   - `uan_face_authenticated_on_umang` → bank (The bank or department will check: uan face authenticated on umang)
 
-#### Pradhan Mantri Viksit Bharat Rozgar Yojana - Part B Employer Incentive (`pm-viksit-bharat-rozgar-yojana-part-b-employer-incentive`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Pradhan Mantri Viksit Bharat Rozgar Yojana - Part B Employer Incentive (`pm-viksit-bharat-rozgar-yojana-part-b-employer-incentive`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** establishment is covered under the EPF and MP Act, 1952, including eligible exempted establishments; establishment files ECRs with contributions regularly and meets the applicable threshold; new employment is created during 01 August 2025 to 31 July 2027 and concerns first timers or re-joiners; net employment is at least two additional employees where baseline is below 50, or at least five where baseline is 50 or above; new employee gross wage at joining is up to INR 100000; employer satisfies the applicable baseline and rolling-average tests and employees complete six months with the same employer
 - **Exclusions:** no incentive for old employees who joined before 01 August 2025; no benefit for months in which the threshold is not met, with no extension of the incentive period; establishments with the specified pending or non-complied EPFO inquiries, fraud FIRs or unresolved irregularity findings; claims that ignore the distinction between employer Part B reimbursement and employee Part A incentive; benefits for employment created after 31 July 2027, except that such employment may count toward threshold determination as specified in the guideline
@@ -2354,7 +2354,7 @@ None.
 
 ### Ministry of Micro, Small and Medium Enterprises
 
-#### Public Procurement Policy for Micro and Small Enterprises (MSEs) (`public-procurement-policy-for-micro-and-small-enterprises`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Public Procurement Policy for Micro and Small Enterprises (MSEs) (`public-procurement-policy-for-micro-and-small-enterprises`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** enterprise must satisfy the relevant procurement notice and buyer requirements; Udyam or other current registration evidence may be required by the tender route; benefits are procurement-policy measures, not an automatic award or cash entitlement
 - **Machine criteria:** 3 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 2, unmapped: 0.
@@ -2389,7 +2389,7 @@ None.
   - `esdp_component_available` → bank (The bank or department will check: esdp component)
   - `participant_or_institution_eligible` → bank (The bank or department will check: participant or institution)
 
-#### Micro and Small Enterprises Cluster Development Programme (MSE-CDP) (`micro-and-small-enterprises-cluster-development-programme`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Micro and Small Enterprises Cluster Development Programme (MSE-CDP) (`micro-and-small-enterprises-cluster-development-programme`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** proposal must concern an identifiable MSE cluster or eligible industrial area; cluster beneficiaries and implementing SPV or public proposal route must satisfy the current guidelines; state government, autonomous body or MSME field institute route may be required
 - **Machine criteria:** 2 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 2, unmapped: 0.
@@ -2508,7 +2508,7 @@ None.
   - `is_brownfield_project` → bank (The bank or department will check: is brownfield project)
   - `circular_economy_project` → bank (The bank or department will check: circular economy project)
 
-#### MSME Trade Enablement and Marketing (TEAM) Initiative (`msme-trade-enablement-and-marketing-team-initiative`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### MSME Trade Enablement and Marketing (TEAM) Initiative (`msme-trade-enablement-and-marketing-team-initiative`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the enterprise must fit the current MSE route; specific onboarding, product and partner conditions apply; current geographic or cohort availability must be checked
 - **Machine criteria:** 3 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 2, unmapped: 0.
@@ -2998,7 +2998,7 @@ None.
   - `tender_or_bulk_order_available` → bank (The bank or department will check: tender or bulk order)
   - `tender_documents_ready` → bank (The bank or department will check: tender documents)
 
-#### Performance and Credit Rating Scheme for Micro and Small Enterprises (`performance-and-credit-rating-scheme-for-micro-and-small-enterprises`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Performance and Credit Rating Scheme for Micro and Small Enterprises (`performance-and-credit-rating-scheme-for-micro-and-small-enterprises`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** enterprise must be registered in India as an MSE; rating agency must be selected from the applicable NSIC-empanelled route; reimbursement is subject to scheme conditions and current fund availability
 - **Machine criteria:** 3 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 2, unmapped: 0.
