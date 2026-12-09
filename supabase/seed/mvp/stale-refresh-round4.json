@@ -1,0 +1,86 @@
+{
+  "_note": "Stale-queue refresh round 4 (2026-12-09): note-only corrections verified on official portals 2026-12-09 (statuses unchanged; last_verified_at refreshes via new versions). DGFT homepage (dgft.gov.in) lists EPCG among current services (modules migrating to the new DGFT e-platform soon), IEC registration/modification as current (with a deactivation notice for IECs not updated per Notification 58/2015-2020), and features the Export Promotion Mission as a NEW initiative with NIRYAT PROTSAHAN (trade finance: interest subvention, collateral support) and NIRYAT DISHA (quality/compliance, branding, market access, logistics) sub-schemes — resolving the round-3 deferral for EPM. SEZ facilities page live on sezindia.gov.in. DLI portal live with Design Infrastructure Support applications invited and Jan 2026 approved-company interaction. MSME Innovative portal live with Idea Hackathon 6.0 host-institute submissions open. ASPIRE portal invites applications for new Livelihood Business Incubators (109 approved, 82 functional). BIRAC site (c) 2026, last updated 02.12.2026, lists BIPP call windows thrice yearly. CPDS department page last updated 17.11.2026, scheme revised in 2026, 2025-26 actuals Rs 5.34 crore. NIDHI-CoE listed among current NIDHI programmes (page last updated Feb 2025; confirm latest call on e-PMS). Deferred this round (portals returned shells/thin content): PMJVM, VCF-ST, NMDFC Virasat, GeM Startup Runway; still unreachable: PM-MKSSY, Credit Enhancement Guarantee for SCs, Railways-DPIIT procurement.",
+  "_reason": "claude-code:stale-refresh-round4-2026-12-09",
+  "corrections": [
+    {
+      "slug": "dgft-export-promotion-capital-goods-epcg",
+      "changes": {
+        "application": {
+          "window_note": "EPCG listed among DGFT's current services on dgft.gov.in (checked Dec 2026). Note: Advance Authorisation, DFIA, Norms Fixation and EPCG modules are being migrated to the new DGFT e-platform — confirm the live application route before filing."
+        }
+      }
+    },
+    {
+      "slug": "importer-exporter-code-iec",
+      "changes": {
+        "application": {
+          "window_note": "IEC registration and modification are current on the DGFT portal (checked Dec 2026). DGFT warns IECs not modified/updated as per Notification No. 58/2015-2020 dated 12.02.2021 shall be deactivated shortly; reactivate via modification request. The IEC number is the same as the firm's PAN."
+        }
+      }
+    },
+    {
+      "slug": "export-promotion-mission-niryat-protsahan-niryat-disha",
+      "changes": {
+        "application": {
+          "window_note": "The Export Promotion Mission is featured as a NEW initiative on the DGFT homepage (checked Dec 2026), operating through NIRYAT PROTSAHAN (trade finance: interest subvention, collateral support, alternative credit) and NIRYAT DISHA (export quality/compliance, branding and packaging, market access, logistics and warehousing, trade intelligence). Confirm the current component guidelines on the DGFT portal before applying."
+        }
+      }
+    },
+    {
+      "slug": "commerce-special-economic-zone-unit-approval-and-authorized-operations",
+      "changes": {
+        "application": {
+          "window_note": "SEZ facilities page is live on sezindia.gov.in (checked Dec 2026) and unit approvals continue under the SEZ Act framework with single-window clearance; incentives are as per the Act/Rules as amended — several cited exemptions carry sunset clauses noted on the portal, so confirm current entitlement with the jurisdictional Development Commissioner."
+        }
+      }
+    },
+    {
+      "slug": "design-linked-incentive-semiconductor-design",
+      "changes": {
+        "application": {
+          "window_note": "DLI portal (chips-dli.gov.in) is live with applications invited for Design Infrastructure Support and a January 2026 interaction with approved DLI companies (checked Dec 2026). The original application window ran three years from 01.01.2022, so confirm the currently open support track and threshold/ceiling limits on the portal before applying."
+        }
+      }
+    },
+    {
+      "slug": "msme-innovative-incubation-design-ipr",
+      "changes": {
+        "application": {
+          "window_note": "MSME Innovative portal (innovative.msme.gov.in) is live with Idea Hackathon 6.0 host-institute submissions available in the HI Login (checked Dec 2026). Incubation, design and IPR components run through host institutes and notified calls — check the portal for the current component window."
+        }
+      }
+    },
+    {
+      "slug": "aspire-innovation-rural-industry-entrepreneurship",
+      "changes": {
+        "application": {
+          "window_note": "ASPIRE portal (aspire.msme.gov.in) states eligible applicants may now apply for new Livelihood Business Incubators (109 LBIs approved, 82 functional; checked Dec 2026). Applications are institution-led (LBI proposals), not individual grants."
+        }
+      }
+    },
+    {
+      "slug": "birac-bipp-biotechnology-industry-partnership-programme",
+      "changes": {
+        "application": {
+          "window_note": "BIRAC's site (last updated 02.12.2026) lists BIPP as a current programme with three call windows a year: 15 Feb-31 Mar, 15 Jun-31 Jul and 15 Oct-30 Nov. BIPP is an advanced-technology, cost-sharing scheme for industry-led breakthrough research — confirm the live call on birac.nic.in."
+        }
+      }
+    },
+    {
+      "slug": "chemicals-promotion-development-scheme",
+      "changes": {
+        "application": {
+          "window_note": "Department of Chemicals and Petrochemicals page (last updated 17.11.2026) confirms CPDS is being implemented, revised in 2026, with 2025-26 actuals of Rs 5.34 crore across knowledge products, sector promotion and training components. Support flows to industry associations/institutions for events and studies rather than direct enterprise grants."
+        }
+      }
+    },
+    {
+      "slug": "dst-nidhi-centres-of-excellence",
+      "changes": {
+        "application": {
+          "window_note": "NIDHI-CoE is listed among DST's current NIDHI programmes (nidhi.dst.gov.in; page last updated Feb 2025). DST supports nine CoEs at premier institutions, with calls for new centres via the e-PMS portal and startup incubation calls announced periodically by the CoEs — confirm the latest call before applying."
+        }
+      }
+    }
+  ]
+}
