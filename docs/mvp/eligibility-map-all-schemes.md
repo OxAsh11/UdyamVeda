@@ -14,7 +14,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 ## Catalog totals
 
 - Schemes: **272** — by status: active 231, paused 18, closed 15, pending_renewal 8.
-- Freshness at generation: fresh ≤30d **143**, amber 31–60d **50**, stale >60d **79**, never checked **0**.
+- Freshness at generation: fresh ≤30d **147**, amber 31–60d **50**, stale >60d **75**, never checked **0**.
 - Machine criteria (distinct scheme×field): **1040**. Decidable from Stage 1–8 facts alone: **447 (43%)**.
 - Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **50**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
@@ -23,7 +23,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 - Most central-scheme criteria are **bank/department checks (572 of 1040)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
-- **79 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
+- **75 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
 ### Most frequent bank-check fields (conversion candidates)
 
@@ -81,12 +81,8 @@ None.
 | PAN and TAN Allocation Readiness (`pan-tan-allocation-readiness`) | Income Tax Department and Ministry of Corporate Affairs | active | 2026-09-09 | [source](https://www.incometax.gov.in/iec/foportal/) |
 | Company Incorporation through SPICe+ (`company-incorporation-spice-plus`) | Ministry of Corporate Affairs (MCA) | active | 2026-09-09 | [source](https://www.mca.gov.in/) |
 | FSSAI Food Business Registration or Licence (`fssai-food-business-registration-licensing`) | Food Safety and Standards Authority of India (FSSAI) | active | 2026-09-09 | [source](https://fssai.gov.in/business/registration) |
-| DST Technology Business Incubator (TBI) (`dst-technology-business-incubator`) | Department of Science and Technology - Technology Business Incubator | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/incubator-schemes.html) |
-| BIRAC BioNEST Incubation Support (`birac-bionest-incubation-support`) | Biotechnology Industry Research Assistance Council - BioNEST | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/incubator-schemes.html) |
-| Atal Incubation Centres (AIC) (`atal-incubation-centres`) | Atal Innovation Mission - NITI Aayog | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/incubator-schemes.html) |
 | MeitY TIDE 2.0 Incubation Centres (`meity-tide-2-incubation-centres`) | Ministry of Electronics and Information Technology - TIDE 2.0 | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/incubator-schemes.html) |
 | Startup Accelerator of MeitY for Product Innovation, Development and Growth (SAMRIDH) (`startup-accelerator-meity-samridh`) | MeitY Startup Hub - SAMRIDH | active | 2026-09-09 | [source](https://msh.meity.gov.in/schemes/samridh) |
-| NIDHI PRAYAS 2.0 (`nidhi-prayas-2-0`) | Department of Science and Technology - NIDHI PRAYAS | active | 2026-09-09 | [source](https://nidhi.dst.gov.in/prayas2-0/) |
 | IN-SPACe Seed Fund Scheme (`in-space-seed-fund`) | Indian National Space Promotion and Authorisation Centre (IN-SPACe) | active | 2026-09-09 | [source](https://www.inspace.gov.in/) |
 | Startup India Investor Connect (`startup-india-investor-connect`) | Department for Promotion of Industry and Internal Trade - Startup India | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/about-startup-india-initiative.html) |
 | Legal Metrology Packaged Commodities Registration (Rule 27) (`legal-metrology-packaged-commodities-registration-rule-27`) | Department of Consumer Affairs - Legal Metrology | active | 2026-09-09 | [source](https://lm.doca.gov.in/pcr/) |
@@ -103,8 +99,12 @@ None.
 | Creation of Infrastructure for Agro Processing Clusters (APC) (`mofpi-agro-processing-cluster-pmksy`) | Ministry of Food Processing Industries - PMKSY | active | 2026-09-09 | [source](https://www.mofpi.gov.in/en/announcements/operational-guidelines-scheme-creation-infrastructure-agro-processing-clusters-apc) |
 | Financial Assistance to CBG Producers for Biomass Aggregation Machinery (BAM) (`mopng-cbg-biomass-aggregation-machinery`) | Ministry of Petroleum and Natural Gas - CBG/BAM | paused | 2026-09-09 | [source](https://mopng.gov.in/files/natural-gas/policies-and-guidelines/Revised-scheme-guideline.pdf) |
 | Promotion of MSMEs in North Eastern Region and Sikkim (`msme-promotion-north-eastern-region-sikkim-infrastructure`) | Ministry of Micro, Small and Medium Enterprises - Promotion of MSMEs in NER and Sikkim | active | 2026-09-09 | [source](https://ner-promotion.msme.gov.in/NERegion/NERLoginNew.aspx) |
+| MSME Technology Centres, Tool Rooms and Extension Centres (`msme-technology-centres-tool-rooms-extension-centres`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | active | 2026-09-09 | [source](https://dcmsme.gov.in/CLCS_TUS_Scheme/Tool_Room_Tech_Institutions/Scheme_Guidelines.aspx) |
+| Nandini Sahakar - Women Cooperative Enterprise and Credit Support (`nandini-sahakar-women-cooperative-enterprise-support`) | National Cooperative Development Corporation - Nandini Sahakar | active | 2026-09-09 | [source](https://ncdc.in/documents/other/Nandini-Sahakar-Scheme-Eng-01.11.2021.pdf) |
+| Startup India Seed Fund Scheme (`startup-india-seed-fund-scheme`) | Department for Promotion of Industry and Internal Trade (DPIIT) | closed | 2026-09-09 | [source](https://seedfund.startupindia.gov.in/) |
+| Promotion of Medical Device Parks (`promotion-of-medical-device-parks`) | Department of Pharmaceuticals | closed | 2026-09-09 | [source](https://pharmaceuticals.gov.in/) |
 
-…and 39 more stale schemes (see the full table below).
+…and 35 more stale schemes (see the full table below).
 
 ## Web spot-checks (2026-12-09)
 
@@ -134,7 +134,7 @@ None.
 | Ambedkar Social Innovation and Incubation Mission (ASIIM) (`asiim-ambedkar-social-innovation-incubation-mission`) | Department of Social Justice and Empowerment (VCF-SC / IFCI Venture Capital Funds) | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | A Scheme for Promoting Innovation, Rural Industry and Entrepreneurship (ASPIRE) (`aspire-innovation-rural-industry-entrepreneurship`) | Ministry of Micro, Small and Medium Enterprises - ASPIRE | central (India) | active | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
 | Assistance to Training Institutions (ATI) (`assistance-to-training-institutions-ati`) | Ministry of Micro, Small and Medium Enterprises - ATI | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
-| Atal Incubation Centres (AIC) (`atal-incubation-centres`) | Atal Innovation Mission - NITI Aayog | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
+| Atal Incubation Centres (AIC) (`atal-incubation-centres`) | Atal Innovation Mission - NITI Aayog | central (India) | active | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
 | AYUSH Super-Speciality Hospital and Day-Care Centre Infrastructure Support (`ayush-super-speciality-hospital-day-care-infrastructure`) | Ministry of AYUSH | central (India) | closed | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Ayushman Sahakar - Cooperative Healthcare and Health-Education Support (`ayushman-sahakar-cooperative-healthcare-support`) | National Cooperative Development Corporation - Ayushman Sahakar | central (India) | active | fresh (0d) | 5 / 2 / 0 / 3 / 0 | — |
 | Bakri Palan Yojana (Goat Rearing), Uttarakhand (`bakri-palan-yojana-uttarakhand`) | Animal Husbandry Department, Government of Uttarakhand | state (uttarakhand) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
@@ -146,7 +146,7 @@ None.
 | Bihar Rajya Fasal Sahayata Yojna (`bihar-rajya-fasal-sahayata-yojana`) | Co-operative Department, Government of Bihar | state (bihar) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Biotechnology Ignition Grant (BIG) (`biotechnology-ignition-grant-big`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | BIRAC AcE Fund (Accelerating Entrepreneurs) (`birac-ace-fund-biotech-fund-of-funds`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (46d) | 4 / 0 / 0 / 4 / 0 | — |
-| BIRAC BioNEST Incubation Support (`birac-bionest-incubation-support`) | Biotechnology Industry Research Assistance Council - BioNEST | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
+| BIRAC BioNEST Incubation Support (`birac-bionest-incubation-support`) | Biotechnology Industry Research Assistance Council - BioNEST | central (India) | active | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
 | BIRAC Biotechnology Industry Partnership Programme (BIPP) (`birac-bipp-biotechnology-industry-partnership-programme`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | E-YUVA - Empowering Youth for Undertaking Value Added Innovative Translational Research (`birac-eyuva-student-research-innovation`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
 | LEAP Fund - Launching Entrepreneurial Driven Affordable Products Fund (`birac-leap-fund-biotech-startup-equity`) | Biotechnology Industry Research Assistance Council (BIRAC) | central (India) | paused | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
@@ -191,7 +191,7 @@ None.
 | NIDHI Centres of Excellence (NIDHI-CoE) (`dst-nidhi-centres-of-excellence`) | Department of Science and Technology - NIDHI | central (India) | active | fresh (0d) | 3 / 0 / 1 / 2 / 0 | What you will do; Builds a new or improved product or process |
 | NIDHI Entrepreneur-in-Residence (EIR) Fellowship (`dst-nidhi-entrepreneur-in-residence-fellowship`) | Department of Science and Technology (DST) | central (India) | active | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
 | NIDHI Seed Support Program (NIDHI-SSP) (`dst-nidhi-seed-support-program`) | Department of Science and Technology - NIDHI | central (India) | active | fresh (0d) | 3 / 0 / 1 / 2 / 0 | What you will do; Builds a new or improved product or process |
-| DST Technology Business Incubator (TBI) (`dst-technology-business-incubator`) | Department of Science and Technology - Technology Business Incubator | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
+| DST Technology Business Incubator (TBI) (`dst-technology-business-incubator`) | Department of Science and Technology - Technology Business Incubator | central (India) | active | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
 | E-Rickshaw Sahayata Yojana, Chhattisgarh (`e-rickshaw-sahayata-chhattisgarh`) | Chhattisgarh Unorganized Workers State Social Security Board (Labour Department), Government of Chhattisgarh | state (chhattisgarh) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Entrepreneurship and Skill Development Programme (ESDP) (`entrepreneurship-and-skill-development-programme-esdp`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | EPFO Establishment Registration and Employer Compliance (`epfo-establishment-registration`) | Employees' Provident Fund Organisation (EPFO) | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
@@ -298,7 +298,7 @@ None.
 | New Swarnima Scheme for Women (NBCFDC) (`new-swarnima-scheme-for-women`) | National Backward Classes Finance and Development Corporation (NBCFDC) | central (India) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | National Handicrafts Development Programme - Marketing Support and Services (`nhdp-marketing-support-services-handicrafts`) | Office of Development Commissioner (Handicrafts) - NHDP | central (India) | active | amber (52d) | 3 / 0 / 0 / 3 / 0 | — |
 | National Handicrafts Development Programme - Skill Development in Handicraft Sector (`nhdp-skill-development-handicraft-sector`) | Office of Development Commissioner (Handicrafts) - NHDP | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
-| NIDHI PRAYAS 2.0 (`nidhi-prayas-2-0`) | Department of Science and Technology - NIDHI PRAYAS | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
+| NIDHI PRAYAS 2.0 (`nidhi-prayas-2-0`) | Department of Science and Technology - NIDHI PRAYAS | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | NMDFC Micro-Finance Scheme for Minority SHGs (`nmdfc-micro-finance-shg`) | National Minorities Development and Finance Corporation - Micro-Finance Scheme | central (India) | active | amber (52d) | 4 / 2 / 0 / 2 / 0 | — |
 | NMDFC Term Loan Scheme for Employment-Generating Ventures (`nmdfc-term-loan-employment-venture`) | National Minorities Development and Finance Corporation - Term Loan Scheme | central (India) | active | amber (52d) | 4 / 2 / 0 / 2 / 0 | — |
 | NMDFC Virasat Credit Scheme for Craftpersons (`nmdfc-virasat-artisan-credit`) | National Minorities Development and Finance Corporation - Virasat Scheme | central (India) | active | STALE (91d) | 4 / 3 / 0 / 1 / 0 | — |
@@ -605,7 +605,7 @@ None.
 
 ### Atal Innovation Mission - NITI Aayog
 
-#### Atal Incubation Centres (AIC) (`atal-incubation-centres`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Atal Incubation Centres (AIC) (`atal-incubation-centres`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the proposed AIC must meet the current AIM eligibility and evaluation criteria; the discovery page allows public, private and PPP modes, but the legal and operating structure must be verified
 - **Machine criteria:** 2 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 2, unmapped: 0.
@@ -714,7 +714,7 @@ None.
 
 ### Biotechnology Industry Research Assistance Council - BioNEST
 
-#### BIRAC BioNEST Incubation Support (`birac-bionest-incubation-support`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### BIRAC BioNEST Incubation Support (`birac-bionest-incubation-support`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the applicant must fit one of the published BioNEST categories; private academic, research, hospital or incubator applicants are shown as contributing 20 percent of total capex; already-funded BioNEST facilities may have a separate scale-up route
 - **Machine criteria:** 2 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 2, unmapped: 0.
@@ -1462,7 +1462,7 @@ None.
 
 ### Department of Science and Technology - NIDHI PRAYAS
 
-#### NIDHI PRAYAS 2.0 (`nidhi-prayas-2-0`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### NIDHI PRAYAS 2.0 (`nidhi-prayas-2-0`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** application is through a PRAYAS Centre or Advance PRAYAS Centre; current centre-specific intake conditions apply
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
@@ -1485,7 +1485,7 @@ None.
 
 ### Department of Science and Technology - Technology Business Incubator
 
-#### DST Technology Business Incubator (TBI) (`dst-technology-business-incubator`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### DST Technology Business Incubator (TBI) (`dst-technology-business-incubator`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** host institute must have adequate incubation expertise and infrastructure; a non-academic host should have a clear Indian legal purpose related to research, innovation and entrepreneurship; the host institution should generally be in existence for at least three years, subject to the stated government-entity exception
 - **Machine criteria:** 2 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 2, unmapped: 0.
