@@ -2944,5 +2944,55 @@
   "legacy_field": "tourism_project_verified",
   "treatment": "bank_check",
   "check_note_en": "The bank or department will check: tourism project classification, location in a distant/new-ulterior area, and investment/capacity thresholds under the Tourism Policy"
+ },
+ {
+  "legacy_field": "lidkar_eligibility_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: leather-artisan sub-caste membership (LIDKAR notified list) and annual family income limit (Rs 30,000 rural / Rs 25,000 urban)"
+ },
+ {
+  "legacy_field": "secc_listed_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: inclusion in the SECC (Socio-Economic and Caste Census) list"
+ },
+ {
+  "legacy_field": "farm_pond_fishpond_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: farm pond excavated (including under government schemes/MGNREGA) with minimum 5 feet depth and 5 months water retention"
+ },
+ {
+  "legacy_field": "murrah_buffalo_unit_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: purchase of two graded Murrah she-buffaloes (preferably 1st/2nd lactation, minimum 8 litres/day) with insurance"
+ },
+ {
+  "legacy_field": "udhyan_card_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: valid Udhyan Card and land ownership or lease for the vermicompost unit"
+ },
+ {
+  "legacy_field": "goa_rozgar_loan_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: existing self-employment loan under CMRY/VKRY or from a nationalised/scheduled/co-operative bank or registered credit society"
+ },
+ {
+  "legacy_field": "cg_unorganized_worker_registered",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: active registration (at least 90 days) with the Chhattisgarh Unorganized Workers State Social Security Board, RTO registration and commercial driver licence"
+ },
+ {
+  "legacy_field": "gadiya_lohar_community_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: Gadiya Lohar community membership/native status of Rajasthan"
+ },
+ {
+  "legacy_field": "haryana_bpl_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: BPL family status included in the BPL Survey List and annual family income limit (Rs 1,80,000)"
+ },
+ {
+  "legacy_field": "asiim_tbi_identified_verified",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: identification for incubation by a Technology Business Incubator / Atal Incubation Centre / STPI or reputed private TBI, or Smart India Hackathon award"
  }
 ]
