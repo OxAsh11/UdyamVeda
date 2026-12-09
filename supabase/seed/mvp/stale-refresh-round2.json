@@ -1,0 +1,38 @@
+{
+  "_note": "Stale-queue refresh round 2 (2026-12-09): note-only corrections for schemes verified live on their official portals on 2026-12-09 (statuses unchanged; last_verified_at refreshes via new versions). India Post franchise scheme page live (page last updated 30.11.2026, SOP linked) for both franchise outlet and postal agent records. NSTFDC Term Loan listed among current lending schemes on nstfdc.tribal.gov.in (checked Dec 2026). NCDC dairy & livestock programme channel listed current (site updated 09.12.2026) — terms to confirm with NCDC/state federation. Deferred (official pages unreachable this round: search backend empty, portals 403/transport errors): PM-MKSSY, Export Promotion Mission, Credit Enhancement Guarantee for SCs, Railways-DPIIT procurement access.",
+  "_reason": "claude-code:stale-refresh-round2-2026-12-09",
+  "corrections": [
+    {
+      "slug": "india-post-franchise-outlet",
+      "changes": {
+        "application": {
+          "window_note": "Franchise scheme listed as current on the India Post portal (page last updated 30.11.2026; SOP linked there). Selections run through circle/division notifications — check the current vacancy notice before applying."
+        }
+      }
+    },
+    {
+      "slug": "india-post-postal-agent",
+      "changes": {
+        "application": {
+          "window_note": "Franchise scheme listed as current on the India Post portal (page last updated 30.11.2026; SOP linked there). Selections run through circle/division notifications — check the current vacancy notice before applying."
+        }
+      }
+    },
+    {
+      "slug": "nstfdc-term-loan-st-entrepreneurs",
+      "changes": {
+        "application": {
+          "window_note": "Term Loan listed among NSTFDC's current lending schemes (nstfdc.tribal.gov.in, checked Dec 2026). Apply through your State Channelising Agency with the current lending norms (amounts, interest and repayment per the prevailing NSTFDC lending policy)."
+        }
+      }
+    },
+    {
+      "slug": "dairy-sahakar-cooperative-dairy-business-support",
+      "changes": {
+        "application": {
+          "window_note": "NCDC's dairy and livestock financing channel is listed as a current programme (ncdc.in, checked Dec 2026). Confirm the current assistance pattern and interest-subsidy terms with NCDC or your state cooperative dairy federation before applying."
+        }
+      }
+    }
+  ]
+}

@@ -203,6 +203,12 @@ M2 reference data (districts, flags, ODOP, category options, place classificatio
 - Pre-checked correction feasibility live: all 3 current versions completeness=1 with valid primaries (guideline + registry + anchor), so corrections pass invariants.
 - Apply: `20261209200000_stale_refresh_round1.sql` (single file). **Applied and verified live 2026-12-09: SFURTI + ZED now pending_renewal with window notes, PMS active with interim-extension note; map regenerated (242 schemes, 109 stale). Generator hardened afterwards: argument order recognised by extension (either order works) and missing slugs now raise exception instead of warning-and-skip.**
 
+## 26. Stale-queue refresh round 2 (2026-12-09, pending remote apply)
+
+- Note-only refreshes (statuses unchanged, verified live on official portals 2026-12-09): India Post Franchise Outlet + Postal Agent (franchise page current, updated 30.11.2026), NSTFDC Term Loan (listed among current lending schemes), Dairy Sahakar (NCDC dairy channel listed current; terms to confirm). Pre-checked live: all 4 current versions completeness=1 with valid primaries.
+- Deferred (official pages unreachable this round — search backend empty, portals 403/transport): PM-MKSSY, Export Promotion Mission, Credit Enhancement Guarantee for SCs, Railways-DPIIT procurement. Retry next round; do not guess statuses.
+- Apply: `20261209201000_stale_refresh_round2.sql` (single file, generator now fails loud on missing slugs).
+
 ## 24. Batch 8 executed (2026-12-09, pending remote apply)
 
 - Long-tail state batch, seed `supabase/seed/mvp/batch8-catalog.json`: 8 new records — Gujarat Divyangjan Term Loan (PwD 40%+, Rs 50k–1L @6%), Gujarat ST Vehicle-Loan Interest Subsidy (6%, loans Rs 5–20L), Gujarat Planting Material Assistance (up to 90%), Bihar Kufri Chipsona potato seed (Rs 93,863/ha), MP Murrah Bull Subsidy (75% of Rs 62k), TN Amma Two Wheeler (women 18–40, 50% ≤Rs 25k), MP Tourism distant-area additional subsidy (+5%, no cap), Gujarat Fruit Crop Expansion (per-ha assistance). New state coverage: Gujarat (already Batch 7), Tamil Nadu, Madhya Pradesh.
