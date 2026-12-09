@@ -13,8 +13,8 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 ## Catalog totals
 
-- Schemes: **272** — by status: active 224, paused 18, closed 22, pending_renewal 8.
-- Freshness at generation: fresh ≤30d **130**, amber 31–60d **53**, stale >60d **89**, never checked **0**.
+- Schemes: **272** — by status: active 228, paused 18, closed 18, pending_renewal 8.
+- Freshness at generation: fresh ≤30d **138**, amber 31–60d **53**, stale >60d **81**, never checked **0**.
 - Machine criteria (distinct scheme×field): **1040**. Decidable from Stage 1–8 facts alone: **447 (43%)**.
 - Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **50**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
@@ -23,7 +23,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 - Most central-scheme criteria are **bank/department checks (572 of 1040)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
-- **89 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
+- **81 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
 ### Most frequent bank-check fields (conversion candidates)
 
@@ -71,15 +71,7 @@ None.
 | NSTFDC Assistance for TRIFED-empanelled Tribal Artisans (`nstfdc-trifed-empanelled-artisan-credit`) | National Scheduled Tribes Finance and Development Corporation - TRIFED Empanelled Artisan Assistance | active | 2026-09-09 | [source](https://trifed.tribal.gov.in/en/node/950) |
 | AYUSH Super-Speciality Hospital and Day-Care Centre Infrastructure Support (`ayush-super-speciality-hospital-day-care-infrastructure`) | Ministry of AYUSH | closed | 2026-09-09 | [source](https://ngo.ayush.gov.in/) |
 | IITF 2026 under Procurement and Marketing Support Scheme (`iitf-2026-pms-domestic-trade-fair`) | Office of the Development Commissioner (MSME) - PMS | closed | 2026-09-09 | [source](https://pms.dcmsme.gov.in/view-all-event) |
-| International Cooperation (IC) Scheme (`msme-international-cooperation-scheme`) | Ministry of Micro, Small and Medium Enterprises - International Cooperation | closed | 2026-09-09 | [source](https://ic.msme.gov.in/) |
-| National Scheduled Caste and Scheduled Tribe Hub (NSSH) (`national-scheduled-caste-scheduled-tribe-hub`) | Ministry of Micro, Small and Medium Enterprises - National SC-ST Hub | closed | 2026-09-09 | [source](https://sclcss.msme.gov.in/Manual/Guidelines.pdf) |
-| Special Credit Linked Capital Subsidy Scheme (SCLCSS) (`special-credit-linked-capital-subsidy-scheme-sclcss`) | National SC-ST Hub - SCLCSS | closed | 2026-09-09 | [source](https://sclcss.msme.gov.in/) |
-| Financial Assistance for Allied Cultural Activities (`financial-assistance-allied-cultural-activities`) | Ministry of Culture - Allied Cultural Activities | active | 2026-09-09 | [source](https://culture.gov.in/financial-assistance-allied-cultural-activities) |
-| Financial Assistance for Building Grants including Studio Theatres (`financial-assistance-building-grants-studio-theatres`) | Ministry of Culture - Building Grants including Studio Theatres | active | 2026-09-09 | [source](https://culture.gov.in/offering/schemes-services/financial-assistance-building-grants-including-studio-theatres) |
-| Cultural Function and Production Grant (CFPG) (`cultural-function-and-production-grant-cfpg`) | Ministry of Culture - Cultural Function and Production Grant | active | 2026-09-09 | [source](https://culture.gov.in/cultural-function-and-production-grant-cfpg) |
-| Financial Assistance to Cultural Organizations with National Presence (`financial-assistance-cultural-organizations-national-presence`) | Ministry of Culture - Cultural Organizations with National Presence | closed | 2026-09-09 | [source](https://culture.gov.in/offering/schemes-services/financial-assistance-cultural-organizations-national-presence) |
 | Financial Assistance for Tagore Cultural Complexes (TCC) (`financial-assistance-tagore-cultural-complexes`) | Ministry of Culture - Tagore Cultural Complexes | active | 2026-09-09 | [source](https://culture.gov.in/offering/schemes-services/financial-assistance-tagore-cultural-complexes-tcc) |
-| Digital Communication Innovation Square (DCIS) (`digital-communication-innovation-square-dcis`) | Department of Telecommunications | closed | 2026-09-09 | [source](https://dcis.dot.gov.in/) |
 | DSIR PRISM Innovation Support for Individuals, Start-ups and MSMEs (`dsir-prism-innovation-support`) | Department of Scientific and Industrial Research | closed | 2026-09-09 | [source](https://www.dsir.gov.in/promoting-innovations-individuals-start-ups-and-msmes-prism) |
 | CPCB E-Waste Extended Producer Responsibility Registration (`cpcb-e-waste-epr-producer-registration`) | Central Pollution Control Board - E-Waste EPR | active | 2026-09-09 | [source](https://cpcb.nic.in/rules-7/) |
 | MoEFCC Environmental Clearance through PARIVESH (`moefcc-parivesh-environmental-clearance`) | Ministry of Environment, Forest and Climate Change - Environmental Impact Assessment | active | 2026-09-09 | [source](https://parivesh.nic.in/) |
@@ -103,8 +95,16 @@ None.
 | Startup India MAARG Mentorship (`startup-india-maarg-mentorship`) | Department for Promotion of Industry and Internal Trade - Startup India | active | 2026-09-09 | [source](https://maarg.startupindia.gov.in/) |
 | Micro and Small Enterprises Cluster Development Programme (MSE-CDP) (`micro-and-small-enterprises-cluster-development-programme`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | active | 2026-09-09 | [source](https://www.my.msme.gov.in/MyMsme/Reg/COM_ClusterForm.aspx) |
 | MSME Competitive (LEAN) Scheme (`msme-competitive-lean-scheme`) | Ministry of Micro, Small and Medium Enterprises - MSME Competitive LEAN | active | 2026-09-09 | [source](https://lean.msme.gov.in/Home/index) |
+| NSIC Consortia & Tender Marketing Scheme (`nsic-consortia-and-tender-marketing-scheme`) | National Small Industries Corporation - Ministry of Micro, Small and Medium Enterprises | active | 2026-09-09 | [source](https://www.msme.gov.in/offerings) |
+| Reimbursement of Testing and Certification Charges for Telecom Start-ups and MSEs (`dot-telecom-testing-certification-reimbursement-startups-mses`) | Department of Telecommunications - Telecom Engineering Centre | active | 2026-09-09 | [source](https://tec.gov.in/tcrs) |
+| GEN-NEXT Support for Innovative Startups (GENESIS) (`meity-genesis-gen-next-support-for-innovative-startups`) | Ministry of Electronics and Information Technology - GENESIS | active | 2026-09-09 | [source](https://msh.meity.gov.in/schemes/genesis) |
+| Integrated Cold Chain and Value Addition Infrastructure (PMKSY) (`mofpi-integrated-cold-chain-value-addition-pmksy`) | Ministry of Food Processing Industries - PMKSY | paused | 2026-09-09 | [source](https://mofpi.gov.in/en/Schemes/cold-chain/pattern-assistance-0) |
+| Creation/Expansion of Food Processing and Preservation Capacities (CEFPPC) (`mofpi-cefppc-food-processing-preservation-capacities-pmksy`) | Ministry of Food Processing Industries - PMKSY | active | 2026-09-09 | [source](https://mofpi.gov.in/en/Schemes/creation-expansion-food-processing-preservation-capacities-unit-scheme) |
+| Creation of Infrastructure for Agro Processing Clusters (APC) (`mofpi-agro-processing-cluster-pmksy`) | Ministry of Food Processing Industries - PMKSY | active | 2026-09-09 | [source](https://www.mofpi.gov.in/en/announcements/operational-guidelines-scheme-creation-infrastructure-agro-processing-clusters-apc) |
+| Financial Assistance to CBG Producers for Biomass Aggregation Machinery (BAM) (`mopng-cbg-biomass-aggregation-machinery`) | Ministry of Petroleum and Natural Gas - CBG/BAM | paused | 2026-09-09 | [source](https://mopng.gov.in/files/natural-gas/policies-and-guidelines/Revised-scheme-guideline.pdf) |
+| Promotion of MSMEs in North Eastern Region and Sikkim (`msme-promotion-north-eastern-region-sikkim-infrastructure`) | Ministry of Micro, Small and Medium Enterprises - Promotion of MSMEs in NER and Sikkim | active | 2026-09-09 | [source](https://ner-promotion.msme.gov.in/NERegion/NERLoginNew.aspx) |
 
-…and 49 more stale schemes (see the full table below).
+…and 41 more stale schemes (see the full table below).
 
 ## Web spot-checks (2026-12-09)
 
@@ -175,13 +175,13 @@ None.
 | Credit Enhancement Guarantee Scheme for Scheduled Castes (`credit-enhancement-guarantee-sc`) | Credit Enhancement Guarantee Scheme for Scheduled Castes (SCs) | central (India) | active | STALE (91d) | 5 / 1 / 0 / 4 / 0 | — |
 | Credit Guarantee Scheme for Micro and Small Enterprises (`credit-guarantee-scheme-cgtmse`) | Credit Guarantee Fund Trust for Micro and Small Enterprises (CGTMSE) | central (India) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Credit Guarantee Scheme for Startups (`credit-guarantee-scheme-for-startups`) | Department for Promotion of Industry and Internal Trade - Startup India | central (India) | active | STALE (91d) | 4 / 2 / 0 / 2 / 0 | — |
-| Cultural Function and Production Grant (CFPG) (`cultural-function-and-production-grant-cfpg`) | Ministry of Culture - Cultural Function and Production Grant | central (India) | active | STALE (91d) | 5 / 1 / 0 / 4 / 0 | — |
+| Cultural Function and Production Grant (CFPG) (`cultural-function-and-production-grant-cfpg`) | Ministry of Culture - Cultural Function and Production Grant | central (India) | active | fresh (0d) | 5 / 1 / 0 / 4 / 0 | — |
 | Cycle Sahayata Yojana, Jharkhand (JBOCWW) (`cycle-sahayata-yojana-jharkhand`) | Jharkhand Building and Other Construction Workers Welfare Board | state (jharkhand) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Dairy Farming Scheme (HSFDC), Haryana (`dairy-farming-scheme-hsfdc-haryana`) | Haryana Scheduled Castes Finance and Development Corporation, Government of Haryana | state (haryana) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Dairy Sahakar - Cooperative Dairy Business and Infrastructure Support (`dairy-sahakar-cooperative-dairy-business-support`) | National Cooperative Development Corporation - Dairy Sahakar | central (India) | active | fresh (0d) | 5 / 1 / 0 / 4 / 0 | — |
 | Design Linked Incentive (DLI) Scheme (`design-linked-incentive-semiconductor-design`) | Ministry of Electronics and Information Technology (MeitY) | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | Export Promotion Capital Goods (EPCG) Scheme (`dgft-export-promotion-capital-goods-epcg`) | Directorate General of Foreign Trade - EPCG | central (India) | active | fresh (0d) | 5 / 0 / 0 / 5 / 0 | — |
-| Digital Communication Innovation Square (DCIS) (`digital-communication-innovation-square-dcis`) | Department of Telecommunications | central (India) | closed | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
+| Digital Communication Innovation Square (DCIS) (`digital-communication-innovation-square-dcis`) | Department of Telecommunications | central (India) | closed | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
 | Direct Loan Scheme (LIDKAR), Karnataka (`direct-loan-scheme-lidkar-karnataka`) | Karnataka Leather Industries Development Corporation (LIDKAR), Government of Karnataka | state (karnataka) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
 | Reimbursement of Testing and Certification Charges for Telecom Start-ups and MSEs (`dot-telecom-testing-certification-reimbursement-startups-mses`) | Department of Telecommunications - Telecom Engineering Centre | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | DPIIT Startup Recognition (`dpiit-startup-recognition`) | Department for Promotion of Industry and Internal Trade (DPIIT) | central (India) | active | STALE (91d) | 6 / 2 / 1 / 3 / 0 | Date of incorporation; Running since |
@@ -197,9 +197,9 @@ None.
 | EPFO Establishment Registration and Employer Compliance (`epfo-establishment-registration`) | Employees' Provident Fund Organisation (EPFO) | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
 | ESIC Employer Registration (`esic-employer-registration`) | Employees' State Insurance Corporation (ESIC) | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
 | Export Promotion Mission (Niryat Protsahan and Niryat Disha) (`export-promotion-mission-niryat-protsahan-niryat-disha`) | Department of Commerce - Export Promotion Mission | central (India) | active | fresh (0d) | 3 / 0 / 1 / 2 / 0 | Will sell outside India |
-| Financial Assistance for Allied Cultural Activities (`financial-assistance-allied-cultural-activities`) | Ministry of Culture - Allied Cultural Activities | central (India) | active | STALE (91d) | 6 / 1 / 0 / 5 / 0 | — |
-| Financial Assistance for Building Grants including Studio Theatres (`financial-assistance-building-grants-studio-theatres`) | Ministry of Culture - Building Grants including Studio Theatres | central (India) | active | STALE (91d) | 6 / 1 / 0 / 5 / 0 | — |
-| Financial Assistance to Cultural Organizations with National Presence (`financial-assistance-cultural-organizations-national-presence`) | Ministry of Culture - Cultural Organizations with National Presence | central (India) | closed | STALE (91d) | 6 / 0 / 0 / 6 / 0 | — |
+| Financial Assistance for Allied Cultural Activities (`financial-assistance-allied-cultural-activities`) | Ministry of Culture - Allied Cultural Activities | central (India) | active | fresh (0d) | 6 / 1 / 0 / 5 / 0 | — |
+| Financial Assistance for Building Grants including Studio Theatres (`financial-assistance-building-grants-studio-theatres`) | Ministry of Culture - Building Grants including Studio Theatres | central (India) | active | fresh (0d) | 6 / 1 / 0 / 5 / 0 | — |
+| Financial Assistance to Cultural Organizations with National Presence (`financial-assistance-cultural-organizations-national-presence`) | Ministry of Culture - Cultural Organizations with National Presence | central (India) | active | fresh (0d) | 6 / 0 / 0 / 6 / 0 | — |
 | Financial Assistance to Disabled Persons for Self-Employment, Maharashtra (`financial-assistance-disabled-self-employment-maharashtra`) | Social Justice and Special Assistance Department, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 5 / 5 / 0 / 0 / 0 | — |
 | Financial Assistance for Tagore Cultural Complexes (TCC) (`financial-assistance-tagore-cultural-complexes`) | Ministry of Culture - Tagore Cultural Complexes | central (India) | active | STALE (91d) | 7 / 0 / 0 / 7 / 0 | — |
 | Financial Assistance to Trained Disabled Persons for Self-Employment, Maharashtra (`financial-assistance-trained-disabled-self-employment-maharashtra`) | Social Justice and Special Assistance Department, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
@@ -270,7 +270,7 @@ None.
 | MSE Scheme for Promotion and Investment in Circular Economy (MSE SPICE) (`mse-scheme-for-promotion-and-investment-in-circular-economy`) | Ministry of Micro, Small and Medium Enterprises - RAMP | central (India) | active | STALE (91d) | 4 / 2 / 0 / 2 / 0 | — |
 | MSME Competitive (LEAN) Scheme (`msme-competitive-lean-scheme`) | Ministry of Micro, Small and Medium Enterprises - MSME Competitive LEAN | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
 | MSME Innovative (Incubation, Design and IPR) (`msme-innovative-incubation-design-ipr`) | Office of the Development Commissioner (MSME) - Innovative | central (India) | active | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
-| International Cooperation (IC) Scheme (`msme-international-cooperation-scheme`) | Ministry of Micro, Small and Medium Enterprises - International Cooperation | central (India, international) | closed | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
+| International Cooperation (IC) Scheme (`msme-international-cooperation-scheme`) | Ministry of Micro, Small and Medium Enterprises - International Cooperation | central (India, international) | active | fresh (0d) | 2 / 0 / 0 / 2 / 0 | — |
 | Promotion of MSMEs in North Eastern Region and Sikkim (`msme-promotion-north-eastern-region-sikkim-infrastructure`) | Ministry of Micro, Small and Medium Enterprises - Promotion of MSMEs in NER and Sikkim | central (India, North Eastern Region, Sikkim) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | MSME Samadhaan - Delayed Payment Assistance (`msme-samadhaan-delayed-payment-assistance`) | Ministry of Micro, Small and Medium Enterprises - MSME Samadhaan | central (India) | active | amber (52d) | 3 / 2 / 0 / 1 / 0 | — |
 | MSME Sustainable (ZED) Certification (`msme-sustainable-zed-certification`) | Office of the Development Commissioner (MSME) - ZED | central (India) | pending_renewal | fresh (0d) | 2 / 2 / 0 / 0 / 0 | — |
@@ -292,7 +292,7 @@ None.
 | National Agriculture Market (e-NAM) (`national-agriculture-market-enam`) | Department of Agriculture and Cooperation, Government of India | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | National Livestock Mission (NLM) - Entrepreneurship Development (`national-livestock-mission-entrepreneurship-development`) | Department of Animal Husbandry and Dairying - National Livestock Mission | central (India) | active | fresh (0d) | 9 / 1 / 6 / 2 / 0 | Type of poultry unit; Number of birds; Breeding female goats or sheep; Breeding male goats or sheep; Breeding sows; Breeding boars |
 | National Quantum Mission Startup Support (`national-quantum-mission-startup-support`) | Department of Science and Technology - National Quantum Mission | central (India) | active | amber (52d) | 5 / 1 / 0 / 4 / 0 | — |
-| National Scheduled Caste and Scheduled Tribe Hub (NSSH) (`national-scheduled-caste-scheduled-tribe-hub`) | Ministry of Micro, Small and Medium Enterprises - National SC-ST Hub | central (India) | closed | STALE (91d) | 3 / 2 / 0 / 1 / 0 | — |
+| National Scheduled Caste and Scheduled Tribe Hub (NSSH) (`national-scheduled-caste-scheduled-tribe-hub`) | Ministry of Micro, Small and Medium Enterprises - National SC-ST Hub | central (India) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
 | National Startup Awards (`national-startup-awards`) | DPIIT - Startup India | central (India) | paused | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | General Term Loan Scheme (NBCFDC) (`nbcfdc-general-loan-scheme`) | National Backward Classes Finance and Development Corporation (NBCFDC) | central (India) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | New Swarnima Scheme for Women (NBCFDC) (`new-swarnima-scheme-for-women`) | National Backward Classes Finance and Development Corporation (NBCFDC) | central (India) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
@@ -367,7 +367,7 @@ None.
 | SMDI - Marginal Investment Scheme for Reducing Import Dependence (`smdi-marginal-investment-reducing-import-dependence`) | Department of Pharmaceuticals | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | SMDI - Medical Device Clinical Studies Support Scheme (`smdi-medical-device-clinical-studies-support`) | Department of Pharmaceuticals | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | SMDI - Medical Device Promotion Scheme (`smdi-medical-device-promotion-scheme`) | Department of Pharmaceuticals | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
-| Special Credit Linked Capital Subsidy Scheme (SCLCSS) (`special-credit-linked-capital-subsidy-scheme-sclcss`) | National SC-ST Hub - SCLCSS | central (India) | closed | STALE (91d) | 4 / 2 / 0 / 2 / 0 | — |
+| Special Credit Linked Capital Subsidy Scheme (SCLCSS) (`special-credit-linked-capital-subsidy-scheme-sclcss`) | National SC-ST Hub - SCLCSS | central (India) | active | fresh (0d) | 4 / 2 / 0 / 2 / 0 | — |
 | Assistance for Area Expansion of Spice Crops, Gujarat (`spice-crop-area-expansion-gujarat`) | Agriculture, Farmers Welfare and Cooperation Department, Government of Gujarat | state (gujarat) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Stand Up India Scheme (`stand-up-india-scheme`) | Department of Financial Services - Stand Up India | central (India) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Startup Accelerator of MeitY for Product Innovation, Development and Growth (SAMRIDH) (`startup-accelerator-meity-samridh`) | MeitY Startup Hub - SAMRIDH | central (India) | active | STALE (91d) | 2 / 0 / 1 / 1 / 0 | What you will do; Builds a new or improved product or process |
@@ -1526,7 +1526,7 @@ None.
 
 ### Department of Telecommunications
 
-#### Digital Communication Innovation Square (DCIS) (`digital-communication-innovation-square-dcis`) — closed, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Digital Communication Innovation Square (DCIS) (`digital-communication-innovation-square-dcis`) — closed, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** startup or MSME must satisfy the criteria in the current DCIS guidelines; project must fall within the DCIS digital-communication focus areas; applicant must be able to explain the technology, development stage, milestones, budget and commercialization path; application is online and subject to Technical Expert Committee evaluation; future tranches depend on performance assessment and official recommendations
 - **Exclusions:** projects outside the current DCIS focus areas; claims of automatic grant approval or automatic release of every tranche; applications relying on an expired call without a new official extension or notice; businesses unable to provide the technical, financial, milestone and ownership evidence required by the current call
@@ -2098,7 +2098,7 @@ None.
 
 ### Ministry of Culture - Allied Cultural Activities
 
-#### Financial Assistance for Allied Cultural Activities (`financial-assistance-allied-cultural-activities`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Financial Assistance for Allied Cultural Activities (`financial-assistance-allied-cultural-activities`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** not-for-profit organization must have been engaged for at least three years in the specified allied cultural activities; not-for-profit organization must be registered as a society, trust or not-for-profit company for at least three years; applicant organization must submit the prescribed recommendation from the District Authority; State Governments, Union Territories and District Authorities may apply where the project and executing agency satisfy the scheme boundary; project must concern eligible audio or audio-video equipment for cultural spectacles and include a plan for operation and maintenance; organization must provide the required matching share and comply with the prescribed noise, inspection, reporting and asset conditions
 - **Machine criteria:** 6 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 5, unmapped: 0.
@@ -2111,7 +2111,7 @@ None.
 
 ### Ministry of Culture - Building Grants including Studio Theatres
 
-#### Financial Assistance for Building Grants including Studio Theatres (`financial-assistance-building-grants-studio-theatres`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Financial Assistance for Building Grants including Studio Theatres (`financial-assistance-building-grants-studio-theatres`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** not-for-profit organization must have a predominantly cultural profile and work primarily for arts and culture for at least three years; society, trust or not-for-profit company must be registered for at least three years; organization must be well established and have a local, regional or national identity with a charter devoted to Indian arts and culture; government-sponsored performing-arts bodies and dedicated performing-arts university departments or colleges may qualify subject to the stated record conditions; project must create or improve an eligible cultural space or associated equipment; applicant must provide the required matching share, ownership/title and approved local building evidence where applicable; application must use the prescribed form and recommendation route
 - **Machine criteria:** 6 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 5, unmapped: 0.
@@ -2124,7 +2124,7 @@ None.
 
 ### Ministry of Culture - Cultural Function and Production Grant
 
-#### Cultural Function and Production Grant (CFPG) (`cultural-function-and-production-grant-cfpg`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Cultural Function and Production Grant (CFPG) (`cultural-function-and-production-grant-cfpg`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** organization must be not-for-profit and registered under the applicable Societies, Trusts, Companies or Central/State Act route; organization should have been functioning and registered for at least three years; organization must have a properly constituted managing body with written powers and responsibilities; NGO/voluntary organization must have an NGO Darpan Unique ID and provide PAN where applicable; organization must have facilities, resources, personnel and experience for the proposed project; organization must have tied up or planned matching resources of at least 25 percent of project cost; application should be recommended by a National Akademy, Government culture-related organization or State/UT authority or academy
 - **Machine criteria:** 5 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
@@ -2136,7 +2136,7 @@ None.
 
 ### Ministry of Culture - Cultural Organizations with National Presence
 
-#### Financial Assistance to Cultural Organizations with National Presence (`financial-assistance-cultural-organizations-national-presence`) — closed, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Financial Assistance to Cultural Organizations with National Presence (`financial-assistance-cultural-organizations-national-presence`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** applicant must be registered in India and have an all-India character with national or international operational presence; activities must be primarily or significantly cultural; organization must have a properly constituted governing body and facilities, resources, personnel and experience for the project; organization should have capacity to conduct at least 20 events or programmes in a year and adequate artistes, staff or volunteers; organization should have spent at least INR 1 crore on cultural activities in 3 of the preceding 5 years; application must use the prescribed format and required recommendation or routing channel; organization must provide the required matching share and maintain separate audited grant accounts; previous grant utilization certificates and required reporting must not be pending
 - **Machine criteria:** 6 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 6, unmapped: 0.
@@ -2406,7 +2406,7 @@ None.
 
 ### Ministry of Micro, Small and Medium Enterprises - International Cooperation
 
-#### International Cooperation (IC) Scheme (`msme-international-cooperation-scheme`) — closed, central, India, international, checked 2026-09-09 (STALE (91d)), packs: —
+#### International Cooperation (IC) Scheme (`msme-international-cooperation-scheme`) — active, central, India, international, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** The applicant must fit the applicable IC component and current official call.; The proposed activity and claimed costs must fall within the eligible component and call conditions.
 - **Exclusions:** component-specific eligibility and eligible-cost rules apply; call dates, applicant categories, caps and reimbursement treatment must be confirmed from the current notice
@@ -2447,7 +2447,7 @@ None.
 
 ### Ministry of Micro, Small and Medium Enterprises - National SC-ST Hub
 
-#### National Scheduled Caste and Scheduled Tribe Hub (NSSH) (`national-scheduled-caste-scheduled-tribe-hub`) — closed, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### National Scheduled Caste and Scheduled Tribe Hub (NSSH) (`national-scheduled-caste-scheduled-tribe-hub`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** SC/ST ownership threshold depends on entity form; current successor or extension notice must be verified
 - **Machine criteria:** 3 total — Stage 1–8: 2, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
@@ -2929,7 +2929,7 @@ None.
 
 ### National SC-ST Hub - SCLCSS
 
-#### Special Credit Linked Capital Subsidy Scheme (SCLCSS) (`special-credit-linked-capital-subsidy-scheme-sclcss`) — closed, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Special Credit Linked Capital Subsidy Scheme (SCLCSS) (`special-credit-linked-capital-subsidy-scheme-sclcss`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** new plant, machinery or equipment; term loan from an eligible Prime Lending Institution
 - **Machine criteria:** 4 total — Stage 1–8: 2, Stage 9: 0, never-asked: 0, bank checks: 2, unmapped: 0.
