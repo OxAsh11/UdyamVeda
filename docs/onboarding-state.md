@@ -328,7 +328,12 @@ M2 reference data (districts, flags, ODOP, category options, place classificatio
 ## 49. Stale-queue refresh round 22 (2026-12-09, pending remote apply; Firecrawl-assisted)
 
 - Amber-edge tranche: 5 note-only corrections (all 52d), seed `supabase/seed/mvp/stale-refresh-round22.json`, apply `20261209242000_stale_refresh_round22.sql`: **PMKVY 4.0** (Skill India Digital landing + SOPs), **PM-NAPS** (NSDC page: 50k+ employers, 700+ courses), **MSME Samadhaan** (portal live via direct fetch, 2,56,892 applications; new filings now routed to ODR portal), **Udyam Registration** (portal live), **PLI Textiles existing-participant track** (Round 4 window open to 31.12.2026 incl. 17 added HSN codes for existing companies). Expected: amber 29→24, stale stays 33.
-- Deferred: EPFO/ESIC employer registrations, NSFDC credit, AgriSURE/AVCF, CPCB plastic EPR (TLS), ADEETIE, Quantum Mission, NHDP marketing, SVEP, TDB, MAHIR (closed amber), foreign-films incentive, shop-establishment records (45d — next cohort), standing blocked list.
+- Deferred: EPFO/ESIC employer registrations, NSFDC credit, AgriSURE/AVCF, CPCB plastic EPR (TLS), ADEETIE, Quantum Mission, NHDP marketing, SVEP, TDB, MAHIR (closed amber), foreign-films incentive, shop-establishment records (45d — next cohort), standing blocked list. **Applied and verified live 2026-12-09: amber 29→24 exact (all 5 at 52d) — committed `30054a0`. Freshness 215/272 (79%).**
+
+## 50. Stale-queue refresh round 23 (2026-12-09, pending remote apply; Firecrawl-assisted)
+
+- Amber-edge tranche: 4 note-only corrections (all 52d), seed `supabase/seed/mvp/stale-refresh-round23.json`, apply `20261209244000_stale_refresh_round23.sql`: **National Quantum Mission** (official portal: Rs 6,003.65cr 2023–31, 4 T-Hubs), **PM E-DRIVE EV charging** (operational guidelines 26.09.2025 + FAQs 23.12.2025 on ministry portal), **SVEP** (PIB 25.07.2026: 4.32L enterprises by Jun 2026), **RoDTEP** (DGFT services listing, round-4 evidence). Expected: amber 24→20, stale stays 33.
+- Deferred: ADEETIE (tunnel), AgriSURE/AVCF, CPCB plastic EPR, NHDP marketing, NSFDC, PM-eBus Sewa, foreign-films incentive, MAHIR, shop-establishment 45d cohort (5 state records — next round), standing blocked list.
 
 ## 48. Stale-queue refresh round 21 (2026-12-09, pending remote apply; Firecrawl-assisted)
 
