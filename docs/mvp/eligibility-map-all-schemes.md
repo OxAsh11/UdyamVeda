@@ -13,17 +13,17 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 ## Catalog totals
 
-- Schemes: **187** — by status: active 143, paused 18, closed 22, pending_renewal 4.
-- Freshness at generation: fresh ≤30d **20**, amber 31–60d **54**, stale >60d **113**, never checked **0**.
-- Machine criteria (distinct scheme×field): **698**. Decidable from Stage 1–8 facts alone: **155 (22%)**.
-- Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **16**.
+- Schemes: **193** — by status: active 149, paused 18, closed 22, pending_renewal 4.
+- Freshness at generation: fresh ≤30d **28**, amber 31–60d **53**, stale >60d **112**, never checked **0**.
+- Machine criteria (distinct scheme×field): **727**. Decidable from Stage 1–8 facts alone: **183 (25%)**.
+- Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **20**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
 
 ### Findings
 
-- Most central-scheme criteria are **bank/department checks (522 of 698)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
+- Most central-scheme criteria are **bank/department checks (523 of 727)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
-- **113 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
+- **112 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
 ### Most frequent bank-check fields (conversion candidates)
 
@@ -104,7 +104,7 @@ None.
 | MoEFCC Environmental Clearance through PARIVESH (`moefcc-parivesh-environmental-clearance`) | Ministry of Environment, Forest and Climate Change - Environmental Impact Assessment | active | 2026-09-09 | [source](https://parivesh.nic.in/) |
 | Export Promotion Mission (Niryat Protsahan and Niryat Disha) (`export-promotion-mission-niryat-protsahan-niryat-disha`) | Department of Commerce - Export Promotion Mission | active | 2026-09-09 | [source](https://www.commerce.gov.in/) |
 
-…and 73 more stale schemes (see the full table below).
+…and 72 more stale schemes (see the full table below).
 
 ## Web spot-checks (2026-12-09)
 
@@ -118,6 +118,7 @@ None.
 
 | Scheme | Authority | Cov. | Status | Freshness | Criteria total / Stage1–8 / Stage9 / Bank / Unmapped | Stage 9 facts needed |
 |---|---|---|---|---|---|---|
+| Agri-Clinics and Agri-Business Centres Scheme (`agri-clinics-agri-business-centres`) | Department of Agriculture and Farmers Welfare, Government of India | central (India) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
 | Agriculture Infrastructure Fund (AIF) (`agriculture-infrastructure-fund`) | Department of Agriculture and Farmers Welfare - Agriculture Infrastructure Fund | central (India) | active | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
 | AgriSURE - Agri Fund for Start-ups & Rural Enterprises (`agrisure-agri-fund-startups-rural-enterprises`) | NABVENTURES Limited / NABARD - AgriSURE Fund | central (India) | active | amber (51d) | 7 / 0 / 0 / 7 / 0 | — |
 | Animal Husbandry Infrastructure Development Fund (AHIDF) (`animal-husbandry-infrastructure-development-fund-ahidf`) | Department of Animal Husbandry and Dairying - AHIDF | central (India) | pending_renewal | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
@@ -147,6 +148,7 @@ None.
 | Chips to Startup (C2S) Programme (`chips-to-startup-c2s`) | Ministry of Electronics and Information Technology (MeitY) | central (India) | paused | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
 | Mukhyamantri Yuva Udyami Vikas Abhiyan (CM-YUVA), Uttar Pradesh (`cm-yuva-uttar-pradesh`) | Department of MSME and Export Promotion, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 7 / 7 / 0 / 0 / 0 | — |
 | Chief Minister Employment Generation Programme (CMEGP), Maharashtra (`cmegp-maharashtra`) | Directorate of Industries, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 9 / 9 / 0 / 0 / 0 | — |
+| Coir Udyami Yojana (`coir-udyami-yojana`) | Coir Board, Ministry of Micro, Small and Medium Enterprises | central (India) | active | fresh (0d) | 7 / 7 / 0 / 0 / 0 | — |
 | Coir Vikas Yojana (CVY) (`coir-vikas-yojana`) | Coir Board - Ministry of Micro, Small and Medium Enterprises | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
 | Special Economic Zone Unit Approval and Authorized-Operations Benefits (`commerce-special-economic-zone-unit-approval-and-authorized-operations`) | Department of Commerce - Special Economic Zones | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | Company Incorporation through SPICe+ (`company-incorporation-spice-plus`) | Ministry of Corporate Affairs (MCA) | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
@@ -179,6 +181,7 @@ None.
 | FSSAI Food Business Registration or Licence (`fssai-food-business-registration-licensing`) | Food Safety and Standards Authority of India (FSSAI) | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
 | GeM Startup Runway (`gem-startup-runway-public-procurement`) | Government e-Marketplace (GeM) | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | GREAT - Grant for Research and Entrepreneurship across Aspiring Innovators in Technical Textiles (`great-technical-textiles-startup-grant`) | Ministry of Textiles (MoT) | central (India) | paused | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
+| Green Business Scheme (NSKDC) (`green-business-scheme`) | National Safai Karamcharis Finance and Development Corporation (NSKDC) | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | GST Registration (`gst-registration`) | Goods and Services Tax Network (GSTN) | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
 | iDEX ADITI Critical and Strategic Defence Technologies (`idex-aditi-critical-technologies`) | Defence Innovation Organisation - ADITI | central (India) | paused | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
 | iDEX Open Challenge 2026 (`idex-open-challenge-2026`) | Defence Innovation Organisation - iDEX | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
@@ -189,17 +192,19 @@ None.
 | Incredible India Bed & Breakfast / Homestay Classification (`incredible-india-bed-breakfast-homestay-classification`) | Ministry of Tourism - NIDHI+ | central (India) | active | STALE (91d) | 5 / 1 / 1 / 3 / 0 | Rooms for guests |
 | India Post Franchise Outlet (`india-post-franchise-outlet`) | Department of Posts - India Post Franchise Scheme | central (India) | active | STALE (91d) | 6 / 1 / 0 / 5 / 0 | — |
 | India Post Postal Agent (`india-post-postal-agent`) | Department of Posts - India Post Franchise Scheme | central (India) | active | STALE (91d) | 5 / 1 / 0 / 4 / 0 | — |
-| Khadi Gramodyog Vikas Yojana (KGVY) (`khadi-gramodyog-vikas-yojana`) | Ministry of Micro, Small and Medium Enterprises - Khadi and Village Industries Commission | central (India) | active | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
+| Khadi Gramodyog Vikas Yojana (KGVY) (`khadi-gramodyog-vikas-yojana`) | Ministry of Micro, Small and Medium Enterprises - Khadi and Village Industries Commission | central (India) | active | fresh (0d) | 5 / 2 / 0 / 3 / 0 | — |
 | Kisan Credit Card for animal husbandry and fisheries (`kisan-credit-card-animal-husbandry-fisheries`) | Department of Financial Services | central (India) | active | fresh (0d) | 2 / 2 / 0 / 0 / 0 | — |
 | Legal Metrology Importer Registration for Weights and Measures (Section 19) (`legal-metrology-importer-registration-weights-measures-section-19`) | Department of Consumer Affairs - Legal Metrology | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Legal Metrology Model Approval for Weights and Measures (Section 22) (`legal-metrology-model-approval-weights-measures-section-22`) | Department of Consumer Affairs - Legal Metrology | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Legal Metrology Packaged Commodities Registration (Rule 27) (`legal-metrology-packaged-commodities-registration-rule-27`) | Department of Consumer Affairs - Legal Metrology | central (India) | active | STALE (91d) | 3 / 0 / 1 / 2 / 0 | Will sell packed and labelled goods |
+| Mahila Samriddhi Yojana (NBCFDC) (`mahila-samriddhi-yojana`) | National Backward Classes Finance and Development Corporation (NBCFDC) | central (India) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Mission on Advanced and High-Impact Research (MAHIR) (`mahir-advanced-high-impact-research-power-startup-support`) | Ministry of Power | central (India) | closed | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
 | Market Access Initiative (MAI) (`market-access-initiative-mai`) | Department of Commerce - Market Access Initiative | central (India) | closed | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
 | GEN-NEXT Support for Innovative Startups (GENESIS) (`meity-genesis-gen-next-support-for-innovative-startups`) | Ministry of Electronics and Information Technology - GENESIS | central (India) | active | STALE (91d) | 3 / 0 / 1 / 2 / 0 | What you will do; Builds a new or improved product or process |
 | MeitY TIDE 2.0 Incubation Centres (`meity-tide-2-incubation-centres`) | Ministry of Electronics and Information Technology - TIDE 2.0 | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | PM E-DRIVE: EV Public Charging Station deployment support (`mhi-pm-e-drive-ev-public-charging-stations`) | Ministry of Heavy Industries (MoHI) | central (India) | active | amber (51d) | 5 / 0 / 0 / 5 / 0 | — |
 | Micro and Small Enterprises Cluster Development Programme (MSE-CDP) (`micro-and-small-enterprises-cluster-development-programme`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
+| Micro Credit Finance Scheme (NSFDC) (`micro-credit-finance-nsfdc`) | National Scheduled Castes Finance and Development Corporation (NSFDC) | central (India) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Scheme for Promotion of Surface Coal/Lignite Gasification Projects (2026 RFP) (`ministry-of-coal-surface-coal-lignite-gasification`) | Ministry of Coal - Surface Coal/Lignite Gasification | central (India) | closed | amber (51d) | 6 / 1 / 0 / 5 / 0 | — |
 | Production Linked Incentive Scheme for Drones and Drone Components (Closed) (`moca-production-linked-incentive-drones-components-closed`) | Ministry of Civil Aviation - Drone PLI | central (India) | closed | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
 | MoEFCC Environmental Clearance through PARIVESH (`moefcc-parivesh-environmental-clearance`) | Ministry of Environment, Forest and Climate Change - Environmental Impact Assessment | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
@@ -230,6 +235,7 @@ None.
 | National Quantum Mission Startup Support (`national-quantum-mission-startup-support`) | Department of Science and Technology - National Quantum Mission | central (India) | active | amber (51d) | 5 / 1 / 0 / 4 / 0 | — |
 | National Scheduled Caste and Scheduled Tribe Hub (NSSH) (`national-scheduled-caste-scheduled-tribe-hub`) | Ministry of Micro, Small and Medium Enterprises - National SC-ST Hub | central (India) | closed | STALE (91d) | 3 / 2 / 0 / 1 / 0 | — |
 | National Startup Awards (`national-startup-awards`) | DPIIT - Startup India | central (India) | paused | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
+| New Swarnima Scheme for Women (NBCFDC) (`new-swarnima-scheme-for-women`) | National Backward Classes Finance and Development Corporation (NBCFDC) | central (India) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | National Handicrafts Development Programme - Marketing Support and Services (`nhdp-marketing-support-services-handicrafts`) | Office of Development Commissioner (Handicrafts) - NHDP | central (India) | active | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
 | National Handicrafts Development Programme - Skill Development in Handicraft Sector (`nhdp-skill-development-handicraft-sector`) | Office of Development Commissioner (Handicrafts) - NHDP | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | NIDHI PRAYAS 2.0 (`nidhi-prayas-2-0`) | Department of Science and Technology - NIDHI PRAYAS | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
@@ -246,7 +252,7 @@ None.
 | Pradhan Mantri Formalisation of Micro Food Processing Enterprises (PMFME) (`pm-formalisation-micro-food-processing-enterprises`) | Ministry of Food Processing Industries - PMFME | central (India) | pending_renewal | fresh (0d) | 9 / 8 / 1 / 0 / 0 | Product is the district's ODOP product |
 | RKVY-RAFTAAR NAVODAYA Agripreneurship Orientation (`pm-rkvy-raftaar-navodaya-agripreneurship-orientation`) | Department of Agricultural Research and Education (DARE) | central (India) | paused | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
 | RKVY-RAFTAAR SAMRIDDHI Startup Agribusiness Incubation (`pm-rkvy-raftaar-samriddhi-startup-incubation`) | Department of Agricultural Research and Education (DARE) | central (India) | paused | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
-| Prime Minister Street Vendors AtmaNirbhar Nidhi (PM SVANidhi) (`pm-street-vendors-atmanirbhar-nidhi-pm-svanidhi`) | Ministry of Housing and Urban Affairs - PM SVANidhi | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
+| Prime Minister Street Vendors AtmaNirbhar Nidhi (PM SVANidhi) (`pm-street-vendors-atmanirbhar-nidhi-pm-svanidhi`) | Ministry of Housing and Urban Affairs - PM SVANidhi | central (India) | active | fresh (0d) | 5 / 3 / 0 / 2 / 0 | — |
 | Pradhan Mantri Viksit Bharat Rozgar Yojana - Part A First-Time Employees (`pm-viksit-bharat-rozgar-yojana-part-a-first-timers`) | Ministry of Labour and Employment | central (India) | active | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
 | Pradhan Mantri Viksit Bharat Rozgar Yojana - Part B Employer Incentive (`pm-viksit-bharat-rozgar-yojana-part-b-employer-incentive`) | Ministry of Labour and Employment | central (India) | active | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
 | PM Vishwakarma (`pm-vishwakarma`) | Ministry of Micro, Small and Medium Enterprises - PM Vishwakarma | central (India) | active | fresh (0d) | 6 / 4 / 2 / 0 / 0 | Your traditional trade |
@@ -280,11 +286,11 @@ None.
 | Shipbuilding Development Scheme - Greenfield Shipbuilding Cluster Development (`shipbuilding-development-scheme-greenfield-cluster`) | Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | Shipbuilding Development Scheme - Shipbuilding Risk Coverage (`shipbuilding-development-scheme-risk-coverage`) | Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Shipbuilding Financial Assistance Scheme (SBFAS) (`shipbuilding-financial-assistance-scheme-sbfas`) | Ministry of Ports, Shipping and Waterways | central (India) | active | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
-| Shop and Establishment registration, Bihar (`shop-establishment-bihar`) | Labour Resources Department, Government of Bihar | state (bihar) | active | amber (44d) | 1 / 1 / 0 / 0 / 0 | — |
-| Shop and Establishment registration, Delhi (`shop-establishment-delhi`) | Labour Department, Government of NCT of Delhi | state (delhi) | active | amber (44d) | 1 / 1 / 0 / 0 / 0 | — |
-| Shop and Establishment registration, Jharkhand (`shop-establishment-jharkhand`) | Labour, Employment, Training and Skill Development Department, Government of Jharkhand | state (jharkhand) | active | amber (44d) | 1 / 1 / 0 / 0 / 0 | — |
-| Shop and Establishment registration, Maharashtra (`shop-establishment-maharashtra`) | Labour Department, Government of Maharashtra | state (maharashtra) | active | amber (44d) | 1 / 1 / 0 / 0 / 0 | — |
-| Shop and Establishment registration, Uttar Pradesh (`shop-establishment-uttar-pradesh`) | Labour Department, Government of Uttar Pradesh | state (uttar_pradesh) | active | amber (44d) | 1 / 1 / 0 / 0 / 0 | — |
+| Shop and Establishment registration, Bihar (`shop-establishment-bihar`) | Labour Resources Department, Government of Bihar | state (bihar) | active | amber (45d) | 1 / 1 / 0 / 0 / 0 | — |
+| Shop and Establishment registration, Delhi (`shop-establishment-delhi`) | Labour Department, Government of NCT of Delhi | state (delhi) | active | amber (45d) | 1 / 1 / 0 / 0 / 0 | — |
+| Shop and Establishment registration, Jharkhand (`shop-establishment-jharkhand`) | Labour, Employment, Training and Skill Development Department, Government of Jharkhand | state (jharkhand) | active | amber (45d) | 1 / 1 / 0 / 0 / 0 | — |
+| Shop and Establishment registration, Maharashtra (`shop-establishment-maharashtra`) | Labour Department, Government of Maharashtra | state (maharashtra) | active | amber (45d) | 1 / 1 / 0 / 0 / 0 | — |
+| Shop and Establishment registration, Uttar Pradesh (`shop-establishment-uttar-pradesh`) | Labour Department, Government of Uttar Pradesh | state (uttar_pradesh) | active | amber (45d) | 1 / 1 / 0 / 0 / 0 | — |
 | SMDI - Capacity Building and Skill Development for Medical Devices (`smdi-capacity-building-skill-development-medical-devices`) | Department of Pharmaceuticals | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | SMDI - Common Facilities for Medical Device Clusters (`smdi-common-facilities-medical-device-clusters`) | Department of Pharmaceuticals | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | SMDI - Marginal Investment Scheme for Reducing Import Dependence (`smdi-marginal-investment-reducing-import-dependence`) | Department of Pharmaceuticals | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
@@ -492,6 +498,21 @@ None.
   - `industry` → stage18: What you will do (`activity_codes`, stage 2) (Derived from activity_codes)
   - `coir_component_available` → bank (The bank or department will check: coir component)
 
+### Coir Board, Ministry of Micro, Small and Medium Enterprises
+
+#### Coir Udyami Yojana (`coir-udyami-yojana`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Individual above 18 years of age with Indian citizenship (no income ceiling); Project for production of coir fibre, yarn or coir products; Applicant may be an individual, company, SHG, NGO, registered institution/society, production cooperative society, joint liability group or charitable trust; Entrepreneurship Development Programme (EDP) training is mandatory before the Regional Level Selection Committee recommends the case to a bank
+- **Exclusions:** Units that already availed government subsidy under any other scheme for the same purpose; Only one person per family (self and spouse); Working capital is not eligible for subsidy; inflated project costing is not allowed
+- **Machine criteria:** 7 total — Stage 1–8: 7, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `country` → stage18: State (`state`, stage 3) (Derived from state)
+  - `received_govt_subsidy_before` → stage18: Has taken a government subsidy or scheme loan before (`received_govt_subsidy_before`, stage 1)
+  - `family_prior_schemes` → stage18: Schemes your husband or wife has taken (`family_prior_schemes`, stage 8)
+  - `project_cost_band` → stage18: Total project cost (`project_cost_band`, stage 5)
+  - `entity_type` → stage18: Business form (`entity_type`, stage 8) (Derived from entity_type)
+  - `training_certificate` → stage18: Has a training / EDP certificate (`training_certificate`, stage 8)
+
 ### Credit Enhancement Guarantee Scheme for Scheduled Castes (SCs)
 
 #### Credit Enhancement Guarantee Scheme for Scheduled Castes (`credit-enhancement-guarantee-sc`) — active, central, India, checked 2026-09-08 (STALE (91d)), packs: —
@@ -674,6 +695,20 @@ None.
   - `activity_codes` → stage18: What you will do (`activity_codes`, stage 2)
   - `project_category_in_aif_guidelines` → bank (The bank or department will check: project category in aif guidelines)
   - `eligible_lending_institution_available` → bank (The bank or department will check: eligible lending institution)
+
+### Department of Agriculture and Farmers Welfare, Government of India
+
+#### Agri-Clinics and Agri-Business Centres Scheme (`agri-clinics-agri-business-centres`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Age between 18 and 60 years; Graduates, post-graduates or diploma holders in agriculture and allied subjects from recognised agricultural universities/institutions; Project to set up an agri-clinic or agri-business centre
+- **Exclusions:** Retired employees getting pensionary benefits are not eligible for subsidy (they may still train and establish self-financed projects)
+- **Machine criteria:** 6 total — Stage 1–8: 5, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `education_level` → stage18: Education (`education_level`, stage 1)
+  - `agri_qualification_verified` → bank (The bank or department will check: agriculture or allied qualification with a recognised institution (MANAGE nodal training institute))
+  - `project_cost_band` → stage18: Total project cost (`project_cost_band`, stage 5)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `activity_codes` → stage18: What you will do (`activity_codes`, stage 2)
 
 ### Department of Animal Husbandry and Dairying - AHIDF
 
@@ -1296,7 +1331,7 @@ None.
 
 ### Labour Department, Government of Maharashtra
 
-#### Shop and Establishment registration, Maharashtra (`shop-establishment-maharashtra`) — active, state, maharashtra, checked 2026-10-25 (amber (44d)), packs: food, manufacturing, services_retail
+#### Shop and Establishment registration, Maharashtra (`shop-establishment-maharashtra`) — active, state, maharashtra, checked 2026-10-25 (amber (45d)), packs: food, manufacturing, services_retail
 
 - **Conditions:** Shops, offices and commercial establishments in Maharashtra; Fewer than 20 workers: a one-time intimation of commencing business is enough. From 20 workers: full registration.
 - **Machine criteria:** 1 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
@@ -1304,7 +1339,7 @@ None.
 
 ### Labour Department, Government of NCT of Delhi
 
-#### Shop and Establishment registration, Delhi (`shop-establishment-delhi`) — active, state, delhi, checked 2026-10-25 (amber (44d)), packs: food, manufacturing, services_retail
+#### Shop and Establishment registration, Delhi (`shop-establishment-delhi`) — active, state, delhi, checked 2026-10-25 (amber (45d)), packs: food, manufacturing, services_retail
 
 - **Conditions:** Shops, offices and commercial establishments in Delhi; Registration is required for shops and establishments; check the renewal period on the Labour Department portal.
 - **Machine criteria:** 1 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
@@ -1312,7 +1347,7 @@ None.
 
 ### Labour Department, Government of Uttar Pradesh
 
-#### Shop and Establishment registration, Uttar Pradesh (`shop-establishment-uttar-pradesh`) — active, state, uttar_pradesh, checked 2026-10-25 (amber (44d)), packs: food, manufacturing, services_retail
+#### Shop and Establishment registration, Uttar Pradesh (`shop-establishment-uttar-pradesh`) — active, state, uttar_pradesh, checked 2026-10-25 (amber (45d)), packs: food, manufacturing, services_retail
 
 - **Conditions:** Shops, offices and commercial establishments in Uttar Pradesh; Registration is required for shops and commercial establishments; the fee depends on the previous year's turnover.
 - **Machine criteria:** 1 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
@@ -1320,7 +1355,7 @@ None.
 
 ### Labour Resources Department, Government of Bihar
 
-#### Shop and Establishment registration, Bihar (`shop-establishment-bihar`) — active, state, bihar, checked 2026-10-25 (amber (44d)), packs: food, manufacturing, services_retail
+#### Shop and Establishment registration, Bihar (`shop-establishment-bihar`) — active, state, bihar, checked 2026-10-25 (amber (45d)), packs: food, manufacturing, services_retail
 
 - **Conditions:** Shops, offices and commercial establishments in Bihar; The state Shop Act was repealed on 1 June 2026. Registration now falls under the national OSH Code and is needed from 10 workers.
 - **Machine criteria:** 1 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
@@ -1328,7 +1363,7 @@ None.
 
 ### Labour, Employment, Training and Skill Development Department, Government of Jharkhand
 
-#### Shop and Establishment registration, Jharkhand (`shop-establishment-jharkhand`) — active, state, jharkhand, checked 2026-10-25 (amber (44d)), packs: food, manufacturing, services_retail
+#### Shop and Establishment registration, Jharkhand (`shop-establishment-jharkhand`) — active, state, jharkhand, checked 2026-10-25 (amber (45d)), packs: food, manufacturing, services_retail
 
 - **Conditions:** Shops, offices and commercial establishments in Jharkhand; Register on the Shramadhan portal. Whether shops with fewer than 10 workers are exempt is not clear, so check on the portal before opening.
 - **Machine criteria:** 1 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
@@ -1608,14 +1643,16 @@ None.
 
 ### Ministry of Housing and Urban Affairs - PM SVANidhi
 
-#### Prime Minister Street Vendors AtmaNirbhar Nidhi (PM SVANidhi) (`pm-street-vendors-atmanirbhar-nidhi-pm-svanidhi`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: services_retail
+#### Prime Minister Street Vendors AtmaNirbhar Nidhi (PM SVANidhi) (`pm-street-vendors-atmanirbhar-nidhi-pm-svanidhi`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: services_retail
 
 - **Conditions:** applicant is engaged in vending goods, food or services in a public street-vending setting; vendor identification through Certificate of Vending, identity card, survey record, provisional certificate or applicable Letter of Recommendation route; coverage expansion beyond statutory towns is graded and current local implementation must be verified; lender and local-body checks still apply
 - **Exclusions:** a business that cannot establish the applicable street-vending activity or identification route; an application that treats the scheme ceiling as an assured sanction
-- **Machine criteria:** 3 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 2, unmapped: 0.
+- **Machine criteria:** 5 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 2, unmapped: 0.
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
   - `street_vendor` → stage18: What you will do (`activity_codes`, stage 2) (Derived from activity_codes)
-  - `vendor_identification_route` → bank (The bank or department will check: vendor identification route)
+  - `street_vendor_identified` → bank (The bank or department will check: Certificate of Vending, Identity Card or Letter of Recommendation issued by ULB/TVC or BDO)
   - `current_local_body_or_portal_route_available` → bank (The bank or department will check: current local body or portal route)
+  - `existing_loan_overdue` → stage18: Overdue loan (`existing_loan_overdue`, stage 8)
 
 ### Ministry of Labour and Employment
 
@@ -1705,12 +1742,13 @@ None.
 
 ### Ministry of Micro, Small and Medium Enterprises - Khadi and Village Industries Commission
 
-#### Khadi Gramodyog Vikas Yojana (KGVY) (`khadi-gramodyog-vikas-yojana`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: manufacturing
+#### Khadi Gramodyog Vikas Yojana (KGVY) (`khadi-gramodyog-vikas-yojana`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: manufacturing
 
 - **Conditions:** the applicant must fit the current KVY or GVY component and its prescribed beneficiary or institution category; institutional components may require KVIC certification, registration, assessment, an approved proposal or a current notice; artisan and unit support depends on the relevant activity, training, toolkit, technology, common-facility or market component; the application or selection route is through the applicable KVIC, KVIB, Khadi Institution, NGO, DIC or notified implementing channel; Component eligibility, documents, beneficiary selection and support terms are set in the current notice; check it before applying.
-- **Machine criteria:** 4 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
-  - `kgvy_component_identified` → bank (The bank or department will check: kgvy component)
-  - `applicant_or_institution_type_verified` → bank (The bank or department will check: applicant or institution type)
+- **Machine criteria:** 5 total — Stage 1–8: 2, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `received_govt_subsidy_before` → stage18: Has taken a government subsidy or scheme loan before (`received_govt_subsidy_before`, stage 1)
+  - `khadi_artisan_or_institution_registered` → bank (The bank or department will check: Khadi artisan or institution registration with KVIC/KVIB)
   - `activity_category_verified` → bank (The bank or department will check: activity category)
   - `current_component_call_verified` → bank (The bank or department will check: current component call)
 
@@ -2055,6 +2093,26 @@ None.
   - `sebi_registered_category_i_or_ii_aif` → bank (The bank or department will check: sebi registered category i or ii aif)
   - `aif_incorporated_in_india` → bank (The bank or department will check: aif incorporated in india)
 
+### National Backward Classes Finance and Development Corporation (NBCFDC)
+
+#### Mahila Samriddhi Yojana (NBCFDC) (`mahila-samriddhi-yojana`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Woman belonging to Backward Classes as notified by Central/State Government; Annual family income up to Rs 3 lakh; For her own business or income-generating activity (directly or through an SHG)
+- **Machine criteria:** 4 total — Stage 1–8: 4, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `gender` → stage18: Gender (`gender`, stage 1)
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `social_category` → stage18: Social category (`social_category`, stage 1)
+  - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
+
+#### New Swarnima Scheme for Women (NBCFDC) (`new-swarnima-scheme-for-women`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Woman entrepreneur belonging to Backward Classes as notified by Central/State Government; Annual family income up to Rs 3 lakh
+- **Machine criteria:** 4 total — Stage 1–8: 4, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `gender` → stage18: Gender (`gender`, stage 1)
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `social_category` → stage18: Social category (`social_category`, stage 1)
+  - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
+
 ### National Cooperative Development Corporation - Ayushman Sahakar
 
 #### Ayushman Sahakar - Cooperative Healthcare and Health-Education Support (`ayushman-sahakar-cooperative-healthcare-support`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
@@ -2151,6 +2209,15 @@ None.
   - `new_plant_machinery_or_equipment` → bank (The bank or department will check: new plant machinery or equipment)
   - `term_loan_from_prime_lending_institution` → bank (The bank or department will check: term loan from prime lending institution)
 
+### National Safai Karamcharis Finance and Development Corporation (NSKDC)
+
+#### Green Business Scheme (NSKDC) (`green-business-scheme`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Applicant is a Safai Karamchari, scavenger, or a dependant of one, identified through the State Channelising Agency
+- **Machine criteria:** 2 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `safai_karmachari_or_dependant_identified` → bank (The bank or department will check: Safai Karamchari, scavenger or dependant identification by the State Channelising Agency)
+
 ### National Scheduled Castes Finance and Development Corporation
 
 #### NSFDC Income-Generating Credit Schemes (`nsfdc-income-generating-credit`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: —
@@ -2161,6 +2228,16 @@ None.
   - `annual_family_income_inr` → stage18: Yearly family income (`annual_family_income_band`, stage 1) (Derived from annual_family_income_band)
   - `income_generating_activity_viable` → bank (The bank or department will check: income generating activity viable)
   - `authorized_channel_partner_route` → bank (The bank or department will check: authorized channel partner route)
+
+### National Scheduled Castes Finance and Development Corporation (NSFDC)
+
+#### Micro Credit Finance Scheme (NSFDC) (`micro-credit-finance-nsfdc`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Applicant belongs to a Scheduled Caste community (partnership firms/cooperatives only if all members are SC); Annual family income below Rs 3,00,000 (rural and urban, w.e.f. 08.03.2018)
+- **Machine criteria:** 3 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `social_category` → stage18: Social category (`social_category`, stage 1)
+  - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
 
 ### National Scheduled Tribes Finance and Development Corporation - TRIFED Empanelled Artisan Assistance
 
