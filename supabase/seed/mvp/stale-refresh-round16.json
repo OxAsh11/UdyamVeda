@@ -1,0 +1,24 @@
+{
+  "_note": "Stale-queue refresh round 16 (2026-12-09): amber-edge BIRAC tranche (all three targets at 52 days, refreshed before crossing into stale), all verified on birac.nic.in programme pages scraped Dec 2026. SEED Fund: page describes first equity exposure up to Rs 30 lakh for post-PoC startups, implemented through selected BioNEST incubator partners receiving grant-in-aid of Rs 200 lakh/cycle — an operating partner route, so status corrected paused -> active. PACE: page lists two call-for-proposals rounds a year (plus need-based additional calls), AIR grants up to Rs 50 lakh total project cost — operating cadence, status corrected paused -> active. E-YUVA: page current with fellowship/research-grant structure through E-YUVA Centres and selected-fellows lists, but call evidence is thinner — note-only refresh, paused status retained. LEAP Fund deferred (programme page returned empty). Deferred retries: CEG-SC (ministry scheme page still 503 maintenance; newest official evidence remains Feb-2024 PIB), SAMRIDH (MSH page SPA/nav-only), Railways-DPIIT, NSTFDC-TRIFED, CPCB EPR, APC, NER Promotion, IITF, PRISM.",
+  "_reason": "claude-code:stale-refresh-round16-2026-12-09",
+  "corrections": [
+    {
+      "slug": "birac-seed-fund-biotech-startup-equity",
+      "changes": {
+        "status": "active",
+        "application": { "window_note": "Status corrected from paused: birac.nic.in describes SEED Fund as BIRAC's first equity exposure of up to Rs 30,00,000 for post-PoC biotech startups, implemented through selected BioNEST incubator partners that receive grant-in-aid of Rs 200,00,000 per cycle to deploy in startups (scraped Dec 2026). Apply through a SEED Fund partner BioNEST incubator." }
+      }
+    },
+    {
+      "slug": "birac-pace-academic-research-conversion-to-enterprise",
+      "changes": {
+        "status": "active",
+        "application": { "window_note": "Status corrected from paused: the PACE page (birac.nic.in, scraped Dec 2026) lists two call-for-proposals rounds a year plus need-based additional calls; Academic Innovation Research grants support projects up to Rs 50,00,000 total cost (non-recurring capped at 10%) up to proof-of-concept with academic-industry validation. Apply against the current PACE call on the BIRAC portal." }
+      }
+    },
+    {
+      "slug": "birac-eyuva-student-research-innovation",
+      "changes": { "application": { "window_note": "E-YUVA page is current on birac.nic.in (scraped Dec 2026): fellowships and research grants for undergraduate/graduate students and researchers through E-YUVA Centres, with selected-fellows lists from completed calls. Paused status retained (call evidence thinner than SEED/PACE) — watch the BIRAC call-for-proposals page for the next E-YUVA round. Amber-edge refresh at 52 days." } }
+    }
+  ]
+}
