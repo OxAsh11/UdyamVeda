@@ -13,15 +13,15 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 ## Catalog totals
 
-- Schemes: **219** — by status: active 173, paused 18, closed 22, pending_renewal 6.
-- Freshness at generation: fresh ≤30d **54**, amber 31–60d **53**, stale >60d **112**, never checked **0**.
-- Machine criteria (distinct scheme×field): **831**. Decidable from Stage 1–8 facts alone: **268 (32%)**.
-- Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **27**.
+- Schemes: **226** — by status: active 180, paused 18, closed 22, pending_renewal 6.
+- Freshness at generation: fresh ≤30d **61**, amber 31–60d **53**, stale >60d **112**, never checked **0**.
+- Machine criteria (distinct scheme×field): **858**. Decidable from Stage 1–8 facts alone: **292 (34%)**.
+- Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **31**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
 
 ### Findings
 
-- Most central-scheme criteria are **bank/department checks (542 of 831)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
+- Most central-scheme criteria are **bank/department checks (545 of 858)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
 - **112 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
@@ -29,12 +29,12 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 | Field | Schemes |
 |---|---:|
+| `land_record_verified` | 5 |
 | `viable_business_plan` | 4 |
 | `matching_share_plan_verified` | 4 |
 | `current_smdi_call_confirmed` | 4 |
 | `charmakar_community_verified` | 4 |
 | `applicant_role` | 3 |
-| `land_record_verified` | 3 |
 | `applicant_or_entity_form_eligible` | 2 |
 | `postal_division_route_available` | 2 |
 | `serving_postal_employee_family_same_division` | 2 |
@@ -126,6 +126,7 @@ None.
 | Animal Husbandry Infrastructure Development Fund (AHIDF) (`animal-husbandry-infrastructure-development-fund-ahidf`) | Department of Animal Husbandry and Dairying - AHIDF | central (India) | pending_renewal | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
 | Antariksh Venture Capital Fund (AVCF) (`antariksh-venture-capital-fund`) | Indian National Space Promotion and Authorisation Centre (IN-SPACe) | central (India) | active | amber (51d) | 5 / 1 / 0 / 4 / 0 | — |
 | APEDA BHARATI Export Enablement Acceleration (`apeda-bharati-export-enablement-acceleration`) | Agricultural and Processed Food Products Export Development Authority (APEDA) | central (India) | closed | amber (51d) | 7 / 0 / 0 / 7 / 0 | — |
+| Artificial Limbs / Assistive Equipments Scheme, Uttar Pradesh (`artificial-limbs-assistive-equipments-up`) | Empowerment of Persons with Disabilities Department, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | A Scheme for Promoting Innovation, Rural Industry and Entrepreneurship (ASPIRE) (`aspire-innovation-rural-industry-entrepreneurship`) | Ministry of Micro, Small and Medium Enterprises - ASPIRE | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | Assistance to Training Institutions (ATI) (`assistance-to-training-institutions-ati`) | Ministry of Micro, Small and Medium Enterprises - ATI | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | Atal Incubation Centres (AIC) (`atal-incubation-centres`) | Atal Innovation Mission - NITI Aayog | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
@@ -163,6 +164,7 @@ None.
 | Credit Guarantee Scheme for Micro and Small Enterprises (`credit-guarantee-scheme-cgtmse`) | Credit Guarantee Fund Trust for Micro and Small Enterprises (CGTMSE) | central (India) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Credit Guarantee Scheme for Startups (`credit-guarantee-scheme-for-startups`) | Department for Promotion of Industry and Internal Trade - Startup India | central (India) | active | STALE (91d) | 4 / 2 / 0 / 2 / 0 | — |
 | Cultural Function and Production Grant (CFPG) (`cultural-function-and-production-grant-cfpg`) | Ministry of Culture - Cultural Function and Production Grant | central (India) | active | STALE (91d) | 5 / 1 / 0 / 4 / 0 | — |
+| Cycle Sahayata Yojana, Jharkhand (JBOCWW) (`cycle-sahayata-yojana-jharkhand`) | Jharkhand Building and Other Construction Workers Welfare Board | state (jharkhand) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Dairy Sahakar - Cooperative Dairy Business and Infrastructure Support (`dairy-sahakar-cooperative-dairy-business-support`) | National Cooperative Development Corporation - Dairy Sahakar | central (India) | active | STALE (91d) | 5 / 1 / 0 / 4 / 0 | — |
 | Design Linked Incentive (DLI) Scheme (`design-linked-incentive-semiconductor-design`) | Ministry of Electronics and Information Technology (MeitY) | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Export Promotion Capital Goods (EPCG) Scheme (`dgft-export-promotion-capital-goods-epcg`) | Directorate General of Foreign Trade - EPCG | central (India) | active | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
@@ -185,6 +187,7 @@ None.
 | Financial Assistance to Disabled Persons for Self-Employment, Maharashtra (`financial-assistance-disabled-self-employment-maharashtra`) | Social Justice and Special Assistance Department, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 5 / 5 / 0 / 0 / 0 | — |
 | Financial Assistance for Tagore Cultural Complexes (TCC) (`financial-assistance-tagore-cultural-complexes`) | Ministry of Culture - Tagore Cultural Complexes | central (India) | active | STALE (91d) | 7 / 0 / 0 / 7 / 0 | — |
 | Financial Assistance to Trained Disabled Persons for Self-Employment, Maharashtra (`financial-assistance-trained-disabled-self-employment-maharashtra`) | Social Justice and Special Assistance Department, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
+| Free Motorized Tricycle Scheme for Persons with Disabilities, Uttar Pradesh (`free-motorized-tricycle-pwd-up`) | Empowerment of Persons with Disabilities Department, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 5 / 5 / 0 / 0 / 0 | — |
 | FSSAI Food Business Registration or Licence (`fssai-food-business-registration-licensing`) | Food Safety and Standards Authority of India (FSSAI) | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
 | GeM Startup Runway (`gem-startup-runway-public-procurement`) | Government e-Marketplace (GeM) | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Grant for Purchase of Tools (BBOCWWB), Bihar (`grant-for-purchase-of-tools-bbocwwb`) | Bihar Building and Other Construction Workers Welfare Board | state (bihar) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
@@ -216,6 +219,7 @@ None.
 | Mahila Samriddhi Yojana (NBCFDC) (`mahila-samriddhi-yojana`) | National Backward Classes Finance and Development Corporation (NBCFDC) | central (India) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Mahila Samriddhi Yojana, Maharashtra (LIDCOM) (`mahila-samriddhi-yojana-maharashtra`) | Leather Industries Development Corporation (LIDCOM), Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Mission on Advanced and High-Impact Research (MAHIR) (`mahir-advanced-high-impact-research-power-startup-support`) | Ministry of Power | central (India) | closed | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
+| Makhana Beej Vitaran Yojana, Bihar (`makhana-beej-vitaran-bihar`) | Horticulture Department, Government of Bihar | state (bihar) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Market Access Initiative (MAI) (`market-access-initiative-mai`) | Department of Commerce - Market Access Initiative | central (India) | closed | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
 | GEN-NEXT Support for Innovative Startups (GENESIS) (`meity-genesis-gen-next-support-for-innovative-startups`) | Ministry of Electronics and Information Technology - GENESIS | central (India) | active | STALE (91d) | 3 / 0 / 1 / 2 / 0 | What you will do; Builds a new or improved product or process |
 | MeitY TIDE 2.0 Incubation Centres (`meity-tide-2-incubation-centres`) | Ministry of Electronics and Information Technology - TIDE 2.0 | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
@@ -251,12 +255,15 @@ None.
 | Mukhyamantri Rojgar Srijan Yojana, Jharkhand (`mukhyamantri-rojgar-srijan-yojana-jharkhand`) | Jharkhand State Tribal Cooperative Development Corporation | state (jharkhand) | active | fresh (0d) | 10 / 10 / 0 / 0 / 0 | — |
 | Mukhyamantri Svadeshi Gau Samvardhan Yojana, Uttar Pradesh (`mukhyamantri-svadeshi-gau-samvardhan-yojana`) | Dairy Development Department, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Mukhyamantri Udyami Yojana, Bihar (`mukhyamantri-udyami-yojana-bihar`) | Industries Department, Government of Bihar | state (bihar) | paused | fresh (0d) | 7 / 7 / 0 / 0 / 0 | — |
+| Mushroom Kit Vitaran Yojana, Bihar (`mushroom-kit-vitaran-bihar`) | Horticulture Department, Government of Bihar | state (bihar) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
+| Namo Shetkari Mahasanman Nidhi Yojana, Maharashtra (`namo-shetkari-mahasanman-nidhi-yojana`) | Agriculture Department, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Nandini Sahakar - Women Cooperative Enterprise and Credit Support (`nandini-sahakar-women-cooperative-enterprise-support`) | National Cooperative Development Corporation - Nandini Sahakar | central (India) | active | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
 | National Agriculture Market (e-NAM) (`national-agriculture-market-enam`) | Department of Agriculture and Cooperation, Government of India | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | National Livestock Mission (NLM) - Entrepreneurship Development (`national-livestock-mission-entrepreneurship-development`) | Department of Animal Husbandry and Dairying - National Livestock Mission | central (India) | active | fresh (0d) | 9 / 1 / 6 / 2 / 0 | Type of poultry unit; Number of birds; Breeding female goats or sheep; Breeding male goats or sheep; Breeding sows; Breeding boars |
 | National Quantum Mission Startup Support (`national-quantum-mission-startup-support`) | Department of Science and Technology - National Quantum Mission | central (India) | active | amber (51d) | 5 / 1 / 0 / 4 / 0 | — |
 | National Scheduled Caste and Scheduled Tribe Hub (NSSH) (`national-scheduled-caste-scheduled-tribe-hub`) | Ministry of Micro, Small and Medium Enterprises - National SC-ST Hub | central (India) | closed | STALE (91d) | 3 / 2 / 0 / 1 / 0 | — |
 | National Startup Awards (`national-startup-awards`) | DPIIT - Startup India | central (India) | paused | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
+| General Term Loan Scheme (NBCFDC) (`nbcfdc-general-loan-scheme`) | National Backward Classes Finance and Development Corporation (NBCFDC) | central (India) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | New Swarnima Scheme for Women (NBCFDC) (`new-swarnima-scheme-for-women`) | National Backward Classes Finance and Development Corporation (NBCFDC) | central (India) | active | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | National Handicrafts Development Programme - Marketing Support and Services (`nhdp-marketing-support-services-handicrafts`) | Office of Development Commissioner (Handicrafts) - NHDP | central (India) | active | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
 | National Handicrafts Development Programme - Skill Development in Handicraft Sector (`nhdp-skill-development-handicraft-sector`) | Office of Development Commissioner (Handicrafts) - NHDP | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
@@ -364,6 +371,16 @@ None.
 - **Machine criteria:** 3 total — Stage 1–8: 2, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
   - `state` → stage18: State (`state`, stage 3)
   - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `land_record_verified` → bank (The bank or department will check: land record (khasra/7-12 or equivalent) and possession for the proposed activity)
+
+#### Namo Shetkari Mahasanman Nidhi Yojana, Maharashtra (`namo-shetkari-mahasanman-nidhi-yojana`) — active, state, maharashtra, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Cultivable land-holding farmer family (husband, wife and minor children) with land holding as on 01.02.2019; Eligible under PM-KISAN (beneficiary list provided by Government of India)
+- **Exclusions:** Higher-economic-status categories excluded under PM-KISAN (institutional landholders, income-tax-paying and specified professional families)
+- **Machine criteria:** 4 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
   - `land_record_verified` → bank (The bank or department will check: land record (khasra/7-12 or equivalent) and possession for the proposed activity)
 
 ### Atal Innovation Mission - NITI Aayog
@@ -1300,6 +1317,27 @@ None.
   - `business_operates_in_india` → stage18: State (`state`, stage 3) (Derived from state)
   - `employee_compliance_assessed` → bank (The bank or department will check: employee compliance)
 
+### Empowerment of Persons with Disabilities Department, Government of Uttar Pradesh
+
+#### Artificial Limbs / Assistive Equipments Scheme, Uttar Pradesh (`artificial-limbs-assistive-equipments-up`) — active, state, uttar_pradesh, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Resident of Uttar Pradesh with any disability of minimum 40%, certified by the competent authority; Medical officer recommendation for the required artificial limb/accessory; Not benefited from Government/State/local-body equipment assistance in the last three years (one year for regular students)
+- **Machine criteria:** 3 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `has_disability` → stage18: Person with disability (`has_disability`, stage 1)
+
+#### Free Motorized Tricycle Scheme for Persons with Disabilities, Uttar Pradesh (`free-motorized-tricycle-pwd-up`) — active, state, uttar_pradesh, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Resident of Uttar Pradesh; age 16 years or above; Disability of 80% or more, certified by the Chief Medical Officer of the district; Family annual income from all sources not exceeding Rs 1,50,000; Benefit only once; not previously benefited with a motorized tricycle from Government/local bodies/MP/MLA funds
+- **Exclusions:** Obtaining the tricycle/funds through false information or fake records leads to recovery
+- **Machine criteria:** 5 total — Stage 1–8: 5, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `has_disability` → stage18: Person with disability (`has_disability`, stage 1)
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
+
 ### Food Safety and Standards Authority of India (FSSAI)
 
 #### FSSAI Food Business Registration or Licence (`fssai-food-business-registration-licensing`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: food, livestock_fisheries, agri
@@ -1352,6 +1390,23 @@ None.
   - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
   - `current_work` → stage18: What you do now (`current_work`, stage 1)
   - `land_record_verified` → bank (The bank or department will check: land record (khasra/7-12 or equivalent) and possession for the proposed activity)
+
+#### Makhana Beej Vitaran Yojana, Bihar (`makhana-beej-vitaran-bihar`) — active, state, bihar, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Farmer in Katihar, Purnia, Madhubani, Kishanganj, Supaul, Araria, Madhepura, Saharsa, Darbhanga, Sitamarhi or Khagaria district; Agricultural land between 0.25 acres (0.1 ha) and 10 acres (4 ha); registered on the DBT portal; Ryot farmers on land documents; non-ryot farmers on contract form; first-come-first-served (30% women participation target)
+- **Machine criteria:** 4 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `land_record_verified` → bank (The bank or department will check: land record (khasra/7-12 or equivalent) and possession for the proposed activity)
+
+#### Mushroom Kit Vitaran Yojana, Bihar (`mushroom-kit-vitaran-bihar`) — active, state, bihar, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Resident farmer of Bihar registered on the DBT portal; Not benefited under the scheme in the last three years (2021-22 to 2023-24); benefit only once per family; Selection on first-come-first-served basis
+- **Machine criteria:** 3 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
 
 ### Income Tax Department and Ministry of Corporate Affairs
 
@@ -1422,6 +1477,18 @@ None.
   - `entity_type` → stage18: Business form (`entity_type`, stage 8) (Derived from entity_type)
   - `prior_schemes` → stage18: Schemes taken before (`prior_schemes`, stage 1)
   - `family_prior_schemes` → stage18: Schemes your husband or wife has taken (`family_prior_schemes`, stage 8)
+
+### Jharkhand Building and Other Construction Workers Welfare Board
+
+#### Cycle Sahayata Yojana, Jharkhand (JBOCWW) (`cycle-sahayata-yojana-jharkhand`) — active, state, jharkhand, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Woman domiciled in Jharkhand, aged 18–60 years; Registered worker with the JBOCWW Board, engaged in construction work (mason, carpenter, electrician, porter, painter etc.) with at least 90 days of work; Not already availed of this scheme's benefit
+- **Machine criteria:** 5 total — Stage 1–8: 4, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `gender` → stage18: Gender (`gender`, stage 1)
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `jbocww_registered` → bank (The bank or department will check: active registration with the Jharkhand Building and Other Construction Workers Welfare Board)
 
 ### Jharkhand State Tribal Cooperative Development Corporation
 
@@ -2283,6 +2350,14 @@ None.
 - **Conditions:** Woman belonging to Backward Classes as notified by Central/State Government; Annual family income up to Rs 3 lakh; For her own business or income-generating activity (directly or through an SHG)
 - **Machine criteria:** 4 total — Stage 1–8: 4, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
   - `gender` → stage18: Gender (`gender`, stage 1)
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `social_category` → stage18: Social category (`social_category`, stage 1)
+  - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
+
+#### General Term Loan Scheme (NBCFDC) (`nbcfdc-general-loan-scheme`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Entrepreneur belonging to Backward Classes as notified by Central/State Government; Annual family income up to Rs 3,00,000; Income-generating activity: agriculture and allied, small business/artisan/traditional occupation, transport, service sector, or technical/professional trade
+- **Machine criteria:** 3 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
   - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
   - `social_category` → stage18: Social category (`social_category`, stage 1)
   - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
