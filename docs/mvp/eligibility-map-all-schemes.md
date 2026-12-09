@@ -14,7 +14,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 ## Catalog totals
 
 - Schemes: **272** — by status: active 247, closed 12, paused 5, pending_renewal 8.
-- Freshness at generation: fresh ≤30d **233**, amber 31–60d **16**, stale >60d **23**, never checked **0**.
+- Freshness at generation: fresh ≤30d **237**, amber 31–60d **14**, stale >60d **21**, never checked **0**.
 - Machine criteria (distinct scheme×field): **1040**. Decidable from Stage 1–8 facts alone: **447 (43%)**.
 - Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **50**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
@@ -23,7 +23,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 - Most central-scheme criteria are **bank/department checks (572 of 1040)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
-- **23 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
+- **21 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
 ### Most frequent bank-check fields (conversion candidates)
 
@@ -83,9 +83,7 @@ None.
 | ESIC Employer Registration (`esic-employer-registration`) | Employees' State Insurance Corporation (ESIC) | active | 2026-09-09 | [source](https://esic.gov.in/) |
 | Credit Guarantee Scheme for Startups (`credit-guarantee-scheme-for-startups`) | Department for Promotion of Industry and Internal Trade - Startup India | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/credit-guarantee-scheme-for-startups.html) |
 | Startup India Fund of Funds 2.0 (`startup-india-fund-of-funds-2`) | Department for Promotion of Industry and Internal Trade - Startup India | active | 2026-09-09 | [source](https://www.dpiit.gov.in/static/uploads/2026/04/8949d8e0dabf11cb9291b00ec1d1f727.pdf) |
-| Bharat Startup Grand Challenge (`bharat-startup-grand-challenge`) | DPIIT - Startup India | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/bharat-startup-grand-challenge.html) |
 | Coir Vikas Yojana (CVY) (`coir-vikas-yojana`) | Coir Board - Ministry of Micro, Small and Medium Enterprises | active | 2026-09-09 | [source](https://coirboard.gov.in/) |
-| Incredible India Bed & Breakfast / Homestay Classification (`incredible-india-bed-breakfast-homestay-classification`) | Ministry of Tourism - NIDHI+ | active | 2026-09-09 | [source](https://nidhi.tourism.gov.in/index.html) |
 
 ## Web spot-checks (2026-12-09)
 
@@ -120,7 +118,7 @@ None.
 | Ayushman Sahakar - Cooperative Healthcare and Health-Education Support (`ayushman-sahakar-cooperative-healthcare-support`) | National Cooperative Development Corporation - Ayushman Sahakar | central (India) | active | fresh (0d) | 5 / 2 / 0 / 3 / 0 | — |
 | Bakri Palan Yojana (Goat Rearing), Uttarakhand (`bakri-palan-yojana-uttarakhand`) | Animal Husbandry Department, Government of Uttarakhand | state (uttarakhand) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Beej Masaale Ki Yojana, Bihar (`beej-masaale-ki-yojana`) | Horticulture Department, Government of Bihar | state (bihar) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
-| Bharat Startup Grand Challenge (`bharat-startup-grand-challenge`) | DPIIT - Startup India | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
+| Bharat Startup Grand Challenge (`bharat-startup-grand-challenge`) | DPIIT - Startup India | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | Bhausaheb Fundkar Falbag Lagvad Yojana, Maharashtra (`bhausaheb-fundkar-falbag-lagvad-yojana`) | Agriculture Department, Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
 | Bhed Palan Yojana (Sheep Rearing), Uttarakhand (`bhed-palan-yojana-uttarakhand`) | Animal Husbandry Department, Government of Uttarakhand | state (uttarakhand) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Bihar Laghu Udyami Yojana (`bihar-laghu-udyami-yojana`) | Industries Department, Government of Bihar | state (bihar) | paused | fresh (0d) | 5 / 5 / 0 / 0 / 0 | — |
@@ -204,8 +202,8 @@ None.
 | IITF 2026 under Procurement and Marketing Support Scheme (`iitf-2026-pms-domestic-trade-fair`) | Office of the Development Commissioner (MSME) - PMS | central (India) | closed | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | Importer Exporter Code (IEC) (`importer-exporter-code-iec`) | Directorate General of Foreign Trade (DGFT) | central (India) | active | fresh (0d) | 2 / 1 / 1 / 0 / 0 | Will sell outside India |
 | IN-SPACe Seed Fund Scheme (`in-space-seed-fund`) | Indian National Space Promotion and Authorisation Centre (IN-SPACe) | central (India) | active | STALE (91d) | 6 / 1 / 0 / 5 / 0 | — |
-| Incentive Scheme for Production of Foreign Films in India and Official Co-productions (`incentive-scheme-foreign-films-official-coproduction-india`) | India Cine Hub - Foreign Film Incentive | central (India) | active | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
-| Incredible India Bed & Breakfast / Homestay Classification (`incredible-india-bed-breakfast-homestay-classification`) | Ministry of Tourism - NIDHI+ | central (India) | active | STALE (91d) | 5 / 1 / 1 / 3 / 0 | Rooms for guests |
+| Incentive Scheme for Production of Foreign Films in India and Official Co-productions (`incentive-scheme-foreign-films-official-coproduction-india`) | India Cine Hub - Foreign Film Incentive | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
+| Incredible India Bed & Breakfast / Homestay Classification (`incredible-india-bed-breakfast-homestay-classification`) | Ministry of Tourism - NIDHI+ | central (India) | active | fresh (0d) | 5 / 1 / 1 / 3 / 0 | Rooms for guests |
 | India Post Franchise Outlet (`india-post-franchise-outlet`) | Department of Posts - India Post Franchise Scheme | central (India) | active | fresh (0d) | 6 / 1 / 0 / 5 / 0 | — |
 | India Post Postal Agent (`india-post-postal-agent`) | Department of Posts - India Post Franchise Scheme | central (India) | active | fresh (0d) | 5 / 1 / 0 / 4 / 0 | — |
 | Jharkhand State Migrant Labourers Survey and Rehabilitation Scheme (`jharkhand-migrant-labourers-rehabilitation-scheme`) | Labour, Employment, Training and Skill Development Department, Government of Jharkhand | state (jharkhand) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
@@ -242,7 +240,7 @@ None.
 | Creation/Expansion of Food Processing and Preservation Capacities (CEFPPC) (`mofpi-cefppc-food-processing-preservation-capacities-pmksy`) | Ministry of Food Processing Industries - PMKSY | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | Integrated Cold Chain and Value Addition Infrastructure (PMKSY) (`mofpi-integrated-cold-chain-value-addition-pmksy`) | Ministry of Food Processing Industries - PMKSY | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | PM-eBus Sewa: PPP Urban Electric Bus and Mobility Procurement Access (`mohua-pm-ebus-sewa-ppp-urban-transport-access`) | Ministry of Housing and Urban Affairs (MoHUA) | central (India) | active | fresh (0d) | 5 / 0 / 0 / 5 / 0 | — |
-| ADEETIE - Assistance for Deployment of Energy Efficient Technologies in MSMEs (`mop-adeetie-energy-efficiency-msme`) | Ministry of Power - Bureau of Energy Efficiency (ADEETIE) | central (India) | active | amber (52d) | 7 / 1 / 0 / 6 / 0 | — |
+| ADEETIE - Assistance for Deployment of Energy Efficient Technologies in MSMEs (`mop-adeetie-energy-efficiency-msme`) | Ministry of Power - Bureau of Energy Efficiency (ADEETIE) | central (India) | active | fresh (0d) | 7 / 1 / 0 / 6 / 0 | — |
 | Financial Assistance to CBG Producers for Biomass Aggregation Machinery (BAM) (`mopng-cbg-biomass-aggregation-machinery`) | Ministry of Petroleum and Natural Gas - CBG/BAM | central (India) | active | fresh (0d) | 6 / 0 / 0 / 6 / 0 | — |
 | Pradhan Mantri National Apprenticeship Promotion Scheme (PM-NAPS / NAPS-2) (`msde-national-apprenticeship-promotion-scheme-2`) | Ministry of Skill Development and Entrepreneurship - PM-NAPS | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | Pradhan Mantri Kaushal Vikas Yojana 4.0 (PMKVY 4.0) (`msde-pradhan-mantri-kaushal-vikas-yojana-4`) | Ministry of Skill Development and Entrepreneurship - PMKVY | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
@@ -851,7 +849,7 @@ None.
 
 ### DPIIT - Startup India
 
-#### Bharat Startup Grand Challenge (`bharat-startup-grand-challenge`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Bharat Startup Grand Challenge (`bharat-startup-grand-challenge`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** a viable solution must address the applicable published problem statement; each challenge may have additional eligibility criteria
 - **Machine criteria:** 2 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
@@ -1767,7 +1765,7 @@ None.
 
 ### India Cine Hub - Foreign Film Incentive
 
-#### Incentive Scheme for Production of Foreign Films in India and Official Co-productions (`incentive-scheme-foreign-films-official-coproduction-india`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### Incentive Scheme for Production of Foreign Films in India and Official Co-productions (`incentive-scheme-foreign-films-official-coproduction-india`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** Project must fit an eligible production or official co-production category under the current guideline; Qualifying production expenditure must be incurred in India; Foreign production applicants use an Indian line producer or production services company where required; The project must pass the portal's script/content and permission review; For the additional manpower bonus, at least 15% Indian cast/crew manpower must be evidenced where the guideline applies; For the Significant Indian Content bonus, the project must satisfy expert script evaluation
 - **Machine criteria:** 4 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
@@ -2607,7 +2605,7 @@ None.
 
 ### Ministry of Power - Bureau of Energy Efficiency (ADEETIE)
 
-#### ADEETIE - Assistance for Deployment of Energy Efficient Technologies in MSMEs (`mop-adeetie-energy-efficiency-msme`) — active, central, India, checked 2026-10-18 (amber (52d)), packs: —
+#### ADEETIE - Assistance for Deployment of Energy Efficient Technologies in MSMEs (`mop-adeetie-energy-efficiency-msme`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** enterprise must be registered on the Udyam portal; enterprise must operate in an identified ADEETIE energy-intensive cluster; project must fall within a covered sector and adopt eligible energy-efficient technology or measure; interest-subvention applicant must avail an eligible loan from a bank or financial institution; eligible loan amount must be between INR 10 lakh and INR 15 crore; up to 75% of project cost may qualify as debt funding for interest subvention; project must achieve and sustain at least 10% energy savings during the scheme period; the current cluster list, technology list, financial-institution route and implementation guideline must be verified
 - **Machine criteria:** 7 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 6, unmapped: 0.
@@ -2702,7 +2700,7 @@ None.
 
 ### Ministry of Tourism - NIDHI+
 
-#### Incredible India Bed & Breakfast / Homestay Classification (`incredible-india-bed-breakfast-homestay-classification`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: services_retail
+#### Incredible India Bed & Breakfast / Homestay Classification (`incredible-india-bed-breakfast-homestay-classification`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: services_retail
 
 - **Conditions:** the establishment is in a State or Union Territory where the Ministry route is applicable and no conflicting State/UT classification scheme controls the route; a homestay owner/promoter and family physically reside in the establishment and let one to six rooms, up to 12 beds; a bed-and-breakfast establishment has an owner-appointed agent or operator residing at the premises and offers one to six lettable rooms, up to 12 beds; the establishment is ready for inspection and can satisfy the applicable facility, safety, hygiene and service checklist
 - **Exclusions:** classification does not replace municipal, fire, police, food, building, tax, labour, environmental or State/UT permissions; the Ministry guideline does not create a universal entitlement to approval; the NIDHI+ notice dated 16 March 2026 discontinued fresh voluntary project-approval applications at the construction or pre-construction stage; do not route users to that discontinued service; current State/UT rules may control or vary applicability, fees, documents and approvals
