@@ -71,6 +71,7 @@ export default async function SchemesPage() {
           <strong>{available ? String(total).padStart(2, '0') : '—'}</strong>
           <span><CheckCircle2 size={14} /> source-linked records</span>
           <span><ShieldCheck size={14} /> official sources only</span>
+          <Link href="/schemes/discovered" className="vv-text-link">Browse 4,771 discovered (unverified) listings <ArrowRight size={14} /></Link>
         </div>
       </div>
     </section>
