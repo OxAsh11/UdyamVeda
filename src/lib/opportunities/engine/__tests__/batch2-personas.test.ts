@@ -34,6 +34,7 @@ const cases: Array<[string, Record<string, unknown>, string, string]> = [
 
   // Gram Gadi (Jharkhand): resident operator entity
   ['JMGGY Jharkhand partnership operator', { state: 'jharkhand', permanent_resident_of_state: true, entity_type: 'partnership' }, JMGGY, 'eligible'],
+  ['JMGGY Jharkhand private limited operator (legacy entity values)', { state: 'jharkhand', permanent_resident_of_state: true, entity_type: 'private_limited' }, JMGGY, 'eligible'],
   ['JMGGY unregistered applicant', { state: 'jharkhand', permanent_resident_of_state: true, entity_type: 'not_registered' }, JMGGY, 'not_eligible'],
 
   // LIDCOM trio (Maharashtra Charmakar community, bank-verified)

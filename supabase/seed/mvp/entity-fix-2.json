@@ -1,0 +1,50 @@
+{
+  "_note": "Entity legacy fix 2 (2026-12-09): jharkhand gram gadi entity list contained canonical private_limited which the entity_type_legacy derivation rewrites to company synonyms, false-blocking company applicants. Live-catalog audit of all 258 records (19 entity_type clauses) found this sole remaining case; CEG-SC/Railways entity_form_eligible hits are bank checks, not this bug.",
+  "_reason": "claude-code:entity-legacy-fix2-2026-12-09",
+  "corrections": [
+    {
+      "slug": "jharkhand-mukhyamantri-gram-gadi-yojana",
+      "changes": {
+        "rules": {
+          "all": [
+            {
+              "field": "state",
+              "operator": "equals",
+              "value": "jharkhand"
+            },
+            {
+              "field": "permanent_resident_of_state",
+              "operator": "equals",
+              "value": true
+            },
+            {
+              "field": "entity_type",
+              "operator": "in",
+              "value": [
+                "proprietorship",
+                "sole_proprietorship",
+                "partnership",
+                "partnership_firm",
+                "registered_partnership_firm",
+                "llp",
+                "private_limited_company",
+                "private_company",
+                "company",
+                "cooperative",
+                "cooperative_society",
+                "fpo",
+                "farmer_producer_company"
+              ]
+            },
+            {
+              "field": "vehicle_permit_verified",
+              "operator": "equals",
+              "value": true
+            }
+          ],
+          "unknown_handling": "needs_information"
+        }
+      }
+    }
+  ]
+}
