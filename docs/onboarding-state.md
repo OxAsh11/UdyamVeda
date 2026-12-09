@@ -197,6 +197,12 @@ M2 reference data (districts, flags, ODOP, category options, place classificatio
 - Generator validation caught `benefit_type: stipend` (not in `opportunity_benefits_benefit_type_check`; correct value `stipend_support`) before any SQL was emitted.
 - 1 new bank mapping (migrant worker registration); `land_record_verified` reused from Batch 4. Apply order: `20261209191000_rule_field_mappings_v9.sql` → `20261209192000_source_registry_batch7.sql` → `20261209193000_batch7_catalog_expansion.sql`. Personas: `batch7-personas.test.ts` (17 cases).
 
+## 25. Stale-queue refresh round 1 (2026-12-09, pending remote apply)
+
+- Web-verified 3 of 8 targeted stale actives (search backend returned empty for the rest — deferred to round 2: Dairy Sahakar, PM-MKSSY, Export Promotion Mission, NSTFDC Term Loan, India Post Franchise). Seed `supabase/seed/mvp/stale-refresh-round1.json`: SFURTI active→pending_renewal (closed to new proposals since 31.03.2026, no 2026-31 continuation published), PMS stays active + interim-extension/Udyam-Assist window note (Rs 65cr BE 2026-27, guidelines amended 07.09.2026), ZED active→pending_renewal (financial support validity ended 31.03.2026, certifications continue).
+- Pre-checked correction feasibility live: all 3 current versions completeness=1 with valid primaries (guideline + registry + anchor), so corrections pass invariants.
+- Apply: `20261209200000_stale_refresh_round1.sql` (single file).
+
 ## 24. Batch 8 executed (2026-12-09, pending remote apply)
 
 - Long-tail state batch, seed `supabase/seed/mvp/batch8-catalog.json`: 8 new records — Gujarat Divyangjan Term Loan (PwD 40%+, Rs 50k–1L @6%), Gujarat ST Vehicle-Loan Interest Subsidy (6%, loans Rs 5–20L), Gujarat Planting Material Assistance (up to 90%), Bihar Kufri Chipsona potato seed (Rs 93,863/ha), MP Murrah Bull Subsidy (75% of Rs 62k), TN Amma Two Wheeler (women 18–40, 50% ≤Rs 25k), MP Tourism distant-area additional subsidy (+5%, no cap), Gujarat Fruit Crop Expansion (per-ha assistance). New state coverage: Gujarat (already Batch 7), Tamil Nadu, Madhya Pradesh.

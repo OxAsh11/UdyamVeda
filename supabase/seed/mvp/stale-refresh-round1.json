@@ -1,0 +1,32 @@
+{
+  "_note": "Stale-queue refresh round 1 (2026-12-09) from web re-verification. SFURTI: revised guidelines cover 2021-26 (15th FC); portal shows 0 proposals at SSC and no 2026-31 continuation published (checked Oct-Nov 2026 sources) — active -> pending_renewal. PMS: interim extension, Rs 65 crore Budget 2026-27, guidelines amended 07.09.2026 (Udyam Assist/IME eligible from 01.10.2026), sanctions continuing through Aug 2026 — stays active, window note updated. ZED: guidelines state financial support valid till 31.03.2026, no extension published by Oct 2026 while certifications continue (PIB 04.08.2026: 6.67 lakh Bronze, ~Rs 913 crore support) — active -> pending_renewal with confirm-before-budgeting note. Deferred this round (search backend unavailable): Dairy Sahakar, PM-MKSSY, Export Promotion Mission, NSTFDC Term Loan, India Post Franchise.",
+  "_reason": "claude-code:stale-refresh-round1-2026-12-09",
+  "corrections": [
+    {
+      "slug": "scheme-for-fund-for-regeneration-of-traditional-industries-sfurti",
+      "changes": {
+        "status": "pending_renewal",
+        "application": {
+          "window_note": "Closed to new cluster proposals since 31 Mar 2026: the 2021-26 guidelines period has ended and no continuation for 2026-31 had been published as of Oct 2026 checks (portal showed no proposals under consideration). Existing approved clusters continue; confirm with KVIC/Coir Board nodal agency before preparing a DPR."
+        }
+      }
+    },
+    {
+      "slug": "procurement-and-marketing-support-pms",
+      "changes": {
+        "application": {
+          "window_note": "Running on interim extension with Rs 65 crore in Budget 2026-27; guidelines amended Sep 2026 — Informal Micro Enterprises with Udyam Assist Certificate are also eligible from 01.10.2026. No fresh approval for the period after Mar 2026 announced yet; check the current sanction/event calendar on the PMS portal before applying."
+        }
+      }
+    },
+    {
+      "slug": "msme-sustainable-zed-certification",
+      "changes": {
+        "status": "pending_renewal",
+        "application": {
+          "window_note": "Certification continues (6.67 lakh Bronze certifications by Jul 2026 per PIB), but scheme financial support was stated valid only till 31 Mar 2026 and no extension had been published by Oct 2026 — confirm the subsidy share on the ZED portal before budgeting for Silver/Gold. Women-owned MSMEs have 100% certification subsidy as per the 11.11.2023 addendum."
+        }
+      }
+    }
+  ]
+}
