@@ -1,0 +1,49 @@
+{
+  "_note": "Stale-queue refresh round 7 (2026-12-09): audit of all 18 closed-status records against their primary portals. Three more wrongly-closed records corrected to active: APEDA BHARATI (BHARATI Business Challenge 2026 Top-100 startups announced for the first cohort), PLI Textiles new-applicant track (Round 4 registration/application window open 01.11.2026-31.12.2026 on pli.texmin.gov.in), and Coal/Lignite Gasification incentive scheme (Ministry of Coal: Round 3 of the Rs 37,500 crore scheme opens; Round III Category II & III LoA issued 03.12.2026). Two closed statuses confirmed with note-only corrections: Specialty Steel PLI (PLI 1.1 second round MoUs signed 24.03.2025; disbursements to selected companies ongoing, no new application window evidenced) and Automobile/Auto-component PLI (MHI portal lists PLI AUTO as current and reported record PLI investments in Jan 2026; no new application window evidenced). Deferred unaudited (portal transport errors, 403s or shell-only pages): Bulk Drugs PLI, Medical Devices PLI, Medical Device Parks (pharmaceuticals.gov.in unreachable), Telecom PLI, Drone PLI, Market Access Initiative, TIES (commerce.gov.in 403), SISFS (shell page), AYUSH hospital infrastructure (transport), IITF 2026 PMS (shell), DSIR PRISM (403). DCIS was confirmed closed in round 6.",
+  "_reason": "claude-code:stale-refresh-round7-2026-12-09",
+  "corrections": [
+    {
+      "slug": "apeda-bharati-export-enablement-acceleration",
+      "changes": {
+        "status": "active",
+        "application": {
+          "window_note": "Status corrected from closed: APEDA's BHARATI portal announces the BHARATI Business Challenge 2026 Top 100 startups for the first cohort of the Export Enablement Acceleration programme (checked Dec 2026). BHARATI is APEDA's agritech/export-innovation incubation initiative for agri-food export startups — apply through the programme's announced challenge/cohort calls on apeda.gov.in."
+        }
+      }
+    },
+    {
+      "slug": "production-linked-incentive-textiles-new-applicants",
+      "changes": {
+        "status": "active",
+        "application": {
+          "window_note": "Status corrected from closed: the PLI Textiles portal (pli.texmin.gov.in) states the Round 4 registration and application window is open from 1 November 2026 to 31 December 2026, and Round 1/2 companies may apply for 17 HSN codes of MMF apparel/fabrics added by the October 2025 amendments. New applicants should register within the Round 4 window."
+        }
+      }
+    },
+    {
+      "slug": "ministry-of-coal-surface-coal-lignite-gasification",
+      "changes": {
+        "status": "active",
+        "application": {
+          "window_note": "Status corrected from closed: the Ministry of Coal homepage announces Round 3 of the Rs 37,500 crore Financial Incentive Scheme for Promotion of Surface Coal/Lignite Gasification Projects opening (Round 2 concluded with two NTPC applications; Letters of Award for Round III Categories II & III issued 03.12.2026). Rounds run under published RFPs on coal.gov.in — check the current round's schedule before applying."
+        }
+      }
+    },
+    {
+      "slug": "production-linked-incentive-specialty-steel",
+      "changes": {
+        "application": {
+          "window_note": "Closed-to-new-applications status confirmed Dec 2026: the Ministry of Steel page (last updated 09.12.2026) records PLI Scheme 1.1 (second round launched 06.01.2025; 42 MoUs with 25 companies signed 24.03.2025) with selected companies reporting investment/production against commitments. Incentives are being disbursed to selected applicants; no new application window is evidenced — this record stays closed to new applicants."
+        }
+      }
+    },
+    {
+      "slug": "production-linked-incentive-automobile-auto-components",
+      "changes": {
+        "application": {
+          "window_note": "Closed-to-new-applications status confirmed Dec 2026: the Ministry of Heavy Industries portal lists PLI AUTO among its current important links and reported record PLI investments in January 2026 for selected beneficiaries. No new application window is evidenced on the portal — incentives continue for already-selected applicants; this record stays closed to new applicants."
+        }
+      }
+    }
+  ]
+}
