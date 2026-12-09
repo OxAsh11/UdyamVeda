@@ -13,15 +13,15 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 ## Catalog totals
 
-- Schemes: **212** — by status: active 167, paused 18, closed 22, pending_renewal 5.
-- Freshness at generation: fresh ≤30d **47**, amber 31–60d **53**, stale >60d **112**, never checked **0**.
-- Machine criteria (distinct scheme×field): **805**. Decidable from Stage 1–8 facts alone: **248 (31%)**.
-- Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **26**.
+- Schemes: **219** — by status: active 173, paused 18, closed 22, pending_renewal 6.
+- Freshness at generation: fresh ≤30d **54**, amber 31–60d **53**, stale >60d **112**, never checked **0**.
+- Machine criteria (distinct scheme×field): **831**. Decidable from Stage 1–8 facts alone: **268 (32%)**.
+- Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **27**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
 
 ### Findings
 
-- Most central-scheme criteria are **bank/department checks (536 of 805)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
+- Most central-scheme criteria are **bank/department checks (542 of 831)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
 - **112 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
@@ -118,6 +118,8 @@ None.
 
 | Scheme | Authority | Cov. | Status | Freshness | Criteria total / Stage1–8 / Stage9 / Bank / Unmapped | Stage 9 facts needed |
 |---|---|---|---|---|---|---|
+| Aamar Dukan On Wheels, Assam (`aamar-dukan-on-wheels-assam`) | Food, Civil Supplies and Consumer Affairs Department, Government of Assam | state (assam) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
+| AASRA Scheme, Jammu and Kashmir (`aasra-jammu-kashmir`) | Social Welfare Department, Government of Jammu and Kashmir | state (jammu_kashmir) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Agri-Clinics and Agri-Business Centres Scheme (`agri-clinics-agri-business-centres`) | Department of Agriculture and Farmers Welfare, Government of India | central (India) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
 | Agriculture Infrastructure Fund (AIF) (`agriculture-infrastructure-fund`) | Department of Agriculture and Farmers Welfare - Agriculture Infrastructure Fund | central (India) | active | fresh (0d) | 3 / 1 / 0 / 2 / 0 | — |
 | AgriSURE - Agri Fund for Start-ups & Rural Enterprises (`agrisure-agri-fund-startups-rural-enterprises`) | NABVENTURES Limited / NABARD - AgriSURE Fund | central (India) | active | amber (51d) | 7 / 0 / 0 / 7 / 0 | — |
@@ -189,6 +191,8 @@ None.
 | GREAT - Grant for Research and Entrepreneurship across Aspiring Innovators in Technical Textiles (`great-technical-textiles-startup-grant`) | Ministry of Textiles (MoT) | central (India) | paused | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
 | Green Business Scheme (NSKDC) (`green-business-scheme`) | National Safai Karamcharis Finance and Development Corporation (NSKDC) | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | GST Registration (`gst-registration`) | Goods and Services Tax Network (GSTN) | central (India) | active | STALE (91d) | 2 / 1 / 0 / 1 / 0 | — |
+| Marketing Incentive under Handloom Marketing Assistance (NHDP) (`handloom-marketing-assistance`) | Office of the Development Commissioner (Handlooms) | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
+| Improved Cultivation and Advanced Retting Exercise (I-CARE), Jute (`icare-jute-cultivation-scheme`) | National Jute Board | central (west_bengal, bihar, assam) | active | fresh (0d) | 3 / 2 / 0 / 1 / 0 | — |
 | iDEX ADITI Critical and Strategic Defence Technologies (`idex-aditi-critical-technologies`) | Defence Innovation Organisation - ADITI | central (India) | paused | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
 | iDEX Open Challenge 2026 (`idex-open-challenge-2026`) | Defence Innovation Organisation - iDEX | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | IITF 2026 under Procurement and Marketing Support Scheme (`iitf-2026-pms-domestic-trade-fair`) | Office of the Development Commissioner (MSME) - PMS | central (India) | closed | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
@@ -200,6 +204,7 @@ None.
 | India Post Postal Agent (`india-post-postal-agent`) | Department of Posts - India Post Franchise Scheme | central (India) | active | STALE (91d) | 5 / 1 / 0 / 4 / 0 | — |
 | Jharkhand Mukhyamantri Gram Gadi Yojana (`jharkhand-mukhyamantri-gram-gadi-yojana`) | Transport Department, Government of Jharkhand | state (jharkhand) | active | fresh (0d) | 4 / 3 / 0 / 1 / 0 | — |
 | Jute Design Resource Centre Scheme (`jute-design-resource-centre-scheme`) | National Jute Board | central (India) | active | fresh (0d) | 1 / 1 / 0 / 0 / 0 | — |
+| Jute Diversification Scheme (`jute-diversification-scheme`) | National Jute Board | central (India) | active | fresh (0d) | 2 / 1 / 0 / 1 / 0 | — |
 | Khadi Gramodyog Vikas Yojana (KGVY) (`khadi-gramodyog-vikas-yojana`) | Ministry of Micro, Small and Medium Enterprises - Khadi and Village Industries Commission | central (India) | active | fresh (0d) | 5 / 2 / 0 / 3 / 0 | — |
 | Kisan Credit Card for animal husbandry and fisheries (`kisan-credit-card-animal-husbandry-fisheries`) | Department of Financial Services | central (India) | active | fresh (0d) | 2 / 2 / 0 / 0 / 0 | — |
 | Kisan Samriddhi Yojana, Jharkhand (`kisan-samriddhi-yojana-jharkhand`) | Department of Agriculture, Animal Husbandry and Co-operative, Government of Jharkhand | state (jharkhand) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
@@ -266,6 +271,7 @@ None.
 | ODOP Financial Assistance (Margin Money) Scheme, Uttar Pradesh (`odop-margin-money-uttar-pradesh`) | Department of MSME and Export Promotion, Government of Uttar Pradesh | state (uttar_pradesh) | active | fresh (0d) | 2 / 1 / 1 / 0 / 0 | Product is the district's ODOP product |
 | PAN and TAN Allocation Readiness (`pan-tan-allocation-readiness`) | Income Tax Department and Ministry of Corporate Affairs | central (India) | active | STALE (91d) | 1 / 0 / 0 / 1 / 0 | — |
 | Performance and Credit Rating Scheme for Micro and Small Enterprises (`performance-and-credit-rating-scheme-for-micro-and-small-enterprises`) | National Small Industries Corporation - Ministry of Micro, Small and Medium Enterprises | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
+| Pradhan Mantri Dakshta Aur Kushalta Sampann Hitgrahi (PM-DAKSH) (`pm-daksh`) | Department of Social Justice and Empowerment | central (India) | pending_renewal | fresh (0d) | 4 / 4 / 0 / 0 / 0 | — |
 | Pradhan Mantri Formalisation of Micro Food Processing Enterprises (PMFME) (`pm-formalisation-micro-food-processing-enterprises`) | Ministry of Food Processing Industries - PMFME | central (India) | pending_renewal | fresh (0d) | 9 / 8 / 1 / 0 / 0 | Product is the district's ODOP product |
 | RKVY-RAFTAAR NAVODAYA Agripreneurship Orientation (`pm-rkvy-raftaar-navodaya-agripreneurship-orientation`) | Department of Agricultural Research and Education (DARE) | central (India) | paused | amber (51d) | 4 / 0 / 0 / 4 / 0 | — |
 | RKVY-RAFTAAR SAMRIDDHI Startup Agribusiness Incubation (`pm-rkvy-raftaar-samriddhi-startup-incubation`) | Department of Agricultural Research and Education (DARE) | central (India) | paused | STALE (91d) | 5 / 0 / 0 / 5 / 0 | — |
@@ -299,6 +305,7 @@ None.
 | Revamped Pharmaceutical Technology Upgradation Assistance Scheme (RPTUAS) (`revamped-pharmaceutical-technology-upgradation-assistance-scheme`) | Department of Pharmaceuticals - RPTUAS | central (India) | paused | amber (51d) | 5 / 1 / 0 / 4 / 0 | — |
 | Scheme of Fund for Regeneration of Traditional Industries (SFURTI) (`scheme-for-fund-for-regeneration-of-traditional-industries-sfurti`) | Ministry of Micro, Small and Medium Enterprises - SFURTI | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | Scheme for Promotion of MSMEs in Defence (`scheme-for-promotion-of-msmes-in-defence`) | Department of Defence Production (DDP) | central (India) | active | amber (51d) | 3 / 0 / 0 / 3 / 0 | — |
+| Self-Employment Loan Scheme for Minority Widows, Divorcees / Abandoned Women (Kerala) (`self-employment-loan-minority-widows-kerala`) | Kerala State Minorities Development Finance Corporation (KSMDFC) | state (kerala) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
 | Self-Reliant India (SRI) Fund (`self-reliant-india-sri-fund-msme-growth-capital`) | Ministry of Micro, Small and Medium Enterprises - SRI Fund / NVCFL | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | Shipbuilding Development Scheme - Brownfield Capacity Expansion (`shipbuilding-development-scheme-brownfield-capacity-expansion`) | Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | Shipbuilding Development Scheme - Greenfield Shipbuilding Cluster Development (`shipbuilding-development-scheme-greenfield-cluster`) | Ministry of Ports, Shipping and Waterways - National Shipbuilding Mission | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
@@ -1195,6 +1202,17 @@ None.
   - `qualifying_technology_innovation_identified` → bank (The bank or department will check: qualifying technology innovation)
   - `prism_track_evidence_ready` → bank (The bank or department will check: prism track evidence)
 
+### Department of Social Justice and Empowerment
+
+#### Pradhan Mantri Dakshta Aur Kushalta Sampann Hitgrahi (PM-DAKSH) (`pm-daksh`) — pending_renewal, central, India, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Age 18–45 years; Indian national with Aadhaar and Aadhaar-linked bank account; register on Skill India Digital Hub; Belongs to SC (no income limit), OBC/EWS (annual family income below Rs 3 lakh), DNT (no income limit), or Safai Mitra including waste pickers and dependants (no income limit)
+- **Machine criteria:** 4 total — Stage 1–8: 4, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `aadhaar_mobile_linked` → stage18: Aadhaar linked to own mobile (`aadhaar_mobile_linked`, stage 8)
+  - `social_category` → stage18: Social category (`social_category`, stage 1)
+  - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
+
 ### Department of Telecommunications
 
 #### Digital Communication Innovation Square (DCIS) (`digital-communication-innovation-square-dcis`) — closed, central, India, checked 2026-09-09 (STALE (91d)), packs: —
@@ -1290,6 +1308,19 @@ None.
 - **Machine criteria:** 2 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
   - `food_business_activity` → bank (The bank or department will check: food business activity)
   - `food_business_operates_in_india` → stage18: State (`state`, stage 3) (Derived from state)
+
+### Food, Civil Supplies and Consumer Affairs Department, Government of Assam
+
+#### Aamar Dukan On Wheels, Assam (`aamar-dukan-on-wheels-assam`) — active, state, assam, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Permanent resident of Assam; educated unemployed youth aged 18 years and above; Minimum educational qualification HSLC or equivalent; Name registered in the Employment Exchange
+- **Exclusions:** Candidates below 18 years or without Employment Exchange registration are not eligible
+- **Machine criteria:** 5 total — Stage 1–8: 4, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `education_level` → stage18: Education (`education_level`, stage 1)
+  - `employment_exchange_registered` → bank (The bank or department will check: registration in the Employment Exchange)
 
 ### Goods and Services Tax Network (GSTN)
 
@@ -1409,6 +1440,20 @@ None.
   - `existing_loan_overdue` → stage18: Overdue loan (`existing_loan_overdue`, stage 8)
   - `current_work` → stage18: What you do now (`current_work`, stage 1)
   - `family_govt_employee` → stage18: Family member in government service (`family_govt_employee`, stage 8)
+
+### Kerala State Minorities Development Finance Corporation (KSMDFC)
+
+#### Self-Employment Loan Scheme for Minority Widows, Divorcees / Abandoned Women (Kerala) (`self-employment-loan-minority-widows-kerala`) — active, state, kerala, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Belongs to a minority community (Muslim, Christian, Buddhist, Sikh, Parsi, Jain); Widow, divorced woman or abandoned woman; age between 20 and 60 years; Annual family income not exceeding Rs 2,50,000
+- **Exclusions:** Kuzhikanam/Verumpattom/Devaswam Verumpattom, pledged land and patta-less agricultural fields are not accepted as collateral; residential land below 4 cents also not accepted
+- **Machine criteria:** 6 total — Stage 1–8: 5, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `gender` → stage18: Gender (`gender`, stage 1)
+  - `minority_community` → stage18: From a notified minority community (`minority_community`, stage 1)
+  - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+  - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
+  - `widow_or_abandoned_woman_verified` → bank (The bank or department will check: widow/divorcee/abandoned or destitute-woman status with certificate)
 
 ### Khadi and Village Industries Commission (KVIC)
 
@@ -2305,12 +2350,27 @@ None.
 
 ### National Jute Board
 
+#### Improved Cultivation and Advanced Retting Exercise (I-CARE), Jute (`icare-jute-cultivation-scheme`) — active, central, west_bengal, bihar, assam, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Small and marginal jute grower registered in the scheme by the Jute Corporation of India with farmer societies/cooperatives/PACSs/KVKs/farmers' clubs; Formal consent to use land for scientific retting pond construction by the State Department; Willingness to adopt scientific cultivation and microbial retting
+- **Machine criteria:** 3 total — Stage 1–8: 2, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `current_work` → stage18: What you do now (`current_work`, stage 1)
+  - `jci_registration_verified` → bank (The bank or department will check: registration as a jute grower with the Jute Corporation of India)
+
 #### Jute Design Resource Centre Scheme (`jute-design-resource-centre-scheme`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** Applicant is a jute artisan, an MSME unit, an exporter, a women SHG, or a Jute Raw Material Centre & Production Centre trained beneficiary; Formal request for sharing of jute bag designs developed/stored by the Jute Design Resource Centre
 - **Exclusions:** Design specifications for trademarked products must be kept confidential; trademark registration costs are borne by the applicant
 - **Machine criteria:** 1 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 0, unmapped: 0.
   - `entity_type` → stage18: Business form (`entity_type`, stage 8) (Derived from entity_type)
+
+#### Jute Diversification Scheme (`jute-diversification-scheme`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Bona fide Indian agency/citizen: reputed registered jute entrepreneur, manufacturer, exporter, merchant trader, NGO, cooperative society, federation, PSU or organisation; At least 3 years' engagement in identification, bulk production, skill training and marketing of jute diversified products; Office/infrastructure requirements (minimum office space with computer/email; 500 sq ft for a Jute Resource-cum-Production Centre) and minimum evaluation marks for selection
+- **Machine criteria:** 2 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `entity_type` → stage18: Business form (`entity_type`, stage 8) (Derived from entity_type)
+  - `jute_experience_verified` → bank (The bank or department will check: at least three years' engagement in jute diversified products (production, training or marketing))
 
 ### National Minorities Development and Finance Corporation - Micro-Finance Scheme
 
@@ -2444,6 +2504,16 @@ None.
   - `artisan_or_handicraft_participant` → stage18: What you will do (`activity_codes`, stage 2) (Derived from activity_codes)
   - `current_nhdp_skill_programme_available` → bank (The bank or department will check: current nhdp skill programme)
 
+### Office of the Development Commissioner (Handlooms)
+
+#### Marketing Incentive under Handloom Marketing Assistance (NHDP) (`handloom-marketing-assistance`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Handloom agency: state-level handloom corporations, apex cooperative societies, national-level organisations, primary weavers' cooperative societies, producer companies, SHGs, JLGs, federations or other eligible handloom entities; Final transaction of product sale is to the consumer, using Handloom Mark or India Handloom Brand; Average handloom-product sales turnover of the last 3 years is used for incentive calculation
+- **Exclusions:** Sales by one handloom agency to another, agency-to-apex/federation/corporation sales, sales to government departments/agencies, and barter sales are not eligible
+- **Machine criteria:** 2 total — Stage 1–8: 1, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `entity_type` → stage18: Business form (`entity_type`, stage 8) (Derived from entity_type)
+  - `handloom_mark_verified` → bank (The bank or department will check: Handloom Mark / India Handloom Brand usage and final consumer sale transaction)
+
 ### Office of the Development Commissioner (MSME)
 
 #### Udyam Registration (`udyam-registration`) — active, central, India, checked 2026-10-18 (amber (51d)), packs: food, livestock_fisheries, agri, manufacturing, services_retail, tech_lite
@@ -2530,6 +2600,17 @@ None.
   - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
   - `has_disability` → stage18: Person with disability (`has_disability`, stage 1)
   - `age_years` → stage18: Your age (`applicant_age_years`, stage 1)
+
+### Social Welfare Department, Government of Jammu and Kashmir
+
+#### AASRA Scheme, Jammu and Kashmir (`aasra-jammu-kashmir`) — active, state, jammu_kashmir, checked 2026-12-09 (fresh (0d)), packs: —
+
+- **Conditions:** Permanent resident of the Union Territory of Jammu and Kashmir; Widow or destitute residing in the UT, or breadwinner of a BPL family with total annual income below Rs 75,000 and no other income source (income certificate)
+- **Machine criteria:** 4 total — Stage 1–8: 3, Stage 9: 0, never-asked: 0, bank checks: 1, unmapped: 0.
+  - `state` → stage18: State (`state`, stage 3)
+  - `permanent_resident_of_state` → stage18: Permanent resident of the state (`permanent_resident_of_state`, stage 3)
+  - `annual_family_income_band` → stage18: Yearly family income (`annual_family_income_band`, stage 1)
+  - `widow_or_abandoned_woman_verified` → bank (The bank or department will check: widow/divorcee/abandoned or destitute-woman status with certificate)
 
 ### Technology Development Board
 
