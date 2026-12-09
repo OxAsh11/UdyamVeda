@@ -14,7 +14,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 ## Catalog totals
 
 - Schemes: **272** — by status: active 234, paused 18, closed 12, pending_renewal 8.
-- Freshness at generation: fresh ≤30d **165**, amber 31–60d **44**, stale >60d **63**, never checked **0**.
+- Freshness at generation: fresh ≤30d **168**, amber 31–60d **44**, stale >60d **60**, never checked **0**.
 - Machine criteria (distinct scheme×field): **1040**. Decidable from Stage 1–8 facts alone: **447 (43%)**.
 - Schemes fully decidable from Stage 1–8 with no bank/unmapped/never criteria: **50**.
 - Schemes with at least one unmapped criterion: **0**. Schemes reading a never-asked fact: **0**.
@@ -23,7 +23,7 @@ Regenerate after any rules/facts change: `npx tsx scripts/mvp-eligibility-map.ts
 
 - Most central-scheme criteria are **bank/department checks (572 of 1040)**, not onboarding facts: project-category, institution-eligibility and similar fields were deliberately left to the bank/department during normalization. The engine therefore hides bank-only untagged records unless entity type and project size were actually tested. Converting the highest-frequency bank fields below into derivations from Stage 1–8 facts is the highest-leverage backlog item — ahead of any new questions.
 - Only **21** criteria need a Stage 9 detail. Stage 9 is a short, gated list by design; do not grow it for criteria a bank will decide anyway.
-- **63 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
+- **60 schemes are stale (>60 days).** A scheme shown to a founder must carry its last-checked date wherever it appears (detail page), and stale flagships should be re-verified before their rules are deepened.
 
 ### Most frequent bank-check fields (conversion candidates)
 
@@ -80,16 +80,13 @@ None.
 | IN-SPACe Seed Fund Scheme (`in-space-seed-fund`) | Indian National Space Promotion and Authorisation Centre (IN-SPACe) | active | 2026-09-09 | [source](https://www.inspace.gov.in/) |
 | Startup India Investor Connect (`startup-india-investor-connect`) | Department for Promotion of Industry and Internal Trade - Startup India | active | 2026-09-09 | [source](https://www.startupindia.gov.in/content/sih/en/about-startup-india-initiative.html) |
 | Legal Metrology Model Approval for Weights and Measures (Section 22) (`legal-metrology-model-approval-weights-measures-section-22`) | Department of Consumer Affairs - Legal Metrology | active | 2026-09-09 | [source](https://lm.doca.gov.in/model/) |
-| Startup India MAARG Mentorship (`startup-india-maarg-mentorship`) | Department for Promotion of Industry and Internal Trade - Startup India | active | 2026-09-09 | [source](https://maarg.startupindia.gov.in/) |
 | Micro and Small Enterprises Cluster Development Programme (MSE-CDP) (`micro-and-small-enterprises-cluster-development-programme`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | active | 2026-09-09 | [source](https://www.my.msme.gov.in/MyMsme/Reg/COM_ClusterForm.aspx) |
 | NSIC Consortia & Tender Marketing Scheme (`nsic-consortia-and-tender-marketing-scheme`) | National Small Industries Corporation - Ministry of Micro, Small and Medium Enterprises | active | 2026-09-09 | [source](https://www.msme.gov.in/offerings) |
 | GEN-NEXT Support for Innovative Startups (GENESIS) (`meity-genesis-gen-next-support-for-innovative-startups`) | Ministry of Electronics and Information Technology - GENESIS | active | 2026-09-09 | [source](https://msh.meity.gov.in/schemes/genesis) |
 | Integrated Cold Chain and Value Addition Infrastructure (PMKSY) (`mofpi-integrated-cold-chain-value-addition-pmksy`) | Ministry of Food Processing Industries - PMKSY | paused | 2026-09-09 | [source](https://mofpi.gov.in/en/Schemes/cold-chain/pattern-assistance-0) |
-| Creation/Expansion of Food Processing and Preservation Capacities (CEFPPC) (`mofpi-cefppc-food-processing-preservation-capacities-pmksy`) | Ministry of Food Processing Industries - PMKSY | active | 2026-09-09 | [source](https://mofpi.gov.in/en/Schemes/creation-expansion-food-processing-preservation-capacities-unit-scheme) |
 | Creation of Infrastructure for Agro Processing Clusters (APC) (`mofpi-agro-processing-cluster-pmksy`) | Ministry of Food Processing Industries - PMKSY | active | 2026-09-09 | [source](https://www.mofpi.gov.in/en/announcements/operational-guidelines-scheme-creation-infrastructure-agro-processing-clusters-apc) |
 | Financial Assistance to CBG Producers for Biomass Aggregation Machinery (BAM) (`mopng-cbg-biomass-aggregation-machinery`) | Ministry of Petroleum and Natural Gas - CBG/BAM | paused | 2026-09-09 | [source](https://mopng.gov.in/files/natural-gas/policies-and-guidelines/Revised-scheme-guideline.pdf) |
 | Promotion of MSMEs in North Eastern Region and Sikkim (`msme-promotion-north-eastern-region-sikkim-infrastructure`) | Ministry of Micro, Small and Medium Enterprises - Promotion of MSMEs in NER and Sikkim | active | 2026-09-09 | [source](https://ner-promotion.msme.gov.in/NERegion/NERLoginNew.aspx) |
-| MSME Technology Centres, Tool Rooms and Extension Centres (`msme-technology-centres-tool-rooms-extension-centres`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | active | 2026-09-09 | [source](https://dcmsme.gov.in/CLCS_TUS_Scheme/Tool_Room_Tech_Institutions/Scheme_Guidelines.aspx) |
 | Nandini Sahakar - Women Cooperative Enterprise and Credit Support (`nandini-sahakar-women-cooperative-enterprise-support`) | National Cooperative Development Corporation - Nandini Sahakar | active | 2026-09-09 | [source](https://ncdc.in/documents/other/Nandini-Sahakar-Scheme-Eng-01.11.2021.pdf) |
 | PRIP Component A - NIPER Centres of Excellence (`prip-component-a-niper-centres-of-excellence`) | Department of Pharmaceuticals | active | 2026-09-09 | [source](https://pharma-dept.gov.in/schemes/scheme-promotion-research-and-innovation-pharma-medtech-sector-prip) |
 | SMDI - Medical Device Clinical Studies Support Scheme (`smdi-medical-device-clinical-studies-support`) | Department of Pharmaceuticals | active | 2026-09-09 | [source](https://pharma-dept.gov.in/schemes/scheme-strengthening-medical-device-industry) |
@@ -103,8 +100,11 @@ None.
 | Performance and Credit Rating Scheme for Micro and Small Enterprises (`performance-and-credit-rating-scheme-for-micro-and-small-enterprises`) | National Small Industries Corporation - Ministry of Micro, Small and Medium Enterprises | active | 2026-09-09 | [source](https://my.msme.gov.in/MyMsmeMob/MsmeScheme/Pages/1_2_0.html) |
 | Public Procurement Policy for Micro and Small Enterprises (MSEs) (`public-procurement-policy-for-micro-and-small-enterprises`) | Ministry of Micro, Small and Medium Enterprises | active | 2026-09-09 | [source](https://my.msme.gov.in/MyMsme/Reg/PPP_Home.aspx) |
 | MSME Trade Enablement and Marketing (TEAM) Initiative (`msme-trade-enablement-and-marketing-team-initiative`) | Ministry of Micro, Small and Medium Enterprises - RAMP | active | 2026-09-09 | [source](https://ramp.msme.gov.in/ramp/RAMP-initiative/msme-team-initiative/msme-team-initiative) |
+| MSE Scheme on Online Dispute Resolution (MSE-ODR) (`mse-online-dispute-resolution-scheme`) | Ministry of Micro, Small and Medium Enterprises - RAMP | active | 2026-09-09 | [source](https://ramp.msme.gov.in/ramp/index.php/RAMP-initiative/mse-odr/mse-odr-scheme) |
+| MSE Scheme for Promotion and Investment in Circular Economy (MSE SPICE) (`mse-scheme-for-promotion-and-investment-in-circular-economy`) | Ministry of Micro, Small and Medium Enterprises - RAMP | active | 2026-09-09 | [source](https://ramp.msme.gov.in/ramp/RAMP-initiative/mse-spice/mse-spice) |
+| MSE Green Investment and Financing for Transformation (MSE GIFT) (`mse-green-investment-and-financing-for-transformation`) | Ministry of Micro, Small and Medium Enterprises - RAMP | active | 2026-09-09 | [source](https://ramp.msme.gov.in/ramp/RAMP-initiative/mse-gift/gift-risk-sharing-facility-coverage-rsf) |
 
-…and 23 more stale schemes (see the full table below).
+…and 20 more stale schemes (see the full table below).
 
 ## Web spot-checks (2026-12-09)
 
@@ -255,10 +255,10 @@ None.
 | Micro Credit Finance Scheme, Maharashtra (LIDCOM) (`micro-credit-finance-lidcom-maharashtra`) | Leather Industries Development Corporation (LIDCOM), Government of Maharashtra | state (maharashtra) | active | fresh (0d) | 5 / 4 / 0 / 1 / 0 | — |
 | Micro Credit Finance Scheme (NSFDC) (`micro-credit-finance-nsfdc`) | National Scheduled Castes Finance and Development Corporation (NSFDC) | central (India) | active | fresh (0d) | 3 / 3 / 0 / 0 / 0 | — |
 | Scheme for Promotion of Surface Coal/Lignite Gasification Projects (2026 RFP) (`ministry-of-coal-surface-coal-lignite-gasification`) | Ministry of Coal - Surface Coal/Lignite Gasification | central (India) | active | fresh (0d) | 6 / 1 / 0 / 5 / 0 | — |
-| Production Linked Incentive Scheme for Drones and Drone Components (Closed) (`moca-production-linked-incentive-drones-components-closed`) | Ministry of Civil Aviation - Drone PLI | central (India) | closed | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
+| Production Linked Incentive Scheme for Drones and Drone Components (Closed) (`moca-production-linked-incentive-drones-components`) | Ministry of Civil Aviation - Drone PLI | central (India) | closed | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | MoEFCC Environmental Clearance through PARIVESH (`moefcc-parivesh-environmental-clearance`) | Ministry of Environment, Forest and Climate Change - Environmental Impact Assessment | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
 | Creation of Infrastructure for Agro Processing Clusters (APC) (`mofpi-agro-processing-cluster-pmksy`) | Ministry of Food Processing Industries - PMKSY | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
-| Creation/Expansion of Food Processing and Preservation Capacities (CEFPPC) (`mofpi-cefppc-food-processing-preservation-capacities-pmksy`) | Ministry of Food Processing Industries - PMKSY | central (India) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
+| Creation/Expansion of Food Processing and Preservation Capacities (CEFPPC) (`mofpi-cefppc-food-processing-preservation-capacities-pmksy`) | Ministry of Food Processing Industries - PMKSY | central (India) | active | fresh (0d) | 4 / 0 / 0 / 4 / 0 | — |
 | Integrated Cold Chain and Value Addition Infrastructure (PMKSY) (`mofpi-integrated-cold-chain-value-addition-pmksy`) | Ministry of Food Processing Industries - PMKSY | central (India) | paused | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | PM-eBus Sewa: PPP Urban Electric Bus and Mobility Procurement Access (`mohua-pm-ebus-sewa-ppp-urban-transport-access`) | Ministry of Housing and Urban Affairs (MoHUA) | central (India) | active | amber (52d) | 5 / 0 / 0 / 5 / 0 | — |
 | ADEETIE - Assistance for Deployment of Energy Efficient Technologies in MSMEs (`mop-adeetie-energy-efficiency-msme`) | Ministry of Power - Bureau of Energy Efficiency (ADEETIE) | central (India) | active | amber (52d) | 7 / 1 / 0 / 6 / 0 | — |
@@ -274,7 +274,7 @@ None.
 | Promotion of MSMEs in North Eastern Region and Sikkim (`msme-promotion-north-eastern-region-sikkim-infrastructure`) | Ministry of Micro, Small and Medium Enterprises - Promotion of MSMEs in NER and Sikkim | central (India, North Eastern Region, Sikkim) | active | STALE (91d) | 4 / 0 / 0 / 4 / 0 | — |
 | MSME Samadhaan - Delayed Payment Assistance (`msme-samadhaan-delayed-payment-assistance`) | Ministry of Micro, Small and Medium Enterprises - MSME Samadhaan | central (India) | active | amber (52d) | 3 / 2 / 0 / 1 / 0 | — |
 | MSME Sustainable (ZED) Certification (`msme-sustainable-zed-certification`) | Office of the Development Commissioner (MSME) - ZED | central (India) | pending_renewal | fresh (0d) | 2 / 2 / 0 / 0 / 0 | — |
-| MSME Technology Centres, Tool Rooms and Extension Centres (`msme-technology-centres-tool-rooms-extension-centres`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
+| MSME Technology Centres, Tool Rooms and Extension Centres (`msme-technology-centres-tool-rooms-extension-centres`) | Ministry of Micro, Small and Medium Enterprises - Development Commissioner | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | MSME Tool Rooms and Technology Centres (`msme-tool-rooms-and-technology-centres`) | Ministry of Micro, Small and Medium Enterprises - Tool Rooms and Technology Centres | central (India) | active | STALE (91d) | 2 / 0 / 0 / 2 / 0 | — |
 | MSME Trade Enablement and Marketing (TEAM) Initiative (`msme-trade-enablement-and-marketing-team-initiative`) | Ministry of Micro, Small and Medium Enterprises - RAMP | central (India) | active | STALE (91d) | 3 / 1 / 0 / 2 / 0 | — |
 | Mukhyamantri Gram Parivahan Yojana, Bihar (`mukhyamantri-gram-parivahan-yojana`) | Transport Department, Government of Bihar | state (bihar) | active | fresh (0d) | 6 / 5 / 0 / 1 / 0 | — |
@@ -373,7 +373,7 @@ None.
 | Startup Accelerator of MeitY for Product Innovation, Development and Growth (SAMRIDH) (`startup-accelerator-meity-samridh`) | MeitY Startup Hub - SAMRIDH | central (India) | active | STALE (91d) | 2 / 0 / 1 / 1 / 0 | What you will do; Builds a new or improved product or process |
 | Startup India Fund of Funds 2.0 (`startup-india-fund-of-funds-2`) | Department for Promotion of Industry and Internal Trade - Startup India | central (India) | active | STALE (91d) | 5 / 1 / 0 / 4 / 0 | — |
 | Startup India Investor Connect (`startup-india-investor-connect`) | Department for Promotion of Industry and Internal Trade - Startup India | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
-| Startup India MAARG Mentorship (`startup-india-maarg-mentorship`) | Department for Promotion of Industry and Internal Trade - Startup India | central (India) | active | STALE (91d) | 3 / 0 / 0 / 3 / 0 | — |
+| Startup India MAARG Mentorship (`startup-india-maarg-mentorship`) | Department for Promotion of Industry and Internal Trade - Startup India | central (India) | active | fresh (0d) | 3 / 0 / 0 / 3 / 0 | — |
 | Startup India Seed Fund Scheme (`startup-india-seed-fund-scheme`) | Department for Promotion of Industry and Internal Trade (DPIIT) | central (India) | closed | fresh (0d) | 4 / 1 / 1 / 2 / 0 | Date of incorporation; Running since |
 | Start-up Village Entrepreneurship Programme (SVEP) (`startup-village-entrepreneurship-programme`) | DAY-NRLM - Start-up Village Entrepreneurship Programme | central (India) | active | amber (52d) | 3 / 1 / 0 / 2 / 0 | — |
 | Technology Development Board Technology Commercialisation Finance (`technology-development-board-technology-commercialisation-finance`) | Technology Development Board | central (India) | active | amber (52d) | 4 / 0 / 0 / 4 / 0 | — |
@@ -997,7 +997,7 @@ None.
   - `startup_profile_complete` → bank (The bank or department will check: startup profile)
   - `investor_data_sharing_consent` → bank (The bank or department will check: investor data sharing consent)
 
-#### Startup India MAARG Mentorship (`startup-india-maarg-mentorship`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### Startup India MAARG Mentorship (`startup-india-maarg-mentorship`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** startup must complete the current Startup India or MAARG onboarding route; mentor matching depends on the current platform profile, stated needs and available mentors; the startup must follow platform communication, consent and conduct terms; a mentor match or session is not guaranteed
 - **Exclusions:** cash-grant or loan claims; guaranteed mentor, investment, customer, regulatory or commercial outcome
@@ -2065,7 +2065,7 @@ None.
 
 ### Ministry of Civil Aviation - Drone PLI
 
-#### Production Linked Incentive Scheme for Drones and Drone Components (Closed) (`moca-production-linked-incentive-drones-components-closed`) — closed, central, India, checked 2026-12-09 (fresh (0d)), packs: —
+#### Production Linked Incentive Scheme for Drones and Drone Components (Closed) (`moca-production-linked-incentive-drones-components`) — closed, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** applicant must be a company registered in India and manufacture qualifying drones or drone components; eligible products include drones, airframes, propulsion, power systems, batteries, navigation, control, communication, cameras, sensors, spraying/payload and safety components; the list may change; Indian MSME/startup annual sales turnover threshold was INR 2 crore for drones and INR 0.5 crore for components; Indian non-MSME annual sales turnover threshold was INR 4 crore for drones and INR 1 crore for components; component manufacturer must establish that the component is used solely in drone manufacturing; eligible value addition in India must reach at least 40% of eligible sales turnover for the relevant financial year
 - **Machine criteria:** 4 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
@@ -2262,7 +2262,7 @@ None.
   - `current_apc_eoi_open_or_route_verified` → bank (The bank or department will check: current apc eoi open or route)
   - `cluster_finance_and_statutory_documents_ready` → bank (The bank or department will check: cluster finance and statutory documents)
 
-#### Creation/Expansion of Food Processing and Preservation Capacities (CEFPPC) (`mofpi-cefppc-food-processing-preservation-capacities-pmksy`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: food, agri
+#### Creation/Expansion of Food Processing and Preservation Capacities (CEFPPC) (`mofpi-cefppc-food-processing-preservation-capacities-pmksy`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: food, agri
 
 - **Conditions:** the project must create, modernise or expand an eligible processing or preservation unit; applications are invited through EOI from time to time and are not continuously open by default; the eligible project-cost base, promoter contribution, term loan, capacity and statutory evidence must satisfy the current guidelines; approved project support is not the same as a personal grant or operating subsidy
 - **Machine criteria:** 4 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 4, unmapped: 0.
@@ -2396,7 +2396,7 @@ None.
   - `cluster_or_collective_proposal` → bank (The bank or department will check: cluster or collective proposal)
   - `eligible_implementing_body` → bank (The bank or department will check: eligible implementing body)
 
-#### MSME Technology Centres, Tool Rooms and Extension Centres (`msme-technology-centres-tool-rooms-extension-centres`) — active, central, India, checked 2026-09-09 (STALE (91d)), packs: —
+#### MSME Technology Centres, Tool Rooms and Extension Centres (`msme-technology-centres-tool-rooms-extension-centres`) — active, central, India, checked 2026-12-09 (fresh (0d)), packs: —
 
 - **Conditions:** the requested service must be offered by a relevant Technology Centre or Extension Centre; the business or participant must satisfy the selected centre's service, training, sector, location and documentation requirements; centre capacity, fees, concessions and local programme schedule must be confirmed directly; institutional establishment and expansion targets do not create an automatic business grant or service entitlement
 - **Machine criteria:** 3 total — Stage 1–8: 0, Stage 9: 0, never-asked: 0, bank checks: 3, unmapped: 0.
