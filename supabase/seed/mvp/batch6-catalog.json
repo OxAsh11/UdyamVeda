@@ -1,0 +1,435 @@
+{
+  "_note": "Batch 6 expansion (2026-12-09) from the myScheme scrape, verified against official sources: NBCFDC General Loan Scheme page (Backward Classes entrepreneur, family income up to Rs 3 lakh, loan up to Rs 15 lakh, NBCFDC 85% + partner/beneficiary 15%, 6-8% interest, 8 years); UP Empowerment of Persons with Disabilities dept (Artificial Limbs grant up to Rs 8,000 / Rs 10,000 multi-disability; Motorized Tricycle grant up to Rs 25,000, age 16+, income up to Rs 1.5 lakh, disability 80%+, once only); Jharkhand Labour dept JBOCWW Cycle Sahayata (women construction workers 18-60, 90+ days work, once); Bihar Horticulture DBT (Makhana seed 75% subsidy Rs 4,950-5,737.50/ha in 11 districts; Mushroom kits Rs 60 at 90% subsidy + training); Maharashtra Namo Shetkari (PM-KISAN-eligible farmer families, Rs 2,000/instalment state top-up). Deferred: Krishi Input Anudan (event-based), Nari Shakti (umbrella welfare).",
+  "_reason": "claude-code:catalog-batch6-2026-12-09",
+  "packs": {
+    "nbcfdc-general-loan-scheme": ["food", "livestock_fisheries", "agri", "manufacturing", "services_retail"],
+    "artificial-limbs-assistive-equipments-up": ["food", "livestock_fisheries", "agri", "manufacturing", "services_retail"],
+    "free-motorized-tricycle-pwd-up": ["food", "livestock_fisheries", "agri", "manufacturing", "services_retail"],
+    "cycle-sahayata-yojana-jharkhand": ["services_retail", "manufacturing", "artisan"],
+    "makhana-beej-vitaran-bihar": ["agri"],
+    "mushroom-kit-vitaran-bihar": ["agri", "food"],
+    "namo-shetkari-mahasanman-nidhi-yojana": ["agri", "livestock_fisheries"]
+  },
+  "new_records": [
+    {
+      "slug": "nbcfdc-general-loan-scheme",
+      "name": "General Term Loan Scheme (NBCFDC)",
+      "opportunity_type": "loan",
+      "status": "active",
+      "coverage": "central",
+      "locations": ["India"],
+      "canonical_url": "https://nbcfdc.gov.in/loanform/en",
+      "authority": { "name": "National Backward Classes Finance and Development Corporation (NBCFDC)", "level": "central", "department": "Ministry of Social Justice and Empowerment", "official_url": "https://nbcfdc.gov.in" },
+      "version": {
+        "title": "NBCFDC General Loan — term loans for Backward Classes entrepreneurs",
+        "summary": "Term loans up to Rs 15 lakh (NBCFDC financing 85% of project cost) at 6–8% per annum for Backward Classes entrepreneurs for agriculture-allied activities, small business, artisan/traditional occupations, transport, services and technical trades, with family income up to Rs 3 lakh.",
+        "objective": "Provide concessional term finance to Backward Classes entrepreneurs through State Channelising Agencies for income-generating ventures.",
+        "legal_basis": "NBCFDC lending scheme of the Ministry of Social Justice and Empowerment, implemented through SCAs/channel partners and banks.",
+        "eligibility": {
+          "conditions": [
+            "Entrepreneur belonging to Backward Classes as notified by Central/State Government",
+            "Annual family income up to Rs 3,00,000",
+            "Income-generating activity: agriculture and allied, small business/artisan/traditional occupation, transport, service sector, or technical/professional trade"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply through the State Channelising Agency, channel partner or bank; NBCFDC finances 85% of project cost at concessional rates (6–8% by loan amount), repayment in quarterly instalments over up to 8 years including moratorium.",
+          "fees": "No application fee is stated.",
+          "portal": "https://nbcfdc.gov.in"
+        },
+        "fine_print": { "pattern": "NBCFDC loan 85% of project cost; channel partner/beneficiary contribution 15%; interest 6–8% per annum depending on amount; maximum repayment 8 years including 6-month moratorium." },
+        "benefit_summary": {
+          "summary": "Term loan up to Rs 15 lakh at 6–8% for Backward Classes entrepreneurs with family income up to Rs 3 lakh.",
+          "headline": "Loan up to Rs 15 lakh at 6–8% for Backward Classes entrepreneurs",
+          "types": ["loan"]
+        },
+        "completeness": 0.96
+      },
+      "benefits": [{ "benefit_type": "loan", "label": "Term loan up to Rs 15,00,000 (85% of project cost) at 6–8% per annum", "amount_max": 1500000 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Caste/community certificate (Backward Classes) and income certificate (up to Rs 3 lakh)", "required": true },
+        { "requirement_type": "project_readiness", "name": "Project report for the income-generating activity", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar and bank details", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Apply through your State Channelising Agency or channel partner" },
+        { "step_number": 2, "title": "Scrutiny of category, income and project documents" },
+        { "step_number": 3, "title": "Loan sanctioned and disbursed in instalments" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through SCAs and channel partners." }],
+      "sources": [
+        { "url": "https://nbcfdc.gov.in/loanform/en", "kind": "agency", "title": "NBCFDC: General Loan Scheme", "anchor": "Loan assistance of up to Rs 15,00,000/- for income-generating activities; NBCFDC finances 85% of the project cost; concessional interest rates ranging from 6% to 8%", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
+          { "field": "social_category", "operator": "in", "value": ["obc", "ebc"] },
+          { "field": "annual_family_income_band", "operator": "in", "value": ["up_to_72k", "72k_1l", "1l_2l", "2l_3l"] }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "artificial-limbs-assistive-equipments-up",
+      "name": "Artificial Limbs / Assistive Equipments Scheme, Uttar Pradesh",
+      "opportunity_type": "grant",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["uttar_pradesh"],
+      "canonical_url": "https://uphwd.gov.in/article/en/accessories-planning",
+      "authority": { "name": "Empowerment of Persons with Disabilities Department, Government of Uttar Pradesh", "level": "state", "official_url": "https://uphwd.gov.in" },
+      "version": {
+        "title": "Artificial limbs and assistive equipment grant (UP)",
+        "summary": "Financial grant up to Rs 8,000 for artificial limbs and auxiliary equipment for persons with 40%+ certified disability who are residents of Uttar Pradesh (up to Rs 10,000 for multiple disabilities/multiple aids).",
+        "objective": "Provide artificial limbs and assistive equipment to persons with disabilities in Uttar Pradesh.",
+        "legal_basis": "Empowerment of Persons with Disabilities Department, Government of Uttar Pradesh scheme.",
+        "eligibility": {
+          "conditions": [
+            "Resident of Uttar Pradesh with any disability of minimum 40%, certified by the competent authority",
+            "Medical officer recommendation for the required artificial limb/accessory",
+            "Not benefited from Government/State/local-body equipment assistance in the last three years (one year for regular students)"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply on the prescribed form (dept portal) with disability certificate, medical recommendation and income documents.",
+          "fees": "No application fee is stated.",
+          "portal": "https://uphwd.gov.in"
+        },
+        "fine_print": { "grant": "Maximum financial grant Rs 8,000 for artificial limbs/auxiliary equipment; up to Rs 10,000 in one go for multi-disability or multiple aids/equipment." },
+        "benefit_summary": {
+          "summary": "Grant up to Rs 8,000 (Rs 10,000 for multiple aids) for artificial limbs and assistive equipment for UP residents with 40%+ disability.",
+          "headline": "Up to Rs 8,000–10,000 grant for artificial limbs and assistive equipment",
+          "types": ["grant"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "grant", "label": "Financial grant up to Rs 8,000 for artificial limbs/equipment (up to Rs 10,000 for multiple aids)", "amount_max": 10000 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Disability certificate (40%+) and medical officer recommendation", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar and UP residence proof (income certificate as prescribed)", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Get disability certification and medical recommendation for the aid" },
+        { "step_number": 2, "title": "Apply on the prescribed form to the department/district office" },
+        { "step_number": 3, "title": "Grant released for the equipment" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through the UP Empowerment of Persons with Disabilities Department." }],
+      "sources": [
+        { "url": "https://uphwd.gov.in/article/en/accessories-planning", "kind": "agency", "title": "UP PwD Dept: Artificial Limbs/Assistive Equipments", "anchor": "Maximum amount of financial grant will be Rs.8,000/- for purchase of artificial limbs and auxiliary equipment; Rs.10,000/- for multi-disability/multiple aids", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "uttar_pradesh" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "has_disability", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "free-motorized-tricycle-pwd-up",
+      "name": "Free Motorized Tricycle Scheme for Persons with Disabilities, Uttar Pradesh",
+      "opportunity_type": "grant",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["uttar_pradesh"],
+      "canonical_url": "https://hwd.uphq.in/Upkvib/images/MOTORIZED%20TRICYCLE%20SCHEME%20DETAILS.pdf",
+      "authority": { "name": "Empowerment of Persons with Disabilities Department, Government of Uttar Pradesh", "level": "state", "official_url": "https://uphwd.gov.in" },
+      "version": {
+        "title": "Free motorized tricycle for persons with disabilities (UP)",
+        "summary": "Grant of the actual price of a motorized tricycle or Rs 25,000, whichever is less, once in a lifetime, for UP residents aged 16+ with 80%+ certified disability and family income up to Rs 1.5 lakh.",
+        "objective": "Provide motorized tricycles to severely disabled residents of Uttar Pradesh for mobility.",
+        "legal_basis": "Empowerment of Persons with Disabilities Department, Government of Uttar Pradesh scheme.",
+        "eligibility": {
+          "conditions": [
+            "Resident of Uttar Pradesh; age 16 years or above",
+            "Disability of 80% or more, certified by the Chief Medical Officer of the district",
+            "Family annual income from all sources not exceeding Rs 1,50,000",
+            "Benefit only once; not previously benefited with a motorized tricycle from Government/local bodies/MP/MLA funds"
+          ],
+          "exclusions": [
+            "Obtaining the tricycle/funds through false information or fake records leads to recovery"
+          ]
+        },
+        "application": {
+          "route": "Apply with disability certificate (CMO), income and residence documents; grant is capped at the actual price or Rs 25,000, whichever is less.",
+          "fees": "No application fee is stated.",
+          "portal": "https://uphwd.gov.in"
+        },
+        "fine_print": { "grant": "Maximum grant is the actual price of the motorized tricycle or Rs 25,000, whichever is less; any excess cost is borne by the beneficiary. One-time benefit only." },
+        "benefit_summary": {
+          "summary": "One-time grant up to Rs 25,000 for a motorized tricycle for UP residents aged 16+ with 80%+ disability and family income up to Rs 1.5 lakh.",
+          "headline": "Motorized tricycle grant up to Rs 25,000 (once) for 80%+ disability",
+          "types": ["grant"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "grant", "label": "Motorized tricycle grant up to Rs 25,000 (actual price or Rs 25,000, whichever is less), once in a lifetime", "amount_max": 25000 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "CMO-certified disability certificate (80%+) and income certificate (up to Rs 1.5 lakh)", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar, age proof (16+) and UP residence proof", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Get CMO disability certification (80%+) and income certificate" },
+        { "step_number": 2, "title": "Apply to the PwD department/district office" },
+        { "step_number": 3, "title": "Motorized tricycle provided against the grant" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through the UP PwD Department." }],
+      "sources": [
+        { "url": "https://hwd.uphq.in/Upkvib/images/MOTORIZED%20TRICYCLE%20SCHEME%20DETAILS.pdf", "kind": "guideline", "title": "UP Motorized Tricycle Scheme details (PwD Dept)", "anchor": "Maximum grant amount is the motorized actual price of tricycles or Rs 25,000/- whichever minimum; disability 80% or more; family income not exceeding Rs 1,50,000", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "uttar_pradesh" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "has_disability", "operator": "equals", "value": true },
+          { "field": "age_years", "operator": "greater_than_or_equal", "value": 16 },
+          { "field": "annual_family_income_band", "operator": "in", "value": ["up_to_72k", "72k_1l", "1l_2l"] }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "cycle-sahayata-yojana-jharkhand",
+      "name": "Cycle Sahayata Yojana, Jharkhand (JBOCWW)",
+      "opportunity_type": "grant",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["jharkhand"],
+      "canonical_url": "https://shramadhan.jharkhand.gov.in/home",
+      "authority": { "name": "Jharkhand Building and Other Construction Workers Welfare Board", "level": "state", "department": "Labour, Employment, Training and Skill Development Department, Government of Jharkhand", "official_url": "https://shramadhan.jharkhand.gov.in" },
+      "version": {
+        "title": "Cycle assistance for women construction workers (JBOCWW)",
+        "summary": "Cycle assistance for women construction workers (masons, carpenters, electricians, porters, painters etc.) registered with the Jharkhand Building and Other Construction Workers Welfare Board with at least 90 days of work.",
+        "objective": "Provide a bicycle to women construction workers for commuting to work sites under the JBOCWW welfare schemes.",
+        "legal_basis": "Jharkhand Building and Other Construction Workers Welfare Board scheme (Labour Department).",
+        "eligibility": {
+          "conditions": [
+            "Woman domiciled in Jharkhand, aged 18–60 years",
+            "Registered worker with the JBOCWW Board, engaged in construction work (mason, carpenter, electrician, porter, painter etc.) with at least 90 days of work",
+            "Not already availed of this scheme's benefit"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply through the JBOCWW Board / Shramadhan portal with registration and work documents.",
+          "fees": "No application fee is stated.",
+          "portal": "https://shramadhan.jharkhand.gov.in"
+        },
+        "fine_print": { "assistance": "Bicycle assistance to eligible registered women construction workers; amount/mode as per current Board norms — confirm at the district labour office." },
+        "benefit_summary": {
+          "summary": "Bicycle assistance for registered women construction workers aged 18–60 with 90+ days of construction work in Jharkhand.",
+          "headline": "Free bicycle assistance for registered women construction workers",
+          "types": ["grant"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "grant", "label": "Bicycle assistance for registered women construction workers (amount as per Board norms)" }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Active JBOCWW registration and construction-work proof (90+ days)", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar, age proof (18–60) and Jharkhand domicile proof", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Ensure JBOCWW registration is active with 90+ days of work recorded" },
+        { "step_number": 2, "title": "Apply through the Board/Shramadhan portal" },
+        { "step_number": 3, "title": "Bicycle assistance released" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Applications through the JBOCWW Board." }],
+      "sources": [
+        { "url": "https://shramadhan.jharkhand.gov.in/home", "kind": "agency", "title": "Jharkhand Labour Dept: Cycle Sahayata Yojana (JBOCWW)", "anchor": "Woman, 18-60 years, registered worker with JBOCWW Board engaged in construction work for at least 90 days", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "jharkhand" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "gender", "operator": "equals", "value": "woman" },
+          { "field": "age_years", "operator": "greater_than_or_equal", "value": 18 },
+          { "field": "age_years", "operator": "less_than_or_equal", "value": 60 },
+          { "field": "jbocww_registered", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "makhana-beej-vitaran-bihar",
+      "name": "Makhana Beej Vitaran Yojana, Bihar",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["bihar"],
+      "canonical_url": "https://horticulture.bihar.gov.in/HortMIS/Makhana/OnlineAppMakhanaSeedDistribution.aspx",
+      "authority": { "name": "Horticulture Department, Government of Bihar", "level": "state", "official_url": "https://horticulture.bihar.gov.in" },
+      "version": {
+        "title": "Makhana seed distribution subsidy (Bihar)",
+        "summary": "Subsidised makhana seed (30 kg/ha) for farmers in 11 north-Bihar districts: subsidy of Rs 4,950/ha (75%) for Swarn Vaidehi and Rs 5,737.50/ha (75%) for Sabour Makhana-1, for land holdings of 0.25–10 acres.",
+        "objective": "Expand makhana cultivation with quality seed at subsidised rates in Bihar's leading makhana districts.",
+        "legal_basis": "Horticulture Department, Government of Bihar state scheme (DBT agriculture portal).",
+        "eligibility": {
+          "conditions": [
+            "Farmer in Katihar, Purnia, Madhubani, Kishanganj, Supaul, Araria, Madhepura, Saharsa, Darbhanga, Sitamarhi or Khagaria district",
+            "Agricultural land between 0.25 acres (0.1 ha) and 10 acres (4 ha); registered on the DBT portal",
+            "Ryot farmers on land documents; non-ryot farmers on contract form; first-come-first-served (30% women participation target)"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply online on the Horticulture Department DBT portal with land documents/contract and Aadhaar-linked bank account.",
+          "fees": "No application fee is stated.",
+          "portal": "https://dbtagriculture.bihar.gov.in"
+        },
+        "fine_print": { "subsidy": "Seed of recommended varieties at 30 kg/ha: subsidy Rs 4,950/ha (75%) for Swarn Vaidehi; Rs 5,737.50/ha (75%) for Sabour Makhana-1." },
+        "benefit_summary": {
+          "summary": "75% subsidy on makhana seed (Rs 4,950–5,737.50 per hectare) for farmers with 0.25–10 acres in 11 Bihar districts.",
+          "headline": "75% subsidy on makhana seed (Rs 4,950–5,737.50/ha)",
+          "types": ["capital_subsidy"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "capital_subsidy", "label": "75% subsidy on makhana seed: Rs 4,950/ha (Swarn Vaidehi) to Rs 5,737.50/ha (Sabour Makhana-1) at 30 kg/ha", "amount_max": 5738, "percentage": 75 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "Land documents or contract form (0.25–10 acres) in a notified district", "required": true },
+        { "requirement_type": "identity", "name": "DBT portal registration with Aadhaar-linked bank account", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Register on the Bihar agriculture DBT portal" },
+        { "step_number": 2, "title": "Apply for makhana seed distribution with land documents" },
+        { "step_number": 3, "title": "Receive subsidised seed (first-come-first-served)" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Seasonal applications through the DBT agriculture portal." }],
+      "sources": [
+        { "url": "https://horticulture.bihar.gov.in/HortMIS/Makhana/OnlineAppMakhanaSeedDistribution.aspx", "kind": "agency", "title": "Bihar Horticulture: Makhana Beej Vitaran", "anchor": "For Swarn Vaidehi variety: Rs 4,950/- will be given as a subsidy (75%); for Sabour Makhana-1: Rs 5,737.50/- (75%)", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "bihar" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "current_work", "operator": "in", "value": ["farmer", "self_employed"] },
+          { "field": "land_record_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "mushroom-kit-vitaran-bihar",
+      "name": "Mushroom Kit Vitaran Yojana, Bihar",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["bihar"],
+      "canonical_url": "https://horticulture.bihar.gov.in/HORTMIS/InputBasedStateScheme/OnlineAppMushroomKitState.aspx",
+      "authority": { "name": "Horticulture Department, Government of Bihar", "level": "state", "official_url": "https://horticulture.bihar.gov.in" },
+      "version": {
+        "title": "Mushroom kit distribution (Bihar) — 90% subsidised kits with training",
+        "summary": "Subsidised mushroom kits (5 kg with 100 g superior spawn) at Rs 60 each with 90% subsidy, plus 2-day group training with Rs 1,000/day allowance, for DBT-registered Bihar farmers (once per family; not for repeat beneficiaries of the last three years).",
+        "objective": "Promote mushroom cultivation as a subsidiary farm income activity in Bihar with kits and training.",
+        "legal_basis": "Horticulture Department, Government of Bihar state scheme (input-based state scheme).",
+        "eligibility": {
+          "conditions": [
+            "Resident farmer of Bihar registered on the DBT portal",
+            "Not benefited under the scheme in the last three years (2021-22 to 2023-24); benefit only once per family",
+            "Selection on first-come-first-served basis"
+          ],
+          "exclusions": []
+        },
+        "application": {
+          "route": "Apply online on the Horticulture Department DBT portal with Aadhaar-linked bank details.",
+          "fees": "No application fee is stated.",
+          "portal": "https://dbtagriculture.bihar.gov.in"
+        },
+        "fine_print": { "kit": "Kits at Rs 60 each with 90% subsidy (5 kg incl. 100 g superior spawn); 2-day group training with daily allowance of Rs 1,000 per farmer." },
+        "benefit_summary": {
+          "summary": "Mushroom kits at 90% subsidy (Rs 60 each) plus 2-day training with Rs 1,000/day allowance for Bihar farmers.",
+          "headline": "Mushroom kits at 90% subsidy (Rs 60) plus training allowance",
+          "types": ["capital_subsidy", "training"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "capital_subsidy", "label": "Mushroom kits at 90% subsidy (Rs 60 each, 5 kg with spawn) plus 2-day training at Rs 1,000/day allowance", "percentage": 90 }],
+      "requirements": [
+        { "requirement_type": "identity", "name": "DBT portal registration with Aadhaar-linked bank account", "required": true },
+        { "requirement_type": "document", "name": "Farmer/residence proof for Bihar", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Register on the Bihar agriculture DBT portal" },
+        { "step_number": 2, "title": "Apply for mushroom kits (first-come-first-served)" },
+        { "step_number": 3, "title": "Receive kits and attend 2-day training" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Seasonal applications through the DBT agriculture portal." }],
+      "sources": [
+        { "url": "https://horticulture.bihar.gov.in/HORTMIS/InputBasedStateScheme/OnlineAppMushroomKitState.aspx", "kind": "agency", "title": "Bihar Horticulture: Mushroom Kit Vitaran", "anchor": "Kits provided at Rs 60/- each with a 90% subsidy; 2-days group training provided, with a daily allowance of Rs 1000/- per farmer", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "bihar" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "current_work", "operator": "in", "value": ["farmer", "self_employed"] }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    },
+    {
+      "slug": "namo-shetkari-mahasanman-nidhi-yojana",
+      "name": "Namo Shetkari Mahasanman Nidhi Yojana, Maharashtra",
+      "opportunity_type": "subsidy",
+      "status": "active",
+      "coverage": "state",
+      "locations": ["maharashtra"],
+      "canonical_url": "https://fw.pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf",
+      "authority": { "name": "Agriculture Department, Government of Maharashtra", "level": "state", "official_url": "https://mahadbt.maharashtra.gov.in" },
+      "version": {
+        "title": "Namo Shetkari Mahasanman Nidhi — state top-up over PM-KISAN",
+        "summary": "Rs 2,000 per instalment (Rs 6,000/year) state top-up paid directly by DBT to PM-KISAN-eligible farmer families of Maharashtra, alongside the central PM-KISAN instalment.",
+        "objective": "Top up central PM-KISAN income support with an equal state contribution for Maharashtra's eligible farmer families.",
+        "legal_basis": "Government of Maharashtra scheme aligned to PM-KISAN eligibility (landholding farmer families as on 01.02.2019).",
+        "eligibility": {
+          "conditions": [
+            "Cultivable land-holding farmer family (husband, wife and minor children) with land holding as on 01.02.2019",
+            "Eligible under PM-KISAN (beneficiary list provided by Government of India)"
+          ],
+          "exclusions": [
+            "Higher-economic-status categories excluded under PM-KISAN (institutional landholders, income-tax-paying and specified professional families)"
+          ]
+        },
+        "application": {
+          "route": "No separate application for most beneficiaries — paid by DBT on the PM-KISAN beneficiary list; e-KYC completion on the PM-KISAN portal is required to keep instalments flowing.",
+          "fees": "No fee.",
+          "portal": "https://fw.pmkisan.gov.in",
+          "window_note": "Instalments follow the PM-KISAN instalment cycle; ensure e-KYC and land seeding are complete."
+        },
+        "fine_print": { "amount": "Rs 2,000 per instalment from the state (Rs 6,000/year), in addition to the Rs 2,000 PM-KISAN instalment — Rs 12,000/year combined." },
+        "benefit_summary": {
+          "summary": "Rs 6,000/year state top-up (Rs 2,000 per instalment by DBT) over PM-KISAN for eligible Maharashtra farmer families.",
+          "headline": "Rs 6,000/year top-up over PM-KISAN for Maharashtra farmer families",
+          "types": ["subsidy"]
+        },
+        "completeness": 0.95
+      },
+      "benefits": [{ "benefit_type": "subsidy", "label": "Rs 2,000 per instalment (Rs 6,000/year) state top-up by DBT over PM-KISAN", "amount_max": 6000 }],
+      "requirements": [
+        { "requirement_type": "document", "name": "PM-KISAN eligibility with land records seeded and e-KYC completed", "required": true },
+        { "requirement_type": "identity", "name": "Aadhaar with Aadhaar-seeded bank account", "required": true }
+      ],
+      "steps": [
+        { "step_number": 1, "title": "Be PM-KISAN eligible with land seeded on the PM-KISAN portal" },
+        { "step_number": 2, "title": "Complete e-KYC" },
+        { "step_number": 3, "title": "Receive Rs 2,000 state instalment by DBT with each PM-KISAN cycle" }
+      ],
+      "windows": [{ "window_type": "rolling", "label": "Paid with PM-KISAN instalment cycles." }],
+      "sources": [
+        { "url": "https://fw.pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf", "kind": "guideline", "title": "PM-KISAN Operational Guidelines (beneficiary definition incorporated by NSMNY)", "anchor": "Eligible Farmers families as per PM KISAN will be Benefited Rs. 2000/- per Instalment; eligible farmers will get Rs 12,000/- in a year from both PM KISAN & NSMNY schemes", "is_primary": true }
+      ],
+      "rules": {
+        "all": [
+          { "field": "state", "operator": "equals", "value": "maharashtra" },
+          { "field": "permanent_resident_of_state", "operator": "equals", "value": true },
+          { "field": "current_work", "operator": "in", "value": ["farmer", "self_employed"] },
+          { "field": "land_record_verified", "operator": "equals", "value": true }
+        ],
+        "unknown_handling": "needs_information"
+      }
+    }
+  ],
+  "corrections": []
+}

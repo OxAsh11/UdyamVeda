@@ -2924,5 +2924,10 @@
   "legacy_field": "jute_experience_verified",
   "treatment": "bank_check",
   "check_note_en": "The bank or department will check: at least three years' engagement in jute diversified products (production, training or marketing)"
+ },
+ {
+  "legacy_field": "jbocww_registered",
+  "treatment": "bank_check",
+  "check_note_en": "The bank or department will check: active registration with the Jharkhand Building and Other Construction Workers Welfare Board"
  }
 ]
