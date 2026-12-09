@@ -34,7 +34,7 @@ lines.push('begin;')
 for (const { record, source } of primaries) {
   const name = source.title ?? source.url
   lines.push(
-    `insert into public.source_registry (name, url, source_kind, coverage_level, cadence, active, verification_required, notes) values (${q(name)}, ${q(source.url)}, ${q(source.kind ?? 'agency')}, ${q(record.coverage ?? 'central')}, 'monthly', true, true, ${q(`Registered for ${record.slug} (batch publish prerequisite)`)} on conflict (url) do update set active = true;`,
+    `insert into public.source_registry (name, url, source_kind, coverage_level, cadence, active, verification_required, notes) values (${q(name)}, ${q(source.url)}, ${q(source.kind ?? 'agency')}, ${q(record.coverage ?? 'central')}, 'monthly', true, true, ${q(`Registered for ${record.slug} (batch publish prerequisite)`)}) on conflict (url) do update set active = true;`,
   )
 }
 lines.push('commit;')
