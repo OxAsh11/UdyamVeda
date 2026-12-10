@@ -92,5 +92,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Sitemap still ships static + resource URLs if the catalog is unreachable.
   }
 
+  // Guide-only hubs (states/authorities with guides but no curated records).
+  const seenUrls = new Set(entries.map(entry => entry.url))
+  const guideScopes = new Map<string, string>()
+  const guideAuthorities = new Map<string, string>()
+  for (const guide of ALL_GUIDES) {
+    guideScopes.set(guide.scopeSlug, `/schemes/${guide.scopeSlug}`)
+    guideAuthorities.set(`${guide.scopeSlug}/${guide.authoritySlug}`, `/schemes/${guide.scopeSlug}/${guide.authoritySlug}`)
+  }
+  for (const path of [...guideScopes.values(), ...guideAuthorities.values()]) {
+    const url = absoluteUrl(path)
+    if (!seenUrls.has(url)) {
+      entries.push({ url, lastModified: now, changeFrequency: 'weekly', priority: 0.7 })
+      seenUrls.add(url)
+    }
+  }
+
   return entries
 }

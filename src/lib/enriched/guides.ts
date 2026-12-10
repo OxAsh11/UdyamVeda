@@ -1,6 +1,7 @@
 import { PILOT_GUIDES, type EnrichedGuide } from './pilot-guides'
 import batch1GuidesJson from './batch1-guides.json'
 import gujaratGuidesJson from './gujarat-guides.json'
+import stateGuidesJson from './state-guides.json'
 
 export type { EnrichedGuide }
 
@@ -11,14 +12,16 @@ export type { EnrichedGuide }
 const GENERATED_GUIDES = [
   ...(batch1GuidesJson as unknown as EnrichedGuide[]),
   ...(gujaratGuidesJson as unknown as EnrichedGuide[]),
+  ...(stateGuidesJson as unknown as EnrichedGuide[]),
 ]
 
-const pilotSlugs = new Set(PILOT_GUIDES.map(guide => guide.myschemeSlug))
-
-export const ALL_GUIDES: EnrichedGuide[] = [
-  ...PILOT_GUIDES,
-  ...GENERATED_GUIDES.filter(guide => !pilotSlugs.has(guide.myschemeSlug)),
-]
+// Pilots first, then generated batches in order; first guide wins per slug.
+const seenSlugs = new Set<string>()
+export const ALL_GUIDES: EnrichedGuide[] = [...PILOT_GUIDES, ...GENERATED_GUIDES].filter(guide => {
+  if (seenSlugs.has(guide.myschemeSlug)) return false
+  seenSlugs.add(guide.myschemeSlug)
+  return true
+})
 
 export function guidePath(guide: EnrichedGuide): string {
   return `/schemes/${guide.scopeSlug}/${guide.authoritySlug}/${guide.pathSlug}`
