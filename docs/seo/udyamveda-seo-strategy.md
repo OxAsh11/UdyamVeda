@@ -116,6 +116,8 @@ myscheme.db ──re-export v2──▶ staging v2 ──▶ score ──▶ rew
 
 **Re-export v2 must add:** `beneficiary_state` (array), `basicDetails.state`, `references[]` (title+URL), `applicationProcess.process_md` + mode, structured tags/facets (category, sub-category, benefit types, scheme_for, target beneficiaries).
 
+**Scope definition (confirmed 11 Dec 2026):** UdyamVeda covers only (a) **business entities** — companies, MSMEs, startups, industries, traders, artisan/farmer *enterprises* — and (b) **individual persons as entrepreneurs/self-employed/proprietors/founders**, including SHG/family livelihood and self-employment schemes. Pure individual welfare (scholarships, pensions, maternity, patient benefits…) and institution/government-only beneficiaries are **out of scope**. Classification is by `target_beneficiaries` + entrepreneur signals, not myScheme `scheme_for` (which mislabels business schemes “Infra”) and not category alone. Applied to the 4,772-scheme universe: **925 in scope** (business 455 + entrepreneur-person 349 + mixed 112 + 9 category-verified), 3,792 out, 55 unknown. Mixed schemes (business route + institutional beneficiaries) stay in scope, but guides must lead with the business/person route.
+
 **Indexing gate — a discovered scheme becomes indexable only when ALL hold:**
 
 - Readable canonical slug (§2), de-duplicated against reviewed catalog (existing ≥0.78 name matcher) and against itself.
@@ -129,10 +131,9 @@ myscheme.db ──re-export v2──▶ staging v2 ──▶ score ──▶ rew
 
 | Batch | Slice | Why first |
 |---|---|---|
-| 1 | Central (711) × Business & Entrepreneurship / MSME / startup / credit / compliance benefit types | Highest audience fit; ministries are few (MSME 30, Commerce 56, S&T 68…) so ministry hubs complete quickly |
-| 2 | State business schemes, state hubs by size/demand: Gujarat (641), Uttarakhand (446), MP (289), TN, Haryana, Bihar, Maharashtra, UP … | State-by-state hub launches; business categories within each state first |
-| 3 | Agriculture, skills, women-entrepreneur, banking/finance slices across scopes | Adjacent business audiences |
-| 4 | Long-tail individual welfare (pensions, scholarships…) | Only with editorial capacity; off-mission bulk risks topical dilution |
+| 1 | Central in-scope (business + entrepreneur-person) × gate-pass × not curated-duplicate = **105** | Highest audience fit; ministries are few (Commerce 17, MSME 16, Textiles 10…) so ministry hubs complete quickly |
+| 2 | State in-scope schemes, state hubs by in-scope count/demand (universe: 925 in-scope of 4,772) | State-by-state hub launches within the confirmed scope — never raw state scheme counts |
+| — | Pure individual welfare + institution/government-only schemes (**out of scope**, 3,792) | Excluded by definition (11 Dec 2026), not deferred |
 
 Within each batch: publish by ministry/department so each authority hub goes live complete, not as a dribble.
 
@@ -161,6 +162,6 @@ Within each batch: publish by ministry/department so each authority hub goes liv
 |---|---|---|
 | **1 (done, deployed 10 Dec 2026)** | Foundation above: robots, sitemap, canonical/OG/JSON-LD, discovered noindex+metadata, llms.txt | Live `/robots.txt` + `/sitemap.xml` 200 (290 URLs); canonical/Schema present on sampled templates |
 | **2 (done, pending deploy)** | Hubs + URL migration: scope/authority/category hub routes, interlinking (§3), canonical scheme URLs (§2) with 308 redirects (`/schemes/[scope]` legacy-slug handler + wrong-segment correction in the detail resolver), shared `SchemeCard`, sitemap switched to canonical paths + hubs (419 URLs locally) | Old URLs 308→new (verified with curl); every reviewed scheme reachable from scope, authority and category hubs; breadcrumbs valid in UI + JSON-LD |
-| **3 (started 10 Dec 2026)** | Re-export v2 (`scripts/export_myscheme_dataset_v2.py` → `data/myscheme-export-v2`, +state/references/how-to-apply) + enrichment gate report (`docs/seo/batch1-gate-report.md`: 4,414 gate-pass, **Batch 1 = 74** Central-business schemes) + DB migration (`20261210120000_myscheme_raw_v2_fields.sql`, apply in Supabase SQL editor) & import (`scripts/mvp-myscheme-import-v2.mjs`, dry-run verified) + discovered pages render v2 fields when present + **6 pilot deep guides** (`src/lib/enriched/pilot-guides.ts`: PLI White Goods, iDEX, LEAPS, Advance Authorisation, TTDF, Ayush Oushadhi) on canonical URLs, indexable, in hubs + sitemap (425 URLs). Remaining Batch 1 guides next, then Batch 2 state hubs | Batches indexed per gate; zero raw-copy pages indexed |
-| **3 (continued)** | Write guides for remaining Batch 1 (68), resolving matcher misses (e.g. CTMS, MSME-IPR component already have curated pages — link, don’t duplicate); then Batch 2 state business schemes by hub | Each batch: gate → guide → hub interlink → sitemap |
+| **3 (started 10 Dec 2026)** | Re-export v2 (`scripts/export_myscheme_dataset_v2.py` → `data/myscheme-export-v2`, +state/references/how-to-apply) + scope-corrected gate report (`docs/seo/batch1-gate-report.md`: 4,414 gate-pass, **Batch 1 = 105** Central in-scope schemes, 925 in-scope universe) + DB migration (`20261210120000_myscheme_raw_v2_fields.sql`, apply in Supabase SQL editor) & import (`scripts/mvp-myscheme-import-v2.mjs`, dry-run verified) + discovered pages render v2 fields when present + **6 pilot deep guides** (`src/lib/enriched/pilot-guides.ts`: PLI White Goods, iDEX, LEAPS, Advance Authorisation, TTDF, Ayush Oushadhi) on canonical URLs, indexable, in hubs + sitemap (425 URLs) | Batches indexed per gate; zero raw-copy pages indexed |
+| **3 (continued)** | Write guides for remaining Batch 1 (99), resolving matcher misses (e.g. CTMS, MSME-IPR component already have curated pages — link, don’t duplicate); then Batch 2 state in-scope schemes by hub | Each batch: gate → guide → hub interlink → sitemap |
 | **4** | OG images, ISO article dates, FAQ schema where earned, internal-search → `/schemes` statics, quarterly re-scrape diffing | GSC queries/impressions growing per hub; AI citations observed |
