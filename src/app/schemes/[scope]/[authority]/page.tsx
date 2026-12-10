@@ -8,10 +8,10 @@ import { pageMetadata } from '@/lib/seo/site'
 import { breadcrumbGraph, itemListGraph } from '@/lib/seo/structured-data'
 import { searchPublishedOpportunities } from '@/lib/opportunities/published'
 import { groupByCategory, groupByScope, categorySlug } from '@/lib/opportunities/hubs'
-import { schemeCanonicalPath } from '@/lib/opportunities/canonical-path'
+import { schemeCanonicalPath, scopeLabelForSlug } from '@/lib/opportunities/canonical-path'
 import { OPPORTUNITY_GROUPS } from '@/lib/opportunities/taxonomy'
 import { guideCanonicalPath } from '@/lib/enriched/pilot-guides'
-import { guidesForAuthority } from '@/lib/enriched/guides'
+import { guidesForAuthority, guidesForScope } from '@/lib/enriched/guides'
 
 export const revalidate = 300
 
@@ -20,8 +20,54 @@ type PageProps = { params: Promise<{ scope: string; authority: string }> }
 async function loadAuthority(scopeSlug: string, authoritySlug: string) {
   const catalog = await searchPublishedOpportunities()
   const scopes = groupByScope(catalog.items)
-  const scopeHub = scopes.find(scope => scope.slug === scopeSlug)
-  const authority = scopeHub?.authorities.find(item => item.slug === authoritySlug)
+  let scopeHub = scopes.find(scope => scope.slug === scopeSlug)
+  let authority = scopeHub?.authorities.find(item => item.slug === authoritySlug)
+  if (!authority) {
+    // Guide-only authority fallback (synthesise from enriched guides).
+    const guides = guidesForAuthority(scopeSlug, authoritySlug)
+    if (guides.length > 0) {
+      authority = {
+        slug: authoritySlug,
+        label: guides[0].authorityLabel,
+        scopeSlug,
+        records: [],
+        path: `/schemes/${scopeSlug}/${authoritySlug}`,
+      }
+      if (!scopeHub) {
+        const byAuthority = new Map<string, { slug: string; label: string; scopeSlug: string; records: []; path: string }>()
+        for (const guide of guidesForAuthority(scopeSlug, authoritySlug)) {
+          if (!byAuthority.has(guide.authoritySlug)) {
+            byAuthority.set(guide.authoritySlug, {
+              slug: guide.authoritySlug,
+              label: guide.authorityLabel,
+              scopeSlug,
+              records: [],
+              path: `/schemes/${scopeSlug}/${guide.authoritySlug}`,
+            })
+          }
+        }
+        // Include every guide authority in this scope, not just this one.
+        for (const guide of guidesForScope(scopeSlug)) {
+          if (!byAuthority.has(guide.authoritySlug)) {
+            byAuthority.set(guide.authoritySlug, {
+              slug: guide.authoritySlug,
+              label: guide.authorityLabel,
+              scopeSlug,
+              records: [],
+              path: `/schemes/${scopeSlug}/${guide.authoritySlug}`,
+            })
+          }
+        }
+        scopeHub = {
+          slug: scopeSlug,
+          label: scopeLabelForSlug(scopeSlug),
+          records: [],
+          authorities: [...byAuthority.values()].sort((a, b) => a.label.localeCompare(b.label)),
+          path: `/schemes/${scopeSlug}`,
+        }
+      }
+    }
+  }
   return { scopeHub, authority, scopes }
 }
 
@@ -31,7 +77,7 @@ export async function generateMetadata({ params }: PageProps) {
   if (!hub) return pageMetadata({ title: 'Authority schemes not found', path: `/schemes/${scope}/${authority}`, noindex: true })
   return pageMetadata({
     title: `${hub.label} schemes`,
-    description: `${hub.records.length} source-linked schemes from ${hub.label} — benefits, eligibility, documents and official application routes explained in plain language.`,
+    description: `${hub.records.length + guidesForAuthority(scope, authority).length} source-linked schemes from ${hub.label} — benefits, eligibility, documents and official application routes explained in plain language.`,
     path: hub.path,
   })
 }
@@ -43,6 +89,7 @@ export default async function AuthorityHubPage({ params }: PageProps) {
 
   const H = hub!
   const S = scopeHub!
+  const totalCount = H.records.length + guidesForAuthority(S.slug, H.slug).length
   const byCategory = groupByCategory(H.records)
   const siblings = S.authorities.filter(item => item.slug !== H.slug)
 
@@ -67,12 +114,12 @@ export default async function AuthorityHubPage({ params }: PageProps) {
             <SectionEyebrow icon={Landmark}>{H.label}</SectionEyebrow>
             <h1>{H.label} <span>schemes &amp; support.</span></h1>
             <p>
-              Every reviewed scheme administered by {H.label} — {H.records.length} {H.records.length === 1 ? 'scheme' : 'schemes'} source-linked
+              Every scheme administered by {H.label} — {totalCount} {totalCount === 1 ? 'scheme' : 'schemes'} source-linked
               and explained in plain language, with official sources for eligibility and application decisions.
             </p>
           </div>
           <div className="vv-page-stat">
-            <strong>{String(H.records.length).padStart(2, '0')}</strong>
+            <strong>{String(totalCount).padStart(2, '0')}</strong>
             <span><ShieldCheck size={14} /> source-linked schemes</span>
           </div>
         </div>
