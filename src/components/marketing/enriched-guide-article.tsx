@@ -85,7 +85,7 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
 
             <Block eyebrow="What you get">
               <ul className="vv-scheme-list">
-                {guide.benefits.map(item => <li key={item.slice(0, 40)}><span>{item}</span></li>)}
+                {guide.benefits.map(item => <li key={item.slice(0, 40)}><p>{item}</p></li>)}
               </ul>
             </Block>
 
@@ -97,7 +97,7 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
 
             <Block eyebrow="Check before you apply">
               <ul className="vv-scheme-list">
-                {guide.cautions.map(item => <li key={item.slice(0, 40)}><span>{item}</span></li>)}
+                {guide.cautions.map(item => <li key={item.slice(0, 40)}><p>{item}</p></li>)}
               </ul>
             </Block>
 
@@ -123,14 +123,14 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
 
             {guide.faqs.length > 0 && (
               <Block eyebrow="Common questions">
-                <ul className="vv-scheme-list">
+                <div style={{ display: 'grid', gap: 12 }}>
                   {guide.faqs.map(faq => (
-                    <li key={faq.question}>
+                    <div key={faq.question} className="vv-faq-item">
                       <strong>{faq.question}</strong>
-                      <span>{faq.answer}</span>
-                    </li>
+                      <p>{faq.answer}</p>
+                    </div>
                   ))}
-                </ul>
+                </div>
               </Block>
             )}
 
