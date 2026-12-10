@@ -101,6 +101,58 @@ def gate_checks(row):
     }
 
 
+BUSINESS_TARGETS = {"Business Entity", "Industries"}
+ENTREPRENEUR_PERSON_TARGETS = {"Individual", "Family", "Self Help Groups (SHGS)", "Joint Liability Groups (JLGS)", "Artists"}
+INSTITUTIONAL_TARGETS = {"Government Organisation", "University / Institution", "Institution", "State Government", "NGO", "Registered Societies", "Trust"}
+ENTREPRENEUR_SIGNALS = ("entrepreneur", "self-employed", "self employed", "startup", "start-up", "msme", "udyam", "proprietor", "founder")
+
+
+def target_labels(row):
+    raw = row.get("target_beneficiaries")
+    if not raw:
+        return []
+    try:
+        parsed = json.loads(raw)
+    except (json.JSONDecodeError, TypeError):
+        return []
+    out = []
+    if isinstance(parsed, list):
+        for item in parsed:
+            if isinstance(item, dict) and item.get("label"):
+                out.append(str(item["label"]))
+            elif isinstance(item, str):
+                out.append(item)
+    return out
+
+
+def classify_scope(row):
+    """UdyamVeda scope (confirmed 11 Dec 2026): business entities, plus
+    individual persons only when they are entrepreneurs/self-employed/
+    proprietors/founders (incl. SHG/family livelihood). Pure welfare and
+    institution/government-only beneficiaries are out of scope."""
+    targets = set(target_labels(row))
+    blob = " ".join([
+        str(row.get("scheme_name") or ""),
+        " ".join(row.get("tags_list") or []),
+        " ".join(row.get("sub_category_labels") or []),
+    ]).lower()
+    has_signal = (
+        "Business & Entrepreneurship" in (row.get("category_labels") or [])
+        or "setting up" in blob
+        or any(signal in blob for signal in ENTREPRENEUR_SIGNALS)
+    )
+    is_business = bool(targets & BUSINESS_TARGETS)
+    is_entrepreneur_person = bool(targets & ENTREPRENEUR_PERSON_TARGETS) and has_signal
+    is_mixed = bool(targets & INSTITUTIONAL_TARGETS) and (is_business or is_entrepreneur_person)
+    if is_business or is_entrepreneur_person:
+        return "mixed" if is_mixed else ("business" if is_business else "entrepreneur")
+    if not targets and "Business & Entrepreneurship" in (row.get("category_labels") or []):
+        return "business (no target label; category-verified)"
+    if not targets:
+        return "unknown"
+    return "out"
+
+
 def main():
     rows = []
     with gzip.open(V2_PATH, "rt", encoding="utf-8") as f:
@@ -113,6 +165,8 @@ def main():
         row["_gate_pass"] = row["_score"] == len(row["_gate"])
         row["_business"] = "Business & Entrepreneurship" in (row.get("category_labels") or [])
         row["_central"] = row.get("level") == "Central"
+        row["_scope"] = classify_scope(row)
+        row["_in_scope"] = row["_scope"] != "out" and row["_scope"] != "unknown"
 
     curated, curated_error = fetch_curated()
     if curated is None:
@@ -123,14 +177,24 @@ def main():
             row["_curated_dup"] = is_curated_duplicate(row, curated)
 
     gate_pass = [r for r in rows if r["_gate_pass"]]
-    batch1 = [
+    # Batch 1 under the confirmed scope definition (business entities +
+    # entrepreneur individuals). The pre-correction definition was
+    # Central + Business category; `old_batch1` is kept only to show the diff.
+    old_batch1 = [
         r for r in rows
         if r["_gate_pass"] and r["_central"] and r["_business"] and r["_curated_dup"] is False
     ]
+    batch1 = [
+        r for r in rows
+        if r["_gate_pass"] and r["_central"] and r["_in_scope"] and r["_curated_dup"] is False
+    ]
     batch1_unknown_dedupe = [
         r for r in rows
-        if r["_gate_pass"] and r["_central"] and r["_business"] and r["_curated_dup"] is None
+        if r["_gate_pass"] and r["_central"] and r["_in_scope"] and r["_curated_dup"] is None
     ]
+    scope_counts = Counter(r["_scope"] for r in rows)
+    batch1_scope_counts = Counter(r["_scope"] for r in batch1)
+    dropped_from_old = [r for r in old_batch1 if not r["_in_scope"]]
     by_ministry = Counter((r.get("nodal_ministry_name") or "(none)") for r in batch1)
     fail_counts = Counter()
     for r in rows:
@@ -150,13 +214,13 @@ def main():
     with open(CSV_PATH, "w", newline="", encoding="utf-8") as fh:
         writer = csv.writer(fh)
         writer.writerow(["slug", "scheme_name", "ministry", "department", "beneficiary_states",
-                         "application_mode", "references", "has_application_url", "score"])
+                         "application_mode", "references", "has_application_url", "score", "scope_class"])
         for r in batch1_sorted:
             writer.writerow([
                 r.get("slug"), r.get("scheme_name"), r.get("nodal_ministry_name"),
                 r.get("nodal_department_name"), ";".join(r.get("beneficiary_states") or []),
                 r.get("application_mode"), len(r.get("references") or []),
-                bool(r.get("application_url")), r["_score"],
+                bool(r.get("application_url")), r["_score"], r["_scope"],
             ])
 
     lines = [
@@ -172,10 +236,32 @@ def main():
     ]
     if curated is not None:
         lines.append(f"- Reviewed catalog rows fetched for dedupe: **{len(curated)}**")
-        lines.append(f"- **Batch 1 (Central + Business + gate + not curated-duplicate): {len(batch1)}**")
+        lines.append(f"- **Batch 1 (Central + in-scope + gate + not curated-duplicate): {len(batch1)}**")
     else:
         lines.append(f"- Curated dedupe: **unavailable ({curated_error})** — Batch 1 count below is pre-dedupe")
-        lines.append(f"- **Batch 1 pre-dedupe (Central + Business + gate): {len(batch1_unknown_dedupe)}**")
+        lines.append(f"- **Batch 1 pre-dedupe (Central + in-scope + gate): {len(batch1_unknown_dedupe)}**")
+    lines += [
+        "",
+        "## Scope definition (confirmed 11 Dec 2026)",
+        "",
+        "UdyamVeda covers **business entities** (companies, MSMEs, startups, industries, traders)",
+        "and **individual persons only as entrepreneurs/self-employed/proprietors/founders**",
+        "(including SHG/family livelihood and self-employment schemes). Pure welfare",
+        "(scholarships, pensions, maternity, patient benefits…) and institution/government-only",
+        "beneficiaries are **out of scope**. Classification uses `target_beneficiaries` plus",
+        "entrepreneur signals (Business category, setting-up/start-up sub-category, or",
+        "entrepreneur/self-employed/startup/MSME/Udyam/proprietor/founder keywords) — not",
+        "`scheme_for`, which mislabels business schemes as “Infra”.",
+        "",
+        f"- Universe by scope class: " + ", ".join(f"{k} **{v}**" for k, v in scope_counts.most_common()),
+        f"- Batch 1 by scope class: " + (", ".join(f"{k} **{v}**" for k, v in batch1_scope_counts.most_common()) or "(none)"),
+        f"- Pre-correction Batch 1 (category-based) had {len(old_batch1)}; scope re-cut drops {len(dropped_from_old)} as out-of-scope/unknown:",
+        "",
+    ]
+    for r in dropped_from_old[:15]:
+        lines.append(f"  - {r.get('scheme_name')} — `{r['_scope']}`")
+    if len(dropped_from_old) > 15:
+        lines.append(f"  - …and {len(dropped_from_old) - 15} more")
     lines += [
         "",
         "## Gate failures (schemes missing each field)",
@@ -221,7 +307,7 @@ def main():
         "",
     ]
     REPORT_PATH.write_text("\n".join(lines), encoding="utf-8")
-    print(f"total={len(rows)} gate_pass={len(gate_pass)} batch1={len(batch1)} batch1_pre_dedupe={len(batch1_unknown_dedupe)} curated={len(curated) if curated else 'unavailable'}")
+    print(f"total={len(rows)} gate_pass={len(gate_pass)} batch1={len(batch1)} batch1_pre_dedupe={len(batch1_unknown_dedupe)} curated={len(curated) if curated else 'unavailable'} scope={dict(scope_counts)} batch1_scope={dict(batch1_scope_counts)} dropped_from_old={len(dropped_from_old)}")
     print("by_ministry:", dict(by_ministry.most_common()))
     print("wrote", REPORT_PATH, "and", CSV_PATH)
 

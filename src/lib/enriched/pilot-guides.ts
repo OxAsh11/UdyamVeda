@@ -1,6 +1,9 @@
 // Phase 3 pilot: deep, own-words guides for a first batch of discovered
-// (myScheme) schemes that passed the v2 completeness + business-relevance
-// gate (scripts/myscheme_v2_gate_report.py → docs/seo/batch1-gate-report.md).
+// (myScheme) schemes that passed the v2 completeness gate and the
+// confirmed Udyam Veda scope — business entities + entrepreneur
+// individuals only (11 Dec 2026; scripts/myscheme_v2_gate_report.py →
+// docs/seo/batch1-gate-report.md). Mixed schemes keep their guide framed
+// on the business/person route (see the Ayush guide's scope note).
 //
 // Every guide is written from that scheme's v2 source fields (brief,
 // detailed, benefits, eligibility, documents, application process,
@@ -421,16 +424,16 @@ export const PILOT_GUIDES: EnrichedGuide[] = [
     categoryKey: 'subsidy_incentive',
     categoryLabel: 'Subsidies & incentives',
     summary:
-      'Central assistance to upgrade Ayush (ASU&H) pharmacies, drug-testing laboratories and regulatory capacity — up to ₹6 crore for a State pharmacy/PSU and 50% project-cost support (capped) for private GMP manufacturers and labs — to raise the safety, efficacy and quality of traditional medicines.',
+      'Central assistance to upgrade Ayush (ASU&H) pharmacies and drug-testing laboratories — for private GMP manufacturers and laboratories, 50% of project cost (capped at ₹3 crore / ₹1.5 crore) — to raise the safety, efficacy and quality of traditional medicines. This guide focuses on the private business route; government pharmacy/laboratory components are noted for completeness.',
     whatItIs: [
       'This Ministry of Ayush scheme funds four things: (A) infrastructure and technology upgradation for ASU&H (Ayurveda, Siddha, Unani and Homoeopathy) pharmacies and drug-testing laboratories; (B) pharmacovigilance and surveillance of misleading advertisements; (C) regulatory strengthening — the Ayush vertical in CDSCO, State Ayush directorates/drug controllers, training, portals and sample testing; and (D) standards development for Ayush materials.',
       'The policy intent is quality-led manufacturing under Atmanirbhar Bharat: safer, efficacious Ayush medicines, stronger testing capacity, and better manufacturing capability with an export push for traditional medicines and health-promotion products.',
       'Proposals are invited through open advertisements in national newspapers twice a year — in January and July, per the source listing — and funds are released in yearly instalments through PFMS against approvals and progress reports.',
     ],
     whoShouldConsider: [
-      'A State/UT government ASU&H pharmacy or PSU planning a technology/infrastructure upgrade.',
-      'A private, GMP-compliant ASU&H manufacturer (functional for at least three years) or a private drug-testing / in-house QC laboratory of a GMP-certified unit needing equipment or facility upgradation.',
-      'A government or research-council drug-testing laboratory — or a standards/pharmacovigilance institution (National Institute, university, hospital, standards body) — strengthening testing, safety monitoring or standards work.',
+      'A private, GMP-compliant ASU&H manufacturer (functional for at least three years) or a private drug-testing / in-house QC laboratory of a GMP-certified unit needing equipment or facility upgradation — the primary business route in this guide.',
+      'A government or research-council drug-testing laboratory, or a standards/pharmacovigilance institution (National Institute, university, hospital, standards body), strengthening testing, safety monitoring or standards work (Component B/D routes).',
+      'A State/UT government ASU&H pharmacy or PSU planning a technology/infrastructure upgrade (Component A government route — listed for completeness; Udyam Veda’s focus is the business/private route above).',
     ],
     benefits: [
       'Component A caps: up to ₹6.00 crore per State/UT ASU&H pharmacy/PSU unit; up to ₹3.00 crore per government drug-testing/research-council laboratory; for private pharmacies, 50% of project cost capped at ₹3.00 crore; for private drug-testing/in-house QC labs of GMP units, 50% capped at ₹1.50 crore.',
@@ -446,6 +449,7 @@ export const PILOT_GUIDES: EnrichedGuide[] = [
       'GMP compliance is mandatory for manufacturing licence/support under the scheme (per source FAQs).',
     ],
     cautions: [
+      'Scope note: Udyam Veda covers business and entrepreneur beneficiaries. The government pharmacy/laboratory and regulatory components below are institutional routes included for completeness — private GMP manufacturers and laboratories should use the Component A private caps and process described here.',
       'Currency check first: the source listing’s FAQs state the scheme is valid up to 31 March 2026 and may be extended — as of this guide’s publication that date has passed, so confirm the current validity/extension and the live advertisement schedule in the official guidelines before spending on a proposal.',
       'Applications are offline-led: hard copy to the Ministry as per the advertisement, plus a soft copy (PDF/Word) emailed to the Drug Policy Section — follow the current advertisement’s exact instructions and email ID.',
       'Component matters: a private manufacturer, a government lab and a standards institution apply under different components with different caps — map yourself to the right component before costing the project.',
