@@ -66,6 +66,7 @@ Twitter OAuth Dashboard.txt
 # inputs the app and importer read at runtime are versioned.
 /data/*
 !/data/myscheme-export/
+!/data/myscheme-export-v2/
 !/data/india_districts.json
 
 # Fundraising workspace (investor list, outreach drafts, deck, financial

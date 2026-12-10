@@ -77,6 +77,11 @@ export default async function DiscoveredDetailPage({ params }: PageProps) {
                   <span>{scheme.nodal_ministry_name || scheme.nodal_department_name}</span>
                 )}
                 {scheme.scheme_close_date && <span>Closes: {scheme.scheme_close_date}</span>}
+                {(scheme.beneficiary_states?.length ?? 0) > 0 && (
+                  <span>{scheme.beneficiary_states!.includes('All') ? 'All India' : scheme.beneficiary_states!.join(', ')}</span>
+                )}
+                {!scheme.beneficiary_states?.length && scheme.state_label && <span>{scheme.state_label}</span>}
+                {scheme.application_mode && <span>{humanize(scheme.application_mode)}</span>}
               </div>
             </div>
             <a className="vv-button vv-button-primary" href={mySchemeUrl(scheme.slug)} target="_blank" rel="noopener noreferrer">
@@ -117,6 +122,29 @@ export default async function DiscoveredDetailPage({ params }: PageProps) {
             {scheme.documents_md && (
               <Section title="Documents listed (source text)">
                 <TextBlocks text={scheme.documents_md} />
+              </Section>
+            )}
+            {scheme.application_process_md && (
+              <Section title={`How to apply${scheme.application_mode ? ` (${scheme.application_mode})` : ''} (source text)`}>
+                <TextBlocks text={scheme.application_process_md} />
+                {scheme.application_url && (
+                  <p style={{ marginTop: 8 }}>
+                    <a href={scheme.application_url} target="_blank" rel="noopener noreferrer">Application link from source listing <ArrowUpRight size={13} style={{ display: 'inline' }} /></a>
+                  </p>
+                )}
+              </Section>
+            )}
+            {(scheme.references?.length ?? 0) > 0 && (
+              <Section title="Official references (from source listing)">
+                <ul className="vv-scheme-list">
+                  {scheme.references!.map((reference, index) => (
+                    <li key={`${reference.url}-${index}`}>
+                      <a href={reference.url} target="_blank" rel="noopener noreferrer">
+                        <strong>{reference.title?.trim() || reference.url}</strong>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </Section>
             )}
             {faqs.length > 0 && (

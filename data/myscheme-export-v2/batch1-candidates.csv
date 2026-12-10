@@ -1,0 +1,75 @@
+slug,scheme_name,ministry,department,beneficiary_states,application_mode,references,has_application_url,score
+aogeusy,Ayush Oushadhi Gunvatta Evam Uttpadan Samvardhan Yojana,Ministry Of Ayush,,All,Offline,1,False,7
+pric,Petrochemicals Research & Innovation Commendation,Ministry Of Chemicals And Fertilizers,Department Of Chemicals And Petrochemicals,All,Online,2,False,7
+mda-fert,Market Development Assistance,Ministry Of Chemicals And Fertilizers,Department Of Fertilizers,All,Online,1,False,7
+aa,Advance Authorisation(AA),Ministry Of Commerce And Industry,Directorate General of Foreign Trade,All,Online,3,False,7
+pliwg,Production Linked Incentive (PLI) Scheme for White Goods (Air Conditioners and LED Lights),Ministry Of Commerce And Industry,Department For Promotion Of Industry And Internal Trade,All,Online,3,False,7
+isfepqiisaradocnsbqtos,Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: New Subcomponents: Basic quality testing of spices,Ministry Of Commerce And Industry,,All,Online,2,False,7
+isfepqisaradocnsffreishfit,Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: New Subcomponents:FRESH-IT (Farmer’s Research & Enterprise in Spice Holdings for Innovative Technology),Ministry Of Commerce And Industry,,All,Online,2,False,7
+isfepqiisaradocofics,Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Organic Farming: Internal Control System (ICS) (nos),Ministry Of Commerce And Industry,,All,Online,2,False,7
+isfepqiisaradocofocg,Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Organic Farming: Organic Certification Groups,Ministry Of Commerce And Industry,,All,Online,2,False,7
+isfepqiisaradocphicdscnosiccd,Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Post-Harvest Improvement: ICCD for Small Cardamom (nos) (Improved Cardamom Curing Devices),Ministry Of Commerce And Industry,,Kerala;Tamil Nadu;Karnataka,Online,2,False,7
+isfepqiisaradocphiptnos,Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Post-Harvest Improvement: Pepper thresher (nos),Ministry Of Commerce And Industry,,All,Online,2,False,7
+isfepqiisaradocphisst,Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Post-Harvest Improvement: Seed spice thresher (nos),Ministry Of Commerce And Industry,,All,Online,2,False,7
+isfepqiisaradocphitbnos,Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Post-Harvest Improvement: Turmeric boiler ( nos),Ministry Of Commerce And Industry,,All,Online,2,False,7
+hsfepqiisaradocscrnpkaos,Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: \Small Cardamom Replanting/New Planting: Karnataka (Ha.) and other States,Ministry Of Commerce And Industry,,All,Online,2,False,7
+isfepqiisaradocscildrwhs,Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom:Small Cardamom Irrigation Land Development : Rain water harvesting structure (nos),Ministry Of Commerce And Industry,,All,Online,2,False,7
+spdmtfptantner,"Scheme for Plantation Development (New planting & Replanting) under Medium Term Framework Plan (MTFP) in Traditional Areas (Kerala and Tamil Nadu), Non-Traditional and North Eastern Region",Ministry Of Commerce And Industry,Department Of Commerce,All,Online,2,False,7
+isepqisrdceoplccn,Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Export Oriented Production: Large Cardamom Certified Nursery (Unit),Ministry Of Commerce And Industry,Department Of Commerce,All,Offline,1,False,7
+leaaps,"Logistics Excellence, Advancement, and Performance Shield",Ministry Of Commerce And Industry,,All,Online,1,False,7
+odopa,One District One Product (ODOP) Awards,Ministry Of Commerce And Industry,,All,Online,1,False,7
+ttdf,Telecom Technology Development Fund,Ministry Of Communication,Department of Telecommunication,All,Online,2,False,7
+idex,Innovations for Defence Excellence,Ministry Of Defence,Department Of Defence Production,All,Online,1,False,7
+ipr,Intellectual Property Right Scheme Under MSME Innovative Scheme,"Ministry Of Micro, Small and Medium Enterprises",,All,Online,6,False,7
+ics-mda,International Cooperation Scheme: Market Development Assistance,"Ministry Of Micro, Small and Medium Enterprises",,All,Online,4,False,7
+ctms, Consortia & Tender Marketing Scheme,"Ministry Of Micro, Small and Medium Enterprises",,All,Offline,3,False,7
+epcmrs,Export Promotion Council Membership Reimbursement Scheme for Scheduled Caste/Scheduled Tribe,"Ministry Of Micro, Small and Medium Enterprises",,All,Online,3,False,7
+ics-cbfte,International Cooperation Scheme- Capacity Building of First Time MSE Exporters,"Ministry Of Micro, Small and Medium Enterprises",,All,Online,3,False,7
+mmdas,Modified Market Development Assistance Scheme,"Ministry Of Micro, Small and Medium Enterprises",,All,Online,2,False,7
+rmfgp,Reimbursement of membership Fee in Government promoted E-Commerce Portals ,"Ministry Of Micro, Small and Medium Enterprises",,All,Online,2,False,7
+kvyoj, Khadi Gramodyog Vikas Yojana: Khadi Vikas Yojana,"Ministry Of Micro, Small and Medium Enterprises",,All,Online,1,False,7
+bgcrs,Bank Guarantee Charges Reimbursement Scheme,"Ministry Of Micro, Small and Medium Enterprises",,All,Online,1,False,7
+bnpfrs,Bank Loan Processing Fee Reimbursement Scheme,"Ministry Of Micro, Small and Medium Enterprises",,All,Online,1,False,7
+gvyoj,Khadi Gramodyog Vikas Yojana: Gramodyog Vikas Yojana,"Ministry Of Micro, Small and Medium Enterprises",,All,Online,1,False,7
+tfrs,Testing Fee Reimbursement Scheme,"Ministry Of Micro, Small and Medium Enterprises",,All,Online,1,False,7
+nga,National Geoscience Awards,Ministry Of Mines,,All,Online,2,False,7
+pm-vikas,Pradhan Mantri Virasat ka Samvardhan,Ministry Of Minority Affairs,,All,Online,2,False,7
+plinphespvm,Production Linked Incentive Scheme Tranche-I under National Programme on High Efficiency Solar PV Modules,Ministry Of New and Renewable Energy,,All,Offline,2,False,7
+naeg,National Awards for e-Governance,"Ministry Of Personnel, Public Grievances And Pensions",Department of Administrative Reforms and Public Grievances,All,Online,2,False,7
+tpmaepa,The Prime Minister’s Awards for Excellence in Public Administration,"Ministry Of Personnel, Public Grievances And Pensions",Department of Administrative Reforms and Public Grievances,All,Online,2,False,7
+neca,National Energy Conservation Award,Ministry Of Power,,All,Online,1,False,7
+irdpp-rihrdu,Industrial R&D Promotion Programme: Recognition Of In-House R&D Units,Ministry Of Science And Technology,Department of Scientific and Industrial Research,All,Online,3,True,7
+prism-c2-fwmpkhttptt,"PRISM (Promoting Innovations in Individuals, Start-ups and MSMEs): Category-2: Fabrication of Working Model/Process Know-how/Testing & Trial/Patenting/Technology Transfer",Ministry Of Science And Technology,Department of Scientific and Industrial Research,All,Offline,2,False,7
+prism-c1-pcpm,"PRISM (Promoting Innovations in Individuals, Start-ups and MSMEs): Category-1: Proof of Concept/ Prototypes/ Models",Ministry Of Science And Technology,Department of Scientific and Industrial Research,All,Offline,1,False,7
+flexi-mou,Flexible Memorandum of Understanding (Flexi-MoU) Scheme,Ministry Of Skill Development And Entrepreneurship,,All,Offline,4,False,7
+sasscdc,Scheme of Assistance to State Scheduled Castes Development Corporations,Ministry Of Social Justice and Empowerment,Department of Social Justice & Empowerment,All,Offline,3,False,7
+lbssk-sms,Loan Based Schemes For Safai Karamchari - Sanitary Marts Scheme,Ministry Of Social Justice and Empowerment,Department of Social Justice & Empowerment,All,Offline,2,True,7
+lbssk-suy,Loan Based Schemes For Safai Karamchari - Swachhta Udyami Yojana – Swachhta Se Sampannta Ki Aur,Ministry Of Social Justice and Empowerment,,All,Offline,2,True,7
+cbssc-msy,Mahila Samriddhi Yojana,Ministry Of Social Justice and Empowerment,Department of Social Justice & Empowerment,All,Online,2,False,7
+cbssc-tl,Credit Based Schemes For SC - Term Loan (TL),Ministry Of Social Justice and Empowerment,,All,Offline,1,False,7
+bsa,Bharat Steel Awards,Ministry Of Steel,,All,Online,2,False,7
+nma,National Metallurgist Award,Ministry Of Steel,,All,Online,2,False,7
+plitextile2,Production Linked Incentive (PLI) Scheme for Textiles Part 2,Ministry Of Textiles,,All,Online,2,False,7
+plitexttiles,Production Linked Incentive (PLI) Scheme for Textiles Part-1,Ministry Of Textiles,,All,Online,2,False,7
+plisjdp,Production Linked Incentive Support on JDPs,Ministry Of Textiles,,All,Online,2,False,7
+chcdp,Comprehensive Handicrafts Cluster Development Scheme,Ministry Of Textiles,,All,Offline,1,False,7
+gws,GROUP WORKSHED SCHEME ,Ministry Of Textiles,,All,Offline,1,False,7
+sdatocitt,Skill Development and Training of Candidates in Technical Textiles,Ministry Of Textiles,,All,Online,1,False,7
+iibbe,Incredible India Bed & Breakfast Establishments,Ministry Of Tourism,Ministry of Tourism,All,Online,2,False,7
+mdas,Marketing Development Assistance Scheme,Ministry Of Tourism,Ministry of Tourism,All,Online,1,False,7
+nca,National CSR Awards,Ministry of Corporate Affairs,,All,Online,2,False,7
+ssscstsssu,Samriddhi – Scheme for Scheduled Caste/Scheduled Tribe Students for Setting Start-Ups,Ministry of Education,Department Of Higher Education,All,Online,2,False,7
+specs,"Scheme for Promotion of Manufacturing of Electronic Components and Semiconductors (SPECS)""",Ministry of Electronics and Information Technology,,All,Online,5,False,7
+nebps,Northeast BPO Promotion Scheme,Ministry of Electronics and Information Technology,,Arunachal Pradesh;Sikkim;Mizoram;Tripura;Manipur;Meghalaya;Nagaland;Assam,Online,4,False,7
+emcbes,Electronic Manufacturing Clusters (EMC) Scheme: Common Facility Centres/ Brownfield Electronics Manufacturing Clusters,Ministry of Electronics and Information Technology,,All,Online,2,False,7
+emcs,Electronic Manufacturing Clusters (EMC) Scheme: Greenfield Electronic Manufacturing Clusters,Ministry of Electronics and Information Technology,,All,Online,2,False,7
+ecms,Electronics Component Manufacturing Scheme,Ministry of Electronics and Information Technology,,All,Online,1,False,7
+smbdlp,Sub-mission on Breed Development of Livestock and Poultry,"Ministry of Fisheries,Animal Husbandry and Dairying",Department of Animal Husbandry & Dairying,All,Online,6,False,7
+ppe,National Livestock Mission: Promotion of Piggery Entrepreneur,"Ministry of Fisheries,Animal Husbandry and Dairying",Department of Animal Husbandry & Dairying,All,Online,5,False,7
+iepg,National Livestock Mission: Genetic Improvement of Pig Breeds - Import of Exotic Pig Germplasm,"Ministry of Fisheries,Animal Husbandry and Dairying",Department of Animal Husbandry & Dairying,All,Online,4,False,7
+epscpl,National Livestock Mission: Genetic Improvement of Pig breeds - Establishment of Pig Semen Collection and Processing Lab,"Ministry of Fisheries,Animal Husbandry and Dairying",Department of Animal Husbandry & Dairying,All,Online,2,False,7
+plisfpi,Production Linked Incentive (PLI) Scheme for Food Processing Industry,Ministry of Food Processing Industries,,All,Online,6,False,7
+plismbp,Production Linked Incentive Scheme for Millet Based Products,Ministry of Food Processing Industries,,All,Online,2,False,7
+pliaccb,Production Linked Incentive (PLI) Scheme For National Programme on Advanced Chemistry Cell (ACC) Battery Storage,Ministry of Heavy Industries,Department Of Heavy Industry,All,Online,1,False,7
+ssa-ssae,Sagar Samman Award- Sagar Samman Award for Excellence,"Ministry of Ports,Shipping and Waterways",,All,Online,2,False,7
+ssa-ssva,Sagar Samman Award- Sagar Samman Varuna Award,"Ministry of Ports,Shipping and Waterways",,All,Online,2,False,7

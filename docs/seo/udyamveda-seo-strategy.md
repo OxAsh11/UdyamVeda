@@ -1,6 +1,6 @@
 # Udyam Veda SEO & AI-Search Strategy
 
-**Date:** 10 Dec 2026 · **Status:** Phase 1 deployed to production (10 Dec 2026); Phase 2 implemented (hubs + categorical URLs, pending deploy); Phases 3–4 specified below
+**Date:** 10 Dec 2026 · **Status:** Phases 1–2 deployed to production (10 Dec 2026); Phase 3 in progress — v2 re-export + gate report + 6-guide pilot implemented, remaining Batch 1 (74) to follow; Phase 4 specified below
 **Decision recorded:** phased enriched rollout — business-relevant × state × ministry, interlinked hub hierarchy, deep end-to-end scheme content. Not mass-indexing raw source copies.
 
 ---
@@ -161,5 +161,6 @@ Within each batch: publish by ministry/department so each authority hub goes liv
 |---|---|---|
 | **1 (done, deployed 10 Dec 2026)** | Foundation above: robots, sitemap, canonical/OG/JSON-LD, discovered noindex+metadata, llms.txt | Live `/robots.txt` + `/sitemap.xml` 200 (290 URLs); canonical/Schema present on sampled templates |
 | **2 (done, pending deploy)** | Hubs + URL migration: scope/authority/category hub routes, interlinking (§3), canonical scheme URLs (§2) with 308 redirects (`/schemes/[scope]` legacy-slug handler + wrong-segment correction in the detail resolver), shared `SchemeCard`, sitemap switched to canonical paths + hubs (419 URLs locally) | Old URLs 308→new (verified with curl); every reviewed scheme reachable from scope, authority and category hubs; breadcrumbs valid in UI + JSON-LD |
-| **3** | Re-export v2 + enrichment gate + Batch 1–2 publishing (§5), §4 content template rolled to newly published pages, then backfilled to reviewed pages where thin | Batches indexed per gate; zero raw-copy pages indexed |
+| **3 (started 10 Dec 2026)** | Re-export v2 (`scripts/export_myscheme_dataset_v2.py` → `data/myscheme-export-v2`, +state/references/how-to-apply) + enrichment gate report (`docs/seo/batch1-gate-report.md`: 4,414 gate-pass, **Batch 1 = 74** Central-business schemes) + DB migration (`20261210120000_myscheme_raw_v2_fields.sql`, apply in Supabase SQL editor) & import (`scripts/mvp-myscheme-import-v2.mjs`, dry-run verified) + discovered pages render v2 fields when present + **6 pilot deep guides** (`src/lib/enriched/pilot-guides.ts`: PLI White Goods, iDEX, LEAPS, Advance Authorisation, TTDF, Ayush Oushadhi) on canonical URLs, indexable, in hubs + sitemap (425 URLs). Remaining Batch 1 guides next, then Batch 2 state hubs | Batches indexed per gate; zero raw-copy pages indexed |
+| **3 (continued)** | Write guides for remaining Batch 1 (68), resolving matcher misses (e.g. CTMS, MSME-IPR component already have curated pages — link, don’t duplicate); then Batch 2 state business schemes by hub | Each batch: gate → guide → hub interlink → sitemap |
 | **4** | OG images, ISO article dates, FAQ schema where earned, internal-search → `/schemes` statics, quarterly re-scrape diffing | GSC queries/impressions growing per hub; AI citations observed |

@@ -88,6 +88,18 @@ export function articleGraph(input: {
   }
 }
 
+export function faqGraph(faqs: Array<{ question: string; answer: string }>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(faq => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  }
+}
+
 export function itemListGraph(input: { path: string; name: string; items: Array<{ name: string; path: string }> }) {
   return {
     '@context': 'https://schema.org',
