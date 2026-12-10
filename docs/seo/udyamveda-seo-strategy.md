@@ -1,6 +1,6 @@
 # Udyam Veda SEO & AI-Search Strategy
 
-**Date:** 10 Dec 2026 · **Status:** Phase 1 implemented (foundation); Phases 2–4 specified below
+**Date:** 10 Dec 2026 · **Status:** Phase 1 deployed to production (10 Dec 2026); Phase 2 implemented (hubs + categorical URLs, pending deploy); Phases 3–4 specified below
 **Decision recorded:** phased enriched rollout — business-relevant × state × ministry, interlinked hub hierarchy, deep end-to-end scheme content. Not mass-indexing raw source copies.
 
 ---
@@ -71,7 +71,7 @@ Worked example — the case that prompted this redesign:
 
 Domain/category is deliberately **not** a scheme-URL segment: schemes carry multiple facet labels (Business + Women + State…), so a category segment would force arbitrary or duplicated paths. Category hubs give the same discovery with one canonical URL per scheme.
 
-**Migration mechanics (Phase 2, separate PR):** compute `scope/authority/scheme-slug` from DB fields in `published.ts` (extend the authorities select to `level, ministry, department`), add `canonicalPath` to `OpportunitySummary`, generate a 308 redirect map old→new (async `redirects()` in `next.config.ts`, following the existing `SLUG_REDIRECTS` pattern), switch internal links and the sitemap in the same release, then watch Search Console coverage for 4–8 weeks. Do not migrate until hub pages exist to receive the new paths.
+**Migration mechanics (Phase 2, implemented):** `scope/authority/scheme-slug` is computed from DB fields in `published.ts` (authorities select extended to `level, ministry, department`) via `src/lib/opportunities/canonical-path.ts`, exposed as `canonicalPath` on `OpportunitySummary`. Redirects are route-level 308s rather than a static config map (so they follow the database, not a build-time snapshot): `/schemes/[scope]` treats an unknown single segment as a legacy scheme slug and permanently redirects to its canonical path, and the detail resolver likewise corrects wrong scope/authority segments. Internal links (shared `SchemeCard`) and the sitemap switched in the same release. Watch Search Console coverage for 4–8 weeks post-deploy.
 
 ## 3. Hubs & Wikipedia-style interlinking
 
@@ -159,7 +159,7 @@ Within each batch: publish by ministry/department so each authority hub goes liv
 
 | Phase | Work | Exit criterion |
 |---|---|---|
-| **1 (done)** | Foundation above: robots, sitemap, canonical/OG/JSON-LD, discovered noindex+metadata, llms.txt | Live `/robots.txt` + `/sitemap.xml` 200; canonical/Schema present on sampled templates |
-| **2** | Hubs + URL migration: scope/authority/category hub routes, interlinking (§3), canonical scheme URLs (§2) with 308 map, `/schemes` pagination | Old URLs 308→new; every reviewed scheme reachable from ≥3 hubs; breadcrumbs valid |
+| **1 (done, deployed 10 Dec 2026)** | Foundation above: robots, sitemap, canonical/OG/JSON-LD, discovered noindex+metadata, llms.txt | Live `/robots.txt` + `/sitemap.xml` 200 (290 URLs); canonical/Schema present on sampled templates |
+| **2 (done, pending deploy)** | Hubs + URL migration: scope/authority/category hub routes, interlinking (§3), canonical scheme URLs (§2) with 308 redirects (`/schemes/[scope]` legacy-slug handler + wrong-segment correction in the detail resolver), shared `SchemeCard`, sitemap switched to canonical paths + hubs (419 URLs locally) | Old URLs 308→new (verified with curl); every reviewed scheme reachable from scope, authority and category hubs; breadcrumbs valid in UI + JSON-LD |
 | **3** | Re-export v2 + enrichment gate + Batch 1–2 publishing (§5), §4 content template rolled to newly published pages, then backfilled to reviewed pages where thin | Batches indexed per gate; zero raw-copy pages indexed |
 | **4** | OG images, ISO article dates, FAQ schema where earned, internal-search → `/schemes` statics, quarterly re-scrape diffing | GSC queries/impressions growing per hub; AI citations observed |

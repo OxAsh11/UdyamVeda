@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next'
 import { RESOURCES } from '@/lib/marketing/resources'
 import { searchPublishedOpportunities } from '@/lib/opportunities/published'
 import { absoluteUrl } from '@/lib/seo/site'
+import { schemeCanonicalPath } from '@/lib/opportunities/canonical-path'
+import { categorySlug, groupByCategory, groupByScope } from '@/lib/opportunities/hubs'
 
 // Sitemap policy (docs/seo/udyamveda-seo-strategy.md): only reviewed,
 // indexable pages. Discovered (unverified) listings are excluded until
@@ -14,6 +16,7 @@ export const revalidate = 3600
 const STATIC_ROUTES: Array<{ path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }> = [
   { path: '/', priority: 1, changeFrequency: 'weekly' },
   { path: '/schemes', priority: 0.9, changeFrequency: 'daily' },
+  { path: '/categories', priority: 0.8, changeFrequency: 'weekly' },
   { path: '/resources', priority: 0.8, changeFrequency: 'weekly' },
   { path: '/government', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/blogs', priority: 0.7, changeFrequency: 'weekly' },
@@ -53,10 +56,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const catalog = await searchPublishedOpportunities()
     for (const record of catalog.items) {
       entries.push({
-        url: absoluteUrl(`/schemes/${record.id}`),
+        url: absoluteUrl(schemeCanonicalPath(record)),
         lastModified: record.lastVerifiedAt ? new Date(record.lastVerifiedAt) : now,
         changeFrequency: 'weekly',
         priority: 0.8,
+      })
+    }
+    // Categorical hubs (Phase 2): scope → authority, plus benefit categories.
+    for (const scope of groupByScope(catalog.items)) {
+      entries.push({ url: absoluteUrl(scope.path), lastModified: now, changeFrequency: 'weekly', priority: 0.8 })
+      for (const authority of scope.authorities) {
+        entries.push({ url: absoluteUrl(authority.path), lastModified: now, changeFrequency: 'weekly', priority: 0.7 })
+      }
+    }
+    for (const group of groupByCategory(catalog.items)) {
+      entries.push({
+        url: absoluteUrl(`/categories/${categorySlug(group.key)}`),
+        lastModified: now,
+        changeFrequency: 'weekly',
+        priority: 0.7,
       })
     }
   } catch {

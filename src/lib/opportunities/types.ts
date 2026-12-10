@@ -69,6 +69,13 @@ export interface OpportunitySummary {
   tags: string[]
   status: 'in_review' | 'active' | 'upcoming' | 'paused' | 'pending_renewal' | 'closed' | 'superseded' | 'archived'
   coverage: 'central' | 'state' | 'local'
+  // Categorical public URL, e.g. /schemes/uttar-pradesh/department-of-…/<scheme>.
+  // Set by the published-catalog mapper; absent only on legacy rows (see canonical-path.ts).
+  canonicalPath?: string
+  scopeSlug?: string
+  scopeLabel?: string
+  authoritySlug?: string
+  authorityLabel?: string
   sourceLabel: string
   verificationStatus: VerificationStatus
   lastVerifiedAt?: string

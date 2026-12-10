@@ -3,6 +3,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { verificationStatusFor } from './freshness'
 import { isInternalNote, windowLabel } from './display'
 import type { OpportunityDetail, OpportunitySummary, OpportunityType } from './types'
+import { schemePathInfo } from './canonical-path'
 
 type DatabaseOpportunity = {
   id: string
@@ -31,7 +32,7 @@ type DatabaseVersion = {
   review_status: string
 }
 
-type DatabaseAuthority = { id: string; name: string }
+type DatabaseAuthority = { id: string; name: string; level: string | null; ministry: string | null; department: string | null }
 type DatabaseBenefit = {
   opportunity_version_id: string
   benefit_type: string
@@ -191,6 +192,15 @@ function mapPublishedOpportunity(
   const summaryTypes = Array.isArray(benefitSummary.types) ? benefitSummary.types : []
   const benefitType = benefit?.benefit_type ?? asText(summaryTypes[0], opportunity.opportunity_type)
   const processingTime = asText(application.processing_time, PROCESSING_FALLBACK)
+  const pathInfo = schemePathInfo({
+    slug: opportunity.slug,
+    coverage,
+    locations,
+    authorityName: authority?.name ?? AUTHORITY_FALLBACK,
+    authorityLevel: authority?.level,
+    ministry: authority?.ministry,
+    department: authority?.department,
+  })
 
   return {
     id: opportunity.slug,
@@ -211,6 +221,11 @@ function mapPublishedOpportunity(
     tags: [opportunity.opportunity_type, ...locations].filter(Boolean),
     status: opportunity.status as OpportunitySummary['status'],
     coverage,
+    canonicalPath: pathInfo.canonicalPath,
+    scopeSlug: pathInfo.scopeSlug,
+    scopeLabel: pathInfo.scopeLabel,
+    authoritySlug: pathInfo.authoritySlug,
+    authorityLabel: pathInfo.authorityLabel,
     sourceLabel: `Official source · ${authority?.name ?? 'Government authority'}`,
     verificationStatus: verificationStatusFor(version.review_status, version.last_verified_at, cadenceFor(windows)),
     lastVerifiedAt: version.last_verified_at ?? undefined,
@@ -276,7 +291,7 @@ export async function searchPublishedOpportunities(query?: string, type?: string
     const authorityIds = Array.from(new Set(rows.map(row => row.authority_id).filter((id): id is string => Boolean(id))))
     const [versionsResult, authoritiesResult, benefitsResult, windowsResult] = await Promise.all([
       versionsQuery,
-      authorityIds.length ? supabase.from('authorities').select('id, name').in('id', authorityIds) : Promise.resolve({ data: [], error: null }),
+      authorityIds.length ? supabase.from('authorities').select('id, name, level, ministry, department').in('id', authorityIds) : Promise.resolve({ data: [], error: null }),
       supabase.from('opportunity_benefits').select('opportunity_version_id, benefit_type, label, amount_min, amount_max, percentage').in('opportunity_version_id', versionIds),
       supabase.from('opportunity_windows').select('opportunity_version_id, window_type, opens_at, closes_at, label').in('opportunity_version_id', versionIds),
     ])
@@ -321,7 +336,7 @@ export async function getPublishedOpportunity(slug: string): Promise<Opportunity
       (researchBetaEnabled()
         ? supabase.from('opportunity_versions').select('id, opportunity_id, summary, objective, legal_basis, eligibility, application, fine_print, benefit_summary, last_verified_at, completeness, review_status').eq('id', opportunity.current_version_id).in('review_status', ['approved', 'in_review'])
         : supabase.from('opportunity_versions').select('id, opportunity_id, summary, objective, legal_basis, eligibility, application, fine_print, benefit_summary, last_verified_at, completeness, review_status').eq('id', opportunity.current_version_id).eq('review_status', 'approved')).maybeSingle(),
-      opportunity.authority_id ? supabase.from('authorities').select('id, name').eq('id', opportunity.authority_id).maybeSingle() : Promise.resolve({ data: null, error: null }),
+      opportunity.authority_id ? supabase.from('authorities').select('id, name, level, ministry, department').eq('id', opportunity.authority_id).maybeSingle() : Promise.resolve({ data: null, error: null }),
       supabase.from('opportunity_benefits').select('opportunity_version_id, benefit_type, label, amount_min, amount_max, percentage').eq('opportunity_version_id', opportunity.current_version_id),
       supabase.from('opportunity_windows').select('opportunity_version_id, window_type, opens_at, closes_at, label').eq('opportunity_version_id', opportunity.current_version_id).order('closes_at', { ascending: true, nullsFirst: false }),
       supabase.from('opportunity_requirements').select('requirement_type, name, description, required, accepted_formats, max_size_mb').eq('opportunity_version_id', opportunity.current_version_id),

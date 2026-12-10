@@ -1,8 +1,11 @@
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Clock3, FileText, Landmark, ShieldCheck } from 'lucide-react'
+import { notFound, permanentRedirect } from 'next/navigation'
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Clock3, FileText, Landmark, ShieldCheck } from 'lucide-react'
 import { SectionEyebrow, SiteShell } from '@/components/marketing/site-shell'
-import { getPublishedOpportunity } from '@/lib/opportunities/published'
+import { SchemeCard } from '@/components/marketing/scheme-card'
+import { getPublishedOpportunity, searchPublishedOpportunities } from '@/lib/opportunities/published'
+import { schemeCanonicalPath } from '@/lib/opportunities/canonical-path'
+import { categorySlug, recordAuthoritySlug, recordScopeSlug } from '@/lib/opportunities/hubs'
 import { BENEFIT_TYPE_LABELS, OPPORTUNITY_GROUPS, opportunityGroup } from '@/lib/opportunities/taxonomy'
 import { finePrintRows } from '@/lib/founder/detail'
 import { applicationView, eligibilityView, humanize, isInternalNote } from '@/lib/opportunities/display'
@@ -12,16 +15,45 @@ import { breadcrumbGraph, webPageGraph } from '@/lib/seo/structured-data'
 
 export const revalidate = 300
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params
-  const record = await getPublishedOpportunity(slug)
-  if (!record) return pageMetadata({ title: 'Scheme not found', path: `/schemes/${slug}`, noindex: true })
+type PageProps = { params: Promise<{ scope: string; authority: string; scheme: string }> }
+
+async function resolveRecord({ scope, authority, scheme }: { scope: string; authority: string; scheme: string }) {
+  const requested = `/schemes/${scope}/${authority}/${scheme}`
+  const direct = await getPublishedOpportunity(scheme)
+  if (direct) {
+    const canonical = schemeCanonicalPath(direct)
+    return canonical === requested
+      ? { record: direct, redirectTo: null as string | null }
+      : { record: direct, redirectTo: canonical }
+  }
+  // Last segment may be the display slug (DB slug with state suffix stripped).
+  const catalog = await searchPublishedOpportunities()
+  const found = catalog.items.find(item => schemeCanonicalPath(item) === requested)
+  if (!found) {
+    // Wrong scope/authority segments but a recognisable scheme segment → 308 to canonical.
+    const bySegment = catalog.items.find(item => {
+      const canonical = schemeCanonicalPath(item)
+      return item.id === scheme || canonical.split('/').pop() === scheme
+    })
+    if (!bySegment) return { record: null, redirectTo: null as string | null }
+    const detail = await getPublishedOpportunity(bySegment.id)
+    return { record: detail, redirectTo: schemeCanonicalPath(bySegment) }
+  }
+  const detail = await getPublishedOpportunity(found.id)
+  return { record: detail, redirectTo: null as string | null }
+}
+
+export async function generateMetadata({ params }: PageProps) {
+  const resolved = await resolveRecord(await params)
+  const record = resolved.record
+  if (!record) return pageMetadata({ title: 'Scheme not found', path: '/schemes', noindex: true })
   return pageMetadata({
     title: record.shortName ?? record.name,
     description: record.benefitLabel || record.description,
-    path: `/schemes/${slug}`,
+    path: schemeCanonicalPath(record),
     type: 'article',
     modifiedTime: record.lastVerifiedAt,
+    noindex: Boolean(resolved.redirectTo),
   })
 }
 
@@ -30,10 +62,25 @@ function asTextArray(value: unknown): string[] {
   return []
 }
 
-export default async function SchemeDetailPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params
-  const record = await getPublishedOpportunity(slug)
-  if (!record) notFound()
+export default async function SchemeDetailPage({ params }: PageProps) {
+  const resolved = await resolveRecord(await params)
+  if (!resolved.record) notFound()
+  if (resolved.redirectTo) permanentRedirect(resolved.redirectTo)
+  const record = resolved.record!
+  const canonicalPath = schemeCanonicalPath(record)
+  const scopeSlug = recordScopeSlug(record)
+  const authoritySlug = recordAuthoritySlug(record)
+  const scopeLabel = record.scopeLabel ?? scopeSlug
+  const authorityLabel = record.authorityLabel ?? record.authority
+  const categoryKey = opportunityGroup(record.category)
+
+  const catalog = await searchPublishedOpportunities()
+  const sameAuthority = catalog.items
+    .filter(item => item.id !== record.id && recordAuthoritySlug(item) === authoritySlug && recordScopeSlug(item) === scopeSlug)
+    .slice(0, 6)
+  const sameScopeCategory = catalog.items
+    .filter(item => item.id !== record.id && recordScopeSlug(item) === scopeSlug && opportunityGroup(item.category) === categoryKey)
+    .slice(0, 6)
 
   const primarySource = record.sources.find(s => s.isPrimary) ?? record.sources[0]
   const eligibility = eligibilityView(record.eligibility)
@@ -48,7 +95,7 @@ export default async function SchemeDetailPage({ params }: { params: Promise<{ s
   const applyView = applicationView(record.application)
   const legalBasis = record.legalBasis && !isInternalNote(record.legalBasis) ? record.legalBasis : null
   const staleInfo = record.status === 'pending_renewal'
-    || (record.lastVerifiedAt != null && Date.now() - new Date(record.lastVerifiedAt).getTime() > 60 * 86_400_000)
+    || (record.lastVerifiedAt != null && new Date().getTime() - new Date(record.lastVerifiedAt).getTime() > 60 * 86_400_000)
 
   const amount = (b: typeof benefits[number]) => {
     if (b.amountMin != null && b.amountMax != null) return `₹${b.amountMin.toLocaleString('en-IN')} – ₹${b.amountMax.toLocaleString('en-IN')}`
@@ -62,12 +109,14 @@ export default async function SchemeDetailPage({ params }: { params: Promise<{ s
       data={breadcrumbGraph([
         { name: 'Home', path: '/' },
         { name: 'Schemes & support', path: '/schemes' },
-        { name: record.shortName ?? record.name, path: `/schemes/${slug}` },
+        { name: scopeLabel, path: `/schemes/${scopeSlug}` },
+        { name: authorityLabel, path: `/schemes/${scopeSlug}/${authoritySlug}` },
+        { name: record.shortName ?? record.name, path: canonicalPath },
       ])}
     />
     <JsonLd
       data={webPageGraph({
-        path: `/schemes/${slug}`,
+        path: canonicalPath,
         name: record.shortName ?? record.name,
         description: record.benefitLabel || record.description || '',
         dateModified: record.lastVerifiedAt,
@@ -75,7 +124,13 @@ export default async function SchemeDetailPage({ params }: { params: Promise<{ s
     />
     <section className="vv-page-hero vv-collection-blue">
       <div className="vv-container">
-        <Link href="/schemes" className="vv-back-link"><ArrowLeft size={15} /> All schemes</Link>
+        <nav aria-label="Breadcrumb" className="vv-back-link" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+          <Link href="/schemes" className="vv-text-link"><ArrowLeft size={15} /> All schemes</Link>
+          <span aria-hidden="true">›</span>
+          <Link href={`/schemes/${scopeSlug}`} className="vv-text-link">{scopeLabel}</Link>
+          <span aria-hidden="true">›</span>
+          <Link href={`/schemes/${scopeSlug}/${authoritySlug}`} className="vv-text-link">{authorityLabel}</Link>
+        </nav>
         <div className="vv-scheme-hero-inner">
           <div>
             <SectionEyebrow icon={Landmark}>{record.authority}</SectionEyebrow>
@@ -200,6 +255,34 @@ export default async function SchemeDetailPage({ params }: { params: Promise<{ s
                   <li key={row.label}><strong>{row.label}</strong><span>{row.value}</span></li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {sameAuthority.length > 0 && (
+            <div className="vv-scheme-block">
+              <SectionEyebrow>Same authority</SectionEyebrow>
+              <h2 style={{ margin: '4px 0 16px' }}>More from {authorityLabel}</h2>
+              <div className="vv-featured-grid">
+                {sameAuthority.map(item => <SchemeCard key={item.id} record={item} />)}
+              </div>
+              <p style={{ marginTop: 12 }}>
+                <Link href={`/schemes/${scopeSlug}/${authoritySlug}`} className="vv-text-link">All schemes from this authority <ArrowRight size={14} /></Link>
+              </p>
+            </div>
+          )}
+
+          {sameScopeCategory.length > 0 && (
+            <div className="vv-scheme-block">
+              <SectionEyebrow>{OPPORTUNITY_GROUPS[categoryKey]} in {scopeLabel}</SectionEyebrow>
+              <h2 style={{ margin: '4px 0 16px' }}>Related support</h2>
+              <div className="vv-featured-grid">
+                {sameScopeCategory.map(item => <SchemeCard key={item.id} record={item} />)}
+              </div>
+              <p style={{ marginTop: 12 }}>
+                <Link href={`/categories/${categorySlug(categoryKey)}`} className="vv-text-link">Browse {OPPORTUNITY_GROUPS[categoryKey]} across India <ArrowRight size={14} /></Link>
+                {' · '}
+                <Link href={`/schemes/${scopeSlug}`} className="vv-text-link">All {scopeLabel} schemes <ArrowRight size={14} /></Link>
+              </p>
             </div>
           )}
         </div>

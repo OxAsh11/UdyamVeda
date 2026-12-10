@@ -1,13 +1,13 @@
 import Link from 'next/link'
-import { ArrowRight, CheckCircle2, Clock3, Landmark, ShieldCheck } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Landmark, ShieldCheck } from 'lucide-react'
 import { SectionEyebrow, SiteShell } from '@/components/marketing/site-shell'
 import { searchPublishedOpportunities } from '@/lib/opportunities/published'
-import { BENEFIT_TYPE_LABELS, OPPORTUNITY_GROUPS, opportunityGroup, type OpportunityGroup } from '@/lib/opportunities/taxonomy'
-import type { OpportunitySummary } from '@/lib/opportunities/types'
-import { humanize } from '@/lib/opportunities/display'
+import { OPPORTUNITY_GROUPS, opportunityGroup, type OpportunityGroup } from '@/lib/opportunities/taxonomy'
 import { JsonLd } from '@/components/seo/json-ld'
 import { pageMetadata } from '@/lib/seo/site'
 import { breadcrumbGraph, itemListGraph } from '@/lib/seo/structured-data'
+import { SchemeCard } from '@/components/marketing/scheme-card'
+import { schemeCanonicalPath } from '@/lib/opportunities/canonical-path'
 
 export const revalidate = 300
 
@@ -29,15 +29,6 @@ const TRACKS: Array<{ key: OpportunityGroup; blurb: string }> = [
   { key: 'skills', blurb: 'Training, apprenticeships and skill programmes' },
   { key: 'enterprise_support', blurb: 'Technology, clusters, infrastructure and sector programmes' },
 ]
-
-function statusBadge(status: OpportunitySummary['status']) {
-  if (status === 'active') return { label: 'Open', tone: 'open' }
-  if (status === 'upcoming') return { label: 'Upcoming', tone: 'upcoming' }
-  if (status === 'paused') return { label: 'Paused', tone: 'upcoming' }
-  if (status === 'pending_renewal') return { label: 'Renewal awaited', tone: 'upcoming' }
-  if (status === 'closed') return { label: 'Closed', tone: 'closed' }
-  return { label: status.replace('_', ' '), tone: 'other' }
-}
 
 export default async function SchemesPage() {
   // No limit: the overview counts and groups the whole published catalog.
@@ -66,7 +57,7 @@ export default async function SchemesPage() {
         data={itemListGraph({
           path: '/schemes',
           name: 'Udyam Veda source-linked schemes',
-          items: records.map(record => ({ name: record.shortName ?? record.name, path: `/schemes/${record.id}` })),
+          items: records.map(record => ({ name: record.shortName ?? record.name, path: schemeCanonicalPath(record) })),
         })}
       />
     )}
@@ -154,35 +145,3 @@ export default async function SchemesPage() {
   </SiteShell>
 }
 
-// Some records hold a full sentence in `deadline`; a card tag needs a short label.
-function shortDeadline(deadline: string) {
-  if (deadline === 'rolling') return 'Rolling'
-  return deadline.length > 36 ? 'See window details' : deadline
-}
-
-function SchemeCard({ record }: { record: OpportunitySummary }) {
-  const badge = statusBadge(record.status)
-  return (
-    <article className={`vv-resource-card vv-scheme-card vv-scheme-${badge.tone}`}>
-      <div className="vv-resource-card-top">
-        <span className="vv-card-type">{OPPORTUNITY_GROUPS[opportunityGroup(record.category)]}</span>
-        <span className={`vv-scheme-badge vv-scheme-badge-${badge.tone}`}>{badge.label}</span>
-      </div>
-      <Link href={`/schemes/${record.id}`} className="vv-card-title">{record.shortName ?? record.name}</Link>
-      <p className="vv-card-summary">{record.benefitLabel || record.description}</p>
-      <div className="vv-card-tags">
-        <span>{BENEFIT_TYPE_LABELS[record.benefitType] ?? humanize(record.benefitType)}</span>
-        {record.deadline && record.status === 'active' && <span title={record.deadline}><Clock3 size={11} style={{ display: 'inline', marginRight: 4 }} />{shortDeadline(record.deadline)}</span>}
-      </div>
-      <div className="vv-card-meta">
-        <span><Landmark size={13} /> {record.authority}</span>
-      </div>
-      <div className="vv-card-source">
-        <span className="vv-source-dot" />
-        {record.verificationStatus === 'verified' || record.verificationStatus === 'in_review'
-          ? `Source-linked · ${record.sourceLabel}`
-          : record.sourceLabel}
-      </div>
-    </article>
-  )
-}

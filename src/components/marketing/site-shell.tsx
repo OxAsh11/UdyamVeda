@@ -44,6 +44,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <div>
             <p className="vv-footer-label">Explore</p>
             <Link href="/resources">Resource library</Link>
+            <Link href="/categories">Scheme categories</Link>
             <Link href="/government">Government portals</Link>
             <Link href="/insights">Market intelligence</Link>
           </div>
