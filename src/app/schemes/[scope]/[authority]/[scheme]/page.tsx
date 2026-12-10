@@ -11,7 +11,7 @@ import { finePrintRows } from '@/lib/founder/detail'
 import { applicationView, eligibilityView, humanize, isInternalNote } from '@/lib/opportunities/display'
 import { JsonLd } from '@/components/seo/json-ld'
 import { pageMetadata } from '@/lib/seo/site'
-import { breadcrumbGraph, webPageGraph } from '@/lib/seo/structured-data'
+import { breadcrumbGraph, faqGraph, webPageGraph } from '@/lib/seo/structured-data'
 import { EnrichedGuideArticle } from '@/components/marketing/enriched-guide-article'
 import { guideCanonicalPath } from '@/lib/enriched/pilot-guides'
 import { findGuide } from '@/lib/enriched/guides'
@@ -126,6 +126,44 @@ export default async function SchemeDetailPage({ params }: PageProps) {
     return null
   }
 
+  // Deep-template derivations (Phase 3 continued): every value below comes
+  // from this record's reviewed fields — nothing is invented.
+  const compareSibling = sameAuthority[0]
+  const sameAuthorityRest = sameAuthority.slice(1)
+  const workedExamples: string[] = []
+  for (const benefit of benefits) {
+    if (benefit.amountMax != null) {
+      workedExamples.push(`Illustrative maximum: support under this benefit head can reach up to ₹${benefit.amountMax.toLocaleString('en-IN')} before scheme caps and conditions in the official guidelines apply.`)
+    } else if (benefit.percentage != null) {
+      const base = 1000000
+      workedExamples.push(`Illustrative arithmetic: at ${benefit.percentage}% of an illustrative ₹10,00,000 project cost, support would be ₹${Math.round((benefit.percentage / 100) * base).toLocaleString('en-IN')} — before any caps or conditions in the guidelines.`)
+    }
+    if (workedExamples.length >= 2) break
+  }
+  const feeTimelineRows: string[] = [
+    ...fineRows
+      .filter(row => /fee|charge|timeline|selection|processing|duration|valid|renew|disburs/i.test(row.label))
+      .map(row => `${row.label}: ${row.value}`),
+    ...(applyView.fees ? [`Fees: ${applyView.fees}`] : []),
+    ...(record.processingTime ? [`Processing time: ${record.processingTime}`] : []),
+  ]
+  const deadlineRows: string[] = [
+    ...(record.windowNote ? [record.windowNote] : []),
+    ...(record.deadline ? [`Current window: ${record.deadline}`] : []),
+    ...(record.lastVerifiedAt ? [`Last checked ${new Date(record.lastVerifiedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} — confirm the live window on the official portal.`] : []),
+  ]
+  const afterApplyRows: string[] = [
+    ...(applyView.selection ? [`Selection: ${applyView.selection}`] : []),
+    ...(record.processingTime ? [`Processing time is listed as: ${record.processingTime}`] : []),
+    'Track your application on the official portal and keep acknowledgements safe; post-approval compliance and reporting follow the scheme guidelines linked in the evidence panel.',
+  ]
+  const curatedFaqs: Array<{ question: string; answer: string }> = [
+    ...(eligibilityNotes[0] ? [{ question: 'Who can apply for this scheme?', answer: eligibilityNotes[0] }] : []),
+    ...((record.benefitLabel || record.description) ? [{ question: 'What benefit does this scheme provide?', answer: record.benefitLabel || record.description }] : []),
+    ...(applicationSteps[0] ? [{ question: 'How do I apply?', answer: `Start with: ${applicationSteps[0].title}${applicationSteps[0].description && !isInternalNote(applicationSteps[0].description) ? ` — ${applicationSteps[0].description}` : ''}` }] : []),
+    ...(record.deadline ? [{ question: 'What is the application window or deadline?', answer: record.windowNote || record.deadline }] : []),
+  ]
+
   return <SiteShell>
     <JsonLd
       data={breadcrumbGraph([
@@ -144,6 +182,7 @@ export default async function SchemeDetailPage({ params }: PageProps) {
         dateModified: record.lastVerifiedAt,
       })}
     />
+    {curatedFaqs.length > 0 && <JsonLd data={faqGraph(curatedFaqs)} />}
     <section className="vv-page-hero vv-collection-blue">
       <div className="vv-container">
         <nav aria-label="Breadcrumb" className="vv-back-link" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -162,6 +201,7 @@ export default async function SchemeDetailPage({ params }: PageProps) {
               <span><CheckCircle2 size={15} /> {OPPORTUNITY_GROUPS[opportunityGroup(record.category)]}</span>
               <span><ShieldCheck size={15} /> {BENEFIT_TYPE_LABELS[record.benefitType] ?? humanize(record.benefitType)}</span>
               {record.deadline && <span><Clock3 size={15} /> {record.deadline}</span>}
+              {record.processingTime && <span><Clock3 size={15} /> {record.processingTime}</span>}
             </div>
           </div>
           {record.officialUrl && (
@@ -177,6 +217,41 @@ export default async function SchemeDetailPage({ params }: PageProps) {
       <div className="vv-container vv-scheme-detail-layout">
 
         <div className="vv-scheme-main">
+          {(eligibilityNotes.length > 0 || eligibility.exclusions.length > 0) && (
+            <div className="vv-scheme-block">
+              <SectionEyebrow>Is this for you?</SectionEyebrow>
+              {eligibilityNotes.length > 0 && (
+                <>
+                  <h2 style={{ margin: '4px 0 12px' }}>This scheme fits if…</h2>
+                  <ul className="vv-scheme-checklist">
+                    {eligibilityNotes.slice(0, 3).map((note, index) => <li key={index}>{note}</li>)}
+                  </ul>
+                </>
+              )}
+              {eligibility.exclusions.length > 0 && (
+                <>
+                  <h2 style={{ margin: '22px 0 12px' }}>Probably not if…</h2>
+                  <ul className="vv-scheme-checklist vv-checklist-cross">
+                    {eligibility.exclusions.slice(0, 3).map((note, index) => <li key={index}>{note}</li>)}
+                  </ul>
+                </>
+              )}
+            </div>
+          )}
+
+          {eligibilityNotes.length > 0 && (
+            <div className="vv-scheme-block">
+              <SectionEyebrow>Eligibility self-check</SectionEyebrow>
+              <p className="vv-scheme-lead" style={{ marginBottom: 12 }}>
+                Tick these mentally against your situation. This is a self-check from the reviewed criteria —
+                the official guidelines remain the final word.
+              </p>
+              <ul className="vv-scheme-checklist vv-selfcheck-list">
+                {eligibilityNotes.map((note, index) => <li key={index}>{note}</li>)}
+              </ul>
+            </div>
+          )}
+
           {objective && (
             <div className="vv-scheme-block">
               <SectionEyebrow>What it is</SectionEyebrow>
@@ -202,6 +277,14 @@ export default async function SchemeDetailPage({ params }: PageProps) {
                   </li>
                 ))}
               </ul>
+              {workedExamples.length > 0 && (
+                <>
+                  <h2 style={{ margin: '22px 0 12px' }}>Worked example <span style={{ fontSize: '.72em', color: 'var(--vv-muted)' }}>(illustrative)</span></h2>
+                  <ul className="vv-scheme-list">
+                    {workedExamples.map((text, index) => <li key={index}><p>{text}</p></li>)}
+                  </ul>
+                </>
+              )}
             </div>
           )}
 
@@ -258,14 +341,30 @@ export default async function SchemeDetailPage({ params }: PageProps) {
             </div>
           )}
 
+          {feeTimelineRows.length > 0 && (
+            <div className="vv-scheme-block">
+              <SectionEyebrow>Fees, timeline & selection</SectionEyebrow>
+              <ul className="vv-scheme-list">
+                {feeTimelineRows.map((text, index) => <li key={index}><p>{text}</p></li>)}
+              </ul>
+            </div>
+          )}
+
           {requirements.length > 0 && (
             <div className="vv-scheme-block">
-              <SectionEyebrow>Keep ready</SectionEyebrow>
-              <div className="vv-card-tags vv-scheme-reqs">
+              <SectionEyebrow>Documents to keep ready</SectionEyebrow>
+              <ul className="vv-scheme-list">
                 {requirements.map((requirement, index) => (
-                  <span key={index}>{requirement.name}{requirement.required ? '' : ' (if applicable)'}</span>
+                  <li key={index}>
+                    <p>
+                      <strong>{requirement.name}</strong>
+                      <span style={{ display: 'block', color: 'var(--vv-muted)', fontWeight: 500, marginTop: 4 }}>
+                        {[requirement.required ? 'Required' : 'If applicable', requirement.description, ...(requirement.acceptedFormats ?? [])].filter(Boolean).join(' · ')}
+                      </span>
+                    </p>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           )}
 
@@ -280,12 +379,60 @@ export default async function SchemeDetailPage({ params }: PageProps) {
             </div>
           )}
 
-          {sameAuthority.length > 0 && (
+          {deadlineRows.length > 0 && (
+            <div className="vv-scheme-block">
+              <SectionEyebrow>Deadlines & application windows</SectionEyebrow>
+              <ul className="vv-scheme-list">
+                {deadlineRows.map((text, index) => <li key={index}><p>{text}</p></li>)}
+              </ul>
+            </div>
+          )}
+
+          <div className="vv-scheme-block">
+            <SectionEyebrow>After applying</SectionEyebrow>
+            <ul className="vv-scheme-list">
+              {afterApplyRows.map((text, index) => <li key={index}><p>{text}</p></li>)}
+            </ul>
+          </div>
+
+          {curatedFaqs.length > 0 && (
+            <div className="vv-scheme-block">
+              <SectionEyebrow>Common questions</SectionEyebrow>
+              <div style={{ display: 'grid', gap: 12 }}>
+                {curatedFaqs.map(faq => (
+                  <div key={faq.question} className="vv-faq-item">
+                    <strong>{faq.question}</strong>
+                    <p>{faq.answer}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {compareSibling && (
+            <div className="vv-scheme-block">
+              <SectionEyebrow>Compare with a close alternative</SectionEyebrow>
+              <h2 style={{ margin: '4px 0 16px' }}>Compare with {compareSibling.shortName ?? compareSibling.name}</h2>
+              <ul className="vv-scheme-list">
+                <li><strong>Benefit</strong><span>{compareSibling.benefitLabel || compareSibling.description}</span></li>
+                <li><strong>Status</strong><span>{humanize(compareSibling.status)}</span></li>
+                {compareSibling.deadline && <li><strong>Window</strong><span>{compareSibling.deadline}</span></li>}
+              </ul>
+              <p style={{ marginTop: 12 }}>
+                <Link href={schemeCanonicalPath(compareSibling)} className="vv-text-link">Read the {compareSibling.shortName ?? compareSibling.name} page <ArrowRight size={14} /></Link>
+                {' · Same administering authority ('}
+                {authorityLabel}
+                {'). Compare benefit, eligibility and current window in both official guidelines before choosing.'}
+              </p>
+            </div>
+          )}
+
+          {sameAuthorityRest.length > 0 && (
             <div className="vv-scheme-block">
               <SectionEyebrow>Same authority</SectionEyebrow>
               <h2 style={{ margin: '4px 0 16px' }}>More from {authorityLabel}</h2>
               <div className="vv-featured-grid">
-                {sameAuthority.map(item => <SchemeCard key={item.id} record={item} />)}
+                {sameAuthorityRest.map(item => <SchemeCard key={item.id} record={item} />)}
               </div>
               <p style={{ marginTop: 12 }}>
                 <Link href={`/schemes/${scopeSlug}/${authoritySlug}`} className="vv-text-link">All schemes from this authority <ArrowRight size={14} /></Link>

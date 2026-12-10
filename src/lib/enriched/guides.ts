@@ -1,12 +1,17 @@
 import { PILOT_GUIDES, type EnrichedGuide } from './pilot-guides'
 import batch1GuidesJson from './batch1-guides.json'
+import gujaratGuidesJson from './gujarat-guides.json'
 
 export type { EnrichedGuide }
 
-// Generated Batch 1 guides (scripts/generate_batch1_guides.py). Cast through
-// unknown: JSON is the transport, EnrichedGuide is the contract (pilots,
-// hand-written in pilot-guides.ts, always win on slug collision).
-const GENERATED_GUIDES = batch1GuidesJson as unknown as EnrichedGuide[]
+// Generated guides (scripts/generate_batch1_guides.py,
+// scripts/generate_state_guides.py). Cast through unknown: JSON is the
+// transport, EnrichedGuide is the contract (pilots, hand-written in
+// pilot-guides.ts, always win on slug collision).
+const GENERATED_GUIDES = [
+  ...(batch1GuidesJson as unknown as EnrichedGuide[]),
+  ...(gujaratGuidesJson as unknown as EnrichedGuide[]),
+]
 
 const pilotSlugs = new Set(PILOT_GUIDES.map(guide => guide.myschemeSlug))
 

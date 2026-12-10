@@ -20,7 +20,37 @@ type PageProps = { params: Promise<{ scope: string }> }
 async function loadScope(segment: string) {
   const catalog = await searchPublishedOpportunities()
   const scopes = groupByScope(catalog.items)
-  return { hub: scopes.find(scope => scope.slug === segment), scopes, records: catalog.items }
+  const found = scopes.find(scope => scope.slug === segment)
+  if (found) return { hub: found, scopes, records: catalog.items }
+  // Guide-only scope (state with enriched guides but no curated records yet):
+  // synthesise the hub from guides so the state page exists and interlinks.
+  const guides = guidesForScope(segment)
+  if (guides.length > 0) {
+    const byAuthority = new Map<string, { slug: string; label: string; scopeSlug: string; records: []; path: string }>()
+    for (const guide of guides) {
+      if (!byAuthority.has(guide.authoritySlug)) {
+        byAuthority.set(guide.authoritySlug, {
+          slug: guide.authoritySlug,
+          label: guide.authorityLabel,
+          scopeSlug: segment,
+          records: [],
+          path: `/schemes/${segment}/${guide.authoritySlug}`,
+        })
+      }
+    }
+    return {
+      hub: {
+        slug: segment,
+        label: scopeLabelForSlug(segment),
+        records: [],
+        authorities: [...byAuthority.values()].sort((a, b) => a.label.localeCompare(b.label)),
+        path: `/schemes/${segment}`,
+      },
+      scopes,
+      records: catalog.items,
+    }
+  }
+  return { hub: undefined, scopes, records: catalog.items }
 }
 
 export async function generateMetadata({ params }: PageProps) {
@@ -52,6 +82,7 @@ export default async function ScopeHubPage({ params }: PageProps) {
   const H = hub!
   const byCategory = groupByCategory(H.records)
   const isIndia = H.slug === 'india'
+  const totalCount = H.records.length + guidesForScope(H.slug).length
 
   return (
     <SiteShell>
@@ -73,13 +104,13 @@ export default async function ScopeHubPage({ params }: PageProps) {
             <SectionEyebrow icon={Landmark}>{isIndia ? 'Central Government' : `Government of ${H.label}`} schemes</SectionEyebrow>
             <h1>{isIndia ? <>Central schemes, <span>source-linked.</span></> : <>{H.label} government schemes, <span>source-linked.</span></>}</h1>
             <p>
-              {H.records.length} reviewed schemes, grants, loans and support programmes
+              {totalCount} schemes, grants, loans and support programmes
               {isIndia ? ' from Central Government authorities' : ` from ${H.label} authorities`} — each explained in plain language
               and linked to its official source. Browse by authority or by the kind of support you need.
             </p>
           </div>
           <div className="vv-page-stat">
-            <strong>{String(H.records.length).padStart(2, '0')}</strong>
+            <strong>{String(totalCount).padStart(2, '0')}</strong>
             <span>source-linked schemes</span>
             <span><ShieldCheck size={14} /> {H.authorities.length} authorities</span>
           </div>
@@ -93,25 +124,32 @@ export default async function ScopeHubPage({ params }: PageProps) {
               <SectionEyebrow icon={Landmark}>Browse by authority</SectionEyebrow>
               <h2>{H.authorities.length} authorities behind these schemes</h2>
             </div>
-            <span className="vv-track-count">{H.records.length} schemes</span>
+            <span className="vv-track-count">{totalCount} schemes</span>
           </div>
           <div className="vv-featured-grid" style={{ marginBottom: 56 }}>
-            {H.authorities.map(authority => (
-              <article key={authority.slug} className="vv-resource-card vv-scheme-card">
-                <div className="vv-resource-card-top">
-                  <span className="vv-card-type">{isIndia ? 'Authority' : 'Department'}</span>
-                  <span className="vv-track-count">{authority.records.length} {authority.records.length === 1 ? 'scheme' : 'schemes'}</span>
-                </div>
-                <Link href={authority.path} className="vv-card-title">{authority.label}</Link>
-                <p className="vv-card-summary">
-                  {authority.records.slice(0, 3).map(r => r.shortName ?? r.name).join(' · ')}
-                  {authority.records.length > 3 ? '…' : ''}
-                </p>
-                <div className="vv-card-meta">
-                  <Link href={authority.path} className="vv-text-link">See all schemes <ArrowRight size={14} /></Link>
-                </div>
-              </article>
-            ))}
+            {H.authorities.map(authority => {
+              const authorityGuides = guidesForScope(H.slug).filter(guide => guide.authoritySlug === authority.slug)
+              const authorityTotal = authority.records.length + authorityGuides.length
+              const previewNames = authority.records.length > 0
+                ? authority.records.slice(0, 3).map(r => r.shortName ?? r.name)
+                : authorityGuides.slice(0, 3).map(guide => guide.shortName)
+              return (
+                <article key={authority.slug} className="vv-resource-card vv-scheme-card">
+                  <div className="vv-resource-card-top">
+                    <span className="vv-card-type">{isIndia ? 'Authority' : 'Department'}</span>
+                    <span className="vv-track-count">{authorityTotal} {authorityTotal === 1 ? 'scheme' : 'schemes'}</span>
+                  </div>
+                  <Link href={authority.path} className="vv-card-title">{authority.label}</Link>
+                  <p className="vv-card-summary">
+                    {previewNames.join(' · ')}
+                    {authorityTotal > 3 ? '…' : ''}
+                  </p>
+                  <div className="vv-card-meta">
+                    <Link href={authority.path} className="vv-text-link">See all schemes <ArrowRight size={14} /></Link>
+                  </div>
+                </article>
+              )
+            })}
           </div>
 
           {guidesForScope(H.slug).length > 0 && (

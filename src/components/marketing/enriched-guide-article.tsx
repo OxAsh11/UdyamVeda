@@ -18,7 +18,7 @@ function Block({ eyebrow, children }: { eyebrow: string; children: React.ReactNo
 function BulletList({ items }: { items: string[] }) {
   return (
     <ul className="vv-scheme-checklist">
-      {items.map(item => <li key={item.slice(0, 48)}>{item}</li>)}
+      {items.map((item, index) => <li key={`${index}-${item.slice(0, 32)}`}>{item}</li>)}
     </ul>
   )
 }
@@ -26,7 +26,7 @@ function BulletList({ items }: { items: string[] }) {
 function RowList({ items }: { items: string[] }) {
   return (
     <ul className="vv-scheme-list">
-      {items.map(item => <li key={item.slice(0, 48)}><p>{item}</p></li>)}
+      {items.map((item, index) => <li key={`${index}-${item.slice(0, 32)}`}><p>{item}</p></li>)}
     </ul>
   )
 }
@@ -98,7 +98,7 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
               <BulletList items={fitChecks} />
               <h2 style={{ margin: '22px 0 12px' }}>Probably not if…</h2>
               <ul className="vv-scheme-checklist vv-checklist-cross">
-                {notFitChecks.map(item => <li key={item.slice(0, 48)}>{item}</li>)}
+                {notFitChecks.map((item, i) => <li key={i}>{item}</li>)}
               </ul>
             </Block>
 
@@ -108,7 +108,7 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
                 the official guidelines remain the final word.
               </p>
               <ul className="vv-scheme-checklist vv-selfcheck-list">
-                {selfCheck.map(item => <li key={item.slice(0, 48)}>{item}</li>)}
+                {selfCheck.map((item, i) => <li key={i}>{item}</li>)}
               </ul>
             </Block>
 
@@ -162,8 +162,8 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
             <Block eyebrow="Documents to keep ready">
               {guide.documentsTable?.length ? (
                 <ul className="vv-scheme-list">
-                  {guide.documentsTable.map(row => (
-                    <li key={row.document.slice(0, 48)}>
+                  {guide.documentsTable.map((row, rowIndex) => (
+                    <li key={`${rowIndex}-${row.document.slice(0, 32)}`}>
                       <p>
                         <strong>{row.document}</strong>
                         {(row.where || row.tip) && (
@@ -177,7 +177,7 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
                 </ul>
               ) : (
                 <div className="vv-card-tags vv-scheme-reqs">
-                  {guide.documents.map(item => <span key={item.slice(0, 48)}>{item}</span>)}
+                  {guide.documents.map((item, i) => <span key={i}>{item}</span>)}
                 </div>
               )}
             </Block>
@@ -185,7 +185,7 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
             <Block eyebrow={`How to apply — ${guide.applicationMode}`}>
               <ol className="vv-scheme-steps">
                 {guide.steps.map((step, index) => (
-                  <li key={step.title}>
+                  <li key={`${index}-${step.title}`}>
                     <span className="vv-step-num">{index + 1}</span>
                     <div>
                       <strong>{step.title}</strong>
@@ -218,8 +218,8 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
             {guide.faqs.length > 0 && (
               <Block eyebrow="Common questions">
                 <div style={{ display: 'grid', gap: 12 }}>
-                  {guide.faqs.map(faq => (
-                    <div key={faq.question} className="vv-faq-item">
+                  {guide.faqs.map((faq, faqIndex) => (
+                    <div key={`${faqIndex}-${faq.question}`} className="vv-faq-item">
                       <strong>{faq.question}</strong>
                       <p>{faq.answer}</p>
                     </div>
