@@ -333,6 +333,8 @@ body {
 .vv-faq-item { padding: 15px 18px; border: 1px solid rgba(16,42,67,.09); border-radius: 12px; background: #fffdf9; }
 .vv-faq-item strong { color: var(--vv-navy); }
 .vv-faq-item p { margin: 6px 0 0; color: var(--vv-muted); line-height: 1.55; }
+.vv-checklist-cross li:before { content: '✕'; color: #b42318; }
+.vv-selfcheck-list li:before { content: '☐'; color: var(--vv-navy); font-size: 1.05em; }
 .vv-scheme-checklist { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; color: var(--vv-muted); font-size: .92rem; line-height: 1.6; }
 .vv-scheme-checklist li { position: relative; padding-left: 30px; }
 .vv-scheme-checklist li:before { position: absolute; top: 2px; left: 0; color: var(--vv-teal); content: '✓'; font-weight: 800; }

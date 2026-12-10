@@ -13,7 +13,8 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { pageMetadata } from '@/lib/seo/site'
 import { breadcrumbGraph, webPageGraph } from '@/lib/seo/structured-data'
 import { EnrichedGuideArticle } from '@/components/marketing/enriched-guide-article'
-import { findPilotGuide, guideCanonicalPath } from '@/lib/enriched/pilot-guides'
+import { guideCanonicalPath } from '@/lib/enriched/pilot-guides'
+import { findGuide } from '@/lib/enriched/guides'
 
 export const revalidate = 300
 
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: PageProps) {
   const resolved = await resolveRecord(p)
   const record = resolved.record
   if (!record) {
-    const guide = findPilotGuide(`/schemes/${p.scope}/${p.authority}/${p.scheme}`)
+    const guide = findGuide(`/schemes/${p.scope}/${p.authority}/${p.scheme}`)
     if (guide) {
       return pageMetadata({
         title: guide.shortName,
@@ -82,7 +83,7 @@ export default async function SchemeDetailPage({ params }: PageProps) {
   if (!resolved.record) {
     // Phase 3 enriched pilot guides share the same canonical URL space;
     // reviewed catalog records above always take precedence.
-    const guide = findPilotGuide(`/schemes/${p.scope}/${p.authority}/${p.scheme}`)
+    const guide = findGuide(`/schemes/${p.scope}/${p.authority}/${p.scheme}`)
     if (guide) return <EnrichedGuideArticle guide={guide} />
     notFound()
   }
