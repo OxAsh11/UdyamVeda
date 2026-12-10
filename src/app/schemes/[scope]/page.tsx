@@ -1,0 +1,147 @@
+import Link from 'next/link'
+import { notFound, permanentRedirect } from 'next/navigation'
+import { ArrowLeft, ArrowRight, Landmark, ShieldCheck } from 'lucide-react'
+import { SectionEyebrow, SiteShell } from '@/components/marketing/site-shell'
+import { SchemeCard } from '@/components/marketing/scheme-card'
+import { JsonLd } from '@/components/seo/json-ld'
+import { pageMetadata } from '@/lib/seo/site'
+import { breadcrumbGraph, itemListGraph } from '@/lib/seo/structured-data'
+import { searchPublishedOpportunities, getPublishedOpportunity } from '@/lib/opportunities/published'
+import { groupByCategory, groupByScope, categorySlug } from '@/lib/opportunities/hubs'
+import { schemeCanonicalPath, scopeLabelForSlug } from '@/lib/opportunities/canonical-path'
+import { OPPORTUNITY_GROUPS } from '@/lib/opportunities/taxonomy'
+
+export const revalidate = 300
+
+type PageProps = { params: Promise<{ scope: string }> }
+
+async function loadScope(segment: string) {
+  const catalog = await searchPublishedOpportunities()
+  const scopes = groupByScope(catalog.items)
+  return { hub: scopes.find(scope => scope.slug === segment), scopes, records: catalog.items }
+}
+
+export async function generateMetadata({ params }: PageProps) {
+  const { scope } = await params
+  const { hub } = await loadScope(scope)
+  if (hub) {
+    return pageMetadata({
+      title: `${hub.label} government schemes`,
+      description: `${hub.records.length} source-linked schemes, grants, loans and support programmes from ${hub.label === 'India' ? 'Central Government' : `the Government of ${hub.label}`} authorities — eligibility, benefits and official sources in plain language.`,
+      path: `/schemes/${hub.slug}`,
+    })
+  }
+  const legacy = await getPublishedOpportunity(scope)
+  if (legacy) return pageMetadata({ title: legacy.shortName ?? legacy.name, path: schemeCanonicalPath(legacy), noindex: true })
+  return pageMetadata({ title: 'Schemes not found', path: `/schemes/${scope}`, noindex: true })
+}
+
+export default async function ScopeHubPage({ params }: PageProps) {
+  const { scope } = await params
+  const { hub, scopes } = await loadScope(scope)
+
+  if (!hub) {
+    // Legacy single-segment scheme URL (/schemes/<slug>) → categorical canonical (308).
+    const legacy = await getPublishedOpportunity(scope)
+    if (legacy) permanentRedirect(schemeCanonicalPath(legacy))
+    notFound()
+  }
+
+  const H = hub!
+  const byCategory = groupByCategory(H.records)
+  const isIndia = H.slug === 'india'
+
+  return (
+    <SiteShell>
+      <JsonLd data={breadcrumbGraph([
+        { name: 'Home', path: '/' },
+        { name: 'Schemes & support', path: '/schemes' },
+        { name: H.label, path: H.path },
+      ])} />
+      <JsonLd data={itemListGraph({
+        path: H.path,
+        name: `${H.label} government schemes`,
+        items: H.records.map(record => ({ name: record.shortName ?? record.name, path: schemeCanonicalPath(record) })),
+      })} />
+
+      <section className="vv-page-hero vv-collection-blue">
+        <div className="vv-container vv-page-hero-inner">
+          <div>
+            <Link href="/schemes" className="vv-back-link"><ArrowLeft size={15} /> All schemes</Link>
+            <SectionEyebrow icon={Landmark}>{isIndia ? 'Central Government' : `Government of ${H.label}`} schemes</SectionEyebrow>
+            <h1>{isIndia ? <>Central schemes, <span>source-linked.</span></> : <>{H.label} government schemes, <span>source-linked.</span></>}</h1>
+            <p>
+              {H.records.length} reviewed schemes, grants, loans and support programmes
+              {isIndia ? ' from Central Government authorities' : ` from ${H.label} authorities`} — each explained in plain language
+              and linked to its official source. Browse by authority or by the kind of support you need.
+            </p>
+          </div>
+          <div className="vv-page-stat">
+            <strong>{String(H.records.length).padStart(2, '0')}</strong>
+            <span>source-linked schemes</span>
+            <span><ShieldCheck size={14} /> {H.authorities.length} authorities</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="vv-resource-section">
+        <div className="vv-container">
+          <div className="vv-section-heading">
+            <div>
+              <SectionEyebrow icon={Landmark}>Browse by authority</SectionEyebrow>
+              <h2>{H.authorities.length} authorities behind these schemes</h2>
+            </div>
+            <span className="vv-track-count">{H.records.length} schemes</span>
+          </div>
+          <div className="vv-featured-grid" style={{ marginBottom: 56 }}>
+            {H.authorities.map(authority => (
+              <article key={authority.slug} className="vv-resource-card vv-scheme-card">
+                <div className="vv-resource-card-top">
+                  <span className="vv-card-type">{isIndia ? 'Authority' : 'Department'}</span>
+                  <span className="vv-track-count">{authority.records.length} {authority.records.length === 1 ? 'scheme' : 'schemes'}</span>
+                </div>
+                <Link href={authority.path} className="vv-card-title">{authority.label}</Link>
+                <p className="vv-card-summary">
+                  {authority.records.slice(0, 3).map(r => r.shortName ?? r.name).join(' · ')}
+                  {authority.records.length > 3 ? '…' : ''}
+                </p>
+                <div className="vv-card-meta">
+                  <Link href={authority.path} className="vv-text-link">See all schemes <ArrowRight size={14} /></Link>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {byCategory.map(({ key, records }) => (
+            <div key={key} id={`track-${key}`} className="vv-scheme-track" style={{ marginBottom: 56 }}>
+              <div className="vv-section-heading">
+                <div>
+                  <SectionEyebrow icon={ShieldCheck}>{OPPORTUNITY_GROUPS[key]}</SectionEyebrow>
+                  <h2>{OPPORTUNITY_GROUPS[key]} in {isIndia ? 'India' : H.label}</h2>
+                </div>
+                <Link href={`/categories/${categorySlug(key)}`} className="vv-text-link">{records.length} schemes · view category <ArrowRight size={14} /></Link>
+              </div>
+              <div className="vv-featured-grid">
+                {records.map(record => <SchemeCard key={record.id} record={record} />)}
+              </div>
+            </div>
+          ))}
+
+          {scopes.filter(scope => scope.slug !== H.slug).length > 0 && (
+            <div className="vv-catalog-footnote">
+              <ShieldCheck size={16} />
+              <p>
+                Also browse: {scopes.filter(scope => scope.slug !== H.slug).map((scope, index, arr) => (
+                  <span key={scope.slug}>
+                    <Link href={scope.path} className="vv-text-link">{scopeLabelForSlug(scope.slug)} schemes ({scope.records.length})</Link>
+                    {index < arr.length - 1 ? ' · ' : ''}
+                  </span>
+                ))}
+              </p>
+            </div>
+          )}
+        </div>
+      </section>
+    </SiteShell>
+  )
+}

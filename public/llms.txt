@@ -4,7 +4,8 @@
 
 Key sections:
 
-- [Schemes & support](https://udyamveda.in/schemes): reviewed, source-linked government schemes, grants, loans and compliance routes, each with eligibility, benefits, documents, application steps and its official source.
+- [Schemes & support](https://udyamveda.in/schemes): reviewed, source-linked government schemes, grants, loans and compliance routes, each with eligibility, benefits, documents, application steps and its official source. Scheme pages use categorical URLs organised by scope and authority, for example /schemes/uttar-pradesh/<department>/<scheme> and /schemes/india/<ministry>/<scheme>.
+- [Scheme categories](https://udyamveda.in/categories): the same reviewed schemes grouped by the kind of support — grants, loans & credit, subsidies, equity, tax benefits, incubation, market access, registration & compliance, skills, and enterprise support — with state/India hub pages under /schemes/<state-or-india>.
 - [Resource library](https://udyamveda.in/resources): plain-language guides and government portal explainers for founders and MSMEs.
 - [Blogs & guides](https://udyamveda.in/blogs): practical guides to registrations, compliance and business decisions.
 - [Government resources](https://udyamveda.in/government): official entry points such as Startup India, MUDRA and Udyam Registration.

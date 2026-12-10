@@ -42,6 +42,7 @@ export async function POST(request: NextRequest) {
 
   revalidatePath('/schemes')
   revalidatePath(`/schemes/${slug}`)
+  revalidatePath('/schemes/[scope]/[authority]/[scheme]', 'page')
   revalidateTag(CATALOG_CACHE_TAG, { expire: 0 })
   return NextResponse.json({ data })
 }
