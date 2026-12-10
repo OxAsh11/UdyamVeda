@@ -72,3 +72,5 @@ Twitter OAuth Dashboard.txt
 # Fundraising workspace (investor list, outreach drafts, deck, financial
 # model). Private by design: this repo is public, never commit seed/.
 /seed/
+
+__pycache__/
