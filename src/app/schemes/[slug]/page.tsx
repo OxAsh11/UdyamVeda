@@ -6,17 +6,23 @@ import { getPublishedOpportunity } from '@/lib/opportunities/published'
 import { BENEFIT_TYPE_LABELS, OPPORTUNITY_GROUPS, opportunityGroup } from '@/lib/opportunities/taxonomy'
 import { finePrintRows } from '@/lib/founder/detail'
 import { applicationView, eligibilityView, humanize, isInternalNote } from '@/lib/opportunities/display'
+import { JsonLd } from '@/components/seo/json-ld'
+import { pageMetadata } from '@/lib/seo/site'
+import { breadcrumbGraph, webPageGraph } from '@/lib/seo/structured-data'
 
 export const revalidate = 300
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const record = await getPublishedOpportunity(slug)
-  if (!record) return { title: 'Scheme not found' }
-  return {
+  if (!record) return pageMetadata({ title: 'Scheme not found', path: `/schemes/${slug}`, noindex: true })
+  return pageMetadata({
     title: record.shortName ?? record.name,
     description: record.benefitLabel || record.description,
-  }
+    path: `/schemes/${slug}`,
+    type: 'article',
+    modifiedTime: record.lastVerifiedAt,
+  })
 }
 
 function asTextArray(value: unknown): string[] {
@@ -52,6 +58,21 @@ export default async function SchemeDetailPage({ params }: { params: Promise<{ s
   }
 
   return <SiteShell>
+    <JsonLd
+      data={breadcrumbGraph([
+        { name: 'Home', path: '/' },
+        { name: 'Schemes & support', path: '/schemes' },
+        { name: record.shortName ?? record.name, path: `/schemes/${slug}` },
+      ])}
+    />
+    <JsonLd
+      data={webPageGraph({
+        path: `/schemes/${slug}`,
+        name: record.shortName ?? record.name,
+        description: record.benefitLabel || record.description || '',
+        dateModified: record.lastVerifiedAt,
+      })}
+    />
     <section className="vv-page-hero vv-collection-blue">
       <div className="vv-container">
         <Link href="/schemes" className="vv-back-link"><ArrowLeft size={15} /> All schemes</Link>

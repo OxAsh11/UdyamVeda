@@ -5,13 +5,17 @@ import { searchPublishedOpportunities } from '@/lib/opportunities/published'
 import { BENEFIT_TYPE_LABELS, OPPORTUNITY_GROUPS, opportunityGroup, type OpportunityGroup } from '@/lib/opportunities/taxonomy'
 import type { OpportunitySummary } from '@/lib/opportunities/types'
 import { humanize } from '@/lib/opportunities/display'
+import { JsonLd } from '@/components/seo/json-ld'
+import { pageMetadata } from '@/lib/seo/site'
+import { breadcrumbGraph, itemListGraph } from '@/lib/seo/structured-data'
 
 export const revalidate = 300
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Schemes & support',
   description: 'Every Central Government scheme, grant, loan, and compliance route — source-linked and explained in plain language.',
-}
+  path: '/schemes',
+})
 
 const TRACKS: Array<{ key: OpportunityGroup; blurb: string }> = [
   { key: 'grant', blurb: 'Grants, research funding, awards and challenges' },
@@ -56,6 +60,16 @@ export default async function SchemesPage() {
     .filter(({ items }) => items.length > 0)
 
   return <SiteShell>
+    <JsonLd data={breadcrumbGraph([{ name: 'Home', path: '/' }, { name: 'Schemes & support', path: '/schemes' }])} />
+    {records.length > 0 && (
+      <JsonLd
+        data={itemListGraph({
+          path: '/schemes',
+          name: 'Udyam Veda source-linked schemes',
+          items: records.map(record => ({ name: record.shortName ?? record.name, path: `/schemes/${record.id}` })),
+        })}
+      />
+    )}
     <section className="vv-page-hero vv-collection-blue">
       <div className="vv-container vv-page-hero-inner">
         <div>

@@ -6,6 +6,7 @@ import { extractOpportunityDrafts, extractionModel } from './extractor'
 import { validateOpportunityDraft } from '@/lib/opportunities/validation'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { stablePayloadHash } from './idempotency'
+import { isSourceDue } from './cadence'
 
 function textValue(value: unknown) {
   return typeof value === 'string' && value.trim() ? value.trim() : null
@@ -20,6 +21,41 @@ type CaptureMetadata = {
   finalUrl?: string | null
   responseStatus?: number | null
   responseContentType?: string | null
+}
+
+// When a refresh proves the source content is unchanged, every live catalog
+// version whose *primary* source is this registry row has effectively been
+// re-verified today. Touching last_verified_at on those current versions is
+// what keeps catalog freshness honest without a human review round-trip.
+// Changed content never touches: that path still requires review.
+async function touchCurrentVersionsForSource(
+  supabase: ReturnType<typeof createAdminClient>,
+  sourceRegistryId: string,
+  checkedAt: string,
+): Promise<number> {
+  const { data: links, error: linksError } = await supabase
+    .from('opportunity_sources')
+    .select('opportunity_version_id')
+    .eq('source_registry_id', sourceRegistryId)
+    .eq('is_primary', true)
+  if (linksError) throw new Error('Unable to resolve primary-source versions: ' + linksError.message)
+  const versionIds = [...new Set((links ?? []).map(link => link.opportunity_version_id).filter(Boolean))]
+  if (!versionIds.length) return 0
+
+  const { data: opportunities, error: oppsError } = await supabase
+    .from('opportunities')
+    .select('current_version_id')
+    .in('current_version_id', versionIds)
+  if (oppsError) throw new Error('Unable to resolve current versions: ' + oppsError.message)
+  const currentIds = [...new Set((opportunities ?? []).map(row => row.current_version_id).filter(Boolean))]
+  if (!currentIds.length) return 0
+
+  const { error: touchError } = await supabase
+    .from('opportunity_versions')
+    .update({ last_verified_at: checkedAt })
+    .in('id', currentIds)
+  if (touchError) throw new Error('Unable to touch verified versions: ' + touchError.message)
+  return currentIds.length
 }
 
 async function recordSourceRefresh(sourceId: string | undefined, url: string, markdown: string, captureMetadata: CaptureMetadata = { captureMethod: 'unknown' }) {
@@ -41,13 +77,25 @@ async function recordSourceRefresh(sourceId: string | undefined, url: string, ma
   if (existingRunError) throw new Error('Unable to check ingestion idempotency')
   if (existingRun && ['running', 'completed', 'needs_review'].includes(existingRun.status)) {
     await supabase.from('source_registry').update({ last_checked_at: checkedAt, last_content_hash: contentHash }).eq('id', source.id)
+    // Identical, already-processed content: live versions backed by this
+    // primary source are re-verified as of today.
+    let touchedVersions = 0
+    let touchWarning: string | null = null
+    if (existingRun.status === 'completed') {
+      try {
+        touchedVersions = await touchCurrentVersionsForSource(supabase, source.id, checkedAt)
+      } catch (error) {
+        touchWarning = 'Unchanged-content freshness touch failed: ' + (error instanceof Error ? error.message : 'unknown error')
+      }
+    }
     return {
       sourceId: source.id,
       runId: existingRun.id,
       contentHash,
       discoveredCount: existingRun.discovered_count,
       changedCount: existingRun.changed_count,
-      warning: existingRun.status === 'running' ? 'An identical source refresh is already running.' : 'Identical source content was already staged; no duplicate extraction was created.',
+      touchedVersions,
+      warning: touchWarning ?? (existingRun.status === 'running' ? 'An identical source refresh is already running.' : 'Identical source content was already staged; no duplicate extraction was created.'),
     }
   }
 
@@ -228,6 +276,18 @@ async function recordSourceRefresh(sourceId: string | undefined, url: string, ma
       .eq('id', source.id)
     if (sourceUpdateError) throw new Error('Unable to update source registry state')
 
+    // Unchanged content: live catalog versions backed by this primary source
+    // are re-verified today. Changed content deliberately does not touch —
+    // it needs human review before any freshness claim moves.
+    let touchedVersions = 0
+    if (unchanged) {
+      try {
+        touchedVersions = await touchCurrentVersionsForSource(supabase, source.id, checkedAt)
+      } catch (error) {
+        warning = [warning, 'Unchanged-content freshness touch failed: ' + (error instanceof Error ? error.message : 'unknown error')].filter(Boolean).join(' ')
+      }
+    }
+
     const { error: runUpdateError } = await supabase
       .from('ingestion_runs')
       .update({
@@ -240,7 +300,7 @@ async function recordSourceRefresh(sourceId: string | undefined, url: string, ma
       .eq('id', run.id)
     if (runUpdateError) throw new Error('Unable to close ingestion run')
 
-    return { sourceId: source.id, runId: run.id, contentHash, discoveredCount, changedCount, warning }
+    return { sourceId: source.id, runId: run.id, contentHash, discoveredCount, changedCount, touchedVersions, warning }
   } catch (error) {
     if (snapshotId) {
       await supabase.from('source_snapshots').update({
@@ -274,17 +334,22 @@ async function queueSourcesForCadence(cadence: string) {
   const supabase = createAdminClient()
   const { data: sources, error } = await supabase
     .from('source_registry')
-    .select('id, url')
+    .select('id, url, last_checked_at')
     .eq('active', true)
     .eq('cadence', cadence)
   if (error) throw new Error('Unable to load ' + cadence + ' catalog sources: ' + error.message)
-  if (!sources?.length) return { cadence, queued: 0, eventIds: [] as string[] }
+  // Only queue sources whose last recorded check is older than the cadence
+  // window (or never recorded). Without this, every cycle re-scrapes the
+  // entire cadence bucket and burns provider credits for no signal.
+  const now = new Date()
+  const due = (sources ?? []).filter(source => isSourceDue(source.last_checked_at, cadence, now))
+  if (!due.length) return { cadence, queued: 0, skippedNotDue: sources?.length ?? 0, eventIds: [] as string[] }
 
-  const result = await inngest.send(sources.map(source => ({
+  const result = await inngest.send(due.map(source => ({
     name: 'catalog/source.refresh.requested',
     data: { sourceId: source.id, url: source.url, requestedBy: 'system:scheduler' },
   })))
-  return { cadence, queued: sources.length, eventIds: result.ids }
+  return { cadence, queued: due.length, skippedNotDue: (sources?.length ?? 0) - due.length, eventIds: result.ids }
 }
 
 export const scheduleDailyCatalogSources = inngest.createFunction(

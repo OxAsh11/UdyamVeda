@@ -1,0 +1,67 @@
+import type { MetadataRoute } from 'next'
+import { RESOURCES } from '@/lib/marketing/resources'
+import { searchPublishedOpportunities } from '@/lib/opportunities/published'
+import { absoluteUrl } from '@/lib/seo/site'
+
+// Sitemap policy (docs/seo/udyamveda-seo-strategy.md): only reviewed,
+// indexable pages. Discovered (unverified) listings are excluded until
+// enriched; product/auth/admin never appear here.
+// searchPublishedOpportunities reads via cookies(), so this route renders
+// per-request rather than at build time — fresh scheme URLs appear within
+// one revalidate window of publication.
+export const revalidate = 3600
+
+const STATIC_ROUTES: Array<{ path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }> = [
+  { path: '/', priority: 1, changeFrequency: 'weekly' },
+  { path: '/schemes', priority: 0.9, changeFrequency: 'daily' },
+  { path: '/resources', priority: 0.8, changeFrequency: 'weekly' },
+  { path: '/government', priority: 0.7, changeFrequency: 'weekly' },
+  { path: '/blogs', priority: 0.7, changeFrequency: 'weekly' },
+  { path: '/news', priority: 0.6, changeFrequency: 'daily' },
+  { path: '/insights', priority: 0.6, changeFrequency: 'weekly' },
+  { path: '/sectors/fisheries', priority: 0.5, changeFrequency: 'monthly' },
+  { path: '/about', priority: 0.5, changeFrequency: 'monthly' },
+  { path: '/methodology', priority: 0.5, changeFrequency: 'monthly' },
+]
+
+function parseResourceDate(updated: string): Date | undefined {
+  const match = updated.match(/(\d{2} \w{3} \d{4})/)
+  if (!match) return undefined
+  const date = new Date(`${match[1]}T00:00:00Z`)
+  return Number.isNaN(date.getTime()) ? undefined : date
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const now = new Date()
+  const entries: MetadataRoute.Sitemap = STATIC_ROUTES.map(route => ({
+    url: absoluteUrl(route.path),
+    lastModified: now,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
+  }))
+
+  for (const resource of RESOURCES) {
+    entries.push({
+      url: absoluteUrl(`/resources/${resource.slug}`),
+      lastModified: parseResourceDate(resource.updated) ?? now,
+      changeFrequency: 'monthly',
+      priority: resource.category === 'blogs' ? 0.7 : 0.6,
+    })
+  }
+
+  try {
+    const catalog = await searchPublishedOpportunities()
+    for (const record of catalog.items) {
+      entries.push({
+        url: absoluteUrl(`/schemes/${record.id}`),
+        lastModified: record.lastVerifiedAt ? new Date(record.lastVerifiedAt) : now,
+        changeFrequency: 'weekly',
+        priority: 0.8,
+      })
+    }
+  } catch {
+    // Sitemap still ships static + resource URLs if the catalog is unreachable.
+  }
+
+  return entries
+}

@@ -3,8 +3,18 @@ import { ArrowLeft, ArrowRight, Compass, ShieldAlert } from 'lucide-react'
 import { SectionEyebrow, SiteShell } from '@/components/marketing/site-shell'
 import { searchDiscovered, type DiscoveredScheme } from '@/lib/discovered/catalog'
 import { humanize } from '@/lib/opportunities/display'
+import { pageMetadata } from '@/lib/seo/site'
 
 export const dynamic = 'force-dynamic'
+
+// Unverified listings stay out of the index (follow only) until enriched —
+// docs/seo/udyamveda-seo-strategy.md. Canonical collapses ?q/?level/?page variants.
+export const metadata = pageMetadata({
+  title: 'Discovered scheme listings (unverified)',
+  description: 'Unverified myScheme listings Udyam Veda reviewers have not checked yet. For verified schemes, use the curated catalog.',
+  path: '/schemes/discovered',
+  noindex: true,
+})
 
 const LEVELS = ['Central', 'State', 'State/ UT'] as const
 
