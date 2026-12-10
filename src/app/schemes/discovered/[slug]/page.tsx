@@ -4,10 +4,26 @@ import { ArrowLeft, ArrowUpRight, ExternalLink, ShieldAlert } from 'lucide-react
 import { SectionEyebrow, SiteShell } from '@/components/marketing/site-shell'
 import { getDiscovered, mySchemeUrl, type DiscoveredScheme } from '@/lib/discovered/catalog'
 import { humanize } from '@/lib/opportunities/display'
+import { pageMetadata } from '@/lib/seo/site'
 
 export const dynamic = 'force-dynamic'
 
 type PageProps = { params: Promise<{ slug: string }> }
+
+// Noindex until enriched+verified (docs/seo/udyamveda-seo-strategy.md), but
+// with a real title/description instead of the generic site default.
+export async function generateMetadata({ params }: PageProps) {
+  const { slug } = await params
+  const found = await getDiscovered(slug)
+  if (!found) return pageMetadata({ title: 'Scheme listing not found', path: `/schemes/discovered/${slug}`, noindex: true })
+  const { scheme } = found
+  return pageMetadata({
+    title: scheme.scheme_name ?? slug,
+    description: scheme.brief_description ?? 'Unverified scheme listing from myScheme.',
+    path: `/schemes/discovered/${slug}`,
+    noindex: true,
+  })
+}
 
 function paragraphs(text: string | null): string[] {
   if (!text?.trim()) return []

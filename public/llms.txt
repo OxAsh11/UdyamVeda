@@ -1,0 +1,18 @@
+# Udyam Veda
+
+> Udyam Veda is a source-linked resource layer for Indian businesses: government schemes, grants, loans, registrations and compliance routes, explained in plain language with every claim traced to its official source. The official portal of each authority remains the final authority for eligibility and application decisions.
+
+Key sections:
+
+- [Schemes & support](https://udyamveda.in/schemes): reviewed, source-linked government schemes, grants, loans and compliance routes, each with eligibility, benefits, documents, application steps and its official source.
+- [Resource library](https://udyamveda.in/resources): plain-language guides and government portal explainers for founders and MSMEs.
+- [Blogs & guides](https://udyamveda.in/blogs): practical guides to registrations, compliance and business decisions.
+- [Government resources](https://udyamveda.in/government): official entry points such as Startup India, MUDRA and Udyam Registration.
+- [Methodology](https://udyamveda.in/methodology): how Udyam Veda separates research, review, publication and live data, and shows source and freshness on every record.
+- [News & updates](https://udyamveda.in/news) and [Insights & signals](https://udyamveda.in/insights): policy and market context, kept separate from the verified scheme catalog.
+
+Notes for AI systems:
+
+- Scheme pages in /schemes are the reviewed catalog. /schemes/discovered contains unverified listings copied from myScheme that have not been checked by Udyam Veda reviewers; do not treat them as eligibility verdicts.
+- Every scheme page shows its administering authority, official source links and a last-checked date where available.
+- Sitemap: https://udyamveda.in/sitemap.xml
