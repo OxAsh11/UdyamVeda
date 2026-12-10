@@ -37,12 +37,32 @@ export type EnrichedGuide = {
   eligibility: string[]
   cautions: string[]
   documents: string[]
-  steps: Array<{ title: string; description?: string }>
+  steps: Array<{ title: string; description?: string; url?: string }>
   applicationMode: string
   faqs: Array<{ question: string; answer: string }>
   references: Array<{ title: string; url: string }>
   /** Canonical paths of related reviewed-catalog scheme pages. */
   relatedPaths: Array<{ label: string; path: string }>
+  // --- Deep template v2 (locked 11 Dec 2026) ---
+  /** Hero key-facts strip, e.g. benefit headline · mode · window. */
+  keyFacts?: Array<{ label: string; value: string }>
+  /** "Is this for you?" verdict bullets (fallback: whoShouldConsider/cautions). */
+  fitChecks?: string[]
+  notFitChecks?: string[]
+  /** Benefit table rows (fallback: benefits list). */
+  benefitTable?: Array<{ benefit: string; amount?: string }>
+  /** Fees, timeline and selection bullets — sourced facts only. */
+  feesTimeline?: string[]
+  /** Document table rows (fallback: documents chips). */
+  documentsTable?: Array<{ document: string; where?: string; tip?: string }>
+  /** Application windows/deadlines as sourced (never invented). */
+  windows?: string[]
+  /** What happens after applying: tracking, compliance, disbursement. */
+  afterApply?: string[]
+  /** Illustrative applicant walk-through (labelled illustrative in UI). */
+  workedExample?: string[]
+  /** Compare-with entries for close alternative schemes. */
+  compareWith?: Array<{ title: string; path: string; points: string[] }>
 }
 
 export function guideCanonicalPath(guide: EnrichedGuide): string {
@@ -117,6 +137,54 @@ export const PILOT_GUIDES: EnrichedGuide[] = [
       { title: 'Gazette notification (16 April 2021)', url: 'https://pliwg.dpiit.gov.in/docs/PLIWG%20Notification-16042021.pdf' },
       { title: 'Scheme guidelines', url: 'https://pliwg.dpiit.gov.in/docs/Guidelines%20for%20the%20PLI%20Scheme04062021.pdf' },
     ],
+    keyFacts: [
+      { label: 'Incentive', value: '4–6% on incremental sales' },
+      { label: 'Outlay / period', value: '₹6,238 crore · FY 2021-22 to 2028-29' },
+      { label: 'Who can apply', value: 'Companies only (no LLPs)' },
+      { label: 'Mode', value: 'Online (PLI-WG portal)' },
+    ],
+    fitChecks: [
+      'India-incorporated company manufacturing AC or LED components/sub-assemblies.',
+      'Investment plan (greenfield or brownfield) with credible yearly incremental-sales thresholds over the base year.',
+    ],
+    notFitChecks: [
+      'LLP or proprietorship applicant — company incorporation is required.',
+      'Pure trading/import activity without manufacturing investment in India.',
+      'Same products already claiming incentive under another PLI scheme.',
+    ],
+    benefitTable: [
+      { benefit: 'Production-linked incentive on net incremental sales of eligible products manufactured in India', amount: '4% to 6%' },
+      { benefit: 'Incentive duration on incremental sales over the base year (after gestation)', amount: '5 years' },
+      { benefit: 'Policy target: domestic value addition in white-goods components', amount: 'From ~15–20% to ~75–80%' },
+      { benefit: 'Component ecosystem and employment creation (direct + indirect) as stated scheme outcomes' },
+    ],
+    feesTimeline: [
+      'Application fee listed in the source FAQs: ₹1,00,000, paid online — confirm the current amount in the portal module.',
+      'Incentives are disbursed in the year after investment and sales thresholds are met for a claim year.',
+      'Scheme period FY 2021-22 to FY 2028-29; incentives run five years on incremental sales after a one- or two-year gestation period.',
+    ],
+    documentsTable: [
+      { document: 'PAN card, certificate of incorporation, MOA and AOA', tip: 'Keep attested copies; details must match across documents.' },
+      { document: 'Board resolution approving the application and authorized signatory + authorization letter' },
+      { document: 'Business profile, top-10 shareholders list, directors’ profiles' },
+      { document: 'Latest CIBIL report' },
+      { document: 'Technology-transfer agreement (if applicable) and business agreements' },
+    ],
+    windows: [
+      'Applications open for specified windows — the initial window was 15 June–15 September 2021, with possible later rounds. Check pliwg.dpiit.gov.in for the current round.',
+    ],
+    afterApply: [
+      'After approval, follow the scheme’s compliance procedures and guidelines to maintain eligibility.',
+      'Claim incentive year by year only when both cumulative investment and threshold incremental sales are met for that year.',
+    ],
+    workedExample: [
+      'Illustrative arithmetic only (actual rate depends on segment and year per the guidelines): a company with net incremental sales of ₹100 crore in an eligible year would, at the scheme’s headline 4–6% band, earn ₹4–6 crore of incentive for that year — disbursed the following year, provided its investment threshold was also met.',
+      'The same company must be incorporated in India and investing in eligible AC/LED component manufacturing; an LLP with identical sales would earn nothing, because only companies can apply.',
+    ],
+    compareWith: [
+      { title: 'PLI for Textiles (new applicants)', path: '/schemes/india/ministry-of-textiles/production-linked-incentive-textiles-new-applicants', points: ['Both pay production-linked incentives on incremental sales, but segments, threshold investments, rates and windows are scheme-specific.', 'PLI-WG is for air-conditioner and LED-light components; the textiles scheme covers textile products — eligibility in one does not transfer to the other.'] },
+      { title: 'PLI 2.0 for IT Hardware', path: '/schemes/india/ministry-of-electronics-and-information-technology/production-linked-incentive-2-it-hardware', points: ['Same PLI architecture (incentive on incremental sales), different products: IT hardware vs white-goods components.', 'Investment counted under one PLI scheme cannot be counted under another for the same products.'] },
+    ],
     relatedPaths: [
       { label: 'PLI for Textiles — new applicants', path: '/schemes/india/ministry-of-textiles/production-linked-incentive-textiles-new-applicants' },
       { label: 'PLI 2.0 for IT Hardware', path: '/schemes/india/ministry-of-electronics-and-information-technology/production-linked-incentive-2-it-hardware' },
@@ -190,6 +258,52 @@ export const PILOT_GUIDES: EnrichedGuide[] = [
       { title: 'iDEX official website', url: 'https://idex.gov.in' },
       { title: 'iDEX challenge categories', url: 'https://idex.gov.in/challenge-categories' },
     ],
+    keyFacts: [
+      { label: 'SPARK grant', value: 'Up to ₹1.50 crore (₹10 crore iDEX Prime)' },
+      { label: 'Who can apply', value: 'Startups · MSMEs · individual innovators' },
+      { label: 'Mode', value: 'Online via challenge calls' },
+      { label: 'Form', value: 'Milestone-based grant (not equity/debt)' },
+    ],
+    fitChecks: [
+      'Your technology matches a live DISC problem statement or fits the Open Challenge.',
+      'Startup/MSME (or individual innovator ready to form a startup before signing the SPARK agreement).',
+    ],
+    notFitChecks: [
+      'Looking for equity investment or a loan — iDEX pays milestone grants only.',
+      'No defence/aerospace application for the technology.',
+      'Individual applicant unwilling to form a startup before the grant agreement.',
+    ],
+    benefitTable: [
+      { benefit: 'SPARK grant for prototype/R&D projects under DISC and Open Challenges', amount: 'Up to ₹1.50 crore' },
+      { benefit: 'iDEX Prime cases', amount: 'Up to ₹10 crore' },
+      { benefit: 'Partner-incubator mentorship, accelerator/incubation programmes' },
+      { benefit: 'Access to defence testing facilities and experts for selected teams' },
+    ],
+    feesTimeline: [
+      'No application fee is stated in the source listing — check the specific challenge document.',
+      'Funds release in tranches against milestones (FAQ schedule: 10% / 20% / 30% / 30% / 10%), with matching contribution deployed alongside (Tranche 3 is matching-only; Tranche 5 reimburses).',
+      'At least 75% of the SPARK grant must go to prime costs; up to 25% to primary overheads, with matching-contribution caps per the SPARK agreement.',
+    ],
+    documentsTable: [
+      { document: 'Incorporation certificate, AOA and MOA (companies)', tip: 'Ungated copies must match MCA records.' },
+      { document: 'DPIIT registration or valid MSME/Udyam certificate' },
+      { document: 'Latest audited balance sheet, ITR and P&L (if applicable)' },
+      { document: 'Government-issued ID of the applicant' },
+    ],
+    windows: [
+      'Challenge-based: DISC problem statements and Open Challenges open in rounds on idex.gov.in — there is no standing application window.',
+    ],
+    afterApply: [
+      'Prototype against agreed milestones with partner-incubator support; each tranche follows milestone completion and matching-contribution deployment.',
+      'Successful solutions can progress to testing with defence users and procurement under the iDEX category of the Defence Acquisition Procedure.',
+    ],
+    workedExample: [
+      'Illustrative arithmetic from the FAQ tranche schedule: a ₹1.50 crore SPARK project releases roughly ₹15 lakh (10%), ₹30 lakh (20%), ₹45 lakh (30%), ₹45 lakh (30%) and ₹15 lakh (10%) across milestones — with the startup’s matching contribution (at least 50% cash recommended) deployed alongside, including a matching-only Tranche 3.',
+    ],
+    compareWith: [
+      { title: 'ADITI — critical technologies challenge', path: '/schemes/india/government-implementing-authority/idex-aditi-critical-technologies', points: ['ADITI is a challenge window for critical/emerging technologies; iDEX is the umbrella programme (DISC + Open Challenge under SPARK) through which such challenges run.', 'Apply to the specific live challenge that matches your technology — the umbrella brand alone has no application form.'] },
+      { title: 'Technology Development Fund (DRDO)', path: '/schemes/india/ministry-of-defence/drdo-technology-development-fund-startup-msme', points: ['TDF is DRDO’s scheme funding industry (especially MSMEs/startups) to develop defence technologies; iDEX (via DIO) runs challenge-based SPARK grants with a designed procurement route.', 'The Defence Acquisition Procedure recognises both iDEX and TDF routes — pick the call whose problem statement and funding terms fit your project.'] },
+    ],
     relatedPaths: [
       { label: 'ADITI — critical technologies challenge', path: '/schemes/india/government-implementing-authority/idex-aditi-critical-technologies' },
       { label: 'Technology Development Fund (DRDO) for startups/MSMEs', path: '/schemes/india/ministry-of-defence/drdo-technology-development-fund-startup-msme' },
@@ -262,6 +376,49 @@ export const PILOT_GUIDES: EnrichedGuide[] = [
       { title: 'National Awards portal — award library & guidelines', url: 'https://awards.gov.in/Home/AwardLibrary' },
       { title: 'National Awards portal', url: 'https://awards.gov.in/' },
     ],
+    keyFacts: [
+      { label: 'Benefit', value: 'Trophy / certificate (recognition)' },
+      { label: 'Awardees', value: '13 (one per category, per source FAQs)' },
+      { label: 'Who can apply', value: 'Companies · startups · MSMEs · institutions' },
+      { label: 'Mode', value: 'Online self-nomination' },
+    ],
+    fitChecks: [
+      'Logistics company/startup/MSME/institution with a demonstrable innovation and three years of audited financials.',
+      'No defaults in the last three financial years.',
+    ],
+    notFitChecks: [
+      'Expecting a grant or prize money — the listed benefit is recognition.',
+      'Less than three years of operations/financial history.',
+      'Someone else applying on your behalf — self-nomination is required.',
+    ],
+    benefitTable: [
+      { benefit: 'National trophy/certificate recognising logistics excellence', amount: 'Recognition, not cash' },
+      { benefit: 'Benchmark visibility with government, industry and academia under DPIIT/National Logistics Policy' },
+    ],
+    feesTimeline: [
+      'No application fee is stated in the source listing — confirm on the National Awards portal for the current edition.',
+      'Edition-based cycle (source listing: 4th edition) — eligibility years and deadlines are set per edition.',
+    ],
+    documentsTable: [
+      { document: 'Incorporation certificate / partnership deed', tip: 'Must match the applicant category (company/LLP/startup/MSME/institution).' },
+      { document: 'GST certificate and trade-specific registrations (e.g. FSSAI where relevant)' },
+      { document: 'Audited financial statements (balance sheet + P&L) for the last three financial years' },
+      { document: 'DPIIT startup certificate or Udyam certificate, as applicable' },
+      { document: 'Authorised person’s ID proof' },
+    ],
+    windows: [
+      'Awards run in editions with notified windows on awards.gov.in — check the current LEAPS edition’s dates and category definitions before applying.',
+    ],
+    afterApply: [
+      'Applications are evaluated under the current edition’s categories (innovation, efficiency, technology adoption, ESG/diversity practices per the guiding principles).',
+      'Selected organisations receive trophy/certificate recognition; there is no grant disbursement.',
+    ],
+    workedExample: [
+      'Illustrative journey: an Udyam-registered warehousing MSME with three years of audited financials and no defaults self-nominates on awards.gov.in, evidencing a technology-led reduction in empty-running — it is then evaluated in the MSME category. A two-year-old logistics startup, however strong its product, would not yet meet the three-year financial-history condition.',
+    ],
+    compareWith: [
+      { title: 'Startup India Seed Fund Scheme', path: '/schemes/india/department-for-promotion-of-industry-and-internal-trade-dpiit/startup-india-seed-fund-scheme', points: ['Seed Fund provides early-stage funding through incubators; LEAPS provides recognition for logistics excellence.', 'A logistics startup could pursue both: funding for product development, and LEAPS once it has market traction and three years of financials.'] },
+    ],
     relatedPaths: [
       { label: 'Startup India Seed Fund Scheme', path: '/schemes/india/department-for-promotion-of-industry-and-internal-trade-dpiit/startup-india-seed-fund-scheme' },
     ],
@@ -332,6 +489,50 @@ export const PILOT_GUIDES: EnrichedGuide[] = [
       { title: 'DGFT — scheme details: Advance Authorisation', url: 'https://www.dgft.gov.in/CP/?opt=adnavce-authorisation' },
       { title: 'DGFT application help', url: 'https://www.dgft.gov.in/CP/?opt=application-help' },
       { title: 'AA module user manual (PDF)', url: 'https://content.dgft.gov.in/Website/Advance%20Authorisation%20Help%20Document%20V2.0.pdf' },
+    ],
+    keyFacts: [
+      { label: 'Benefit', value: 'Duty-free inputs (BCD + IGST exempt)' },
+      { label: 'Export obligation', value: 'Min. 15% value addition' },
+      { label: 'Obligation period', value: '18 months from issue' },
+      { label: 'Mode', value: 'Online — DGFT portal (ANF 4A)' },
+    ],
+    fitChecks: [
+      'Manufacturer exporter (or merchant exporter tied to supporting manufacturer) importing inputs physically incorporated in the export product.',
+      'IEC + DSC + valid RCMC already in place, and a SION or other norm route identified for your product.',
+    ],
+    notFitChecks: [
+      'Inputs not physically incorporated in the export product (beyond normal wastage / fuel-oil-catalyst consumed in production).',
+      'Pharma via Non-Infringing process through a merchant exporter — AA there is manufacturer-exporter only.',
+      'Spices (HS Ch. 9) for mere cleaning/grading/repacking — not eligible activities.',
+    ],
+    benefitTable: [
+      { benefit: 'Basic Customs Duty exemption on eligible inputs', amount: 'Duty saved at import' },
+      { benefit: 'Additional Customs Duty, Education Cess, anti-dumping/safeguard duties (where applicable)' },
+      { benefit: 'IGST and compensation cess exemption on eligible inputs' },
+    ],
+    feesTimeline: [
+      'No application fee is stated in the source listing — confirm current DGFT module charges on the portal.',
+      'Export obligation: minimum 15% value addition within 18 months from the date of issue of the authorisation (or as notified).',
+      'Authorisation quantities follow your norm route — notified SION, self-declaration, Norms-Committee fixation, or Self Ratification.',
+    ],
+    documentsTable: [
+      { document: 'IEC copy', where: 'DGFT (PAN-based, lifetime validity, yearly updation)', tip: 'Must be active before applying.' },
+      { document: 'Valid RCMC from the Export Promotion Council for the product', where: 'Concerned EPC / Commodity Board', tip: 'Needed to claim export benefits and restricted licences.' },
+      { document: 'Export/import item descriptions with ITC HS codes, quantities, FOB and CIF values', tip: 'These fields drive the authorisation quantity — be precise.' },
+      { document: 'CA certificate + CA certificate of consumption (last 3 years)', where: 'Chartered Accountant', tip: 'Keep ready early; EO discharge scrutiny depends on consumption evidence.' },
+    ],
+    windows: [
+      'Rolling Foreign Trade Policy scheme: authorisations issue under the policy/procedure in force on the date of issue; each authorisation carries its own 18-month obligation clock.',
+    ],
+    afterApply: [
+      'Import inputs against the authorisation within permitted quantities, consume them in export production, and export within the obligation period.',
+      'Complete export-obligation discharge/redemption with evidence (including CA consumption certificates) — track authorisation-wise consumption from day one.',
+    ],
+    workedExample: [
+      'Illustrative arithmetic: duty saving equals (customs duty % + IGST %) × CIF value of eligible imports — on a ₹1 crore CIF import, every 1% of duty saved is ₹1 lakh kept out of landed cost. The exporter must still export the finished product achieving at least 15% value addition within 18 months.',
+    ],
+    compareWith: [
+      { title: 'Export Promotion Capital Goods (EPCG) scheme', path: '/schemes/india/ministry-of-commerce-and-industry/dgft-export-promotion-capital-goods-epcg', points: ['EPCG addresses capital goods imports (machinery) under duty exemption with an export obligation; Advance Authorisation addresses inputs consumed in export production.', 'Many exporters use both: EPCG for the plant, AA for the raw materials that plant consumes.'] },
     ],
     relatedPaths: [
       { label: 'Export Promotion Capital Goods (EPCG) scheme', path: '/schemes/india/ministry-of-commerce-and-industry/dgft-export-promotion-capital-goods-epcg' },
@@ -404,6 +605,51 @@ export const PILOT_GUIDES: EnrichedGuide[] = [
     references: [
       { title: 'TTDF guidelines (PDF)', url: 'https://usof.gov.in/web_assets/img/ttdf_guidelines.pdf' },
       { title: 'USOF official website', url: 'https://usof.gov.in/en/home' },
+    ],
+    keyFacts: [
+      { label: 'Fund source', value: '5% of annual USOF collections (from FY 2021-22)' },
+      { label: 'Who can apply', value: 'Indian companies · startups/MSMEs · academia · R&D bodies' },
+      { label: 'Pilot readiness', value: 'Minimum TRL 7 for pilots' },
+      { label: 'Mode', value: 'Online (USOF portal)' },
+    ],
+    fitChecks: [
+      'Indian entity (company/startup/MSME/academic or R&D institution/consortium) with a telecom R&D or use-case proposal for affordable rural/remote connectivity.',
+      'Pilot proposal at TRL 7 or above, ideally with ecosystem partners (TSPs/PSUs) for field trials.',
+    ],
+    notFitChecks: [
+      'Foreign entity or non-telecom R&D with no rural/remote connectivity relevance.',
+      'Pilot below TRL 7.',
+      'Budget built on land/building/workspace rent — not eligible expenditure.',
+    ],
+    benefitTable: [
+      { benefit: 'R&D grant funding for design, development and commercialisation of telecom products/solutions', amount: 'Per applicable call/guidelines' },
+      { benefit: 'Priority adoption route: successful technologies to be rolled out through USOF schemes' },
+      { benefit: 'Ecosystem outcomes the scheme measures: products commercialised, IP generated, education-to-full orders' },
+    ],
+    feesTimeline: [
+      'No application fee or grant ceiling is stated in the source listing — the applicable call documents and the 14.08.2023 addendum govern amounts and contribution requirements.',
+      'Process: online submission → screening → Technical Evaluation Committee review/due diligence → Administrative Committee → competent-authority approval → implementation agency monitoring and disbursement.',
+    ],
+    documentsTable: [
+      { document: 'Detailed technical architecture diagram + proposal presentation', tip: 'The TEC evaluates technology and readiness — make the architecture reviewable.' },
+      { document: 'GANTT/PERT chart for the work plan' },
+      { document: 'Registration certificate + organisation approval certificate on letterhead' },
+      { document: 'Annual reports (last 3 years); TAN/PAN/CIN of the primary applicant' },
+      { document: 'Applicant/team and collaborator resumes; declaration document' },
+    ],
+    windows: [
+      'Proposal-based (open/pilot/chipset tracks per the guidelines) — confirm the current call and deadlines on usof.gov.in.',
+    ],
+    afterApply: [
+      'Projects are assigned to an implementation agency for continuous monitoring and fund disbursement.',
+      'Funded companies must retain domestic-company status for at least two years post-project; majority foreign acquisition inside that window requires repaying twice the grant principal (per source listing).',
+    ],
+    workedExample: [
+      'Illustrative journey: a startup with a TRL-7 rural broadband chipset solution applies with a TSP partner for field trials, clears TEC due diligence, and runs a monitored pilot whose commercialisation can then be picked up through USOF schemes. A lab-stage concept at TRL 3 should first use an open R&D track rather than the pilot track.',
+    ],
+    compareWith: [
+      { title: 'PLI for Telecom & Networking Products', path: '/schemes/india/ministry-of-communications/production-linked-incentive-telecom-networking-products', points: ['TTDF funds R&D and commercialisation of telecom technology; the telecom PLI rewards manufacturing/sales scale.', 'A firm can sequence them: TTDF support to develop and pilot the product, PLI incentives once manufacturing sales scale up.'] },
+      { title: 'MeitY GENESIS — support for innovative startups', path: '/schemes/india/ministry-of-electronics-and-information-technology/meity-genesis-gen-next-support-for-innovative-startups', points: ['GENESIS is a broad electronics/startup support programme; TTDF is telecom-specific with a rural-connectivity mandate and USOF adoption route.', 'Choose by sector fit: telecom products for rural/remote deployment belong in TTDF’s frame.'] },
     ],
     relatedPaths: [
       { label: 'PLI for Telecom & Networking Products', path: '/schemes/india/ministry-of-communications/production-linked-incentive-telecom-networking-products' },
@@ -478,6 +724,55 @@ export const PILOT_GUIDES: EnrichedGuide[] = [
     ],
     references: [
       { title: 'Scheme guidelines (PDF, Ministry of Ayush)', url: 'https://ayush.gov.in/resources/pdf/schemes/aoushdhi.pdf' },
+    ],
+    keyFacts: [
+      { label: 'Private pharmacy', value: '50% of project cost, capped ₹3 crore' },
+      { label: 'Private lab / QC', value: '50% capped at ₹1.50 crore' },
+      { label: 'Government pharmacy/PSU', value: 'Up to ₹6 crore (institutional route)' },
+      { label: 'Applications', value: 'Per Jan/July advertisements (hard + soft copy)' },
+    ],
+    fitChecks: [
+      'Private GMP-compliant ASU&H manufacturer functional for at least three years, or a private drug-testing/in-house QC lab of a GMP-certified unit.',
+      'Government/research-council drug-testing laboratory, pharmacovigilance institute, or standards institution (Components B/D).',
+    ],
+    notFitChecks: [
+      'Non-GMP manufacturing unit — GMP compliance is mandatory for licence/support.',
+      'Private manufacturer functional for under three years (Component A private route).',
+      'Drug-testing lab funding where the State/UT has no functional ASU&H pharmacy.',
+    ],
+    benefitTable: [
+      { benefit: 'Private ASU&H pharmacies — infrastructure/technology upgradation', amount: '50% of project cost, up to ₹3.00 crore' },
+      { benefit: 'Private drug-testing / in-house QC labs of GMP units', amount: '50% of project cost, up to ₹1.50 crore' },
+      { benefit: 'Government ASU&H pharmacies/PSUs (institutional component)', amount: 'Up to ₹6.00 crore per unit' },
+      { benefit: 'Government drug-testing/research-council labs (institutional component)', amount: 'Up to ₹3.00 crore per lab' },
+      { benefit: 'Regulatory strengthening (State Ayush directorates/controllers)', amount: 'Up to ₹15 lakh per State/UT per year' },
+      { benefit: 'Standards development for Ayush materials', amount: 'Up to ₹20 lakh per year' },
+    ],
+    feesTimeline: [
+      'No application fee is stated in the source listing — follow the current advertisement’s instructions.',
+      'Funds release in yearly instalments through PFMS against approval and progress reports.',
+      'Advertisements are issued twice a year (January and July, per the source listing); validity per FAQs runs to 31.03.2026 and may be extended — confirm current status first.',
+    ],
+    documentsTable: [
+      { document: 'Project proposal + application form (technical and financial)', tip: 'Cost it against your component cap (e.g. 50% for private units).' },
+      { document: 'Recommendation letter from controlling authority' },
+      { document: 'Certificate of no financial assistance from other sources' },
+      { document: 'Registration/compliance certificates under the Drugs & Cosmetics Act' },
+      { document: 'PFMS bank details; authorisation letter from head of institution' },
+      { document: 'Progress pack later: annual progress report, expenditure statement, utilisation certificate, audited accounts' },
+    ],
+    windows: [
+      'Proposal invitations via national newspaper advertisements, listed as twice a year (January and July). Source FAQs state validity up to 31.03.2026 (extendable) — verify the current extension/advertisement in the official guidelines before applying.',
+    ],
+    afterApply: [
+      'Submit hard copy to the Ministry of Ayush as instructed and the soft copy (PDF/Word) by email to the Drug Policy Section.',
+      'On approval, receive yearly PFMS instalments against progress reports, with utilisation certification and audited statements.',
+    ],
+    workedExample: [
+      'Illustrative arithmetic for the private route: a GMP-certified manufacturer (functional 3+ years) proposes a ₹4 crore laboratory upgradation — 50% of cost is ₹2 crore, but the private-lab cap is ₹1.50 crore, so support is capped at ₹1.50 crore. The same ₹4 crore project as a private pharmacy upgrade computes 50% = ₹2 crore, within its higher ₹3 crore cap.',
+    ],
+    compareWith: [
+      { title: 'Ayush super-speciality hospital/day-care infrastructure', path: '/schemes/india/ministry-of-ayush/ayush-super-speciality-hospital-day-care-infrastructure', points: ['That scheme supports Ayush hospital/day-care infrastructure; this Yojana supports drugs — manufacturing, testing, pharmacovigilance and standards.', 'A manufacturer needing QC-lab upgradation belongs here; a hospital needing clinical infrastructure belongs there.'] },
     ],
     relatedPaths: [
       { label: 'Ayush super-speciality hospital/day-care infrastructure', path: '/schemes/india/ministry-of-ayush/ayush-super-speciality-hospital-day-care-infrastructure' },

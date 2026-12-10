@@ -10,7 +10,8 @@ import { searchPublishedOpportunities, getPublishedOpportunity } from '@/lib/opp
 import { groupByCategory, groupByScope, categorySlug } from '@/lib/opportunities/hubs'
 import { schemeCanonicalPath, scopeLabelForSlug } from '@/lib/opportunities/canonical-path'
 import { OPPORTUNITY_GROUPS } from '@/lib/opportunities/taxonomy'
-import { guideCanonicalPath, pilotGuidesForScope } from '@/lib/enriched/pilot-guides'
+import { guideCanonicalPath } from '@/lib/enriched/pilot-guides'
+import { guidesForScope } from '@/lib/enriched/guides'
 
 export const revalidate = 300
 
@@ -113,17 +114,17 @@ export default async function ScopeHubPage({ params }: PageProps) {
             ))}
           </div>
 
-          {pilotGuidesForScope(H.slug).length > 0 && (
+          {guidesForScope(H.slug).length > 0 && (
             <div style={{ marginBottom: 56 }}>
               <div className="vv-section-heading">
                 <div>
                   <SectionEyebrow icon={ShieldCheck}>In-depth guides</SectionEyebrow>
                   <h2>Newly explained, scheme by scheme</h2>
                 </div>
-                <span className="vv-track-count">{pilotGuidesForScope(H.slug).length} guides</span>
+                <span className="vv-track-count">{guidesForScope(H.slug).length} guides</span>
               </div>
               <div className="vv-featured-grid">
-                {pilotGuidesForScope(H.slug).map(guide => (
+                {guidesForScope(H.slug).map(guide => (
                   <article key={guide.myschemeSlug} className="vv-resource-card vv-scheme-card">
                     <div className="vv-resource-card-top">
                       <span className="vv-card-type">{guide.categoryLabel}</span>

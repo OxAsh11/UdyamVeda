@@ -15,9 +15,28 @@ function Block({ eyebrow, children }: { eyebrow: string; children: React.ReactNo
   )
 }
 
+function BulletList({ items }: { items: string[] }) {
+  return (
+    <ul className="vv-scheme-checklist">
+      {items.map(item => <li key={item.slice(0, 48)}>{item}</li>)}
+    </ul>
+  )
+}
+
+function RowList({ items }: { items: string[] }) {
+  return (
+    <ul className="vv-scheme-list">
+      {items.map(item => <li key={item.slice(0, 48)}><p>{item}</p></li>)}
+    </ul>
+  )
+}
+
 export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
   const canonicalPath = guideCanonicalPath(guide)
   const firstReference = guide.references[0]
+  const fitChecks = guide.fitChecks ?? guide.whoShouldConsider
+  const notFitChecks = guide.notFitChecks ?? guide.cautions
+  const selfCheck = guide.eligibility.slice(0, 4)
 
   return (
     <SiteShell>
@@ -57,6 +76,9 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
                 <span><CheckCircle2 size={15} /> {guide.categoryLabel}</span>
                 <span><ShieldCheck size={15} /> {guide.applicationMode}</span>
                 <span><Clock3 size={15} /> Source listing checked 10 Dec 2026</span>
+                {(guide.keyFacts ?? []).map(fact => (
+                  <span key={fact.label}><strong>{fact.label}:</strong>&nbsp;{fact.value}</span>
+                ))}
               </div>
             </div>
             {firstReference && (
@@ -71,40 +93,93 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
       <section className="vv-resource-section vv-detail-page">
         <div className="vv-container vv-scheme-detail-layout">
           <div className="vv-scheme-main">
+            <Block eyebrow="Is this for you?">
+              <h2 style={{ margin: '4px 0 12px' }}>This scheme fits if…</h2>
+              <BulletList items={fitChecks} />
+              <h2 style={{ margin: '22px 0 12px' }}>Probably not if…</h2>
+              <ul className="vv-scheme-checklist vv-checklist-cross">
+                {notFitChecks.map(item => <li key={item.slice(0, 48)}>{item}</li>)}
+              </ul>
+            </Block>
+
+            <Block eyebrow="Eligibility self-check">
+              <p className="vv-scheme-lead" style={{ marginBottom: 12 }}>
+                Tick these mentally against your situation. This is a self-check from the scheme’s stated criteria —
+                the official guidelines remain the final word.
+              </p>
+              <ul className="vv-scheme-checklist vv-selfcheck-list">
+                {selfCheck.map(item => <li key={item.slice(0, 48)}>{item}</li>)}
+              </ul>
+            </Block>
+
             <Block eyebrow="What it is">
               {guide.whatItIs.map(paragraph => (
                 <p key={paragraph.slice(0, 40)} className="vv-scheme-lead" style={{ marginBottom: 10 }}>{paragraph}</p>
               ))}
             </Block>
 
-            <Block eyebrow="Who should consider this">
-              <ul className="vv-scheme-checklist">
-                {guide.whoShouldConsider.map(item => <li key={item.slice(0, 40)}>{item}</li>)}
-              </ul>
-            </Block>
-
             <Block eyebrow="What you get">
-              <ul className="vv-scheme-list">
-                {guide.benefits.map(item => <li key={item.slice(0, 40)}><p>{item}</p></li>)}
-              </ul>
+              {guide.benefitTable?.length ? (
+                <ul className="vv-scheme-list">
+                  {guide.benefitTable.map(row => (
+                    <li key={row.benefit.slice(0, 48)}>
+                      <p>
+                        <strong>{row.benefit}</strong>
+                        {row.amount && <> — <span>{row.amount}</span></>}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <RowList items={guide.benefits} />
+              )}
+              {guide.workedExample && guide.workedExample.length > 0 && (
+                <>
+                  <h2 style={{ margin: '22px 0 12px' }}>Worked example <span style={{ fontSize: '.72em', color: 'var(--vv-muted)' }}>(illustrative)</span></h2>
+                  <RowList items={guide.workedExample} />
+                </>
+              )}
             </Block>
 
             <Block eyebrow="Who can apply">
-              <ul className="vv-scheme-checklist">
-                {guide.eligibility.map(item => <li key={item.slice(0, 40)}>{item}</li>)}
-              </ul>
+              <BulletList items={guide.eligibility} />
             </Block>
 
-            <Block eyebrow="Check before you apply">
-              <ul className="vv-scheme-list">
-                {guide.cautions.map(item => <li key={item.slice(0, 40)}><p>{item}</p></li>)}
-              </ul>
+            {guide.cautions.length > 0 && (
+              <Block eyebrow="Who cannot apply — and common traps">
+                <RowList items={guide.cautions} />
+              </Block>
+            )}
+
+            <Block eyebrow="Fees, timeline & selection">
+              {guide.feesTimeline?.length ? (
+                <RowList items={guide.feesTimeline} />
+              ) : (
+                <p className="vv-scheme-lead">No fee, timeline or selection details are stated in the source listing this guide is based on — confirm them on the official portal before applying.</p>
+              )}
             </Block>
 
-            <Block eyebrow="Keep ready">
-              <div className="vv-card-tags vv-scheme-reqs">
-                {guide.documents.map(item => <span key={item.slice(0, 40)}>{item}</span>)}
-              </div>
+            <Block eyebrow="Documents to keep ready">
+              {guide.documentsTable?.length ? (
+                <ul className="vv-scheme-list">
+                  {guide.documentsTable.map(row => (
+                    <li key={row.document.slice(0, 48)}>
+                      <p>
+                        <strong>{row.document}</strong>
+                        {(row.where || row.tip) && (
+                          <span style={{ display: 'block', color: 'var(--vv-muted)', fontWeight: 500, marginTop: 4 }}>
+                            {[row.where, row.tip].filter(Boolean).join(' · ')}
+                          </span>
+                        )}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="vv-card-tags vv-scheme-reqs">
+                  {guide.documents.map(item => <span key={item.slice(0, 48)}>{item}</span>)}
+                </div>
+              )}
             </Block>
 
             <Block eyebrow={`How to apply — ${guide.applicationMode}`}>
@@ -115,10 +190,29 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
                     <div>
                       <strong>{step.title}</strong>
                       {step.description && <p>{step.description}</p>}
+                      {step.url && (
+                        <a href={step.url} target="_blank" rel="noopener noreferrer">Official link <ArrowUpRight size={13} /></a>
+                      )}
                     </div>
                   </li>
                 ))}
               </ol>
+            </Block>
+
+            <Block eyebrow="Deadlines & application windows">
+              {guide.windows?.length ? (
+                <RowList items={guide.windows} />
+              ) : (
+                <p className="vv-scheme-lead">No application window or deadline is stated in the source listing — confirm the current window on the official portal before preparing an application.</p>
+              )}
+            </Block>
+
+            <Block eyebrow="After applying">
+              {guide.afterApply?.length ? (
+                <RowList items={guide.afterApply} />
+              ) : (
+                <p className="vv-scheme-lead">Track your application on the official portal and keep acknowledgement/receipts safe. Post-application compliance, disbursement and renewal terms are governed by the scheme guidelines — confirm them on the official portal.</p>
+              )}
             </Block>
 
             {guide.faqs.length > 0 && (
@@ -128,6 +222,21 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
                     <div key={faq.question} className="vv-faq-item">
                       <strong>{faq.question}</strong>
                       <p>{faq.answer}</p>
+                    </div>
+                  ))}
+                </div>
+              </Block>
+            )}
+
+            {guide.compareWith && guide.compareWith.length > 0 && (
+              <Block eyebrow="Compare with a close alternative">
+                <div style={{ display: 'grid', gap: 12 }}>
+                  {guide.compareWith.map(entry => (
+                    <div key={entry.path} className="vv-faq-item">
+                      <Link href={entry.path} className="vv-text-link">{entry.title} <ArrowRight size={14} /></Link>
+                      <ul className="vv-scheme-checklist" style={{ marginTop: 8 }}>
+                        {entry.points.map(point => <li key={point.slice(0, 48)}>{point}</li>)}
+                      </ul>
                     </div>
                   ))}
                 </div>
