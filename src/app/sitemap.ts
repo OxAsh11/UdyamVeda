@@ -4,6 +4,7 @@ import { searchPublishedOpportunities } from '@/lib/opportunities/published'
 import { absoluteUrl } from '@/lib/seo/site'
 import { schemeCanonicalPath } from '@/lib/opportunities/canonical-path'
 import { categorySlug, groupByCategory, groupByScope } from '@/lib/opportunities/hubs'
+import { PILOT_GUIDES, guideCanonicalPath } from '@/lib/enriched/pilot-guides'
 
 // Sitemap policy (docs/seo/udyamveda-seo-strategy.md): only reviewed,
 // indexable pages. Discovered (unverified) listings are excluded until
@@ -49,6 +50,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: parseResourceDate(resource.updated) ?? now,
       changeFrequency: 'monthly',
       priority: resource.category === 'blogs' ? 0.7 : 0.6,
+    })
+  }
+
+  // Phase 3 enriched pilot guides (indexable; see docs/seo/batch1-gate-report.md).
+  for (const guide of PILOT_GUIDES) {
+    entries.push({
+      url: absoluteUrl(guideCanonicalPath(guide)),
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.8,
     })
   }
 

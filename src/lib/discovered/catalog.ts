@@ -23,6 +23,15 @@ export type DiscoveredScheme = {
   documents_md: string | null
   scheme_close_date: string | null
   fetched_at: string | null
+  // v2 fields (migration 20261210120000_myscheme_raw_v2_fields.sql). Absent
+  // until that migration + the v2 import have run; render defensively.
+  beneficiary_states?: string[] | null
+  state_label?: string | null
+  references?: Array<{ title?: string | null; url: string }> | null
+  application_mode?: string | null
+  application_process_md?: string | null
+  application_url?: string | null
+  category_labels?: string[] | null
 }
 
 export type DiscoveredFaq = { question: string; answer_md: string | null }

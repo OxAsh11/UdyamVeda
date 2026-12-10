@@ -1,0 +1,73 @@
+{
+  "version": 2,
+  "source": "myScheme public API via scripts/fetch_myscheme.py; v2 adds fields dropped by v1 (see script docstring)",
+  "fetched_at_range": [
+    "2026-11-28T12:17:04Z",
+    "2026-11-28T14:17:54Z"
+  ],
+  "counts": {
+    "schemes": 4772,
+    "with_references": 4763,
+    "with_application_process_md": 4554,
+    "with_application_url": 509,
+    "with_state_label": 4057,
+    "with_beneficiary_states": 4772,
+    "business_and_entrepreneurship": 769
+  },
+  "levels": {
+    "State/ UT": 3264,
+    "State": 793,
+    "Central": 711,
+    "(none)": 4
+  },
+  "application_modes": {
+    "Offline": 2477,
+    "Online": 2209,
+    "Online - via CSC": 82,
+    "(none)": 4
+  },
+  "files": {
+    "schemes.jsonl.gz": {
+      "sha256_of_uncompressed": "36689c2bec371746529251be07a212e27dfdb385ec9822520abcc9fc4d6a0aea",
+      "bytes": 6099340
+    }
+  },
+  "faqs": "unchanged from v1: data/myscheme-export/faqs.jsonl.gz",
+  "scheme_columns": [
+    "id",
+    "slug",
+    "status",
+    "scheme_name",
+    "scheme_short_title",
+    "level",
+    "scheme_for",
+    "nodal_ministry_name",
+    "nodal_department_name",
+    "scheme_category",
+    "scheme_sub_category",
+    "scheme_open_date",
+    "scheme_close_date",
+    "target_beneficiaries",
+    "tags",
+    "benefit_types",
+    "brief_description",
+    "detailed_description_md",
+    "benefits_md",
+    "exclusions_md",
+    "eligibility_description_md",
+    "documents_md",
+    "fetched_at",
+    "beneficiary_states",
+    "state_label",
+    "references",
+    "application_mode",
+    "application_process_md",
+    "application_url",
+    "category_labels",
+    "sub_category_labels",
+    "benefit_type_labels",
+    "tags_list"
+  ],
+  "export_script": "scripts/export_myscheme_dataset_v2.py",
+  "note": "Superset of v1 staging mirror. Import: scripts/mvp-myscheme-import-v2.mjs after applying supabase/migrations/*_myscheme_raw_v2.sql. Still unverified third-party data until enriched + reviewed."
+}

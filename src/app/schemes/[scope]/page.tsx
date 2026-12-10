@@ -10,6 +10,7 @@ import { searchPublishedOpportunities, getPublishedOpportunity } from '@/lib/opp
 import { groupByCategory, groupByScope, categorySlug } from '@/lib/opportunities/hubs'
 import { schemeCanonicalPath, scopeLabelForSlug } from '@/lib/opportunities/canonical-path'
 import { OPPORTUNITY_GROUPS } from '@/lib/opportunities/taxonomy'
+import { guideCanonicalPath, pilotGuidesForScope } from '@/lib/enriched/pilot-guides'
 
 export const revalidate = 300
 
@@ -111,6 +112,31 @@ export default async function ScopeHubPage({ params }: PageProps) {
               </article>
             ))}
           </div>
+
+          {pilotGuidesForScope(H.slug).length > 0 && (
+            <div style={{ marginBottom: 56 }}>
+              <div className="vv-section-heading">
+                <div>
+                  <SectionEyebrow icon={ShieldCheck}>In-depth guides</SectionEyebrow>
+                  <h2>Newly explained, scheme by scheme</h2>
+                </div>
+                <span className="vv-track-count">{pilotGuidesForScope(H.slug).length} guides</span>
+              </div>
+              <div className="vv-featured-grid">
+                {pilotGuidesForScope(H.slug).map(guide => (
+                  <article key={guide.myschemeSlug} className="vv-resource-card vv-scheme-card">
+                    <div className="vv-resource-card-top">
+                      <span className="vv-card-type">{guide.categoryLabel}</span>
+                      <span className="vv-scheme-badge vv-scheme-badge-open">Guide</span>
+                    </div>
+                    <Link href={guideCanonicalPath(guide)} className="vv-card-title">{guide.shortName}</Link>
+                    <p className="vv-card-summary">{guide.summary}</p>
+                    <div className="vv-card-meta"><span><Landmark size={13} /> {guide.authorityLabel}</span></div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
 
           {byCategory.map(({ key, records }) => (
             <div key={key} id={`track-${key}`} className="vv-scheme-track" style={{ marginBottom: 56 }}>

@@ -12,6 +12,8 @@ import { applicationView, eligibilityView, humanize, isInternalNote } from '@/li
 import { JsonLd } from '@/components/seo/json-ld'
 import { pageMetadata } from '@/lib/seo/site'
 import { breadcrumbGraph, webPageGraph } from '@/lib/seo/structured-data'
+import { EnrichedGuideArticle } from '@/components/marketing/enriched-guide-article'
+import { findPilotGuide, guideCanonicalPath } from '@/lib/enriched/pilot-guides'
 
 export const revalidate = 300
 
@@ -44,9 +46,21 @@ async function resolveRecord({ scope, authority, scheme }: { scope: string; auth
 }
 
 export async function generateMetadata({ params }: PageProps) {
-  const resolved = await resolveRecord(await params)
+  const p = await params
+  const resolved = await resolveRecord(p)
   const record = resolved.record
-  if (!record) return pageMetadata({ title: 'Scheme not found', path: '/schemes', noindex: true })
+  if (!record) {
+    const guide = findPilotGuide(`/schemes/${p.scope}/${p.authority}/${p.scheme}`)
+    if (guide) {
+      return pageMetadata({
+        title: guide.shortName,
+        description: guide.summary,
+        path: guideCanonicalPath(guide),
+        type: 'article',
+      })
+    }
+    return pageMetadata({ title: 'Scheme not found', path: '/schemes', noindex: true })
+  }
   return pageMetadata({
     title: record.shortName ?? record.name,
     description: record.benefitLabel || record.description,
@@ -63,8 +77,15 @@ function asTextArray(value: unknown): string[] {
 }
 
 export default async function SchemeDetailPage({ params }: PageProps) {
-  const resolved = await resolveRecord(await params)
-  if (!resolved.record) notFound()
+  const p = await params
+  const resolved = await resolveRecord(p)
+  if (!resolved.record) {
+    // Phase 3 enriched pilot guides share the same canonical URL space;
+    // reviewed catalog records above always take precedence.
+    const guide = findPilotGuide(`/schemes/${p.scope}/${p.authority}/${p.scheme}`)
+    if (guide) return <EnrichedGuideArticle guide={guide} />
+    notFound()
+  }
   if (resolved.redirectTo) permanentRedirect(resolved.redirectTo)
   const record = resolved.record!
   const canonicalPath = schemeCanonicalPath(record)
