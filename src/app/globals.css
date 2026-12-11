@@ -371,3 +371,4 @@ body {
 .vv-verification-due li { margin: 0 0 6px; line-height: 1.55; }
 .vv-verification-due q { font-style: italic; }
 .vv-verification-due q + q::before { content: ' '; }
+.vv-verification-due a { color: var(--uv-step-deep); text-decoration: underline; }

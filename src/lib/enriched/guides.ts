@@ -3,6 +3,7 @@ import batch1GuidesJson from './batch1-guides.json'
 import gujaratGuidesJson from './gujarat-guides.json'
 import stateGuidesJson from './state-guides.json'
 import verificationDueJson from './verification-due.json'
+import guideRechecksJson from './guide-rechecks.json'
 
 export type { EnrichedGuide }
 
@@ -49,13 +50,26 @@ const GENERATED_GUIDES = [
   ...(stateGuidesJson as unknown as EnrichedGuide[]),
 ].map(guide => correctText(guide))
 
+const GUIDE_RECHECKS = guideRechecksJson as Record<string, GuideRecheck>
+
+/** Swap references on a dead host for the department's current pages, per recorded recheck. */
+function withRecheckedLinks(guide: EnrichedGuide): EnrichedGuide {
+  const swap = GUIDE_RECHECKS[`/schemes/${guide.scopeSlug}/${guide.authoritySlug}/${guide.pathSlug}`]?.replaceLinkPrefix
+  if (!swap) return guide
+  const seen = new Set<string>()
+  const references = guide.references
+    .map(ref => !ref.url.startsWith(swap.from) ? ref : { ...ref, url: /\.pdf(?:$|[?#])/i.test(ref.url) ? swap.pdfTo ?? swap.to : swap.to })
+    .filter(ref => (seen.has(ref.url) ? false : (seen.add(ref.url), true)))
+  return { ...guide, references }
+}
+
 // Pilots first, then generated batches in order; first guide wins per slug.
 const seenSlugs = new Set<string>()
 export const ALL_GUIDES: EnrichedGuide[] = [...PILOT_GUIDES, ...GENERATED_GUIDES].filter(guide => {
   if (seenSlugs.has(guide.myschemeSlug)) return false
   seenSlugs.add(guide.myschemeSlug)
   return true
-})
+}).map(withRecheckedLinks)
 
 /**
  * Date every guide's official source listing was checked when the current
@@ -65,7 +79,35 @@ export const ALL_GUIDES: EnrichedGuide[] = [...PILOT_GUIDES, ...GENERATED_GUIDES
 export const DEFAULT_GUIDE_SOURCE_CHECKED_ON = '2026-12-10'
 
 export function guideSourceCheckedOn(guide: EnrichedGuide): string {
-  return guide.sourceCheckedOn ?? DEFAULT_GUIDE_SOURCE_CHECKED_ON
+  return guide.sourceCheckedOn ?? guideRecheck(guide)?.checkedOn ?? DEFAULT_GUIDE_SOURCE_CHECKED_ON
+}
+
+/**
+ * Outcome of re-checking a "verification due" guide against official
+ * sources (src/lib/enriched/guide-rechecks.json, written by hand from the
+ * evidence). Only recorded when an official source supports it; anything
+ * unconfirmed stays "verification due".
+ */
+export type GuideRecheck = {
+  checkedOn: string
+  family: string
+  /**
+   * term-ended: the scheme's own notification set an end date that has passed.
+   * still-listed: the department's current official site lists the scheme.
+   */
+  status: 'term-ended' | 'still-listed'
+  endedOn?: string
+  /** Dead links on a moved host: pages go to `to`, PDFs to `pdfTo` (or `to`). */
+  replaceLinkPrefix?: { from: string; to: string; pdfTo?: string }
+  /** What the official sources show, in plain words. Never claims more than they do. */
+  finding: string
+  /** What the reader should do next. */
+  advice: string
+  evidence: Array<{ label: string; url: string }>
+}
+
+export function guideRecheck(guide: EnrichedGuide): GuideRecheck | null {
+  return GUIDE_RECHECKS[guidePath(guide)] ?? null
 }
 
 export type VerificationDue = {
@@ -90,6 +132,8 @@ const VERIFICATION_DUE = verificationDueJson as Record<string, VerificationDue>
 export function guideVerificationDue(guide: EnrichedGuide): VerificationDue | null {
   const due = VERIFICATION_DUE[guidePath(guide)]
   if (!due) return null
+  // A recorded recheck replaces the "verification due" note with its outcome.
+  if (guideRecheck(guide)) return null
   if (guide.sourceCheckedOn && guide.sourceCheckedOn > due.checkedOn) return null
   return due
 }

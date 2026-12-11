@@ -56,3 +56,36 @@ describe('registration and description hygiene', async () => {
     expect(new Set(descriptions).size).toBe(descriptions.length)
   })
 })
+
+describe('official-source rechecks', async () => {
+  const { guidePath, guideRecheck, guideSourceCheckedOn, guideVerificationDue } = await import('../guides')
+  const rechecks = (await import('../guide-rechecks.json')).default as Record<string, { checkedOn: string; endedOn?: string; status: string; evidence: Array<{ url: string }>; replaceLinkPrefix?: { from: string } }>
+
+  it('only names existing guides, with official https evidence and an end date before the check', () => {
+    const paths = new Set(ALL_GUIDES.map(guidePath))
+    for (const [path, entry] of Object.entries(rechecks)) {
+      expect(paths.has(path)).toBe(true)
+      expect(entry.evidence.length).toBeGreaterThan(0)
+      for (const item of entry.evidence) expect(item.url).toMatch(/^https:\/\/[^/]+\.gov\.in\//)
+      if (entry.endedOn) expect(entry.endedOn < entry.checkedOn).toBe(true)
+    }
+  })
+
+  it('replaces "verification due" and dates the guide by the recheck', () => {
+    const guide = ALL_GUIDES.find(g => rechecks[guidePath(g)])!
+    expect(guideRecheck(guide)).not.toBeNull()
+    expect(guideVerificationDue(guide)).toBeNull()
+    expect(guideSourceCheckedOn(guide)).toBe(rechecks[guidePath(guide)].checkedOn)
+  })
+})
+
+describe('moved department links', async () => {
+  const { guidePath } = await import('../guides')
+  const rechecks = (await import('../guide-rechecks.json')).default as Record<string, { replaceLinkPrefix?: { from: string } }>
+  it('no rechecked guide still links to the dead host', () => {
+    for (const guide of ALL_GUIDES) {
+      const from = rechecks[guidePath(guide)]?.replaceLinkPrefix?.from
+      if (from) expect(guide.references.some(ref => ref.url.startsWith(from))).toBe(false)
+    }
+  })
+})

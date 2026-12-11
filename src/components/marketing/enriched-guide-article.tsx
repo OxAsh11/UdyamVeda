@@ -4,7 +4,7 @@ import { SectionEyebrow, SiteShell } from '@/components/marketing/site-shell'
 import { JsonLd } from '@/components/seo/json-ld'
 import { breadcrumbGraph, faqGraph, webPageGraph } from '@/lib/seo/structured-data'
 import { guideCanonicalPath, type EnrichedGuide } from '@/lib/enriched/pilot-guides'
-import { guideDescription, guideSourceCheckedOn, guideVerificationDue, type VerificationDue } from '@/lib/enriched/guides'
+import { guideDescription, guideRecheck, guideSourceCheckedOn, guideVerificationDue, type GuideRecheck, type VerificationDue } from '@/lib/enriched/guides'
 import { categorySlug } from '@/lib/opportunities/hubs'
 
 function Block({ eyebrow, children }: { eyebrow: string; children: React.ReactNode }) {
@@ -69,6 +69,27 @@ function VerificationDueNotice({ due, authority }: { due: VerificationDue; autho
   )
 }
 
+/** Outcome of an official-source recheck: states only what the sources show. */
+function RecheckNotice({ recheck }: { recheck: GuideRecheck }) {
+  return (
+    <aside className="vv-verification-due" role="note" aria-labelledby="recheck-title">
+      <h2 id="recheck-title">This scheme’s term has ended</h2>
+      <p>{recheck.finding}</p>
+      <p>{recheck.advice}</p>
+      <p>
+        Checked against official sources on <time dateTime={recheck.checkedOn}>{formatCheckedOn(recheck.checkedOn)}</time>:{' '}
+        {recheck.evidence.map((item, i) => (
+          <span key={item.url}>
+            {i > 0 && ' · '}
+            <a href={item.url} target="_blank" rel="noopener noreferrer">{item.label}</a>
+          </span>
+        ))}
+      </p>
+      <p>The rest of this page describes the scheme as it was notified and is kept for reference.</p>
+    </aside>
+  )
+}
+
 export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
   const canonicalPath = guideCanonicalPath(guide)
   const firstReference = guide.references[0]
@@ -82,6 +103,7 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
   const selfCheck = guide.eligibility.slice(0, 4).filter(item => !shownAbove.has(normalise(item)))
   const checkedOn = guideSourceCheckedOn(guide)
   const verificationDue = guideVerificationDue(guide)
+  const recheck = guideRecheck(guide)
 
   return (
     <SiteShell>
@@ -121,8 +143,9 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
               <div className="vv-hero-proof">
                 <span><CheckCircle2 size={15} /> {guide.categoryLabel}</span>
                 <span><ShieldCheck size={15} /> {guide.applicationMode}</span>
+                {recheck?.status === 'term-ended' && recheck.endedOn && <span><Clock3 size={15} /> <strong>Term ended {formatCheckedOn(recheck.endedOn)}</strong></span>}
                 {verificationDue && <span><Clock3 size={15} /> <strong>Verification due</strong></span>}
-                <span><Clock3 size={15} /> Source listing checked <time dateTime={checkedOn}>{formatCheckedOn(checkedOn)}</time> · confirm on the official portal</span>
+                <span><Clock3 size={15} /> {recheck ? 'Checked against official sources' : 'Source listing checked'} <time dateTime={checkedOn}>{formatCheckedOn(checkedOn)}</time> · confirm on the official portal</span>
                 {(guide.keyFacts ?? []).map(fact => (
                   <span key={fact.label}><strong>{fact.label}:</strong>&nbsp;{fact.value}</span>
                 ))}
@@ -140,6 +163,7 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
       <section className="vv-resource-section vv-detail-page">
         <div className="vv-container vv-scheme-detail-layout">
           <div className="vv-scheme-main">
+            {recheck?.status === 'term-ended' && <RecheckNotice recheck={recheck} />}
             {verificationDue && <VerificationDueNotice due={verificationDue} authority={guide.authorityLabel} />}
             <Block eyebrow="Is this for you?">
               <h2 style={{ margin: '4px 0 12px' }}>This scheme fits if…</h2>
