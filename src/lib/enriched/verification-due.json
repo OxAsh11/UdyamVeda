@@ -1,0 +1,967 @@
+{
+  "/schemes/india/ministry-of-ayush/ayush-oushadhi-gunvatta-evam-utpadan-samvardhan-yojana": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://ayush.gov.in/resources/pdf/schemes/aoushdhi.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/india/ministry-of-ayush/ayush-oushadhi-gunvatta-evam-uttpadan-samvardhan-yojana-aogusy-pharmacovigilance-of-asu": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://ayush.gov.in/resources/pdf/schemes/aoushdhi.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/india/ministry-of-ayush/ayush-oushadhi-gunvatta-evam-uttpadan-samvardhan-yojana-aogusy-support-for-development-of": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://ayush.gov.in/resources/pdf/schemes/aoushdhi.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/india/ministry-of-micro-small-and-medium-enterprises/single-point-registration-scheme": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.nsic.co.in/Schemes/Single-Point-Registration",
+    "deadLinks": 4,
+    "totalLinks": 6
+  },
+  "/schemes/india/ministry-of-micro-small-and-medium-enterprises/consortia-and-tender-marketing-scheme": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.nsic.co.in/pdfs/CTMS_scheme_revised_06062022.pdf",
+    "deadLinks": 3,
+    "totalLinks": 3
+  },
+  "/schemes/india/ministry-of-science-and-technology/industrial-r-and-d-promotion-programme-recognition-of-in-house-r-and-d-units": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://dsir.gov.in/sites/default/files/2022-01/rdi_guidelines_201511.pdf",
+    "deadLinks": 1,
+    "totalLinks": 3
+  },
+  "/schemes/india/ministry-of-science-and-technology/national-quantum-mission-nqm": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://dst.gov.in/sites/default/files/Guidelines%20to%20support%20start-ups.pdf",
+    "deadLinks": 1,
+    "totalLinks": 2
+  },
+  "/schemes/india/ministry-of-science-and-technology/prism-promoting-innovations-in-individuals-start-ups-and-msmes-category-1-proof-of": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.dsir.gov.in/sites/default/files/2019-09/guide_ph1_cat1.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/india/ministry-of-social-justice-and-empowerment/mahila-samriddhi-yojana": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://nsfdc.nic.in/en/mahila-samriddhi-yojana",
+    "deadLinks": 2,
+    "totalLinks": 2
+  },
+  "/schemes/india/ministry-of-social-justice-and-empowerment/credit-based-schemes-for-sc-term-loan-tl": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://nsfdc.nic.in/en/schemes/",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/india/ministry-of-textiles/jute-raw-material-bank-scheme": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://jute.com/jute/njb/42",
+    "deadLinks": 2,
+    "totalLinks": 2
+  },
+  "/schemes/india/ministry-of-textiles/production-linked-incentive-support-on-jdps": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://jute.com/jute/njb/46",
+    "deadLinks": 1,
+    "totalLinks": 2
+  },
+  "/schemes/india/ministry-of-textiles/scholarship-scheme-for-girl-children-of-workers-of-jute-mills-msme-jdp-units": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://jute.com/documents/10194/3012146/Scholarship.pdf?utm_source=chatgpt.com",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/india/ministry-of-tourism/marketing-development-assistance-scheme": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://tourism.gov.in/sites/default/files/2022-03/Revised%20MDA%20Guidelines%2010032022.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/india/ministry-of-fisheries-animal-husbandry-and-dairying/sub-mission-on-breed-development-of-livestock-and-poultry": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.dahd.gov.in/sites/default/files/2023-11/NLMGuidelinesFinalApprovedByEC.pdf",
+    "deadLinks": 2,
+    "totalLinks": 6
+  },
+  "/schemes/india/ministry-of-fisheries-animal-husbandry-and-dairying/national-livestock-mission-promotion-of-piggery-entrepreneur": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.dahd.gov.in/sites/default/files/2023-11/NLMGuidelinesFinalApprovedByEC.pdf",
+    "deadLinks": 2,
+    "totalLinks": 5
+  },
+  "/schemes/india/ministry-of-fisheries-animal-husbandry-and-dairying/national-livestock-mission-genetic-improvement-of-pig-breeds-establishment-of-pig-semen": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.dahd.gov.in/sites/default/files/2023-11/NLMGuidelinesFinalApprovedByEC.pdf",
+    "deadLinks": 1,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/agriculture-farmers-welfare-and-cooperation-department/scheme-for-subsidy-on-interest-for-establishment-of-1-to-20-milch-animal-farm-for": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://doah.gujarat.gov.in/scheme-int-ani-farm-sc.htm",
+    "deadLinks": 1,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/agriculture-farmers-welfare-and-cooperation-department/scheme-for-subsidy-on-interest-for-establishment-of-1-to-20-milch-animal-farm-2": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://doah.gujarat.gov.in/scheme-int-ani-farm-st.htm",
+    "deadLinks": 1,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/agriculture-farmers-welfare-and-cooperation-department/subsidy-scheme-for-establishment-of-100-broiler-birds-farm-for-schedule-caste": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://doah.gujarat.gov.in/subsidy-schemes-poultry.htm",
+    "deadLinks": 2,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/agriculture-farmers-welfare-and-cooperation-department/subsidy-scheme-for-establishment-of-goat-unit-10-1-for-general-category-people": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://doah.gujarat.gov.in/sheep-goat-wool-development.htm",
+    "deadLinks": 2,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/agriculture-farmers-welfare-and-cooperation-department/subsidy-scheme-for-establishment-of-goat-unit-10-1-for-scheduled-caste-people": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://doah.gujarat.gov.in/sheep-goat-wool-development.htm",
+    "deadLinks": 2,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/agriculture-farmers-welfare-and-cooperation-department/subsidy-scheme-on-establishment-of-25-kadaknath-r-i-r-birds-unit-to-scheduled-tribes": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://doah.gujarat.gov.in/subsidy-schemes-poultry.htm",
+    "deadLinks": 2,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/agriculture-farmers-welfare-and-cooperation-department/subsidy-scheme-on-establishment-of-25-r-i-r-birds-unit-for-weaker-section": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://doah.gujarat.gov.in/subsidy-schemes-poultry.htm",
+    "deadLinks": 2,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/agriculture-farmers-welfare-and-cooperation-department/subsidy-scheme-on-establishment-of-25-r-i-r-birds-unit-for-scheduled-caste": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://doah.gujarat.gov.in/subsidy-schemes-poultry.htm",
+    "deadLinks": 2,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/agriculture-farmers-welfare-and-cooperation-department/subsidy-scheme-on-establishment-of-40-r-i-r-birds-unit-for-divyang-people": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://doah.gujarat.gov.in/Images/animalhusbandary/pdf/English-Poultry-Development-web.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/gujarat/industries-and-mines-department/dr-babasaheb-ambedkar-udyog-uday-yojana-assistance-for-power-connection-charges": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "The scheme is effective from August 7, 2020, and will remain in operation until August 6, 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/industries-and-mines-department/dr-babasaheb-ambedkar-udyog-uday-yojana-assistance-for-quality-certification": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "applications close 2025-08-05"
+    ],
+    "deadLinks": 0,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/industries-and-mines-department/dr-babasaheb-ambedkar-udyog-uday-yojana-assistance-in-implementation-of-information-and": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "The scheme is effective from August 7, 2020, and will remain in operation until August 6, 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/industries-and-mines-department/dr-babasaheb-ambedkar-udyog-uday-yojana-assistance-to-basic-industrial-infrastructure": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "The scheme is effective from August 7, 2020, and will remain in operation until August 6, 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/industries-and-mines-department/dr-babasaheb-ambedkar-udyog-uday-yojana-financial-support-to-msmes-in-zed-certification": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "applications close 2025-08-06"
+    ],
+    "deadLinks": 0,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/industries-and-mines-department/financial-assistance-to-industrial-parks-infrastructure-facilities": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "applications close 2025-08-06"
+    ],
+    "deadLinks": 0,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/industries-and-mines-department/scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-for": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "applications close 2025-08-06"
+    ],
+    "deadLinks": 0,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/industries-and-mines-department/scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-for-saving-in": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "applications close 2025-08-06"
+    ],
+    "deadLinks": 0,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/industries-and-mines-department/scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-for-patent": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "applications close 2025-08-06"
+    ],
+    "deadLinks": 0,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/industries-and-mines-department/scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-for-power": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "The scheme is effective from August 7, 2020, and will remain in operation until August 6, 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/industries-and-mines-department/scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-for-raising": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "applications close 2025-08-06"
+    ],
+    "deadLinks": 0,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/industries-and-mines-department/scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-for-3": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "applications close 2025-08-06"
+    ],
+    "deadLinks": 0,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/industries-and-mines-department/scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-in": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "The scheme is effective from August 7, 2020, and will remain in operation until August 6, 2025.",
+      "applications close 2025-08-06"
+    ],
+    "deadLinks": 0,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/industries-and-mines-department/scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-in-rent-to": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "The scheme is effective from August 7, 2020, and will remain in operation until August 6, 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/industries-and-mines-department/scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-rehabilitation-of-sick": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "applications close 2025-08-06"
+    ],
+    "deadLinks": 0,
+    "totalLinks": 2
+  },
+  "/schemes/gujarat/industries-and-mines-department/scheme-for-enhancement-of-technical-competence-and-manpower-scheme-of-financial-4": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "applications close 2025-08-06"
+    ],
+    "deadLinks": 0,
+    "totalLinks": 3
+  },
+  "/schemes/gujarat/industries-and-mines-department/scheme-of-assistance-for-common-environment-infrastructure-scheme-for-development-of": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "applications close 2025-08-06"
+    ],
+    "deadLinks": 0,
+    "totalLinks": 1
+  },
+  "/schemes/gujarat/industries-and-mines-department/scheme-of-assistance-for-common-environment-infrastructure-scheme-of-assistance-for": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "applications close 2025-08-06"
+    ],
+    "deadLinks": 0,
+    "totalLinks": 1
+  },
+  "/schemes/chhattisgarh/labour-department/asangathit-karmakaar-silai-machine-sahayata-yojana": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://cglabour.nic.in/ShramAyuktNew/mukhyamantree%20asangathit%20karmakaar%20silaee%20masheen%20sahayata%20yojana.pdf",
+    "deadLinks": 2,
+    "totalLinks": 2
+  },
+  "/schemes/chhattisgarh/labour-department/e-thela-sahaayata-yojana": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://cglabour.nic.in/UOW/ethela.pdf",
+    "deadLinks": 2,
+    "totalLinks": 2
+  },
+  "/schemes/chhattisgarh/labour-department/futkar-sabji-phal-phool-vikreta-hetu-taraju-baat-evan-tokari-sahaayata-yojana": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://cglabour.nic.in/ShramAyuktNew/phutakar%20sabjee,%20phal%20vikreta%20hetu%20taraaju,%20baat%20evam%20tokari%20sahayata%20yojna.pdf",
+    "deadLinks": 2,
+    "totalLinks": 2
+  },
+  "/schemes/chhattisgarh/labour-department/mahila-kamgar-kaushal-unnayan-evan-theka-shramik-hamaal-tatha-ghareloo-mahila-kamgaar": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://cglabour.nic.in/ShramAyuktNew/gharelu%20mahila%20kamagar%20kaushal%20unnayan%20yojna.pdf",
+    "deadLinks": 2,
+    "totalLinks": 2
+  },
+  "/schemes/chhattisgarh/labour-department/mukhyamantri-nirmaan-majadur-kaushal-vikaas-evan-parivaar-sashaktikaran-yojana": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://cglabour.nic.in/BOCW/BOCADHISUCHNA/193786_10_05_2019.pdf",
+    "deadLinks": 2,
+    "totalLinks": 2
+  },
+  "/schemes/chhattisgarh/labour-department/readymade-kichan-sahaayata-yojana": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://cglabour.nic.in/UOW/smartkitchan.pdf",
+    "deadLinks": 2,
+    "totalLinks": 2
+  },
+  "/schemes/delhi/trade-and-taxes-department/rajiv-gandhi-swavlamban-rojgar-yojna": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://rgsry.co.in/rgsry_in_eng.html",
+    "deadLinks": 2,
+    "totalLinks": 4
+  },
+  "/schemes/goa/commercial-taxes-department/goa-state-employment-subsidy-scheme-for-the-industries-2008": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "applications close 2011-03-31"
+    ],
+    "deadOfficialLink": "https://ditc.goa.gov.in/sites/default/files/Preferential-Purchase-Incentives-for-Micro-and-Small-Enterprises.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/goa/commercial-taxes-department/goa-state-export-market-development-scheme-2008": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "The scheme remained in force until 31st March, 2011.",
+      "applications close 2011-03-31"
+    ],
+    "deadOfficialLink": "https://ditc.goa.gov.in/sites/default/files/Preferential-Purchase-Incentives-for-Micro-and-Small-Enterprises.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/goa/commercial-taxes-department/goa-state-financial-incentives-to-the-industries-for-certification-and-patenting-scheme": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "applications close 2011-03-31"
+    ],
+    "deadOfficialLink": "https://ditc.goa.gov.in/sites/default/files/Preferential-Purchase-Incentives-for-Micro-and-Small-Enterprises.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/goa/commercial-taxes-department/incentives-to-encourage-consumption-of-local-raw-material-scheme-2008": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://ditc.goa.gov.in/sites/default/files/Preferential-Purchase-Incentives-for-Micro-and-Small-Enterprises.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/goa/commercial-taxes-department/incentives-to-women-entrepreneurs-scheme-2008": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "The scheme remained in force until 31st March 2011.",
+      "applications close 2011-03-31"
+    ],
+    "deadOfficialLink": "https://ditc.goa.gov.in/sites/default/files/Preferential-Purchase-Incentives-for-Micro-and-Small-Enterprises.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/goa/commercial-taxes-department/interest-subsidy-scheme-2008": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "The scheme remained in force until 31st March, 2011."
+    ],
+    "deadOfficialLink": "https://ditc.goa.gov.in/sites/default/files/Preferential-Purchase-Incentives-for-Micro-and-Small-Enterprises.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/goa/commercial-taxes-department/preferential-purchase-incentives-for-micro-and-small-enterprises-scheme": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://ditc.goa.gov.in/sites/default/files/Preferential-Purchase-Incentives-for-Micro-and-Small-Enterprises.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/goa/commercial-taxes-department/share-capital-to-local-entrepreneurs-and-self-employed-scheme-2008": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "applications close 2011-03-31"
+    ],
+    "deadOfficialLink": "https://ditc.goa.gov.in/sites/default/files/Preferential-Purchase-Incentives-for-Micro-and-Small-Enterprises.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/goa/labour-and-employment-department/capital-contribution-scheme-goa": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://ditc.goa.gov.in/sites/default/files/Preferential-Purchase-Incentives-for-Micro-and-Small-Enterprises.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/haryana/welfare-of-scheduled-caste-and-backward-classes-department/mahila-samridhi-yojana-under-nskfdc-haryana": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "http://hsfdc.org.in/detail.php",
+    "deadLinks": 1,
+    "totalLinks": 4
+  },
+  "/schemes/haryana/welfare-of-scheduled-caste-and-backward-classes-department/term-loan-under-nskfdc-haryana": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "http://hsfdc.org.in/detail.php",
+    "deadLinks": 1,
+    "totalLinks": 4
+  },
+  "/schemes/himachal-pradesh/department-of-social-justice-and-empowerment/women-self-employment-scheme": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://himachal.nic.in/WriteReadData/l892s/176_l892s/Self%20Employment%20to%20Women-12980152.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/karnataka/social-welfare-department/direct-loan-scheme-karnataka": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://schemes.lidkar.com/schemes/self-employment-programs/",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/karnataka/social-welfare-department/kayaka-spoorthi-scheme-karnataka": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://schemes.lidkar.com/schemes/self-employment-programs/",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/karnataka/social-welfare-department/marketing-assistance-scheme": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://schemes.lidkar.com/schemes/self-employment-programs/",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/karnataka/social-welfare-department/padhuke-kuteera-scheme-karnataka": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://schemes.lidkar.com/schemes/self-employment-programs/",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/karnataka/social-welfare-department/swavalambi-sanchari-marata-malige": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://schemes.lidkar.com/schemes/self-employment-programs/",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/kerala/backward-classes-development-department/assistance-to-traditional-pottery-makers": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://bcdd.kerala.gov.in/en/schemes/development-schemes/assistance-to-traditional-pottery-makers/",
+    "deadLinks": 5,
+    "totalLinks": 5
+  },
+  "/schemes/kerala/backward-classes-development-department/barbershop-renovation-grant": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://bcdd.kerala.gov.in/en/schemes/development-schemes/barbershop-renovation-grant/",
+    "deadLinks": 6,
+    "totalLinks": 6
+  },
+  "/schemes/kerala/information-technology-department/soft-loan-scheme-for-women-entrepreneurs": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://startupmission.kerala.gov.in/ml/schemes/women/soft-loan",
+    "deadLinks": 3,
+    "totalLinks": 3
+  },
+  "/schemes/kerala/information-technology-department/technology-transfer-and-commercialization-support-scheme": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://startupmission.kerala.gov.in/schemes/technology-commercialisation",
+    "deadLinks": 3,
+    "totalLinks": 3
+  },
+  "/schemes/kerala/science-and-technology-department/entrepreneurship-development-by-sc-and-st-women-in-science-technology-engineering": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://kscste.kerala.gov.in/ed-sc-st-wistem/",
+    "deadLinks": 4,
+    "totalLinks": 4
+  },
+  "/schemes/madhya-pradesh/micro-small-and-medium-enterprises-department/mukhya-mantri-yuva-udyami-yojana": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://msme.mponline.gov.in/Quick%20Links/DCIE/DCIDocs/MYUY_Scheme.pdf",
+    "deadLinks": 1,
+    "totalLinks": 3
+  },
+  "/schemes/madhya-pradesh/micro-small-and-medium-enterprises-department/mukhya-mantri-swarojgar-yojana": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://msme.mponline.gov.in/Quick%20Links/DCIE/DCIDocs/MSY_Scheme.pdf",
+    "deadLinks": 1,
+    "totalLinks": 3
+  },
+  "/schemes/madhya-pradesh/tribal-welfare-and-scheduled-caste-sc-department/dr-bhimrao-ambedkar-aarthik-kalyan-yojana": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://govtpressmp.nic.in/pdf/extra/2022-05-13-Ex-249.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/madhya-pradesh/tribal-welfare-and-scheduled-caste-sc-department/mukhyamantri-anusuchit-jaati-vishesh-pariyojana-vitt-poshan-yojana": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://govtpressmp.nic.in/pdf/extra/2022-05-13-Ex-249.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/maharashtra/social-justice-and-special-assistance-department/long-term-loan-to-sc-co-op-spinning-mills-under-special-component-plan": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://sjsa.maharashtra.gov.in/en/scheme-category/economic-upliftment",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/maharashtra/social-justice-and-special-assistance-department/micro-credit-finance": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://sjsa.maharashtra.gov.in/en/scheme-category/employment",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/maharashtra/social-justice-and-special-assistance-department/providing-mini-tractor-and-its-sub-parts-to-the-self-help-group-of-scheduled-castes": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://sjsa.maharashtra.gov.in/en/scheme-category/economic-upliftment",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/maharashtra/social-justice-and-special-assistance-department/providing-tin-stalls-to-gatai-kamgar": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://sjsa.maharashtra.gov.in/en/scheme-category/economic-upliftment",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/maharashtra/social-justice-and-special-assistance-department/term-loan-scheme": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://sjsa.maharashtra.gov.in/en/scheme-category/employment",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/meghalaya/planning-investment-promotion-and-sustainable-development-department/meghalaya-sericulture-and-weaving-scheme": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.primemeghalaya.com/meghalaya-sericulture-weaving-scheme/",
+    "deadLinks": 1,
+    "totalLinks": 2
+  },
+  "/schemes/puducherry/district-industries-centre-organization/grant-of-margin-money-for-availing-the-capital-loan-component-of-the-development-of-silk": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://dic.py.gov.in/development-of-silk",
+    "deadLinks": 1,
+    "totalLinks": 5
+  },
+  "/schemes/puducherry/district-industries-centre-organization/grant-to-silk-societies-agency-component-of-the-development-of-silk-scheme": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://dic.py.gov.in/development-of-silk",
+    "deadLinks": 1,
+    "totalLinks": 5
+  },
+  "/schemes/puducherry/district-industries-centre-organization/training-in-silk-component-of-the-development-of-silk-scheme": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://dic.py.gov.in/development-of-silk",
+    "deadLinks": 1,
+    "totalLinks": 5
+  },
+  "/schemes/puducherry/tourism-department-puducherry/grant-of-financial-incentives-for-hotels-resorts-and-tourism-projects": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://styandptg.py.gov.in/2010/February/EXTRAORDINARYPART-II/1/005-PART-II%20No.%20005%20dated%201-2-2010.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/rajasthan/industry-department/scheme-for-additional-interest-subsidy-over-and-above-rips-2024-and-reimbursement-of": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://jankalyanfile.rajasthan.gov.in//Content/UploadFolder/OrderEntry/ICOM/2025/Guidelines/O_030325_26f50adb-f7b4-4eb5-b94d-1e5e45451a85.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/rajasthan/women-and-child-development-department/indira-mahila-shakti-udyam-protsahan-yojana": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "http://slbcrajasthan.in/assets/docs/pdf/govtschemes/Mahila.pdf",
+    "deadLinks": 1,
+    "totalLinks": 3
+  },
+  "/schemes/tamil-nadu/agriculture-department/generator-subsidy-tamil-nadu": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.tn.gov.in/scheme/data_view/19674",
+    "deadLinks": 2,
+    "totalLinks": 2
+  },
+  "/schemes/tamil-nadu/co-operation-food-and-consumer-protection-department/district-central-cooperative-banks-and-through-its-branches-for-professional-loan-to": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.tn.gov.in/scheme/data_view/3571",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/tamil-nadu/co-operation-food-and-consumer-protection-department/district-central-cooperative-banks-and-through-its-branches-for-revamped-micro-credit": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.tn.gov.in/scheme/data_view/3575",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/tamil-nadu/co-operation-food-and-consumer-protection-department/district-central-cooperative-banks-and-through-its-branches-for-ssi-unit-loan-and-other": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.tn.gov.in/scheme/data_view/3570",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/tamil-nadu/co-operation-food-and-consumer-protection-department/district-central-cooperative-banks-and-through-its-branches-for-women-entrepreneurs": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.tn.gov.in/scheme/data_view/3577",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/tamil-nadu/handlooms-handicrafts-textiles-and-khadi-department/handicrafts-export-award": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://cms.tn.gov.in/sites/default/files/documents/tnhdc_e_cc_2021_22.pdf",
+    "deadLinks": 2,
+    "totalLinks": 2
+  },
+  "/schemes/tamil-nadu/micro-small-and-medium-enterprises-department/back-ended-interest-subsidy-beis": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.msmetamilnadu.tn.gov.in/beis.php#chart-line",
+    "deadLinks": 1,
+    "totalLinks": 4
+  },
+  "/schemes/tamil-nadu/micro-small-and-medium-enterprises-department/generator-subsidy": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.msmetamilnadu.tn.gov.in/generator-subsidy.php#chart-line",
+    "deadLinks": 1,
+    "totalLinks": 4
+  },
+  "/schemes/tamil-nadu/micro-small-and-medium-enterprises-department/grant-of-quality-certification-reimbursement-of-charges": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.msmetamilnadu.tn.gov.in/q-cert.php#chart-line",
+    "deadLinks": 1,
+    "totalLinks": 5
+  },
+  "/schemes/tamil-nadu/micro-small-and-medium-enterprises-department/msme-skill-training-and-employment-scheme": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.msmetamilnadu.tn.gov.in/skill-development.php",
+    "deadLinks": 1,
+    "totalLinks": 3
+  },
+  "/schemes/tamil-nadu/micro-small-and-medium-enterprises-department/payroll-subsidy": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.msmetamilnadu.tn.gov.in/payroll.php#chart-line",
+    "deadLinks": 1,
+    "totalLinks": 5
+  },
+  "/schemes/tamil-nadu/micro-small-and-medium-enterprises-department/promotion-of-energy-audit-and-conservation-of-energy-peace-awareness-programme": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.msmetamilnadu.tn.gov.in/pdf/G.O.Ms-No.37.pdf",
+    "deadLinks": 1,
+    "totalLinks": 4
+  },
+  "/schemes/tamil-nadu/micro-small-and-medium-enterprises-department/promotion-of-energy-audit-and-conservation-of-energy-peace-detailed-energy-audit": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.msmetamilnadu.tn.gov.in/pdf/G.O.Ms-No.37.pdf",
+    "deadLinks": 1,
+    "totalLinks": 4
+  },
+  "/schemes/tamil-nadu/micro-small-and-medium-enterprises-department/promotion-of-energy-audit-and-conservation-of-energy-peace-incentive-for-implementing": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.msmetamilnadu.tn.gov.in/pdf/G.O.Ms-No.37.pdf",
+    "deadLinks": 1,
+    "totalLinks": 4
+  },
+  "/schemes/tamil-nadu/micro-small-and-medium-enterprises-department/promotion-of-energy-audit-and-conservation-of-energy-peace-training-programme": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.msmetamilnadu.tn.gov.in/pdf/G.O.Ms-No.37.pdf",
+    "deadLinks": 1,
+    "totalLinks": 4
+  },
+  "/schemes/tamil-nadu/micro-small-and-medium-enterprises-department/subsidy-for-asset-creation-for-intellectual-property-patent-registration": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.msmetamilnadu.tn.gov.in/pdf/G.O.Ms-No.37.pdf",
+    "deadLinks": 1,
+    "totalLinks": 6
+  },
+  "/schemes/tamil-nadu/micro-small-and-medium-enterprises-department/subsidy-for-asset-creation-for-intellectual-property-subsidy-on-the-cost-of-trade-mark": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.msmetamilnadu.tn.gov.in/pdf/G.O.Ms-No.37.pdf",
+    "deadLinks": 1,
+    "totalLinks": 6
+  },
+  "/schemes/tamil-nadu/micro-small-and-medium-enterprises-department/subsidy-for-fund-raising-from-sme-exchange": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://www.msmetamilnadu.tn.gov.in/new-schemes.php",
+    "deadLinks": 1,
+    "totalLinks": 4
+  },
+  "/schemes/tamil-nadu/welfare-of-differently-abled-persons-department/behind-the-ear-hearing-aids-by-welfare-of-differently-abled-persons": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://cms.tn.gov.in/sites/default/files/documents/wda_e_cc_2022_23.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/tamil-nadu/welfare-of-differently-abled-persons-department/financial-assistance-to-non-governmental-organisations": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://cms.tn.gov.in/sites/default/files/documents/wda_e_cc_2022_23.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/tamil-nadu/welfare-of-differently-abled-persons-department/modular-functional-artificial-limbs": {
+    "checkedOn": "2026-12-11",
+    "deadOfficialLink": "https://cms.tn.gov.in/sites/default/files/documents/wda_e_cc_2022_23.pdf",
+    "deadLinks": 1,
+    "totalLinks": 1
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/incentive-scheme-for-msmes-in-powerloom-sector-state-capital-investment-subsidy": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 1st January, 2022, by the Department of Micro, Small & Medium Enterprises and Textiles, Government of West Bengal, and shall remain valid upto 31st December, 2024."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 1
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/banglashree-for-micro-small-and-medium-enterprises-interest-subsidy-on-term-loan-is": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 1st April 2020 by the Department of Micro, Small and Medium Enterprises and Textiles, Government of West Bengal, and shall remain in force till 31st March 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 3
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/banglashree-for-micro-small-and-medium-enterprises-power-subsidy-ps": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 1st April 2020 by the Department of Micro, Small and Medium Enterprises and Textiles, Government of West Bengal, and shall remain in force till 31st March 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 3
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/banglashree-for-micro-small-and-medium-enterprises-state-capital-investment-subsidy-cis": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 1st April 2020 by the Department of Micro, Small and Medium Enterprises and Textiles, Government of West Bengal, and shall remain in force till 31st March 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 3
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/banglashree-for-micro-small-and-medium-enterprises-subsidy-for-energy-efficiency-ees": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 1st April 2020 by the Department of Micro, Small and Medium Enterprises and Textiles, Government of West Bengal, and shall remain in force till 31st March 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 3
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/banglashree-for-micro-small-and-medium-enterprises-subsidy-for-patent-registration-prs": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 1st April 2020 by the Department of Micro, Small and Medium Enterprises and Textiles, Government of West Bengal, and shall remain in force till 31st March 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 3
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/banglashree-for-micro-small-and-medium-enterprises-subsidy-for-standard-quality": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 1st April 2020 by the Department of Micro, Small and Medium Enterprises and Textiles, Government of West Bengal, and shall remain in force till 31st March 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 3
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/banglashree-for-micro-small-and-medium-enterprises-subsidy-for-state-goods-and-services": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 1st April 2020 by the Department of Micro, Small and Medium Enterprises and Textiles, Government of West Bengal, and shall remain in force till 31st March 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 3
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/banglashree-for-micro-small-and-medium-enterprises-subsidy-for-water-conservation": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 1st April 2020 by the Department of Micro, Small and Medium Enterprises and Textiles, Government of West Bengal, and shall remain in force till 31st March 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 3
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/banglashree-for-micro-small-and-medium-enterprises-subsidy-for-work-force-welfare": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 1st April 2020 by the Department of Micro, Small and Medium Enterprises and Textiles, Government of West Bengal, and shall remain in force till 31st March 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 3
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/banglashree-for-micro-small-and-medium-enterprises-subsidy-on-stamp-duty-and-registration": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 1st April 2020 by the Department of Micro, Small and Medium Enterprises and Textiles, Government of West Bengal, and shall remain in force till 31st March 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 3
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/incentive-scheme-for-msmes-in-powerloom-sector-interest-subsidy-on-term-loan": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 1st January, 2022, by the Department of Micro, Small & Medium Enterprises and Textiles, Government of West Bengal, and shall remain valid upto 31st December, 2024."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 1
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/incentive-scheme-for-msmes-in-powerloom-sector-subsidy-for-energy-efficiency": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 1st January, 2022, by the Department of Micro, Small & Medium Enterprises and Textiles, Government of West Bengal, and shall remain valid upto 31st December, 2024."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 1
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/incentive-scheme-for-msmes-in-powerloom-sector-subsidy-for-patent-registration": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 1st January, 2022, by the Department of Micro, Small & Medium Enterprises and Textiles, Government of West Bengal, and shall remain valid upto 31st December, 2024."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 1
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/incentive-scheme-for-msmes-in-powerloom-sector-subsidy-for-standard-quality-compliance": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 1st January, 2022, by the Department of Micro, Small & Medium Enterprises and Textiles, Government of West Bengal, and shall remain valid upto 31st December, 2024."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 1
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/incentive-scheme-for-msmes-in-powerloom-sector-subsidy-for-water-conservation-environment": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 1st January, 2022, by the Department of Micro, Small & Medium Enterprises and Textiles, Government of West Bengal, and shall remain valid upto 31st December, 2024."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 1
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/incentive-scheme-for-msmes-in-powerloom-sector-subsidy-on-stamp-duty-and-registration-fees": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 1st January, 2022, by the Department of Micro, Small & Medium Enterprises and Textiles, Government of West Bengal, and shall remain valid upto 31st December, 2024."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 1
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/incentive-scheme-for-msmes-in-powerloom-sector-waiver-of-electricity-duty": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 1st January, 2022, by the Department of Micro, Small & Medium Enterprises and Textiles, Government of West Bengal, and shall remain valid upto 31st December, 2024."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 1
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/incentive-scheme-for-msmes-in-powerloom-sector-work-force-welfare-assistance": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 1st January, 2022, by the Department of Micro, Small & Medium Enterprises and Textiles, Government of West Bengal, and shall remain valid upto 31st December, 2024."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 1
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/west-bengal-incentive-scheme-for-approved-industrial-park-saip-for-msmes-construction-of": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "applications close 2025-09-15"
+    ],
+    "deadLinks": 0,
+    "totalLinks": 4
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/west-bengal-incentive-scheme-for-approved-industrial-park-saip-for-msmes-incentive-for": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "applications close 2025-09-15"
+    ],
+    "deadLinks": 0,
+    "totalLinks": 4
+  },
+  "/schemes/west-bengal/micro-small-and-medium-enterprises-and-textiles-department/west-bengal-incentive-scheme-for-approved-industrial-park-saip-for-msmes-3": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "applications close 2025-09-15"
+    ],
+    "deadLinks": 0,
+    "totalLinks": 4
+  },
+  "/schemes/west-bengal/tourism-department/the-west-bengal-incentive-scheme-additional-incentive-for-adventure-tour-operators": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 22nd February, 2021, by the Department of Tourism, Government of West Bengal, and shall remain valid upto 31st December, 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 3
+  },
+  "/schemes/west-bengal/tourism-department/the-west-bengal-incentive-scheme-additional-incentive-on-generation-of-employment": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 22nd February, 2021, by the Department of Tourism, Government of West Bengal, and shall remain valid upto 31st December, 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 3
+  },
+  "/schemes/west-bengal/tourism-department/the-west-bengal-incentive-scheme-capacity-utilisation": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 22nd February, 2021, by the Department of Tourism, Government of West Bengal, and shall remain valid upto 31st December, 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 2
+  },
+  "/schemes/west-bengal/tourism-department/the-west-bengal-incentive-scheme-interest-subsidy-on-term-loan": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 22nd February, 2021, by the Department of Tourism, Government of West Bengal, and shall remain valid upto 31st December, 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 3
+  },
+  "/schemes/west-bengal/tourism-department/the-west-bengal-incentive-scheme-reimbursement-of-stamp-duty-and-registration-fee": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 22nd February, 2021, by the Department of Tourism, Government of West Bengal, and shall remain valid upto 31st December, 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 3
+  },
+  "/schemes/west-bengal/tourism-department/the-west-bengal-incentive-scheme-state-capital-investment-subsidy": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 22nd February, 2021, by the Department of Tourism, Government of West Bengal, and shall remain valid upto 31st December, 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 3
+  },
+  "/schemes/west-bengal/tourism-department/the-west-bengal-incentive-scheme-subsidy-for-quality-improvement": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 22nd February, 2021, by the Department of Tourism, Government of West Bengal, and shall remain valid upto 31st December, 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 3
+  },
+  "/schemes/west-bengal/tourism-department/the-west-bengal-incentive-scheme-tourism-promotion-assistance-in-lieu-of-interest-subsidy": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 22nd February, 2021, by the Department of Tourism, Government of West Bengal, and shall remain valid upto 31st December, 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 3
+  },
+  "/schemes/west-bengal/tourism-department/the-west-bengal-incentive-scheme-waiver-of-electricity-duty": {
+    "checkedOn": "2026-12-11",
+    "endDateQuotes": [
+      "It was launched on 22nd February, 2021, by the Department of Tourism, Government of West Bengal, and shall remain valid upto 31st December, 2025."
+    ],
+    "deadLinks": 0,
+    "totalLinks": 3
+  }
+}

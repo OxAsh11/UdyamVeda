@@ -2,6 +2,7 @@ import { PILOT_GUIDES, type EnrichedGuide } from './pilot-guides'
 import batch1GuidesJson from './batch1-guides.json'
 import gujaratGuidesJson from './gujarat-guides.json'
 import stateGuidesJson from './state-guides.json'
+import verificationDueJson from './verification-due.json'
 
 export type { EnrichedGuide }
 
@@ -52,6 +53,32 @@ export const DEFAULT_GUIDE_SOURCE_CHECKED_ON = '2026-12-10'
 
 export function guideSourceCheckedOn(guide: EnrichedGuide): string {
   return guide.sourceCheckedOn ?? DEFAULT_GUIDE_SOURCE_CHECKED_ON
+}
+
+export type VerificationDue = {
+  /** ISO date the evidence below was gathered (scripts/scan-guide-quality.ts --links). */
+  checkedOn: string
+  /** Sentences from the guide's source text giving an end/close date that has passed. */
+  endDateQuotes?: string[]
+  /** The guide's primary "Official source" URL, which returned 404/410 or no DNS. */
+  deadOfficialLink?: string
+  deadLinks: number
+  totalLinks: number
+}
+
+const VERIFICATION_DUE = verificationDueJson as Record<string, VerificationDue>
+
+/**
+ * Evidence that a guide needs re-confirming with its department, or null.
+ * The page stays indexable; it shows a cautious note instead. A guide whose
+ * own sourceCheckedOn is newer than the evidence has been re-checked since,
+ * so the note clears without regenerating the data file.
+ */
+export function guideVerificationDue(guide: EnrichedGuide): VerificationDue | null {
+  const due = VERIFICATION_DUE[guidePath(guide)]
+  if (!due) return null
+  if (guide.sourceCheckedOn && guide.sourceCheckedOn > due.checkedOn) return null
+  return due
 }
 
 export function guidePath(guide: EnrichedGuide): string {

@@ -19,3 +19,24 @@ describe('published guide facts', () => {
     expect(guideSourceCheckedOn({ ...ALL_GUIDES[0], sourceCheckedOn: undefined })).toBe(DEFAULT_GUIDE_SOURCE_CHECKED_ON)
   })
 })
+
+describe('verification-due notices', async () => {
+  const { guidePath, guideVerificationDue } = await import('../guides')
+  const due = (await import('../verification-due.json')).default as Record<string, { checkedOn: string; endDateQuotes?: string[] }>
+
+  it('only names guides that exist', () => {
+    const paths = new Set(ALL_GUIDES.map(guidePath))
+    for (const path of Object.keys(due)) expect(paths.has(path)).toBe(true)
+  })
+
+  it('every end-date quote actually shows a past year', () => {
+    for (const entry of Object.values(due)) for (const quote of entry.endDateQuotes ?? []) expect(quote).toMatch(/\b20(?:1\d|2[0-5])\b/)
+  })
+
+  it('clears once a guide is re-checked after the evidence date', () => {
+    const guide = ALL_GUIDES.find(g => due[guidePath(g)])
+    if (!guide) return
+    expect(guideVerificationDue(guide)).not.toBeNull()
+    expect(guideVerificationDue({ ...guide, sourceCheckedOn: '2099-01-01' })).toBeNull()
+  })
+})

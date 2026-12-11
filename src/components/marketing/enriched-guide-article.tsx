@@ -4,7 +4,7 @@ import { SectionEyebrow, SiteShell } from '@/components/marketing/site-shell'
 import { JsonLd } from '@/components/seo/json-ld'
 import { breadcrumbGraph, faqGraph, webPageGraph } from '@/lib/seo/structured-data'
 import { guideCanonicalPath, type EnrichedGuide } from '@/lib/enriched/pilot-guides'
-import { guideSourceCheckedOn } from '@/lib/enriched/guides'
+import { guideSourceCheckedOn, guideVerificationDue, type VerificationDue } from '@/lib/enriched/guides'
 import { categorySlug } from '@/lib/opportunities/hubs'
 
 function Block({ eyebrow, children }: { eyebrow: string; children: React.ReactNode }) {
@@ -37,6 +37,38 @@ function formatCheckedOn(iso: string): string {
   return Number.isNaN(date.getTime()) ? iso : date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 }
 
+/**
+ * Cautious by design: says what the source text states and what our link
+ * check found, never that the scheme is closed. Schemes are often extended,
+ * and only the department can confirm.
+ */
+function VerificationDueNotice({ due, authority }: { due: VerificationDue; authority: string }) {
+  const checked = formatCheckedOn(due.checkedOn)
+  return (
+    <aside className="vv-verification-due" role="note" aria-labelledby="verification-due-title">
+      <h2 id="verification-due-title">Verification due</h2>
+      <p>We have not yet re-confirmed this scheme with the department. Please check before you apply:</p>
+      <ul>
+        {due.endDateQuotes?.length ? (
+          <li>
+            The source we used gives an end or closing date that has now passed:{' '}
+            {due.endDateQuotes.map((quote, i) => <q key={i}>{quote}</q>)}{' '}
+            The scheme may since have been extended, replaced or closed.
+          </li>
+        ) : null}
+        {due.deadOfficialLink ? (
+          <li>
+            The official page we link to could not be found when we checked on {checked}
+            {due.totalLinks > 1 ? ` (${due.deadLinks} of ${due.totalLinks} source links affected)` : ''}. The department
+            may have moved it.
+          </li>
+        ) : null}
+      </ul>
+      <p>Confirm the current status with {authority} before you rely on this page.</p>
+    </aside>
+  )
+}
+
 export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
   const canonicalPath = guideCanonicalPath(guide)
   const firstReference = guide.references[0]
@@ -44,6 +76,7 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
   const notFitChecks = guide.notFitChecks ?? guide.cautions
   const selfCheck = guide.eligibility.slice(0, 4)
   const checkedOn = guideSourceCheckedOn(guide)
+  const verificationDue = guideVerificationDue(guide)
 
   return (
     <SiteShell>
@@ -83,6 +116,7 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
               <div className="vv-hero-proof">
                 <span><CheckCircle2 size={15} /> {guide.categoryLabel}</span>
                 <span><ShieldCheck size={15} /> {guide.applicationMode}</span>
+                {verificationDue && <span><Clock3 size={15} /> <strong>Verification due</strong></span>}
                 <span><Clock3 size={15} /> Source listing checked <time dateTime={checkedOn}>{formatCheckedOn(checkedOn)}</time> · confirm on the official portal</span>
                 {(guide.keyFacts ?? []).map(fact => (
                   <span key={fact.label}><strong>{fact.label}:</strong>&nbsp;{fact.value}</span>
@@ -101,6 +135,7 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
       <section className="vv-resource-section vv-detail-page">
         <div className="vv-container vv-scheme-detail-layout">
           <div className="vv-scheme-main">
+            {verificationDue && <VerificationDueNotice due={verificationDue} authority={guide.authorityLabel} />}
             <Block eyebrow="Is this for you?">
               <h2 style={{ margin: '4px 0 12px' }}>This scheme fits if…</h2>
               <BulletList items={fitChecks} />

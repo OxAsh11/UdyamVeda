@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T11:32:15.343Z",
+  "generatedAt": "2026-12-11T12:09:40.503Z",
   "guides": 822,
   "findings": [
     {
@@ -17801,26 +17801,16 @@
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
-      "url": "https://pliwg.dpiit.gov.in/docs/Guidelines%20for%20the%20PLI%20Scheme04062021.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
-    },
-    {
-      "url": "https://content.dgft.gov.in/Website/Advance%20Authorisation%20Help%20Document%20V2.0.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
       "url": "https://pliwg.dpiit.gov.in/",
       "status": null,
       "outcome": "unreachable",
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
-      "url": "https://nbm.da.gov.in/Documents/pdf/NBM_Guideline_2025.pdf",
-      "status": 200,
-      "outcome": "ok"
+      "url": "https://pliwg.dpiit.gov.in/docs/Guidelines%20for%20the%20PLI%20Scheme04062021.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
       "url": "https://www.soilhealth.dac.gov.in/home",
@@ -17833,10 +17823,20 @@
       "outcome": "broken"
     },
     {
+      "url": "https://content.dgft.gov.in/Website/Advance%20Authorisation%20Help%20Document%20V2.0.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "https://storage.googleapis.com/midh-suraksha-bucket/pdf/midhGuidelines/midh%28English%29.pdf?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=midh-suraksha-bucket%40s-0-000236-34.iam.gserviceaccount.com%2F20260603%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260603T113230Z&X-Goog-Expires=604800&X-Goog-SignedHeaders=host&X-Goog-Signature=8f06592c0b5f36c133a75fbaee951536df4ffb2df9c54952d94495880187e3dc7b8e644ee0928ad4815d37f545b084f1deb10b9107c501878f23da8774be1d191c01799c078f3d24659876bb22ea31a7bf0a053229f368811d4abf548746cc8b20349a4e25b217cb76b757f3bf813627ddef393ce0f20372a7fda5171525eb2c509ae1a7c4fc48498d560e912cf10538c0d6c25d1489e6b347a1e209631cb64809e64503ca39e94b633fccccaeac86a0fe72c566229e8eba681bdf8e3772402b185938dca019ddff92961c2ce4b76a87e8afd217cd052f39e2e1d02721aa5b021743072e1c7c2409b196feb61ad2ca51e8c5dde9fdc8afb59f5d4cba859c1f9c",
       "status": 400,
       "outcome": "unreachable",
       "note": "non-2xx (often bot blocking on gov sites)"
+    },
+    {
+      "url": "https://icar.org.in/en/node/9722",
+      "status": 200,
+      "outcome": "ok"
     },
     {
       "url": "https://icar.org.in/sites/default/files/inline-files/StudentReadyBooklet_for-web-1-25102016.pdf",
@@ -17849,22 +17849,12 @@
       "outcome": "ok"
     },
     {
-      "url": "https://icar.org.in/en/node/9722",
+      "url": "https://nbm.da.gov.in/",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://chemicals.gov.in/sites/default/files/national_award_document/Petrochemicals_Research_and_Innovation_Commendation_Guidelines%202023.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://chemicals.gov.in/sites/default/files/national_award_document/Letter_for_website_for_Invitation_for_National_PC_Awards.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://chemicals.gov.in/sites/default/files/plastic_park_doc/FPP260613.pdf",
+      "url": "https://nbm.da.gov.in/Documents/pdf/NBM_Guideline_2025.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -17874,7 +17864,17 @@
       "outcome": "ok"
     },
     {
-      "url": "https://nbm.da.gov.in/",
+      "url": "https://chemicals.gov.in/sites/default/files/national_award_document/Letter_for_website_for_Invitation_for_National_PC_Awards.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://chemicals.gov.in/sites/default/files/national_award_document/Petrochemicals_Research_and_Innovation_Commendation_Guidelines%202023.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://chemicals.gov.in/sites/default/files/plastic_park_doc/FPP260613.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -17910,15 +17910,15 @@
       "outcome": "ok"
     },
     {
+      "url": "https://idex.gov.in/challenge-categories",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "https://egazette.gov.in/WriteReadData/2023/249354.pdf",
       "status": null,
       "outcome": "unreachable",
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
-    },
-    {
-      "url": "https://idex.gov.in/challenge-categories",
-      "status": 200,
-      "outcome": "ok"
     },
     {
       "url": "https://www.nsic.co.in/Schemes/Single-Point-Registration",
@@ -17931,12 +17931,12 @@
       "outcome": "ok"
     },
     {
-      "url": "https://www.nsic.co.in/pdfs/sprs/8.FINAL_INSP_REPORT_FORMAT_23052023.pdf",
+      "url": "https://www.nsic.co.in/pdfs/sprs/English_Empanelled_Agencies_02112023.pdf",
       "status": 404,
       "outcome": "broken"
     },
     {
-      "url": "https://www.nsic.co.in/pdfs/sprs/English_Empanelled_Agencies_02112023.pdf",
+      "url": "https://www.nsic.co.in/pdfs/sprs/8.FINAL_INSP_REPORT_FORMAT_23052023.pdf",
       "status": 404,
       "outcome": "broken"
     },
@@ -17951,22 +17951,17 @@
       "outcome": "ok"
     },
     {
+      "url": "https://awards.gov.in/",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "https://www.nsic.co.in/pdfs/358LIST08102020.pdf",
       "status": 404,
       "outcome": "broken"
     },
     {
       "url": "https://www.nsicspronline.com/appAdministrator/RenewalOnlineIntro.aspx",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://awards.gov.in/",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://apeda.gov.in/sites/default/files/Financial%20Assistance%20Schemes/FAS_Guidelines_05102021.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -18007,7 +18002,23 @@
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
+      "url": "https://my.msme.gov.in/MyMsme/Reg/COM_IprDesignAppForm.aspx",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+    },
+    {
+      "url": "https://apeda.gov.in/sites/default/files/Financial%20Assistance%20Schemes/FAS_Guidelines_05102021.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "https://www.nsic.co.in/pdfs/CTMS_scheme_revised_06062022.pdf",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://www.nsic.co.in/pdfs/FAQ-CTM102016.pdf",
       "status": 404,
       "outcome": "broken"
     },
@@ -18016,17 +18027,6 @@
       "status": null,
       "outcome": "unreachable",
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
-    },
-    {
-      "url": "https://my.msme.gov.in/MyMsme/Reg/COM_IprDesignAppForm.aspx",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
-    },
-    {
-      "url": "https://www.nsic.co.in/pdfs/FAQ-CTM102016.pdf",
-      "status": 404,
-      "outcome": "broken"
     },
     {
       "url": "https://www.nsic.co.in/pdfs/IOM_JS_15062023.pdf",
@@ -18046,15 +18046,15 @@
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
-      "url": "https://msme.gov.in/1-marketing-promotion-schemes",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
       "url": "https://www.kviconline.gov.in/msc/SolarCharkhaGuideline_26092019.pdf",
       "status": null,
       "outcome": "unreachable",
       "note": "EAI_AGAIN"
+    },
+    {
+      "url": "https://msme.gov.in/1-marketing-promotion-schemes",
+      "status": 200,
+      "outcome": "ok"
     },
     {
       "url": "https://msme.gov.in/international-cooperation",
@@ -18067,7 +18067,22 @@
       "outcome": "ok"
     },
     {
+      "url": "https://www.nsic.co.in/Schemes/RawMaterialAgainstBG",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "https://msme.gov.in/sites/default/files/ISEC-Guideline.pdf",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://www.nsic.co.in/pdfs/forms/RMA-APP-14072023.PDF",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://msme.gov.in/sites/default/files/RevisedOperationalKVYguidelines.pdf",
       "status": 404,
       "outcome": "broken"
     },
@@ -18084,25 +18099,14 @@
       "note": "EAI_AGAIN"
     },
     {
-      "url": "https://www.nsic.co.in/Schemes/RawMaterialAgainstBG",
+      "url": "https://www.scsthub.in/sites/default/files/schemes/NSSH_Guidelines_Sub_scheme__0.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://www.nsic.co.in/pdfs/forms/RMA-APP-14072023.PDF",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
-      "url": "https://www.dcmsme.gov.in/ebook/MSMESchemebooklet2025-26.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
-    },
-    {
-      "url": "https://msme.gov.in/sites/default/files/RevisedOperationalKVYguidelines.pdf",
-      "status": 404,
-      "outcome": "broken"
+      "url": "https://www.scsthub.in/sites/default/files/training/NSSHGuidelinesWeb-EPC-7-11.pdf",
+      "status": 200,
+      "outcome": "ok"
     },
     {
       "url": "https://mines.gov.in/admin/download/69147a7c06e181762949756.pdf",
@@ -18115,19 +18119,15 @@
       "outcome": "ok"
     },
     {
-      "url": "https://www.scsthub.in/sites/default/files/schemes/NSSH_Guidelines_Sub_scheme__0.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
       "url": "https://cdnbbsr.s3waas.gov.in/s3716e1b8c6cd17b771da77391355749f3/uploads/2023/08/2023080898.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://www.scsthub.in/sites/default/files/training/NSSHGuidelinesWeb-EPC-7-11.pdf",
-      "status": 200,
-      "outcome": "ok"
+      "url": "https://www.dcmsme.gov.in/ebook/MSMESchemebooklet2025-26.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
       "url": "https://www.scsthub.in/content/point-interest",
@@ -18157,7 +18157,7 @@
       "outcome": "ok"
     },
     {
-      "url": "https://www.dsir.gov.in/offerings/schemes-and-services/details/access-to-knowledge-for-technology-development-and-dissemination-a2k-AjMwITMtQWa",
+      "url": "https://www.dsir.gov.in/offerings/schemes-and-services/details/recognition-of-in-house-rd-units-rdi-AjM0ETMtQWa",
       "status": 200,
       "outcome": "ok"
     },
@@ -18167,7 +18167,7 @@
       "outcome": "ok"
     },
     {
-      "url": "https://birac.nic.in/webcontent/1747156754_implementation_plan_BioRIDE.pdf",
+      "url": "https://www.dsir.gov.in/offerings/schemes-and-services/details/access-to-knowledge-for-technology-development-and-dissemination-a2k-AjMwITMtQWa",
       "status": 200,
       "outcome": "ok"
     },
@@ -18178,17 +18178,7 @@
       "note": "TypeError"
     },
     {
-      "url": "https://www.dsir.gov.in/offerings/schemes-and-services/details/recognition-of-in-house-rd-units-rdi-AjM0ETMtQWa",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://dsir.gov.in/sites/default/files/2022-01/rdi_guidelines_201511.pdf",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
-      "url": "https://mnre.gov.in/en/production-linked-incentive-pli/",
+      "url": "https://birac.nic.in/webcontent/1747156754_implementation_plan_BioRIDE.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -18198,29 +18188,29 @@
       "outcome": "ok"
     },
     {
-      "url": "https://www.scsthub.in/",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
       "url": "https://master-dsir.digifootprint.gov.in/static/uploads/2025/10/d761274ccaa69b9c8bc23ec67d94d2c1.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://www.dsir.gov.in/sites/default/files/2019-09/guide_ph1_cat1.pdf",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
-      "url": "https://www.indianspices.com/export_oriented_prod.html",
+      "url": "https://mnre.gov.in/en/production-linked-incentive-pli/",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://dst.gov.in/sites/default/files/Guidelines%20to%20support%20start-ups.pdf",
+      "url": "https://dsir.gov.in/sites/default/files/2022-01/rdi_guidelines_201511.pdf",
       "status": 404,
       "outcome": "broken"
+    },
+    {
+      "url": "https://pmvikas.minorityaffairs.gov.in/",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.scsthub.in/",
+      "status": 200,
+      "outcome": "ok"
     },
     {
       "url": "https://www.msde.gov.in/offerings/schemes-and-services/details/pradhan-mantri-skilling-and-employability-transformation-through-upgraded-itis-pm%e2%80%91setu-ADM1kTMtQWa",
@@ -18233,14 +18223,19 @@
       "outcome": "ok"
     },
     {
-      "url": "https://pmvikas.minorityaffairs.gov.in/",
+      "url": "https://www.msde.gov.in/static/uploads/2026/04/407d256a1244bfbcce7cf324f216fc1f.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://www.msde.gov.in/static/uploads/2026/04/407d256a1244bfbcce7cf324f216fc1f.pdf",
-      "status": 200,
-      "outcome": "ok"
+      "url": "https://www.dsir.gov.in/sites/default/files/2019-09/guide_ph1_cat1.pdf",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://dst.gov.in/sites/default/files/Guidelines%20to%20support%20start-ups.pdf",
+      "status": 404,
+      "outcome": "broken"
     },
     {
       "url": "https://dgt.gov.in/en/CTS",
@@ -18271,19 +18266,24 @@
       "note": "non-2xx (often bot blocking on gov sites)"
     },
     {
-      "url": "https://socialjustice.gov.in/schemes/36",
-      "status": 503,
-      "outcome": "unreachable",
-      "note": "non-2xx (often bot blocking on gov sites)"
-    },
-    {
       "url": "https://socialjustice.gov.in/writereaddata/UploadFile/List%20of%2027%20SCDCs%20with%20addresses.pdf",
       "status": 503,
       "outcome": "unreachable",
       "note": "non-2xx (often bot blocking on gov sites)"
     },
     {
+      "url": "https://socialjustice.gov.in/schemes/36",
+      "status": 503,
+      "outcome": "unreachable",
+      "note": "non-2xx (often bot blocking on gov sites)"
+    },
+    {
       "url": "https://awards.gov.in/Home/AwardLibrary",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.indianspices.com/export_oriented_prod.html",
       "status": 200,
       "outcome": "ok"
     },
@@ -18309,9 +18309,16 @@
       "note": "non-2xx (often bot blocking on gov sites)"
     },
     {
-      "url": "https://www.awards.gov.in/Home/AwardLibrary",
-      "status": 200,
-      "outcome": "ok"
+      "url": "https://usof.gov.in/web_assets/img/ttdf_guidelines.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://usof.gov.in/en/home",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://awards.steel.gov.in/",
@@ -18325,24 +18332,17 @@
       "outcome": "ok"
     },
     {
-      "url": "https://usof.gov.in/web_assets/img/ttdf_guidelines.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://usof.gov.in/en/home",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://www.texmin.gov.in/static/uploads/2025/06/b0a2771b640f5c2b036de284db0a3e57.pdf",
+      "url": "https://www.awards.gov.in/Home/AwardLibrary",
       "status": 200,
       "outcome": "ok"
     },
     {
       "url": "https://www.texmin.gov.in/offerings/schemes-and-services/details/technology-upgradation-fund-scheme-kDO1MTMtQWa",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.texmin.gov.in/static/uploads/2025/06/b0a2771b640f5c2b036de284db0a3e57.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -18369,9 +18369,10 @@
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
-      "url": "https://jute.com/jute/njb/46",
-      "status": 404,
-      "outcome": "broken"
+      "url": "https://nskfdc.nic.in/en/content/home/success-story",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "blob:https://jute.com/4b139821-802b-4a30-bc6d-89e1f5cc76e3",
@@ -18380,30 +18381,7 @@
       "note": "TypeError"
     },
     {
-      "url": "https://indian.handicrafts.gov.in/files/scheme_file/chcds-scheme.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://nskfdc.nic.in/en/content/home/contact-us",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://nskfdc.nic.in/en/content/home/success-story",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
       "url": "https://nskfdc.nic.in/en/node/add/srms-projects-loan-form",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://www.indiascienceandtechnology.gov.in/funding-opportunities/startups/promoting-innovations-individuals-startups-and-msmes-prism",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
@@ -18415,9 +18393,15 @@
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
-      "url": "https://nidhi.tourism.gov.in/uploads/gallery/1659456723.pdf",
-      "status": 200,
-      "outcome": "ok"
+      "url": "https://www.indiascienceandtechnology.gov.in/funding-opportunities/startups/promoting-innovations-individuals-startups-and-msmes-prism",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://jute.com/jute/njb/46",
+      "status": 404,
+      "outcome": "broken"
     },
     {
       "url": "https://nttm.texmin.gov.in/pdf/WhatsNew/General%20Guidelines%20for%20Skill%20Development%20&%20Training%20of%20Candidates%20in%20Technical%20Textiles.pdf",
@@ -18426,12 +18410,27 @@
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
-      "url": "https://nidhi.tourism.gov.in/home/page/guidelines",
+      "url": "https://indian.handicrafts.gov.in/files/scheme_file/chcds-scheme.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
+      "url": "https://nidhi.tourism.gov.in/uploads/gallery/1659456723.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://jute.com/documents/10194/3012146/Scholarship.pdf?utm_source=chatgpt.com",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
       "url": "https://dbtyas-sports.gov.in/assets/annexure/Revised_Scheme_HRDS.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://nidhi.tourism.gov.in/home/page/guidelines",
       "status": 200,
       "outcome": "ok"
     },
@@ -18440,11 +18439,6 @@
       "status": null,
       "outcome": "unreachable",
       "note": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY"
-    },
-    {
-      "url": "https://jute.com/documents/10194/3012146/Scholarship.pdf?utm_source=chatgpt.com",
-      "status": 404,
-      "outcome": "broken"
     },
     {
       "url": "https://www.aicte.gov.in/sites/default/files/Samriddhi%20(EC)%20-%20revamped.pdf",
@@ -18457,42 +18451,7 @@
       "outcome": "ok"
     },
     {
-      "url": "https://www.meity.gov.in/static/uploads/2024/02/SPECS-Guidelines-01062020.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
       "url": "https://www.meity.gov.in/static/uploads/2024/02/scheme_for_promotion_of_manufacturing_of_electronic_components_and_semiconductors.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://www.meity.gov.in/offerings/schemes-and-services/details/scheme-for-promotion-of-manufacturing-of-electronic-components-and-semiconductors-specs-AMxIDOtQWa",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://www.meity.gov.in/static/uploads/2024/02/SPECS-Guidelines-Presentation.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://www.meity.gov.in/offerings/schemes-and-services/details/india-bpo-promotion-schemes-wN1MDOtQWa",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://www.meity.gov.in/static/uploads/2024/02/Frequently_Asked_Questions_on_SPECS_Scheme.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://tourism.gov.in/sites/default/files/2022-03/Revised%20MDA%20Guidelines%2010032022.pdf",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
-      "url": "https://stpi.in/en/ibps",
       "status": 200,
       "outcome": "ok"
     },
@@ -18502,12 +18461,48 @@
       "outcome": "ok"
     },
     {
-      "url": "https://seap-pune.org/wp-content/uploads/2024/01/RFP-Companies-Willing-to-Setup-BPO_ITES-Operations-India-BPO-Promotion-Scheme.pdf",
+      "url": "https://www.meity.gov.in/static/uploads/2024/02/SPECS-Guidelines-01062020.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://www.meity.gov.in/offerings/schemes-and-services/details/electronic-manufacturing-clusters-emc-scheme-kTO5EjMtQWa",
+      "url": "https://www.meity.gov.in/static/uploads/2024/02/SPECS-Guidelines-Presentation.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.meity.gov.in/offerings/schemes-and-services/details/scheme-for-promotion-of-manufacturing-of-electronic-components-and-semiconductors-specs-AMxIDOtQWa",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.meity.gov.in/static/uploads/2024/02/Frequently_Asked_Questions_on_SPECS_Scheme.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.meity.gov.in/offerings/schemes-and-services/details/india-bpo-promotion-schemes-wN1MDOtQWa",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://tourism.gov.in/sites/default/files/2022-03/Revised%20MDA%20Guidelines%2010032022.pdf",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://nskfdc.nic.in/en/content/home/contact-us",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://stpi.in/en/ibps",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://seap-pune.org/wp-content/uploads/2024/01/RFP-Companies-Willing-to-Setup-BPO_ITES-Operations-India-BPO-Promotion-Scheme.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -18517,17 +18512,27 @@
       "outcome": "ok"
     },
     {
-      "url": "https://www.meity.gov.in/static/uploads/2025/02/a18bed57594e0a832ec79b029d7e65e2.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://www.meity.gov.in/static/uploads/2025/04/30e8672a53f05b9f90d86d16901b23d2.pdf",
+      "url": "https://www.meity.gov.in/offerings/schemes-and-services/details/electronic-manufacturing-clusters-emc-scheme-kTO5EjMtQWa",
       "status": 200,
       "outcome": "ok"
     },
     {
       "url": "https://ibps.stpi.in/?_gl=1*naisw9*_ga*ODQ3MTA3ODY3LjE3NzM2NDk4MDg.*_ga_HMXXYT8XE5*czE3NzM2NDk4MDckbzEkZzEkdDE3NzM2NDk5NjckajEzJGwwJGgw",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.meity.gov.in/static/uploads/2025/02/a18bed57594e0a832ec79b029d7e65e2.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://nebps.stpi.in/Includes/files/AA%20NEBPS%2021122020.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.meity.gov.in/static/uploads/2025/04/30e8672a53f05b9f90d86d16901b23d2.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -18550,11 +18555,6 @@
       "note": "ERR_TLS_CERT_ALTNAME_INVALID"
     },
     {
-      "url": "https://nebps.stpi.in/Includes/files/AA%20NEBPS%2021122020.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
       "url": "https://www.nlm.udyamimitra.in/FAQ",
       "status": null,
       "outcome": "unreachable",
@@ -18571,19 +18571,14 @@
       "outcome": "broken"
     },
     {
-      "url": "https://www.dahd.gov.in/sites/default/files/2023-11/NLMGuidelinesFinalApprovedByEC.pdf",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
       "url": "https://nlm.udyamimitra.in/Home/SubmissionOnBreed",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://plimofpi.ifciltd.com/docs/guidelines/Scheme_Guidelines.pdf",
-      "status": 200,
-      "outcome": "ok"
+      "url": "https://www.dahd.gov.in/sites/default/files/2023-11/NLMGuidelinesFinalApprovedByEC.pdf",
+      "status": 404,
+      "outcome": "broken"
     },
     {
       "url": "https://plimofpi.ifciltd.com/docs/guidelines/FAQ_Cat1.pdf",
@@ -18591,7 +18586,7 @@
       "outcome": "ok"
     },
     {
-      "url": "https://plimofpi.ifciltd.com/docs/guidelines/FAQ_Cat2.pdf",
+      "url": "https://plimofpi.ifciltd.com/docs/guidelines/Scheme_Guidelines.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -18606,12 +18601,12 @@
       "outcome": "ok"
     },
     {
-      "url": "https://plimofpi.ifciltd.com/docs/guidelines/Additional-FAQs.pdf",
+      "url": "https://plimofpi.ifciltd.com/docs/guidelines/FAQ_Cat2.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://plimofpi.ifciltd.com/docs/PLI-Millets%20Guidelines.pdf",
+      "url": "https://plimofpi.ifciltd.com/docs/guidelines/Additional-FAQs.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -18621,31 +18616,9 @@
       "outcome": "ok"
     },
     {
-      "url": "https://ikhedut.gujarat.gov.in/site/iKhedut%202.0%20User%20Manual%20PPT_Gujarati.pdf",
+      "url": "https://plimofpi.ifciltd.com/docs/PLI-Millets%20Guidelines.pdf",
       "status": 200,
       "outcome": "ok"
-    },
-    {
-      "url": "https://plimofpi.ifciltd.com/guidelines",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://mariyojana.gujarat.gov.in/Schemeatoz.aspx",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://nskfdc.nic.in/en/content/home/home",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://nskfdc.nic.in/en/content/home/sanitary-marts-scheme",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://nskfdc.nic.in/en/system/files/SUY_PSSO_WP_Brochure_Final_25.08.2025.pdf",
@@ -18660,12 +18633,24 @@
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
-      "url": "https://ikhedut.gujarat.gov.in/site/",
+      "url": "https://nskfdc.nic.in/en/content/home/home",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://nskfdc.nic.in/en/content/home/sanitary-marts-scheme",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://ikhedut.gujarat.gov.in/site/iKhedut%202.0%20User%20Manual%20PPT_Gujarati.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://ikhedut.gujarat.gov.in/",
+      "url": "https://plimofpi.ifciltd.com/guidelines",
       "status": 200,
       "outcome": "ok"
     },
@@ -18675,17 +18660,27 @@
       "outcome": "ok"
     },
     {
-      "url": "https://ikhedut.gujarat.gov.in/iKhedutPublicScheme/Public/frm_Public_GhataksWithGroupAndMainScheme.aspx",
+      "url": "https://ikhedut.gujarat.gov.in/",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://doah.gujarat.gov.in/scheme-int-ani-farm-st.htm",
-      "status": 404,
-      "outcome": "broken"
+      "url": "https://doh.gujarat.gov.in/Home/SchemesDetailsPage/qEITCG3U50OobCZFAdsNeQ%E2%99%AC%E2%99%AC",
+      "status": 200,
+      "outcome": "ok"
     },
     {
-      "url": "https://doh.gujarat.gov.in/Home/SchemesDetailsPage/qEITCG3U50OobCZFAdsNeQ%E2%99%AC%E2%99%AC",
+      "url": "https://mariyojana.gujarat.gov.in/Schemeatoz.aspx",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://ikhedut.gujarat.gov.in/site/",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://ikhedut.gujarat.gov.in/iKhedutPublicScheme/Public/frm_Public_GhataksWithGroupAndMainScheme.aspx",
       "status": 200,
       "outcome": "ok"
     },
@@ -18695,27 +18690,22 @@
       "outcome": "broken"
     },
     {
-      "url": "https://doah.gujarat.gov.in/subsidy-schemes-poultry.htm",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
       "url": "https://ikhedut.gujarat.gov.in/iKhedutPublicScheme/Public/frm_Public_SchemeDetails.aspx",
       "status": 200,
       "outcome": "ok"
     },
     {
+      "url": "https://doah.gujarat.gov.in/scheme-int-ani-farm-st.htm",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://doah.gujarat.gov.in/subsidy-schemes-poultry.htm",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
       "url": "https://doah.gujarat.gov.in/sheep-goat-wool-development.htm",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
-      "url": "https://doah.gujarat.gov.in/Images/animalhusbandary/pdf/5-po-eng-1818.pdf",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
-      "url": "https://doah.gujarat.gov.in/Images/animalhusbandary/pdf/English-Scheduled-caste-180320.pdf",
       "status": 404,
       "outcome": "broken"
     },
@@ -18725,7 +18715,12 @@
       "outcome": "ok"
     },
     {
-      "url": "https://doah.gujarat.gov.in/Images/animalhusbandary/pdf/6-po-eng-1818.pdf",
+      "url": "https://cof.gujarat.gov.in/ViewFile?fileName=aPNBWj81zn2Uij94k1vn%E2%9C%A4QVwFnxM0iwP0xrtm2ICpfl26QvK6GRM3KEwlWQ%E2%9C%A44yumSy1C4Md5FslYDZmDO9NEF6rHRSQPkjt2MlGbaG1aRssKwRVQvGjQuM8hDcBKoqrL7vGSr6A2C%E2%9C%A42wm83ErUNhHg%E2%99%AC%E2%99%AC",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://doah.gujarat.gov.in/Images/animalhusbandary/pdf/English-Scheduled-caste-180320.pdf",
       "status": 404,
       "outcome": "broken"
     },
@@ -18735,12 +18730,12 @@
       "outcome": "broken"
     },
     {
-      "url": "https://doah.gujarat.gov.in/Images/animalhusbandary/pdf/3-po-eng-1818.pdf",
+      "url": "https://doah.gujarat.gov.in/Images/animalhusbandary/pdf/5-po-eng-1818.pdf",
       "status": 404,
       "outcome": "broken"
     },
     {
-      "url": "https://doah.gujarat.gov.in/Images/animalhusbandary/pdf/English-Poultry-Development-web.pdf",
+      "url": "https://doah.gujarat.gov.in/Images/animalhusbandary/pdf/3-po-eng-1818.pdf",
       "status": 404,
       "outcome": "broken"
     },
@@ -18750,12 +18745,12 @@
       "outcome": "broken"
     },
     {
-      "url": "https://cof.gujarat.gov.in/ViewFile?fileName=aPNBWj81zn2Uij94k1vn%E2%9C%A4QVwFnxM0iwP0xrtm2ICpfl26QvK6GRM3KEwlWQ%E2%9C%A44yumSy1C4Md5FslYDZmDO9NEF6rHRSQPkjt2MlGbaG1aRssKwRVQvGjQuM8hDcBKoqrL7vGSr6A2C%E2%9C%A42wm83ErUNhHg%E2%99%AC%E2%99%AC",
-      "status": 200,
-      "outcome": "ok"
+      "url": "https://doah.gujarat.gov.in/Images/animalhusbandary/pdf/English-Poultry-Development-web.pdf",
+      "status": 404,
+      "outcome": "broken"
     },
     {
-      "url": "https://doah.gujarat.gov.in/Home/SchemesDetailsPage/qOhKPiCdFQSM3zEzbNRkog%E2%99%AC%E2%99%AC",
+      "url": "https://agri.gujarat.gov.in/Home/SchemesDetailsPage?Id=Bu2wc90IXRdJKrcfHJ/9ew==&domain=qO9v1Yt1qFTmoiKMRXBpiA==",
       "status": 200,
       "outcome": "ok"
     },
@@ -18766,22 +18761,22 @@
       "note": "non-2xx (often bot blocking on gov sites)"
     },
     {
+      "url": "https://doah.gujarat.gov.in/Home/SchemesDetailsPage/qOhKPiCdFQSM3zEzbNRkog%E2%99%AC%E2%99%AC",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "https://agri.gujarat.gov.in/Home/SchemesDetailsPage?Id=IVf4y2kDy/hLkKH1ioD8IA==&domain=qO9v1Yt1qFTmoiKMRXBpiA==",
       "status": 200,
       "outcome": "ok"
     },
     {
+      "url": "https://doah.gujarat.gov.in/Images/animalhusbandary/pdf/6-po-eng-1818.pdf",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
       "url": "https://forests.gujarat.gov.in/writereaddata/images/pdf/2-kissan-nursery-request.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://agri.gujarat.gov.in/Home/SchemesDetailsPage?Id=Bu2wc90IXRdJKrcfHJ/9ew==&domain=qO9v1Yt1qFTmoiKMRXBpiA==",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://cmogujarat.gov.in/sites/default/files/2023-01/AatmaNirbhar-Gujarat_Industrial-Policy_0.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -18791,12 +18786,17 @@
       "outcome": "ok"
     },
     {
-      "url": "https://ifp.gujarat.gov.in/IC/digigov.htm?actionFlag=loadCitizenRegPage",
+      "url": "https://cmogujarat.gov.in/sites/default/files/2023-01/AatmaNirbhar-Gujarat_Industrial-Policy_0.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
       "url": "https://agri.gujarat.gov.in/Home/SchemesDetailsPage?Id=wiB0mG2hjcblY52frAvd0g==&domain=qO9v1Yt1qFTmoiKMRXBpiA==",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://ifp.gujarat.gov.in/IC/digigov.htm?actionFlag=loadCitizenRegPage",
       "status": 200,
       "outcome": "ok"
     },
@@ -18821,13 +18821,13 @@
       "outcome": "ok"
     },
     {
-      "url": "https://handicrafts.nic.in/CmsUpload/063820251038251_2_merged.pdf?utm_source=chatgpt.com",
+      "url": "https://handicrafts.nic.in/pdf/scheme.pdf",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
-      "url": "https://handicrafts.nic.in/pdf/scheme.pdf",
+      "url": "https://handicrafts.nic.in/CmsUpload/063820251038251_2_merged.pdf?utm_source=chatgpt.com",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
@@ -18860,18 +18860,6 @@
       "outcome": "ok"
     },
     {
-      "url": "https://ic.gujarat.gov.in/documents/commondoc/2023/2.Aatmanirbhar%20Gujarat%20Scheme%20for%20assistance%20to%20Mega%20Industries%20Guideline.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://ic.gujarat.gov.in/documents/commondoc/2022/Atmanirbhar%20Gujarat%20Scheme%20for%20assistance%20to%20Mega%20Industries.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
       "url": "https://cottage.gujarat.gov.in/FileExplorer/Bank-Certificate.pdf",
       "status": 200,
       "outcome": "ok"
@@ -18887,13 +18875,19 @@
       "outcome": "ok"
     },
     {
-      "url": "https://ic.gujarat.gov.in/documents/commondoc/2022/Atmanirbhar%20Gujarat%20Scheme%20for%20assistance%20to%20Large%20Industries%20and%20Thrust%20Sector.pdf",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2023/2.Aatmanirbhar%20Gujarat%20Scheme%20for%20assistance%20to%20Mega%20Industries%20Guideline.pdf",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
-      "url": "https://msmec.gujarat.gov.in/uploads/homepagescroll/GR09082023.pdf",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2022/Atmanirbhar%20Gujarat%20Scheme%20for%20assistance%20to%20Mega%20Industries.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2022/Atmanirbhar%20Gujarat%20Scheme%20for%20assistance%20to%20Large%20Industries%20and%20Thrust%20Sector.pdf",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
@@ -18908,6 +18902,12 @@
       "url": "https://ifp.gujarat.gov.in/",
       "status": 200,
       "outcome": "ok"
+    },
+    {
+      "url": "https://msmec.gujarat.gov.in/uploads/homepagescroll/GR09082023.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://msmec.gujarat.gov.in/uploads/homepagescroll/Guideline09082023.pdf",
@@ -18994,13 +18994,13 @@
       "outcome": "ok"
     },
     {
-      "url": "https://ic.gujarat.gov.in/cluster-development.aspx",
+      "url": "https://ic.gujarat.gov.in/documents/pagecontent/Checklist-PART-B-29112017.pdf",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
-      "url": "https://ic.gujarat.gov.in/documents/pagecontent/Checklist-PART-B-29112017.pdf",
+      "url": "https://ic.gujarat.gov.in/cluster-development.aspx",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
@@ -19017,6 +19017,12 @@
       "outcome": "ok"
     },
     {
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/2-GR_02092020.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
       "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/11-GR_02092020.pdf",
       "status": null,
       "outcome": "unreachable",
@@ -19029,19 +19035,13 @@
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
-      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/2-GR_02092020.pdf",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/I-Branch_2297_02_Nov_2020_98_06112020.pdf",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://ic.gujarat.gov.in/documents/pagecontent/Gujarat%20Textile%20Policy_2024.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/I-Branch_2297_02_Nov_2020_98_06112020.pdf",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
@@ -19094,6 +19094,12 @@
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/15-GR_02092020.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
       "url": "https://ced.gujarat.gov.in/pagespecialized-skill-development-centers",
       "status": null,
       "outcome": "unreachable",
@@ -19101,12 +19107,6 @@
     },
     {
       "url": "https://ced.gujarat.gov.in/pageshort-term-bridge-courses-by-industriesinstitute",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/15-GR_02092020.pdf",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
@@ -19187,9 +19187,26 @@
       "note": "ERR_TLS_CERT_ALTNAME_INVALID"
     },
     {
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2023/3.%20CA%20CERTIFICATE%20SCHEME%201.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
       "url": "https://skills.gujarat.gov.in/saksham-kvk-2-0.htm",
       "status": 200,
       "outcome": "ok"
+    },
+    {
+      "url": "https://skills.gujarat.gov.in/writereaddata/Portal/Images/pdf/Saksham-KVK-2-0-Draft-Guidelines-v1.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://gcvt.gujarat.gov.in/syllabus.htm",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "CERT_HAS_EXPIRED"
     },
     {
       "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/Document%20required.pdf",
@@ -19202,23 +19219,6 @@
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://ic.gujarat.gov.in/documents/commondoc/2023/3.%20CA%20CERTIFICATE%20SCHEME%201.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://skills.gujarat.gov.in/writereaddata/Portal/Images/pdf/Saksham-KVK-2-0-Draft-Guidelines-v1.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://gcvt.gujarat.gov.in/syllabus.htm",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "CERT_HAS_EXPIRED"
     },
     {
       "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/Documents%20required%20with%20form.pdf",
@@ -19314,18 +19314,6 @@
       "outcome": "ok"
     },
     {
-      "url": "https://sje.gujarat.gov.in/ggvn/Schemes/1561",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://sje.gujarat.gov.in/gapb/home?lang=English",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
       "url": "https://sje.gujarat.gov.in/gapb/assets/downloads/Different_small_29092023.pdf",
       "status": null,
       "outcome": "unreachable",
@@ -19333,6 +19321,18 @@
     },
     {
       "url": "https://sje.gujarat.gov.in/gscdc/bankebal-scheme?lang=English",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://sje.gujarat.gov.in/ggvn/Schemes/1561",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://sje.gujarat.gov.in/gapb/home?lang=English",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
@@ -19367,13 +19367,13 @@
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
-      "url": "https://sje.gujarat.gov.in/ggvn/Schemes/1563?lang=English",
+      "url": "https://sje.gujarat.gov.in/dscw/schemes/1548",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
-      "url": "https://sje.gujarat.gov.in/dscw/schemes/1548",
+      "url": "https://sje.gujarat.gov.in/ggvn/Schemes/1563?lang=English",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
@@ -19396,6 +19396,18 @@
       "outcome": "ok"
     },
     {
+      "url": "https://sje.gujarat.gov.in/gntdnt/Micro-Finance",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://sje.gujarat.gov.in/dscw/assets/downloads/18_KKdjksde9898_30102021.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
       "url": "https://sje.gujarat.gov.in/gapb/assets/downloads/micro_fincial_2020.pdf",
       "status": null,
       "outcome": "unreachable",
@@ -19408,19 +19420,12 @@
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
-      "url": "https://sje.gujarat.gov.in/dscw/assets/downloads/18_KKdjksde9898_30102021.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://sje.gujarat.gov.in/gntdnt/Micro-Finance",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
       "url": "https://esamajkalyan.gujarat.gov.in/index.aspx?ServiceID=OV84nWF+/jTtDipu5vA9iA==",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://gueedconline.gujarat.gov.in/Account/ApplicationLogin",
       "status": 200,
       "outcome": "ok"
     },
@@ -19442,27 +19447,12 @@
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
-      "url": "https://gueedconline.gujarat.gov.in/Account/ApplicationLogin",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
       "url": "https://mariyojana.gujarat.gov.in/ResultData.aspx",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://gueedc.gujarat.gov.in/self-employment-scheme-1.html",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
       "url": "https://daadconline.gujarat.gov.in/PDF/How%20To%20Apply%20%20%E0%AA%A8%E0%AA%BE%E0%AA%A8%E0%AA%BE%20%E0%AA%A7%E0%AA%82%E0%AA%A7%E0%AA%BE.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://www.digitalgujarat.gov.in/loginapp/CitizenLogin.aspx",
       "status": 200,
       "outcome": "ok"
     },
@@ -19473,19 +19463,29 @@
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
+      "url": "https://gueedc.gujarat.gov.in/self-employment-scheme-1.html",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.digitalgujarat.gov.in/loginapp/CitizenLogin.aspx",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "https://sje.gujarat.gov.in/gntdnt/New-Swarnima-Yojana",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
-      "url": "https://sje.gujarat.gov.in/gtkvn/Schemes/1448?lang=English",
+      "url": "https://sje.gujarat.gov.in/gtkvn/Home?lang=English",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
-      "url": "https://sje.gujarat.gov.in/gtkvn/Home?lang=English",
+      "url": "https://sje.gujarat.gov.in/gtkvn/Schemes/1448?lang=English",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
@@ -19508,13 +19508,13 @@
       "outcome": "ok"
     },
     {
-      "url": "https://sje.gujarat.gov.in/dscw/assets/downloads/nanaudhyod_tharav_10.pdf",
+      "url": "https://sje.gujarat.gov.in/dscw/assets/downloads/nanaudhyod_tharav_9.pdf",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
-      "url": "https://sje.gujarat.gov.in/dscw/assets/downloads/nanaudhyod_tharav_9.pdf",
+      "url": "https://sje.gujarat.gov.in/dscw/assets/downloads/nanaudhyod_tharav_10.pdf",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
@@ -19526,7 +19526,55 @@
       "note": "CERT_HAS_EXPIRED"
     },
     {
-      "url": "https://sje.gujarat.gov.in/gtkvn/Schemes/1456?lang=English",
+      "url": "https://www.andhrabrahmin.ap.gov.in/chanakya/cs-sus1.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "CERT_HAS_EXPIRED"
+    },
+    {
+      "url": "https://wcd.gujarat.gov.in/initiativedetails?id=233",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://andhrabrahmin.ap.gov.in/eGuide/Chanakya2022_23.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "CERT_HAS_EXPIRED"
+    },
+    {
+      "url": "https://handlooms.ap.gov.in/documents/Thrift_Fund_G.O.125.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.andhrabrahmin.ap.gov.in/schemes/schemes.aspx",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "CERT_HAS_EXPIRED"
+    },
+    {
+      "url": "https://handlooms.ap.gov.in/stateschemes.html",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://apdascac.ap.gov.in/Schemes/motorized-three-wheelers/",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://apdascac.ap.gov.in/",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.startupindia.gov.in/srf-2022/reports1/Arunachal_Pradesh_State_Report_07-06-2022.pdf",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://sje.gujarat.gov.in/ggvn/Schemes/1561?lang=English",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
@@ -19538,70 +19586,15 @@
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
-      "url": "https://sje.gujarat.gov.in/ggvn/Schemes/1561?lang=English",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
       "url": "https://sje.gujarat.gov.in/ggvn/scheme/nana-dhandha-scheme",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
-      "url": "https://wcd.gujarat.gov.in/initiativedetails?id=233",
+      "url": "https://2425.ddusyarunachal.in/wp-content/uploads/2022/07/Guidelines_DDUSY-1.pdf",
       "status": 200,
       "outcome": "ok"
-    },
-    {
-      "url": "https://handlooms.ap.gov.in/stateschemes.html",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://handlooms.ap.gov.in/documents/Thrift_Fund_G.O.125.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://www.andhrabrahmin.ap.gov.in/chanakya/cs-sus1.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "CERT_HAS_EXPIRED"
-    },
-    {
-      "url": "https://www.startupindia.gov.in/srf-2022/reports1/Arunachal_Pradesh_State_Report_07-06-2022.pdf",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
-      "url": "https://andhrabrahmin.ap.gov.in/eGuide/Chanakya2022_23.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "CERT_HAS_EXPIRED"
-    },
-    {
-      "url": "https://apdascac.ap.gov.in/Schemes/motorized-three-wheelers/",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://www.andhrabrahmin.ap.gov.in/schemes/schemes.aspx",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "CERT_HAS_EXPIRED"
-    },
-    {
-      "url": "https://apdascac.ap.gov.in/",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://www.startup.arunachal.gov.in/fassets/pdf/APIIP_DDUSY_Guidelines.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
       "url": "https://www.startup.arunachal.gov.in/fassets/pdf/DDUSY%20Guidelines.pdf",
@@ -19610,23 +19603,13 @@
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
-      "url": "https://sje.gujarat.gov.in/gntdnt/Term-loan",
+      "url": "https://www.startup.arunachal.gov.in/fassets/pdf/APIIP_DDUSY_Guidelines.pdf",
       "status": null,
       "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
+      "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
       "url": "https://lohit.nic.in/department-of-textile-and-handicraft/",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://2425.ddusyarunachal.in/wp-content/uploads/2022/07/Guidelines_DDUSY-1.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://sirishassam.in/",
       "status": 200,
       "outcome": "ok"
     },
@@ -19636,9 +19619,16 @@
       "outcome": "broken"
     },
     {
-      "url": "https://sirishassam.in/assets/how_to_apply_guide.pdf",
-      "status": 200,
-      "outcome": "ok"
+      "url": "https://sje.gujarat.gov.in/gntdnt/Term-loan",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://sje.gujarat.gov.in/gtkvn/Schemes/1456?lang=English",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://sirishassam.in/home/contact_us",
@@ -19646,10 +19636,14 @@
       "outcome": "ok"
     },
     {
-      "url": "https://sje.gujarat.gov.in/gskvn/assets/downloads/01_dhiran_yojna.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
+      "url": "https://sirishassam.in/assets/how_to_apply_guide.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://sirishassam.in/",
+      "status": 200,
+      "outcome": "ok"
     },
     {
       "url": "https://fisheries.bihar.gov.in/docs/chaur23-24.pdf",
@@ -19672,27 +19666,28 @@
       "outcome": "ok"
     },
     {
-      "url": "https://ttwd.assam.gov.in/",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
       "url": "https://startup.bihar.gov.in/static/media/Bihar%20Start%20Up%20Policy%202022%20-%20English.819a44b43dd8fb4ddf0d.pdf",
       "status": null,
       "outcome": "unreachable",
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
-      "url": "https://udyami.bihar.gov.in/pdf/MMUY%202024-25%20Selection%20Process%20&%20Guidelines.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "CERT_HAS_EXPIRED"
-    },
-    {
       "url": "https://startup.bihar.gov.in/apply-new",
       "status": null,
       "outcome": "unreachable",
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+    },
+    {
+      "url": "https://sje.gujarat.gov.in/gskvn/assets/downloads/01_dhiran_yojna.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://udyami.bihar.gov.in/pdf/MMUY%202024-25%20Selection%20Process%20&%20Guidelines.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "CERT_HAS_EXPIRED"
     },
     {
       "url": "https://udyami.bihar.gov.in/pdf/circular-gov-2858-dtd-26-09-23.pdf",
@@ -19707,11 +19702,6 @@
       "note": "CERT_HAS_EXPIRED"
     },
     {
-      "url": "https://misfisheries.bihar.gov.in/login.aspx",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
       "url": "https://udyami.bihar.gov.in/pdf/CMSCST.PDF",
       "status": null,
       "outcome": "unreachable",
@@ -19724,10 +19714,21 @@
       "note": "CERT_HAS_EXPIRED"
     },
     {
+      "url": "https://udyami.bihar.gov.in/pdf/1038-Sankalp-for-Yuva-udyami-yojna.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "CERT_HAS_EXPIRED"
+    },
+    {
       "url": "https://udyami.bihar.gov.in/pdf/1037-Sankalp-for-Mahila-Udyami-Yojna.pdf",
       "status": null,
       "outcome": "unreachable",
       "note": "CERT_HAS_EXPIRED"
+    },
+    {
+      "url": "https://ttwd.assam.gov.in/",
+      "status": 200,
+      "outcome": "ok"
     },
     {
       "url": "https://bsmfc.org/wp-content/uploads/2020/01/Yojnadarpan.pdf",
@@ -19735,21 +19736,15 @@
       "outcome": "ok"
     },
     {
-      "url": "https://udyami.bihar.gov.in/pdf/1038-Sankalp-for-Yuva-udyami-yojna.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "CERT_HAS_EXPIRED"
+      "url": "https://bsmfc.org/wp-content/uploads/2020/01/Mukhyamantri-Alpsankhyak.pdf",
+      "status": 200,
+      "outcome": "ok"
     },
     {
       "url": "https://cglabour.nic.in/ShramAyuktNew/mukhyamantree%20asangathit%20karmakaar%20silaee%20masheen%20sahayata%20yojana.pdf",
       "status": null,
       "outcome": "broken",
       "note": "domain does not resolve"
-    },
-    {
-      "url": "https://bsmfc.org/wp-content/uploads/2020/01/Mukhyamantri-Alpsankhyak.pdf",
-      "status": 200,
-      "outcome": "ok"
     },
     {
       "url": "https://cglabour.nic.in/ShramAyuktHome.aspx",
@@ -19794,6 +19789,12 @@
       "note": "domain does not resolve"
     },
     {
+      "url": "https://state.bihar.gov.in/cache/42/Schemes/MW-Rojgar-Wrin-Yojana.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+    },
+    {
       "url": "https://cglabour.nic.in/UOW/smartkitchan.pdf",
       "status": null,
       "outcome": "broken",
@@ -19815,23 +19816,17 @@
       "outcome": "ok"
     },
     {
-      "url": "https://ddusyarunachal.in/",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://state.bihar.gov.in/cache/42/Schemes/MW-Rojgar-Wrin-Yojana.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
-    },
-    {
       "url": "https://cdnbbsr.s3waas.gov.in/s371e09b16e21f7b6919bbfc43f6a5b2f0/uploads/2023/03/2023031623.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://dsfdc.delhi.gov.in/sites/default/files/artisan_promotion_scheme.pdf",
+      "url": "https://misfisheries.bihar.gov.in/login.aspx",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://ddusyarunachal.in/",
       "status": 200,
       "outcome": "ok"
     },
@@ -19841,12 +19836,7 @@
       "outcome": "ok"
     },
     {
-      "url": "https://ddd.gov.in/document/assistance-for-industrial-infrastructure-scheme/",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://ddd.gov.in/district-industries-centre/",
+      "url": "https://dsfdc.delhi.gov.in/sites/default/files/artisan_promotion_scheme.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -19856,7 +19846,17 @@
       "outcome": "ok"
     },
     {
+      "url": "https://ddd.gov.in/district-industries-centre/",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "https://dsfdc.delhi.gov.in/sites/default/files/big_loan_schemes_detals.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://ddd.gov.in/document/assistance-for-industrial-infrastructure-scheme/",
       "status": 200,
       "outcome": "ok"
     },
@@ -19866,27 +19866,7 @@
       "outcome": "ok"
     },
     {
-      "url": "https://dsfdc.delhi.gov.in/sites/default/files/cls_schem_details.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://dsfdc.delhi.gov.in/sites/default/files/cls_form.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
       "url": "https://dsfdc.delhi.gov.in/sites/default/files/dsy_scheme_details.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://dsfdc.delhi.gov.in/sites/default/files/affidavit.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://dsfdc.delhi.gov.in/sites/default/files/transport_loan_schem_details.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -19897,13 +19877,23 @@
       "note": "domain does not resolve"
     },
     {
+      "url": "https://dsfdc.delhi.gov.in/sites/default/files/cls_form.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://dsfdc.delhi.gov.in/sites/default/files/cls_schem_details.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "https://rgsry.co.in/",
       "status": null,
       "outcome": "broken",
       "note": "domain does not resolve"
     },
     {
-      "url": "https://dsfdc.delhi.gov.in/sites/default/files/tpt_app_prof_1.pdf",
+      "url": "https://dsfdc.delhi.gov.in/sites/default/files/transport_loan_schem_details.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -19913,7 +19903,17 @@
       "outcome": "ok"
     },
     {
+      "url": "https://dsfdc.delhi.gov.in/sites/default/files/tpt_app_prof_1.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "https://bsmfc.org/mukhyamantri-shram-shakti-yojna/",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://dsfdc.delhi.gov.in/sites/default/files/affidavit.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -19929,9 +19929,10 @@
       "outcome": "ok"
     },
     {
-      "url": "https://dkvib.delhi.gov.in/sites/default/files/DKVIB/generic_multiple_files/rgsry-form.pdf",
-      "status": 200,
-      "outcome": "ok"
+      "url": "https://goaprintingpress.gov.in/downloads/2526/2526-27-SI-OG.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "CERT_HAS_EXPIRED"
     },
     {
       "url": "https://ditc.goa.gov.in/sites/default/files/Preferential-Purchase-Incentives-for-Micro-and-Small-Enterprises.pdf",
@@ -19940,18 +19941,17 @@
       "note": "domain does not resolve"
     },
     {
-      "url": "https://goaprintingpress.gov.in/downloads/2526/2526-27-SI-OG.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "CERT_HAS_EXPIRED"
-    },
-    {
       "url": "https://www.goa.gov.in/wp-content/uploads/2020/07/Revised-Schemes-For-Incentives-To-Milk-Producers.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://www.goa.gov.in/wp-content/uploads/2019/10/employment_new.pdf",
+      "url": "https://dkvib.delhi.gov.in/sites/default/files/DKVIB/generic_multiple_files/rgsry-form.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://fisheries.goa.gov.in/wp-content/uploads/2023/07/CitizenCharter-2.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -19961,7 +19961,12 @@
       "outcome": "ok"
     },
     {
-      "url": "https://www.goa.gov.in/wp-content/uploads/2019/07/Incentives-to-encourage-purchases-from-local-supplies-scheme-2017.pdf",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2019/10/employment_new.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://fisheries.goa.gov.in/wp-content/uploads/2020/08/Crab-Unit-1.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -19971,7 +19976,7 @@
       "outcome": "ok"
     },
     {
-      "url": "https://artandculture.goa.gov.in/sites/default/files/Kala%20Academy%20Goa%20Schemes.pdf",
+      "url": "https://fisheries.goa.gov.in/wp-content/uploads/2020/08/Crab-SEED-FEED-1.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -19982,15 +19987,30 @@
       "note": "CERT_HAS_EXPIRED"
     },
     {
+      "url": "https://ditc.goa.gov.in/sites/default/files/Target-Schemes.pdf",
+      "status": null,
+      "outcome": "broken",
+      "note": "domain does not resolve"
+    },
+    {
+      "url": "https://fisheries.goa.gov.in/wp-content/uploads/2020/08/Ornamental-1-1.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.goa.gov.in/wp-content/uploads/2019/07/Incentives-to-encourage-purchases-from-local-supplies-scheme-2017.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "https://www.goa.gov.in/wp-content/uploads/2020/08/ITPolicySchemes2018.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://ditc.goa.gov.in/sites/default/files/Target-Schemes.pdf",
-      "status": null,
-      "outcome": "broken",
-      "note": "domain does not resolve"
+      "url": "https://artandculture.goa.gov.in/sites/default/files/Kala%20Academy%20Goa%20Schemes.pdf",
+      "status": 200,
+      "outcome": "ok"
     },
     {
       "url": "https://www.goa.gov.in/contact/",
@@ -19999,11 +20019,6 @@
     },
     {
       "url": "https://services.goaonline.gov.in/Downloads/Organization/BusinessProfile_UserManual.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://www.arunachalplan.gov.in/arunachal-pradesh-entrepreneurship-development-programme/",
       "status": 200,
       "outcome": "ok"
     },
@@ -20036,15 +20051,20 @@
       "note": "CERT_HAS_EXPIRED"
     },
     {
-      "url": "https://www.startup.goa.gov.in/Incentives/InterestSubsidyScheme.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "CERT_HAS_EXPIRED"
+      "url": "https://www.arunachalplan.gov.in/arunachal-pradesh-entrepreneurship-development-programme/",
+      "status": 200,
+      "outcome": "ok"
     },
     {
       "url": "https://goaonline.gov.in/Downloads/Forms/IFT24.pdf",
       "status": 200,
       "outcome": "ok"
+    },
+    {
+      "url": "https://www.startup.goa.gov.in/Incentives/InterestSubsidyScheme.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "CERT_HAS_EXPIRED"
     },
     {
       "url": "https://www.startup.goa.gov.in/Incentives/MatchingGrantScheme.pdf",
@@ -20071,10 +20091,9 @@
       "note": "CERT_HAS_EXPIRED"
     },
     {
-      "url": "https://sje.gujarat.gov.in/gskvn/Home?lang=English",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
+      "url": "https://fisheries.goa.gov.in/schemes-services/",
+      "status": 200,
+      "outcome": "ok"
     },
     {
       "url": "https://www.startup.goa.gov.in/StartupIncentives",
@@ -20083,7 +20102,18 @@
       "note": "CERT_HAS_EXPIRED"
     },
     {
+      "url": "https://labour.goa.gov.in/wp-content/uploads/2020/07/Scheme-7-Grant-For-The-Purchase-of-Tools.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "https://www.startup.goa.gov.in/Incentives/SkillDevelopmentFeeReimbursementScheme.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "CERT_HAS_EXPIRED"
+    },
+    {
+      "url": "https://goaprintingpress.gov.in/downloads/2223/2223-51-SI-OG-0.pdf",
       "status": null,
       "outcome": "unreachable",
       "note": "CERT_HAS_EXPIRED"
@@ -20095,36 +20125,15 @@
       "note": "CERT_HAS_EXPIRED"
     },
     {
-      "url": "https://www.startup.goa.gov.in/Incentives/TrademarkReimbursementScheme.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "CERT_HAS_EXPIRED"
-    },
-    {
-      "url": "https://labour.goa.gov.in/wp-content/uploads/2020/07/Scheme-7-Grant-For-The-Purchase-of-Tools.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://www.goa.gov.in/wp-content/uploads/2016/05/schemesofbocw-dated-08-09-2015.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://goaprintingpress.gov.in/downloads/2223/2223-51-SI-OG-0.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "CERT_HAS_EXPIRED"
-    },
-    {
       "url": "https://labour.goa.gov.in/wp-content/uploads/2020/07/SCHEME-4-converted.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://www.goa.gov.in/wp-content/uploads/2016/05/Citizen-Charter-Labour-Depatment-DATED-16032016.pdf",
-      "status": 200,
-      "outcome": "ok"
+      "url": "https://www.startup.goa.gov.in/Incentives/TrademarkReimbursementScheme.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "CERT_HAS_EXPIRED"
     },
     {
       "url": "https://www.goaprintingpress.gov.in/downloads/1213/1213-38-SI-OG.pdf",
@@ -20145,17 +20154,6 @@
       "note": "CERT_HAS_EXPIRED"
     },
     {
-      "url": "https://www.goa.gov.in/department/commissioner-labour-and-employment/",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://sje.gujarat.gov.in/gskvn/downloads/profile_for_gskvn.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
       "url": "https://pashudhanharyana.gov.in/sites/default/files/documents/Schemes_17-18/6%20Special%20Livestock%20Insurance%20Scheme%20(SCSP)%20for%20the%20year.pdf",
       "status": 200,
       "outcome": "ok"
@@ -20167,7 +20165,17 @@
       "note": "CERT_HAS_EXPIRED"
     },
     {
-      "url": "https://www.goa.gov.in/wp-content/uploads/2022/08/DWCD-Citizen-Charter-1.pdf",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2016/05/schemesofbocw-dated-08-09-2015.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.goa.gov.in/wp-content/uploads/2016/05/Citizen-Charter-Labour-Depatment-DATED-16032016.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.goa.gov.in/department/commissioner-labour-and-employment/",
       "status": 200,
       "outcome": "ok"
     },
@@ -20176,11 +20184,6 @@
       "status": null,
       "outcome": "unreachable",
       "note": "CERT_HAS_EXPIRED"
-    },
-    {
-      "url": "https://www.goa.gov.in/wp-content/uploads/2020/09/Goa-Integrated-Skill-Development-Scheme-ISDS-2014.pdf",
-      "status": 200,
-      "outcome": "ok"
     },
     {
       "url": "https://infotechsakshamyuva.haryana.gov.in/CandidateRegistration1.aspx",
@@ -20195,12 +20198,22 @@
       "note": "CERT_HAS_EXPIRED"
     },
     {
-      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=7uNHI/+kwtha7DFPYA+bRQ==",
+      "url": "https://fisheries.goa.gov.in/contact-us-2/#",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=85G6ALRl37CQaeh9zdXMlw==",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2022/08/DWCD-Citizen-Charter-1.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.goa.gov.in/wp-content/uploads/2020/09/Goa-Integrated-Skill-Development-Scheme-ISDS-2014.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=7uNHI/+kwtha7DFPYA+bRQ==",
       "status": 200,
       "outcome": "ok"
     },
@@ -20210,7 +20223,7 @@
       "outcome": "ok"
     },
     {
-      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=tiy33FA0paulTXf7xQr/pg==",
+      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=85G6ALRl37CQaeh9zdXMlw==",
       "status": 200,
       "outcome": "ok"
     },
@@ -20230,7 +20243,7 @@
       "outcome": "ok"
     },
     {
-      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=Z27ECO7yU88Zd4NveOGi2g==",
+      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=tiy33FA0paulTXf7xQr/pg==",
       "status": 200,
       "outcome": "ok"
     },
@@ -20238,11 +20251,6 @@
       "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=1DFzzH7UZG7HVekfpzlMIg==",
       "status": 200,
       "outcome": "ok"
-    },
-    {
-      "url": "https://harfish.gov.in/sites/default/files/Scheme%20Brief.pdf",
-      "status": 404,
-      "outcome": "broken"
     },
     {
       "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=WPlZETRRqEaxawtKcTvqcQ%3d%3d",
@@ -20270,20 +20278,9 @@
       "outcome": "ok"
     },
     {
-      "url": "https://haryanaindustries.com/47-DOCUMENTS-REQUIRED-FOR-INCENTIVES.html?utm_source=chatgpt.com",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
       "url": "https://haryanaindustries.gov.in/",
       "status": 200,
       "outcome": "ok"
-    },
-    {
-      "url": "https://sje.gujarat.gov.in/gtkvn/Schemes/1454?lang=English",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://investharyana.in/content/pdfs/Safety_Audit_Scheme-2015.PDF",
@@ -20291,12 +20288,12 @@
       "outcome": "ok"
     },
     {
-      "url": "https://harfish.gov.in/technical-financial-assistance",
+      "url": "https://haryanaindustries.com/47-DOCUMENTS-REQUIRED-FOR-INCENTIVES.html?utm_source=chatgpt.com",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://harfish.gov.in/sites/default/files/Scheme%20Brief.pdf?utm_source=chatgpt.com",
+      "url": "https://harfish.gov.in/sites/default/files/Scheme%20Brief.pdf",
       "status": 404,
       "outcome": "broken"
     },
@@ -20321,12 +20318,17 @@
       "outcome": "ok"
     },
     {
-      "url": "https://saralharyana.gov.in/",
+      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=Zo1BN3bFml3OfYJUOzJvwg%3d%3d",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://hscfdc.org.in/#accordionExample",
+      "url": "https://harfish.gov.in/sites/default/files/Scheme%20Brief.pdf?utm_source=chatgpt.com",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://saralharyana.gov.in/",
       "status": 200,
       "outcome": "ok"
     },
@@ -20336,7 +20338,7 @@
       "outcome": "ok"
     },
     {
-      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=uA8vy9mbJPZmBPeYKvrGfg==",
+      "url": "https://hscfdc.org.in/#accordionExample",
       "status": 200,
       "outcome": "ok"
     },
@@ -20346,12 +20348,7 @@
       "outcome": "ok"
     },
     {
-      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=Zo1BN3bFml3OfYJUOzJvwg%3d%3d",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://hscfdc.org.in/",
+      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=uA8vy9mbJPZmBPeYKvrGfg==",
       "status": 200,
       "outcome": "ok"
     },
@@ -20362,6 +20359,11 @@
     },
     {
       "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=7Fpaj4wJJ8MfAt4beq36ow%3d%3d",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://hscfdc.org.in/",
       "status": 200,
       "outcome": "ok"
     },
@@ -20382,12 +20384,6 @@
       "note": "domain does not resolve"
     },
     {
-      "url": "https://adijatinigam.gujarat.gov.in/assets/downloads/SchemesDetailsofGTDC08102024.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
       "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=VeokSJvftCPfk0DFdavKXg%3d%3d",
       "status": 200,
       "outcome": "ok"
@@ -20398,19 +20394,13 @@
       "outcome": "ok"
     },
     {
-      "url": "https://haryanascbc.gov.in/contribution-towards-share-capital-to-haryana-scheduled-castes-finance-development-corporation",
+      "url": "https://sje.gujarat.gov.in/gskvn/downloads/profile_for_gskvn.pdf",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
-      "url": "https://sje.gujarat.gov.in/gbcdc/Schemes/1454",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://www.haryanascbc.gov.in/contribution-towards-share-capital-to-haryana-backward-classes-and-economically-weaker-sections",
+      "url": "https://sje.gujarat.gov.in/gskvn/Home?lang=English",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
@@ -20431,15 +20421,14 @@
       "outcome": "ok"
     },
     {
-      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=4hXxZ7hJ6GYh+jxnimt8lA%3d%3d",
+      "url": "https://harfish.gov.in/technical-financial-assistance",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://nskfdc.nic.in/en/content/schemes-programmes/mahila-adhikarita-yojana-may",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
+      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=4hXxZ7hJ6GYh+jxnimt8lA%3d%3d",
+      "status": 200,
+      "outcome": "ok"
     },
     {
       "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=L5mrsXgIBG9UugoC8Hc75w%3d%3d",
@@ -20457,16 +20446,9 @@
       "outcome": "ok"
     },
     {
-      "url": "https://nskfdc.nic.in/en/content/schemes-programmes/mahila-samridhi-yojna-msy",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://nskfdc.nic.in/en/content/schemes-programmes/micro-credit-finance-mcf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
+      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=wsT17Ys5yxBYiig16ygxQg%3d%3d",
+      "status": 200,
+      "outcome": "ok"
     },
     {
       "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=nmqRNwqeauefAyb2MWMQEA%3d%3d",
@@ -20474,12 +20456,12 @@
       "outcome": "ok"
     },
     {
-      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=wsT17Ys5yxBYiig16ygxQg%3d%3d",
+      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=tYMmpL55%2f9ZI5sc2wB6uFw%3d%3d",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=tYMmpL55%2f9ZI5sc2wB6uFw%3d%3d",
+      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=jWbCEEoVLEmLXAhDCCN2IA%3d%3d",
       "status": 200,
       "outcome": "ok"
     },
@@ -20499,12 +20481,12 @@
       "outcome": "ok"
     },
     {
-      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=jWbCEEoVLEmLXAhDCCN2IA%3d%3d",
+      "url": "https://hpahdbt.hp.gov.in/Home/broiler_establishment",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://hpahdbt.hp.gov.in/Home/broiler_establishment",
+      "url": "http://esomsa.hp.gov.in/?q=hi/%E0%A4%B5%E0%A4%BF%E0%A4%95%E0%A4%B2%E0%A4%BE%E0%A4%82%E0%A4%97-%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%BF%E0%A4%AF%E0%A5%8B%E0%A4%82-%E0%A4%95%E0%A4%BE-%E0%A4%95%E0%A4%B2%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A3",
       "status": 200,
       "outcome": "ok"
     },
@@ -20514,9 +20496,21 @@
       "outcome": "broken"
     },
     {
-      "url": "http://esomsa.hp.gov.in/?q=hi/%E0%A4%B5%E0%A4%BF%E0%A4%95%E0%A4%B2%E0%A4%BE%E0%A4%82%E0%A4%97-%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%BF%E0%A4%AF%E0%A5%8B%E0%A4%82-%E0%A4%95%E0%A4%BE-%E0%A4%95%E0%A4%B2%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A3",
+      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=Z27ECO7yU88Zd4NveOGi2g==",
       "status": 200,
       "outcome": "ok"
+    },
+    {
+      "url": "https://sje.gujarat.gov.in/gtkvn/Schemes/1454?lang=English",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://adijatinigam.gujarat.gov.in/assets/downloads/SchemesDetailsofGTDC08102024.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://mmsagyud.hp.gov.in/",
@@ -20556,40 +20550,14 @@
       "outcome": "ok"
     },
     {
-      "url": "https://fisheries.goa.gov.in/schemes-services/",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "TimeoutError"
+      "url": "https://www.jharkhand.gov.in/Home/ViewDoc?id=D013DO003SD00310102023125431908",
+      "status": 200,
+      "outcome": "ok"
     },
     {
-      "url": "https://fisheries.goa.gov.in/wp-content/uploads/2023/07/CitizenCharter-2.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "TimeoutError"
-    },
-    {
-      "url": "https://fisheries.goa.gov.in/contact-us-2/#",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "TimeoutError"
-    },
-    {
-      "url": "https://fisheries.goa.gov.in/wp-content/uploads/2020/08/Crab-Unit-1.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "TimeoutError"
-    },
-    {
-      "url": "https://fisheries.goa.gov.in/wp-content/uploads/2020/08/Crab-SEED-FEED-1.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "TimeoutError"
-    },
-    {
-      "url": "https://fisheries.goa.gov.in/wp-content/uploads/2020/08/Ornamental-1-1.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "TimeoutError"
+      "url": "https://www.karnatakadht.org/english/handlooms-schemes.php",
+      "status": 200,
+      "outcome": "ok"
     },
     {
       "url": "https://ksfc.karnataka.gov.in/storage/pdf-files/SCHEMES/KSFC%20Scheme%20for%20SC%20-%20ST%20K%20&%20E-pages-deleted%20(1).pdf",
@@ -20597,17 +20565,50 @@
       "outcome": "ok"
     },
     {
+      "url": "https://ksfc.karnataka.gov.in/english",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://ksfc.karnataka.gov.in/storage/pdf-files/SCHEMES/ENG%20SUBVEN%20%20BROU.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://sje.gujarat.gov.in/gbcdc/Schemes/1454",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://haryanascbc.gov.in/contribution-towards-share-capital-to-haryana-scheduled-castes-finance-development-corporation",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://www.haryanascbc.gov.in/contribution-towards-share-capital-to-haryana-backward-classes-and-economically-weaker-sections",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
       "url": "https://ksfc.karnataka.gov.in/storage/pdf-files/SCHEMES/5-5-ISub-E.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://kmdconline.karnataka.gov.in/Portal/login",
+      "url": "https://kmdconline.karnataka.gov.in/Portal/track",
       "status": 200,
       "outcome": "ok"
     },
     {
       "url": "https://kmdconline.karnataka.gov.in/Portal/home",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://kmdconline.karnataka.gov.in/Portal/login",
       "status": 200,
       "outcome": "ok"
     },
@@ -20618,27 +20619,17 @@
       "note": "domain does not resolve"
     },
     {
-      "url": "https://ksfc.karnataka.gov.in/storage/pdf-files/SCHEMES/ENG%20SUBVEN%20%20BROU.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://kmdconline.karnataka.gov.in/Portal/track",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
       "url": "https://bcdd.kerala.gov.in/wp-content/uploads/2018/12/10-01.pdf",
       "status": 404,
       "outcome": "broken"
     },
     {
-      "url": "https://bcdd.kerala.gov.in/wp-content/uploads/2021/07/Assistance-to-Traditional-Pottery-Makers-Notification.pdf",
+      "url": "https://bcdd.kerala.gov.in/wp-content/uploads/2021/07/Assistance-to-Traditional-Pottery-Makers-Application-Form-1.pdf",
       "status": 404,
       "outcome": "broken"
     },
     {
-      "url": "https://bcdd.kerala.gov.in/wp-content/uploads/2021/07/Assistance-to-Traditional-Pottery-Makers-Application-Form-1.pdf",
+      "url": "https://bcdd.kerala.gov.in/wp-content/uploads/2021/07/Assistance-to-Traditional-Pottery-Makers-Notification.pdf",
       "status": 404,
       "outcome": "broken"
     },
@@ -20653,12 +20644,12 @@
       "outcome": "broken"
     },
     {
-      "url": "https://bcdd.kerala.gov.in/en/schemes/development-schemes/barbershop-renovation-grant/",
+      "url": "https://bcdd.kerala.gov.in/wp-content/uploads/2022/12/Barbershop-Renovatio-Scheme-2022-23-Notification.pdf",
       "status": 404,
       "outcome": "broken"
     },
     {
-      "url": "https://bcdd.kerala.gov.in/wp-content/uploads/2022/12/Barbershop-Renovatio-Scheme-2022-23-Notification.pdf",
+      "url": "https://bcdd.kerala.gov.in/en/schemes/development-schemes/barbershop-renovation-grant/",
       "status": 404,
       "outcome": "broken"
     },
@@ -20673,9 +20664,22 @@
       "outcome": "broken"
     },
     {
-      "url": "https://bcdd.kerala.gov.in/wp-content/uploads/2018/11/9-04.pdf",
-      "status": 404,
-      "outcome": "broken"
+      "url": "https://nskfdc.nic.in/en/content/schemes-programmes/micro-credit-finance-mcf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://nskfdc.nic.in/en/content/schemes-programmes/mahila-samridhi-yojna-msy",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://nskfdc.nic.in/en/content/schemes-programmes/mahila-adhikarita-yojana-may",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://bcdd.kerala.gov.in/wp-content/uploads/2018/11/Barbershop-Model-of-Board.pdf",
@@ -20683,19 +20687,9 @@
       "outcome": "broken"
     },
     {
-      "url": "https://ksfc.karnataka.gov.in/english",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://industry.kerala.gov.in/images/pdf/ashaguidelines.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://www.karnatakadht.org/english/handlooms-schemes.php",
-      "status": 200,
-      "outcome": "ok"
+      "url": "https://bcdd.kerala.gov.in/wp-content/uploads/2018/11/9-04.pdf",
+      "status": 404,
+      "outcome": "broken"
     },
     {
       "url": "https://ess.kerala.gov.in/login",
@@ -20709,12 +20703,7 @@
       "outcome": "ok"
     },
     {
-      "url": "https://industry.kerala.gov.in/images/pdf/2018/government-order-2-15052018.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://schemes.industry.kerala.gov.in/public/index.php/schemes",
+      "url": "https://industry.kerala.gov.in/images/pdf/ashaguidelines.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -20724,17 +20713,17 @@
       "outcome": "ok"
     },
     {
+      "url": "https://schemes.industry.kerala.gov.in/public/index.php/schemes",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://industry.kerala.gov.in/images/pdf/2018/government-order-2-15052018.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "https://industry.kerala.gov.in/images/Schemes/OFOE_GO_Rt_1232_22_ID_2.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://industry.kerala.gov.in/index.php/schemes-mainmenu/asha-schemes",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://industry.kerala.gov.in/index.php/schemes-mainmenu/interest-subvention-scheme-to-nano-units-scheme-menu",
       "status": 200,
       "outcome": "ok"
     },
@@ -20745,20 +20734,21 @@
       "note": "domain does not resolve"
     },
     {
+      "url": "https://industry.kerala.gov.in/index.php/schemes-mainmenu/entrepreneur-support-scheme-schemes",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "https://old.industry.kerala.gov.in/images/pdf/Go3.pdf",
       "status": null,
       "outcome": "broken",
       "note": "domain does not resolve"
     },
     {
-      "url": "https://industry.kerala.gov.in/images/pdf/schemego/INTEREST_SUBVENTION_AMENDMENT.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://industry.kerala.gov.in/index.php/schemes-mainmenu/entrepreneur-support-scheme-schemes",
-      "status": 200,
-      "outcome": "ok"
+      "url": "https://haryanascbc.gov.in/contribution-towards-share-capital-to-haryana-backward-classes-and-economically-weaker-sections",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "http://ofoe.industry.kerala.gov.in/public/index.php/family",
@@ -20766,12 +20756,27 @@
       "outcome": "broken"
     },
     {
+      "url": "https://industry.kerala.gov.in/index.php/schemes-mainmenu/one-family-one-enterprises-ofoe",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://industry.kerala.gov.in/index.php/schemes-mainmenu/interest-subvention-scheme-to-nano-units-scheme-menu",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "https://industry.kerala.gov.in/images/pdf/GO-MMG-to-Nano.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://industry.kerala.gov.in/index.php/schemes-mainmenu/revival-and-rehabilitation-scheme-for-defunct-msmes-and-cashew-processing-units-schemes",
+      "url": "https://industry.kerala.gov.in/images/pdf/schemego/INTEREST_SUBVENTION_AMENDMENT.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://industry.kerala.gov.in/index.php/schemes-mainmenu/asha-schemes",
       "status": 200,
       "outcome": "ok"
     },
@@ -20781,22 +20786,12 @@
       "outcome": "ok"
     },
     {
-      "url": "https://schemes.industry.kerala.gov.in/public/index.php/nano",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://industry.kerala.gov.in/images/pdf/Nano-Grant-Check-List.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://startupmission.kerala.gov.in/file/reports/572fc7bd-23ea-4e47-b40f-9138bddb3db1.pdf?expires=1697131680&signature=21de704bb35a12142d109afd147210bed513664b6441bab34eeafda88b2b752c",
+      "url": "https://startupmission.kerala.gov.in/ml/schemes/women/soft-loan",
       "status": 404,
       "outcome": "broken"
     },
     {
-      "url": "https://startupmission.kerala.gov.in/ml/schemes/women/soft-loan",
+      "url": "https://startupmission.kerala.gov.in/file/reports/572fc7bd-23ea-4e47-b40f-9138bddb3db1.pdf?expires=1697131680&signature=21de704bb35a12142d109afd147210bed513664b6441bab34eeafda88b2b752c",
       "status": 404,
       "outcome": "broken"
     },
@@ -20806,12 +20801,22 @@
       "outcome": "broken"
     },
     {
+      "url": "https://industry.kerala.gov.in/images/pdf/Nano-Grant-Check-List.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://schemes.industry.kerala.gov.in/public/index.php/nano",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "https://startupmission.kerala.gov.in/schemes/technology-commercialisation",
       "status": 404,
       "outcome": "broken"
     },
     {
-      "url": "https://industry.kerala.gov.in/index.php/schemes-mainmenu/one-family-one-enterprises-ofoe",
+      "url": "https://industry.kerala.gov.in/index.php/schemes-mainmenu/revival-and-rehabilitation-scheme-for-defunct-msmes-and-cashew-processing-units-schemes",
       "status": 200,
       "outcome": "ok"
     },
@@ -20826,16 +20831,6 @@
       "outcome": "ok"
     },
     {
-      "url": "https://www.jharkhand.gov.in/Home/ViewDoc?id=D013DO003SD00310102023125431908",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://kscste.kerala.gov.in/wp-content/uploads/2022/08/KSCSTE_EDSC-STWISTEM_GUIDELINES_22.pdf",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
       "url": "http://sjd.kerala.gov.in/scheme-info.php?scheme_id=MTQwc1Y4dXFSI3Z5",
       "status": 403,
       "outcome": "unreachable",
@@ -20848,15 +20843,16 @@
       "note": "non-2xx (often bot blocking on gov sites)"
     },
     {
-      "url": "https://kscste.kerala.gov.in/ed-sc-st-wistem/",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
       "url": "http://sjd.kerala.gov.in/DOCUMENTS/Downloadables/Application%20Forms/22167.pdf",
       "status": 403,
       "outcome": "unreachable",
       "note": "non-2xx (often bot blocking on gov sites)"
+    },
+    {
+      "url": "https://nskfdc.nic.in/en/content/schemes-programmes/general-term-loan-tl",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "http://sjd.kerala.gov.in/scheme-info.php?scheme_id=MTcyc1Y4dXFSI3Z5",
@@ -20871,37 +20867,22 @@
       "note": "non-2xx (often bot blocking on gov sites)"
     },
     {
-      "url": "http://sjd.kerala.gov.in/DOCUMENTS/Order_new/GOs/31669.pdf",
-      "status": 403,
-      "outcome": "unreachable",
-      "note": "non-2xx (often bot blocking on gov sites)"
-    },
-    {
-      "url": "https://kscste.kerala.gov.in/biotechnology-young-entrepreneur-award-bye/",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "http://sjd.kerala.gov.in/DOCUMENTS/Downloadables/Application%20Forms/11925.pdf",
-      "status": 403,
-      "outcome": "unreachable",
-      "note": "non-2xx (often bot blocking on gov sites)"
-    },
-    {
       "url": "http://sjd.kerala.gov.in/scheme-info.php?scheme_id=NzdzVjh1cVIjdnk=",
       "status": 403,
       "outcome": "unreachable",
       "note": "non-2xx (often bot blocking on gov sites)"
     },
     {
-      "url": "https://kscste.kerala.gov.in/wp-content/uploads/2019/06/BYE_Guidelines_21.pdf",
-      "status": 404,
-      "outcome": "broken"
+      "url": "http://sjd.kerala.gov.in/DOCUMENTS/Order_new/GOs/31669.pdf",
+      "status": 403,
+      "outcome": "unreachable",
+      "note": "non-2xx (often bot blocking on gov sites)"
     },
     {
-      "url": "https://kscste.kerala.gov.in/wp-content/uploads/2019/06/BYE_Application_21.pdf",
-      "status": 404,
-      "outcome": "broken"
+      "url": "http://sjd.kerala.gov.in/DOCUMENTS/Downloadables/Application%20Forms/11925.pdf",
+      "status": 403,
+      "outcome": "unreachable",
+      "note": "non-2xx (often bot blocking on gov sites)"
     },
     {
       "url": "http://sjd.kerala.gov.in/DOCUMENTS/Order_new/GOs/36368.pdf",
@@ -20921,17 +20902,12 @@
       "outcome": "ok"
     },
     {
-      "url": "https://kscste.kerala.gov.in/wp-content/uploads/2022/08/KSCSTE_ED-SC-ST_Biodata_22.pdf",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
-      "url": "https://cmhelpline.mp.gov.in/schemes.aspx?vID=0",
+      "url": "https://dbaky.mp.gov.in/IndexAboutScheme.aspx?csrt=8196877104242795588",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://dbaky.mp.gov.in/IndexAboutScheme.aspx?csrt=8196877104242795588",
+      "url": "https://khargone.nic.in/en/scheme/savitribai-phule-self-help-scheme/",
       "status": 200,
       "outcome": "ok"
     },
@@ -20941,57 +20917,14 @@
       "outcome": "ok"
     },
     {
-      "url": "https://csmsmpscsc.mp.gov.in/csmsnew/cmyay/Doc/MMYAY_FAQ.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://kscste.kerala.gov.in/wp-content/uploads/2022/08/KSCSTE_EDSCSTWISTEM_TD22.pdf",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
-      "url": "https://khargone.nic.in/en/scheme/savitribai-phule-self-help-scheme/",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://msme.mponline.gov.in/Quick%20Links/DCIE/DCIDocs/MYUY_Scheme.pdf",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
-      "url": "https://dindori.nic.in/scheme/%E0%A4%AE%E0%A5%81%E0%A4%96%E0%A5%8D%E0%A4%AF%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%80-%E0%A4%86%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A4%BF%E0%A4%95-%E0%A4%95%E0%A4%B2%E0%A5%8D%E0%A4%AF%E0%A4%BE/",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
       "url": "https://csmsmpscsc.mp.gov.in/csmsnew/cmyay/Doc/MMAY_Form_1.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://haryanascbc.gov.in/contribution-towards-share-capital-to-haryana-backward-classes-and-economically-weaker-sections",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://nskfdc.nic.in/en/content/schemes-programmes/general-term-loan-tl",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://msme.mponline.gov.in/Quick%20Links/DCIE/DCIDocs/MSY_Scheme.pdf",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
-      "url": "http://www.ud.hp.gov.in/sites/default/files/MMSAGY/amendment%20in%207%20a%20iii%20(1).pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
+      "url": "https://cmhelpline.mp.gov.in/schemes.aspx?vID=0",
+      "status": 200,
+      "outcome": "ok"
     },
     {
       "url": "http://www.ud.hp.gov.in/sites/default/files/MMSAGY/Purpose_of_Scheme.pdf",
@@ -21006,6 +20939,62 @@
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
+      "url": "https://msme.mponline.gov.in/Quick%20Links/DCIE/DCIDocs/MYUY_Scheme.pdf",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://kscste.kerala.gov.in/wp-content/uploads/2019/06/BYE_Guidelines_21.pdf",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://dindori.nic.in/scheme/%E0%A4%AE%E0%A5%81%E0%A4%96%E0%A5%8D%E0%A4%AF%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%80-%E0%A4%86%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A4%BF%E0%A4%95-%E0%A4%95%E0%A4%B2%E0%A5%8D%E0%A4%AF%E0%A4%BE/",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "http://www.ud.hp.gov.in/sites/default/files/MMSAGY/amendment%20in%207%20a%20iii%20(1).pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://kscste.kerala.gov.in/wp-content/uploads/2022/08/KSCSTE_EDSCSTWISTEM_TD22.pdf",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://kscste.kerala.gov.in/wp-content/uploads/2022/08/KSCSTE_EDSC-STWISTEM_GUIDELINES_22.pdf",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://csmsmpscsc.mp.gov.in/csmsnew/cmyay/Doc/MMYAY_FAQ.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://kscste.kerala.gov.in/wp-content/uploads/2022/08/KSCSTE_ED-SC-ST_Biodata_22.pdf",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://kscste.kerala.gov.in/biotechnology-young-entrepreneur-award-bye/",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://kscste.kerala.gov.in/ed-sc-st-wistem/",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://msme.mponline.gov.in/Quick%20Links/DCIE/DCIDocs/MSY_Scheme.pdf",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
       "url": "https://cmhelpline.mp.gov.in/KnowYourEntitleDetail.aspx?status=ByVibhag&pointvalue=2&Schemeid=602",
       "status": 200,
       "outcome": "ok"
@@ -21017,10 +21006,9 @@
       "note": "CERT_HAS_EXPIRED"
     },
     {
-      "url": "https://kamgarsetu.mp.gov.in/",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "CERT_HAS_EXPIRED"
+      "url": "https://kscste.kerala.gov.in/wp-content/uploads/2019/06/BYE_Application_21.pdf",
+      "status": 404,
+      "outcome": "broken"
     },
     {
       "url": "https://mmsky.mp.gov.in/?page=lgdprhvrT0r2JtVen1lRzQ%3D%3D",
@@ -21033,6 +21021,12 @@
       "status": null,
       "outcome": "unreachable",
       "note": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
+    },
+    {
+      "url": "https://kamgarsetu.mp.gov.in/",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "CERT_HAS_EXPIRED"
     },
     {
       "url": "https://mmsky.mp.gov.in/WEB/assets/Docs/Mukhya%20Mantri%20Seekho%20Kamao%20Yojana%20Govt%20Order_19.05.2023.pdf",
@@ -21083,18 +21077,6 @@
       "outcome": "broken"
     },
     {
-      "url": "https://mpmsme.gov.in:8080/mpmsmecms/Uploaded%20Document/Documents/Amendmend%20in%20MKUY.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://mpmsme.gov.in:8080/mpmsmecms/Uploaded%20Document/Documents/Clarification%20on%20SES%20new%20Circular%20-%20Copy%201.pdf ",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
       "url": "https://mpmsme.gov.in:8080/mpmsmecms/Uploaded%20Document/Documents/SES%20order.pdf",
       "status": null,
       "outcome": "unreachable",
@@ -21102,6 +21084,12 @@
     },
     {
       "url": "https://mpmsme.gov.in:8080/mpmsmecms/Uploaded%20Document/Documents/Clarification%20on%20SES%20new%20Circular.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://mpmsme.gov.in:8080/mpmsmecms/Uploaded%20Document/Documents/Clarification%20on%20SES%20new%20Circular%20-%20Copy%201.pdf ",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
@@ -21117,43 +21105,12 @@
       "outcome": "ok"
     },
     {
-      "url": "https://meghalayaone.gov.in/meghalaya-one/view-detail?U2FsdGVkX19%2FvYLmWwCXyOMeLiXd0bwWjzuqTkqZ5bx1HKapcgsy4pw1JIgstaIOITwcHuBvpPPD6iN7YkGifWRLykQ%200ZpLCa5FhaPU%20kuxtRhQpo5ZggqbPdkkv0f1z%2052%20rpcSGeuAx57HGC%2FOxlCK4PbBMvhoHuADggCCipI8KuD3PY8zCmChr3VkNgyf4qhN%20WQ1eVlm0p3C0FD09Ujw3UIvK6%20KETJBc1ELANs6lfeiSgbwtGc7hNZ55mx=",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
       "url": "https://www.primemeghalaya.com/wp-content/uploads/2023/10/Meghalaya-Any-Business-Ventures-Scheme.pdf",
       "status": 404,
       "outcome": "broken"
     },
     {
-      "url": "https://meghalayaone.gov.in/meghalaya-one/view-detail?U2FsdGVkX1%2FSa6sO0gG1bjZxvKpw5jRjBwQ5GT7E6t3DKCkw9E3l9dZJzN2pAewm%2F9euuxYtN2x4T7BEoLk%2F0Yz55Qkm19eL9GOqeq9eE9x3jXIw3wChDTKkY1pWdyi3T7fGoCnLAXO5vEd8tQYRTIng9OtktPUy6NjGyi3m%2FRenNI4RudFRDgUeWUnpPduEtRqxVam2TJYMsJFNavD1psW3SWGhB1WS2QuDxSv786CjJhMWMExCv7MpUqc%20XMmK=",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://www.primemeghalaya.com/awareness-programme-on-seed-scheme-under-cm-elevate-held-at-prime-shillong/",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
-      "url": "https://meghalayaone.gov.in/meghalaya-one/view-detail?U2FsdGVkX1%20C1M9CPFsUnjRfvKJ6K3UrLfqEKxTJwwPeR1W8471Kld9hm%20hz%2FBuoueFCB7%2FeqrlFyXLEoWT2wZ2Kl2uGjg8luV0sL7ho%20%20TlFgsPGdBhSgKRnKoSIMCfiXM5fFF0c96ccFHTEmrd3dj1lxPIFYiJbbHFmyz3ycZgmUQoaS0XBIwakRAOo%2FCaaoALjbFqsns6SROfdsmvwndp%2FMtZeefo92oUuVcY2U0=",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://meghalayaone.gov.in/meghalaya-one/view-detail?U2FsdGVkX19LRcugeBsfqEU30zvxP7pzLCc7%2Fe7lnmQc2IJQV3aZTbKXBeOUeLFn4aHeo%20lN22Rx8HyBO0Zzub8VIezdJVoiI1KrNvCQl6sC1%2FbmsuZ5WAXrC%2F2eFtojhlui8Htufrhu5XA8hXpDDeJ4Tjlig8wduP%209fNceSDybFF8TPsAJ3HuwhdKrxixE5bVazvF2W5xVoAgibgX45qmFI5ACmLTmLe9yK86Y8XwADcuETYDdJySPlcdTIiEn=",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://mpmsme.gov.in:8080/mpmsmecms/Uploaded%20Document/Documents/%E0%A4%B8%E0%A4%82%E0%A4%B6%E0%A5%8B%E0%A4%A7%E0%A4%A8_%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A4%95_%E0%A4%89%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%AE%E0%A5%80_%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%E0%A4%BE.pdf ",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://meghalayaone.gov.in/meghalaya-one/view-detail?U2FsdGVkX1%2Fbx1MNs1L1wWQ%2FTPWqLi5TLS2A375JtcEMmpy5YeIvaIDiGXmaVxs3jWD%20a80RupQqTlzvXlUo%20YbOrymzTR8ZtOWUN80V9%20X3zA4S2XB8mqgetsbs%20UcMPdq622mczpsVlXyzWrSr2xeJ4wqnKmaRqmMbW1z%20C8%2FO%20qjrv65kx15XOadQXdjF7c7a7q79NIy6aBlA%20beqmQKsIL5K0%20EwP42WuLofhwgFKGeikfX%20YdxnMJppxTAb=",
+      "url": "https://meghalayaone.gov.in/meghalaya-one/view-detail?U2FsdGVkX19%2FvYLmWwCXyOMeLiXd0bwWjzuqTkqZ5bx1HKapcgsy4pw1JIgstaIOITwcHuBvpPPD6iN7YkGifWRLykQ%200ZpLCa5FhaPU%20kuxtRhQpo5ZggqbPdkkv0f1z%2052%20rpcSGeuAx57HGC%2FOxlCK4PbBMvhoHuADggCCipI8KuD3PY8zCmChr3VkNgyf4qhN%20WQ1eVlm0p3C0FD09Ujw3UIvK6%20KETJBc1ELANs6lfeiSgbwtGc7hNZ55mx=",
       "status": 200,
       "outcome": "ok"
     },
@@ -21163,14 +21120,39 @@
       "outcome": "broken"
     },
     {
-      "url": "https://handholding.mizoram.gov.in/official-notification/gazette.pdf",
+      "url": "https://meghalayaone.gov.in/meghalaya-one/view-detail?U2FsdGVkX1%2FSa6sO0gG1bjZxvKpw5jRjBwQ5GT7E6t3DKCkw9E3l9dZJzN2pAewm%2F9euuxYtN2x4T7BEoLk%2F0Yz55Qkm19eL9GOqeq9eE9x3jXIw3wChDTKkY1pWdyi3T7fGoCnLAXO5vEd8tQYRTIng9OtktPUy6NjGyi3m%2FRenNI4RudFRDgUeWUnpPduEtRqxVam2TJYMsJFNavD1psW3SWGhB1WS2QuDxSv786CjJhMWMExCv7MpUqc%20XMmK=",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://www.primemeghalaya.com/meghalaya-sericulture-weaving-scheme/",
-      "status": 404,
-      "outcome": "broken"
+      "url": "https://mpmsme.gov.in:8080/mpmsmecms/Uploaded%20Document/Documents/Clarification%20on%20SES%20new%20Circular.pdf ",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://mpmsme.gov.in:8080/mpmsmecms/Uploaded%20Document/Documents/krashak%20udmi%20yojna2018.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://mpmsme.gov.in:8080/mpmsmecms/Uploaded%20Document/Documents/%E0%A4%B8%E0%A4%82%E0%A4%B6%E0%A5%8B%E0%A4%A7%E0%A4%A8_%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A4%95_%E0%A4%89%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%AE%E0%A5%80_%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%E0%A4%BE.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://mpmsme.gov.in:8080/mpmsmecms/Uploaded%20Document/Documents/%E0%A4%B8%E0%A4%82%E0%A4%B6%E0%A5%8B%E0%A4%A7%E0%A4%A8_%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A4%95_%E0%A4%89%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%AE%E0%A5%80_%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%E0%A4%BE.pdf ",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://mpmsme.gov.in:8080/mpmsmecms/Uploaded%20Document/Documents/Amendmend%20in%20MKUY.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://www.primemeghalaya.com/open-ventures/",
@@ -21178,7 +21160,22 @@
       "outcome": "broken"
     },
     {
-      "url": "https://handholding.mizoram.gov.in/",
+      "url": "https://meghalayaone.gov.in/meghalaya-one/view-detail?U2FsdGVkX19LRcugeBsfqEU30zvxP7pzLCc7%2Fe7lnmQc2IJQV3aZTbKXBeOUeLFn4aHeo%20lN22Rx8HyBO0Zzub8VIezdJVoiI1KrNvCQl6sC1%2FbmsuZ5WAXrC%2F2eFtojhlui8Htufrhu5XA8hXpDDeJ4Tjlig8wduP%209fNceSDybFF8TPsAJ3HuwhdKrxixE5bVazvF2W5xVoAgibgX45qmFI5ACmLTmLe9yK86Y8XwADcuETYDdJySPlcdTIiEn=",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://meghalayaone.gov.in/meghalaya-one/view-detail?U2FsdGVkX1%20C1M9CPFsUnjRfvKJ6K3UrLfqEKxTJwwPeR1W8471Kld9hm%20hz%2FBuoueFCB7%2FeqrlFyXLEoWT2wZ2Kl2uGjg8luV0sL7ho%20%20TlFgsPGdBhSgKRnKoSIMCfiXM5fFF0c96ccFHTEmrd3dj1lxPIFYiJbbHFmyz3ycZgmUQoaS0XBIwakRAOo%2FCaaoALjbFqsns6SROfdsmvwndp%2FMtZeefo92oUuVcY2U0=",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://meghalayaone.gov.in/meghalaya-one/view-detail?U2FsdGVkX1%2Fbx1MNs1L1wWQ%2FTPWqLi5TLS2A375JtcEMmpy5YeIvaIDiGXmaVxs3jWD%20a80RupQqTlzvXlUo%20YbOrymzTR8ZtOWUN80V9%20X3zA4S2XB8mqgetsbs%20UcMPdq622mczpsVlXyzWrSr2xeJ4wqnKmaRqmMbW1z%20C8%2FO%20qjrv65kx15XOadQXdjF7c7a7q79NIy6aBlA%20beqmQKsIL5K0%20EwP42WuLofhwgFKGeikfX%20YdxnMJppxTAb=",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://handholding.mizoram.gov.in/official-notification/gazette.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -21188,9 +21185,9 @@
       "outcome": "broken"
     },
     {
-      "url": "https://www.primemeghalaya.com/prime-tourism-vehicle-scheme/",
-      "status": 404,
-      "outcome": "broken"
+      "url": "https://handholding.mizoram.gov.in/",
+      "status": 200,
+      "outcome": "ok"
     },
     {
       "url": "https://sugam.odisha.gov.in/website/home",
@@ -21211,10 +21208,9 @@
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
-      "url": "https://sugam.odisha.gov.in/website/home/scheme-list",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+      "url": "https://www.primemeghalaya.com/awareness-programme-on-seed-scheme-under-cm-elevate-held-at-prime-shillong/",
+      "status": 404,
+      "outcome": "broken"
     },
     {
       "url": "https://sugam.odisha.gov.in/website/home/faq",
@@ -21223,10 +21219,9 @@
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
-      "url": "https://mpmsme.gov.in:8080/mpmsmecms/Uploaded%20Document/Documents/%E0%A4%B8%E0%A4%82%E0%A4%B6%E0%A5%8B%E0%A4%A7%E0%A4%A8_%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A4%95_%E0%A4%89%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%AE%E0%A5%80_%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%E0%A4%BE.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
+      "url": "https://credit.nagaland.gov.in/docs/CMMFI_2.0_booklet_compressed.pdf",
+      "status": 200,
+      "outcome": "ok"
     },
     {
       "url": "https://fard.odisha.gov.in/sites/default/files/2023-10/Guidelines%20for%20Buffalo%20Entrepreneurship%20Development%20for%20FY%202023-24.PDF",
@@ -21234,9 +21229,25 @@
       "outcome": "ok"
     },
     {
-      "url": "https://credit.nagaland.gov.in/docs/CMMFI_2.0_booklet_compressed.pdf",
+      "url": "https://www.primemeghalaya.com/meghalaya-sericulture-weaving-scheme/",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://www.primemeghalaya.com/prime-tourism-vehicle-scheme/",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://credit.nagaland.gov.in/cmmfi",
       "status": 200,
       "outcome": "ok"
+    },
+    {
+      "url": "https://sugam.odisha.gov.in/website/home/scheme-list",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
       "url": "https://sugam.odisha.gov.in/admin//storage/uploads/serviceImg/6243da016ad161648613889.pdf",
@@ -21245,29 +21256,13 @@
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
-      "url": "https://credit.nagaland.gov.in/cmmfi",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
       "url": "https://art.py.gov.in//sites/default/files/ecit1.pdf",
       "status": null,
       "outcome": "unreachable",
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
-      "url": "https://art.py.gov.in/sites/default/files/application-13.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
-    },
-    {
-      "url": "https://styandptg.py.gov.in/2025/JULY/EXTRAORDINARYPART-II/1/60-PART-II%20dated%2031-07-2025.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://industry.py.gov.in/grievance-redressal-mechanism",
+      "url": "https://art.py.gov.in/",
       "status": null,
       "outcome": "unreachable",
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
@@ -21279,7 +21274,18 @@
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
-      "url": "https://art.py.gov.in/",
+      "url": "https://styandptg.py.gov.in/2025/JULY/EXTRAORDINARYPART-II/1/60-PART-II%20dated%2031-07-2025.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://art.py.gov.in/sites/default/files/application-13.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+    },
+    {
+      "url": "https://industry.py.gov.in/grievance-redressal-mechanism",
       "status": null,
       "outcome": "unreachable",
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
@@ -21310,23 +21316,12 @@
       "outcome": "ok"
     },
     {
-      "url": "https://mpmsme.gov.in:8080/mpmsmecms/Uploaded%20Document/Documents/krashak%20udmi%20yojna2018.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
       "url": "https://fisheries.py.gov.in/sites/default/files/shore-based-facilities.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
       "url": "https://fisheries.py.gov.in/sites/default/files/subsidies-application007.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://fisheries.py.gov.in/sites/default/files/mobile-sea-food-van.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -21343,28 +21338,21 @@
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
-      "url": "https://mpmsme.gov.in:8080/mpmsmecms/Uploaded%20Document/Documents/Clarification%20on%20SES%20new%20Circular.pdf ",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
       "url": "https://industry.py.gov.in/state-helpline",
       "status": null,
       "outcome": "unreachable",
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
+      "url": "https://fisheries.py.gov.in/sites/default/files/mobile-sea-food-van.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "https://industry.py.gov.in/sites/default/files/subsidy-g.o-2012.pdf",
       "status": null,
       "outcome": "unreachable",
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
-    },
-    {
-      "url": "https://megagriculture.gov.in/PUBLIC/dwd_docs/FAQONAGRICULTURESCHEMES.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://megagriculture.gov.in/PUBLIC/schemes_ShowSchemesA.aspx?schid=57",
@@ -21389,18 +21377,19 @@
       "outcome": "ok"
     },
     {
-      "url": "https://cdn.s3waas.gov.in/s3ddb30680a691d157187ee1cf9e896d03/uploads/2021/07/2021073044-1.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
       "url": "https://megagriculture.gov.in/PUBLIC/schemes_ShowSchemesH.aspx?schid=106",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
-      "url": "https://dstwm.goa.gov.in/wp-content/uploads/2023/03/SCHEME-TO-ENCOURAGE-STUDENTS-FOR-INNOVATIVE-PROJECTS.pdf",
+      "url": "https://megagriculture.gov.in/PUBLIC/dwd_docs/FAQONAGRICULTURESCHEMES.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://cdn.s3waas.gov.in/s3ddb30680a691d157187ee1cf9e896d03/uploads/2021/07/2021073044-1.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -21411,18 +21400,23 @@
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
+      "url": "https://dstwm.goa.gov.in/wp-content/uploads/2023/03/SCHEME-TO-ENCOURAGE-STUDENTS-FOR-INNOVATIVE-PROJECTS.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "https://pipdic.in/contactus",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://socwelfare.py.gov.in/sites/default/files/citizen-charter.pdf",
+      "url": "https://socwelfare.py.gov.in/state-award-welfare-handicapped",
       "status": null,
       "outcome": "unreachable",
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
-      "url": "https://socwelfare.py.gov.in/state-award-welfare-handicapped",
+      "url": "https://socwelfare.py.gov.in/sites/default/files/citizen-charter.pdf",
       "status": null,
       "outcome": "unreachable",
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
@@ -21434,13 +21428,13 @@
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
-      "url": "https://socwelfare.py.gov.in/sub--office-social-welfare-department",
+      "url": "https://socwelfare.py.gov.in/contact-us",
       "status": null,
       "outcome": "unreachable",
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
-      "url": "https://socwelfare.py.gov.in/contact-us",
+      "url": "https://socwelfare.py.gov.in/sub--office-social-welfare-department",
       "status": null,
       "outcome": "unreachable",
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
@@ -21457,6 +21451,11 @@
     },
     {
       "url": "https://bocw.punjab.gov.in/userfiles/file/Scheme%20Forms/Twenty%20Welfare%20Sch%20in%20English%20report%20wise.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://bocw.punjab.gov.in/bocwstatic/about",
       "status": 200,
       "outcome": "ok"
     },
@@ -21481,27 +21480,7 @@
       "outcome": "ok"
     },
     {
-      "url": "https://dic.py.gov.in/development-of-coir",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://dic.py.gov.in/application-forms-download-area",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://bocw.punjab.gov.in/bocwstatic/about",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
       "url": "https://industries.rajasthan.gov.in/icom/#/scheme/detail/666",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://dic.py.gov.in/contact-us",
       "status": 200,
       "outcome": "ok"
     },
@@ -21516,12 +21495,12 @@
       "outcome": "broken"
     },
     {
-      "url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402231257087804.pdf",
+      "url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402231258279383.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402231258279383.pdf",
+      "url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402231257087804.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -21536,12 +21515,6 @@
       "outcome": "ok"
     },
     {
-      "url": "https://industries.sikkim.gov.in/schemedoc/dcKnMRZtT1BAFaojSbxG110KbPQdHieY25oRlwJr.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
-    },
-    {
       "url": "https://ssoapps.rajasthan.gov.in/imsupy/Introduction.aspx",
       "status": 200,
       "outcome": "ok"
@@ -21552,7 +21525,13 @@
       "outcome": "ok"
     },
     {
-      "url": "https://www.tn.gov.in/scheme/data_view/19674",
+      "url": "https://industries.sikkim.gov.in/schemedoc/dcKnMRZtT1BAFaojSbxG110KbPQdHieY25oRlwJr.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+    },
+    {
+      "url": "http://slbcrajasthan.in/assets/docs/pdf/govtschemes/Mahila.pdf",
       "status": 404,
       "outcome": "broken"
     },
@@ -21562,7 +21541,7 @@
       "outcome": "broken"
     },
     {
-      "url": "https://www.tn.gov.in/scheme/data_view/3575",
+      "url": "https://www.tn.gov.in/scheme/data_view/19674",
       "status": 404,
       "outcome": "broken"
     },
@@ -21573,17 +21552,22 @@
       "note": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
     },
     {
-      "url": "https://www.tn.gov.in/scheme/data_view/3577",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
-      "url": "http://slbcrajasthan.in/assets/docs/pdf/govtschemes/Mahila.pdf",
-      "status": 404,
-      "outcome": "broken"
+      "url": "https://www.tn.gov.in/rti/proactive/inftour/handbook_artculture.pdf",
+      "status": 200,
+      "outcome": "ok"
     },
     {
       "url": "https://www.tn.gov.in/scheme/data_view/3571",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://www.tn.gov.in/scheme/data_view/3575",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://www.tn.gov.in/scheme/data_view/3577",
       "status": 404,
       "outcome": "broken"
     },
@@ -21593,14 +21577,19 @@
       "outcome": "broken"
     },
     {
-      "url": "https://www.tn.gov.in/scheme/data_view/3570",
+      "url": "https://poompuhar.com/tnhdc/downloads/16355860722104819521.pdf",
       "status": 404,
       "outcome": "broken"
     },
     {
-      "url": "https://www.tn.gov.in/rti/proactive/inftour/handbook_artculture.pdf",
+      "url": "https://msmeonline.tn.gov.in/aabcs/aabcs_desc.php",
       "status": 200,
       "outcome": "ok"
+    },
+    {
+      "url": "https://cms.tn.gov.in/sites/default/files/go/msme_e_33_2023.pdf",
+      "status": 404,
+      "outcome": "broken"
     },
     {
       "url": "https://www.msmetamilnadu.tn.gov.in/beis.php#chart-line",
@@ -21609,33 +21598,22 @@
       "note": "domain does not resolve"
     },
     {
-      "url": "https://poompuhar.com/tnhdc/downloads/16355860722104819521.pdf",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
-      "url": "https://cms.tn.gov.in/sites/default/files/go/msme_e_33_2023.pdf",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
-      "url": "https://www.msmetamilnadu.tn.gov.in/generator-subsidy.php#chart-line",
-      "status": null,
-      "outcome": "broken",
-      "note": "domain does not resolve"
-    },
-    {
-      "url": "https://msmeonline.tn.gov.in/aabcs/aabcs_desc.php",
+      "url": "https://www.msmeonline.tn.gov.in/contactus_local.php",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://dic.py.gov.in/development-of-silk",
+      "url": "https://www.tn.gov.in/scheme/data_view/3570",
       "status": 404,
       "outcome": "broken"
     },
     {
-      "url": "https://www.msmetamilnadu.tn.gov.in/q-cert.php#chart-line",
+      "url": "https://artandculture.tn.gov.in/oviya-nunkalai-kuzhu-schemes",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.msmetamilnadu.tn.gov.in/generator-subsidy.php#chart-line",
       "status": null,
       "outcome": "broken",
       "note": "domain does not resolve"
@@ -21646,7 +21624,13 @@
       "outcome": "ok"
     },
     {
-      "url": "https://www.msmeonline.tn.gov.in/contactus_local.php",
+      "url": "https://www.msmetamilnadu.tn.gov.in/q-cert.php#chart-line",
+      "status": null,
+      "outcome": "broken",
+      "note": "domain does not resolve"
+    },
+    {
+      "url": "https://www.msmeonline.tn.gov.in/images/TN_Schemes_Booklet_Draft_09072022_v10.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -21656,17 +21640,37 @@
       "outcome": "ok"
     },
     {
-      "url": "https://www.msmeonline.tn.gov.in/images/TN_Schemes_Booklet_Draft_09072022_v10.pdf",
+      "url": "https://www.msmeonline.tn.gov.in/incentives/html_cye_ltpt.php",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://www.msmeonline.tn.gov.in/incentives/html_list_of_documents_ltpt.php",
+      "url": "https://fisheries.py.gov.in/contact-us",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://dic.py.gov.in/development-of-coir",
       "status": 200,
       "outcome": "ok"
     },
     {
       "url": "https://msmeonline.tn.gov.in/megp/megp_desc.php",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://dic.py.gov.in/development-of-silk",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://dic.py.gov.in/application-forms-download-area",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://dic.py.gov.in/motivation-unemployed-persons-start-self-employed-enterprises",
       "status": 200,
       "outcome": "ok"
     },
@@ -21677,32 +21681,12 @@
       "note": "domain does not resolve"
     },
     {
-      "url": "https://dic.py.gov.in/motivation-unemployed-persons-start-self-employed-enterprises",
+      "url": "https://dic.py.gov.in/contact-us",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://www.msmeonline.tn.gov.in/incentives/html_cye_ltpt.php",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://www.msmeonline.tn.gov.in/incentives/quality_certification.php",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://msmeonline.tn.gov.in/needs/needs_go.php?id=G.O%20&%20Guidelines#",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://msmeonline.tn.gov.in/megp/megp_flow_chart.php",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://www.msmeonline.tn.gov.in/ammaskill/pdf/MSME_skill_training_scheme.pdf",
+      "url": "https://www.msmeonline.tn.gov.in/incentives/html_list_of_documents_ltpt.php",
       "status": 200,
       "outcome": "ok"
     },
@@ -21713,7 +21697,7 @@
       "note": "domain does not resolve"
     },
     {
-      "url": "https://www.msmeonline.tn.gov.in/ammaskill/pdf/MSME_skill_flow.pdf",
+      "url": "https://msmeonline.tn.gov.in/needs/needs_go.php?id=G.O%20&%20Guidelines#",
       "status": 200,
       "outcome": "ok"
     },
@@ -21724,17 +21708,27 @@
       "note": "domain does not resolve"
     },
     {
-      "url": "https://msmeonline.tn.gov.in/megp/pdf/MEGP_349.pdf",
+      "url": "https://www.msmeonline.tn.gov.in/incentives/quality_certification.php",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://www.msmeonline.tn.gov.in/incentives/html_cye_stamp.php",
+      "url": "https://msmeonline.tn.gov.in/megp/megp_flow_chart.php",
       "status": 200,
       "outcome": "ok"
     },
     {
       "url": "https://msmeonline.tn.gov.in/needs/needs_desc.php",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://msmeonline.tn.gov.in/megp/pdf/MEGP_349.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.msmeonline.tn.gov.in/ammaskill/pdf/MSME_skill_training_scheme.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -21745,12 +21739,12 @@
       "note": "domain does not resolve"
     },
     {
-      "url": "https://www.msmeonline.tn.gov.in/incentives/stamp_duty.php",
+      "url": "https://www.msmeonline.tn.gov.in/ammaskill/pdf/MSME_skill_flow.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://www.msmeonline.tn.gov.in/incentives/patent_trade.php",
+      "url": "https://www.msmeonline.tn.gov.in/incentives/html_cye_stamp.php",
       "status": 200,
       "outcome": "ok"
     },
@@ -21760,42 +21754,12 @@
       "outcome": "ok"
     },
     {
-      "url": "https://www.msmeonline.tn.gov.in/incentives/pdf/msmi_guidlines.pdf",
+      "url": "https://dic.py.gov.in/training",
       "status": 200,
       "outcome": "ok"
-    },
-    {
-      "url": "https://www.msmeonline.tn.gov.in/incentives/dea_sub.php?id=New%20Application",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://fisheries.py.gov.in/contact-us",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://www.msmeonline.tn.gov.in/incentives/payroll.php",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://artandculture.tn.gov.in/oviya-nunkalai-kuzhu-schemes",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://cms.tn.gov.in/sites/default/files/documents/wda_e_cc_2022_23.pdf",
-      "status": 404,
-      "outcome": "broken"
     },
     {
       "url": "https://dic.py.gov.in/development-of-handicrafts",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://dic.py.gov.in/training",
       "status": 200,
       "outcome": "ok"
     },
@@ -21805,7 +21769,12 @@
       "outcome": "ok"
     },
     {
-      "url": "https://www.msmeonline.tn.gov.in/incentives/sme_exc.php",
+      "url": "https://cms.tn.gov.in/sites/default/files/documents/wda_e_cc_2022_23.pdf",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://www.msmeonline.tn.gov.in/incentives/pdf/msmi_guidlines.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -21815,7 +21784,12 @@
       "outcome": "ok"
     },
     {
-      "url": "http://www.ukbvvn.org.in/frmJeevikaAvsarProtsahanYojna.html#",
+      "url": "https://www.msmeonline.tn.gov.in/incentives/payroll.php",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.msmeonline.tn.gov.in/incentives/dea_sub.php?id=New%20Application",
       "status": 200,
       "outcome": "ok"
     },
@@ -21832,12 +21806,37 @@
       "note": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
     },
     {
+      "url": "http://www.ukbvvn.org.in/frmJeevikaAvsarProtsahanYojna.html#",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "http://www.ukbvvn.org.in/frmJeevikaAvsarProtsahanYojna.html",
       "status": 200,
       "outcome": "ok"
     },
     {
       "url": "http://www.ukbvvn.org.in/frmSCSTSelfEmployment.html",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.msmeonline.tn.gov.in/incentives/stamp_duty.php",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://cooperative.uk.gov.in/scheme/deendayal-upadhay-sahkarita-kisan-kalyan-yojana/",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.msmeonline.tn.gov.in/incentives/patent_trade.php",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.msmeonline.tn.gov.in/incentives/sme_exc.php",
       "status": 200,
       "outcome": "ok"
     },
@@ -21857,6 +21856,21 @@
       "outcome": "ok"
     },
     {
+      "url": "https://cooperative.uk.gov.in/scheme/pradhan-mantri-gram-sadak-yojana/",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://cooperative.uk.gov.in/scheme/kasturba-gandhi-balika-vidyalaya/",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://labour.tripura.gov.in/sites/default/files/2024-05/Self-Certification%20Scheme-%20under%20various%20Labour%20Laws.pdf",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
       "url": "https://investuttarakhand.uk.gov.in/themes/new_investuk/img/faq/MSME_Policy_2023_V1_FAQ.pdf",
       "status": 200,
       "outcome": "ok"
@@ -21872,37 +21886,12 @@
       "outcome": "ok"
     },
     {
-      "url": "https://labour.tripura.gov.in/sites/default/files/2024-05/Self-Certification%20Scheme-%20under%20various%20Labour%20Laws.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://investuttarakhand.uk.gov.in/themes/backend/acts/act_hindi1725277972.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
       "url": "https://startuputtarakhand.uk.gov.in/attachments/16831085833.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://cooperative.uk.gov.in/scheme/deendayal-upadhay-sahkarita-kisan-kalyan-yojana/",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://cooperative.uk.gov.in/scheme/kasturba-gandhi-balika-vidyalaya/",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://cooperative.uk.gov.in/scheme/pradhan-mantri-gram-sadak-yojana/",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "http://www.ukvib.org/details.php?pgID=sb_9",
+      "url": "https://investuttarakhand.uk.gov.in/themes/backend/acts/act_hindi1725277972.pdf",
       "status": 200,
       "outcome": "ok"
     },
@@ -21923,7 +21912,34 @@
       "outcome": "ok"
     },
     {
+      "url": "https://silpasathi.wb.gov.in/read-bytea-file-all/aWQ%3D/MTU5/NDQ%3D/ZW9kYl9zdGF0aWNfcGFnZV9wZGZfbWFuYWdl/cGRmX2NvbnRlbnQ%3D/MDFfMTU0M19tc21ldF8xODAxMV8yMjA3MjAyMF9jb21wcmVzc2VkLnBkZg%3D%3D",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
+    },
+    {
       "url": "https://uttarakhandtourism.gov.in/",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://silpasathi.wb.gov.in/read-bytea-file-all/aWQ%3D/MjE1/NDQ%3D/ZW9kYl9zdGF0aWNfcGFnZV9wZGZfbWFuYWdl/cGRmX2NvbnRlbnQ%3D/ODItTVNNRSBJbmNlbnRpdmVzLXVzZXItbWFudWFsLnBkZg%3D%3D",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
+    },
+    {
+      "url": "http://www.ukvib.org/details.php?pgID=sb_9",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://employmentbankwb.gov.in/welfare_board.php",
+      "status": 404,
+      "outcome": "broken"
+    },
+    {
+      "url": "https://startuputtarakhand.uk.gov.in/",
       "status": 200,
       "outcome": "ok"
     },
@@ -21938,50 +21954,19 @@
       "outcome": "ok"
     },
     {
-      "url": "https://startuputtarakhand.uk.gov.in/",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
-      "url": "https://www.bizbuddy.tn.gov.in/#/home",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://silpasathi.wb.gov.in/read-bytea-file-all/aWQ%3D/MjE1/NDQ%3D/ZW9kYl9zdGF0aWNfcGFnZV9wZGZfbWFuYWdl/cGRmX2NvbnRlbnQ%3D/ODItTVNNRSBJbmNlbnRpdmVzLXVzZXItbWFudWFsLnBkZg%3D%3D",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
-    },
-    {
-      "url": "https://silpasathi.wb.gov.in/read-bytea-file-all/aWQ%3D/MTU5/NDQ%3D/ZW9kYl9zdGF0aWNfcGFnZV9wZGZfbWFuYWdl/cGRmX2NvbnRlbnQ%3D/MDFfMTU0M19tc21ldF8xODAxMV8yMjA3MjAyMF9jb21wcmVzc2VkLnBkZg%3D%3D",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
-    },
-    {
       "url": "https://saip.myenterprisewb.in/files/contents/saip2020_2_amendmnt.pdf",
       "status": 200,
       "outcome": "ok"
     },
     {
-      "url": "https://wblabour.gov.in/building-and-other-construction-workers-welfare-board",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
+      "url": "https://saip.myenterprisewb.in/FAQ.html",
+      "status": 200,
+      "outcome": "ok"
     },
     {
-      "url": "https://wblc.gov.in/sites/default/files/ckfinder/userfiles/images/BOCW.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://textiles.wb.gov.in/assets/New_PUBLICATION_OF_WBTIS_2022.pdf",
-      "status": 503,
-      "outcome": "unreachable",
-      "note": "non-2xx (often bot blocking on gov sites)"
+      "url": "https://saip.myenterprisewb.in/files/contents/user_manual/saip_2020_form-i_um.pdf",
+      "status": 200,
+      "outcome": "ok"
     },
     {
       "url": "https://westbengalincentive21.wb.gov.in/files/contents/notification_wbis_2021.pdf",
@@ -21990,20 +21975,10 @@
       "note": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
     },
     {
-      "url": "https://saip.myenterprisewb.in/files/contents/user_manual/saip_2020_form-i_um.pdf",
-      "status": 200,
-      "outcome": "ok"
-    },
-    {
       "url": "https://silpasathi.wb.gov.in/read-bytea-file-all/aWQ%3D/MjEy/NDQ%3D/ZW9kYl9zdGF0aWNfcGFnZV9wZGZfbWFuYWdl/cGRmX2NvbnRlbnQ%3D/MTAwLVRvdXJpc20gSW5jZW50aXZlcyhSZWdpc3RyYXRpb24pLXVzZXItbWFudWFsLnBkZg%3D%3D",
       "status": null,
       "outcome": "unreachable",
       "note": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
-    },
-    {
-      "url": "https://saip.myenterprisewb.in/FAQ.html",
-      "status": 200,
-      "outcome": "ok"
     },
     {
       "url": "https://westbengalincentive21.wb.gov.in/FAQ.html",
@@ -22024,6 +21999,47 @@
       "note": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
     },
     {
+      "url": "https://wb.gov.in/government-schemes-details-gatidhara.aspx",
+      "status": 200,
+      "outcome": "ok"
+    },
+    {
+      "url": "https://www.bizbuddy.tn.gov.in/#/home",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://textiles.wb.gov.in/assets/New_PUBLICATION_OF_WBTIS_2022.pdf",
+      "status": 503,
+      "outcome": "unreachable",
+      "note": "non-2xx (often bot blocking on gov sites)"
+    },
+    {
+      "url": "https://wbmsme.gov.in/sites/all/themes/anonymous/pdf/FORMBengla.jpg",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://wblc.gov.in/sites/default/files/ckfinder/userfiles/images/BOCW.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://wblabour.gov.in/building-and-other-construction-workers-welfare-board",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://wbmsme.gov.in/sites/all/themes/anonymous/pdf/SAR_706_Micro_Small_Deptt._No._18011_MSMT.pdf",
+      "status": null,
+      "outcome": "unreachable",
+      "note": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
       "url": "https://wbmsme.gov.in/karmasathi",
       "status": null,
       "outcome": "unreachable",
@@ -22036,32 +22052,10 @@
       "note": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
-      "url": "https://employmentbankwb.gov.in/welfare_board.php",
-      "status": 404,
-      "outcome": "broken"
-    },
-    {
-      "url": "https://wbmsme.gov.in/sites/all/themes/anonymous/pdf/SAR_706_Micro_Small_Deptt._No._18011_MSMT.pdf",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://wbmsme.gov.in/sites/all/themes/anonymous/pdf/FORMBengla.jpg",
-      "status": null,
-      "outcome": "unreachable",
-      "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
       "url": "https://wbmsme.gov.in/sites/default/files/cms/circularpdf/1709828650Notification%20for%20West%20Bengal%20Artisans%20Financial%20Benefit%20Scheme%202024.pdf",
       "status": null,
       "outcome": "unreachable",
       "note": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "https://wb.gov.in/government-schemes-details-gatidhara.aspx",
-      "status": 200,
-      "outcome": "ok"
     },
     {
       "url": "https://wbmsme.gov.in/sites/default/files/cms/circularpdf/1709829549NOTIFICATION%20No.%201001-MSMET%20dt.%207.3.2024.pdf",

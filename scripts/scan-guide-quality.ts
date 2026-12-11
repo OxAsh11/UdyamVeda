@@ -129,6 +129,47 @@ for (const g of ALL_GUIDES) for (const r of g.references) if (brokenUrls.has(r.u
   findings.push({ path: guidePath(g), guide: g.shortName, rule: 'broken-reference', severity: 'error', detail: `${r.url} (${l.status ?? l.note})` })
 }
 
+// Verification-due notices (rendered on the guide page, never noindexed):
+// a guide qualifies when the source text gives an end/close date in a past
+// year, or when its primary "Official source" link is dead (404/410/no DNS).
+// Timeouts and bot-blocks are inconclusive and never qualify. Only written
+// on a --links run, so a text-only run cannot silently drop link evidence.
+const STALE_DATE = /\b(?:last date|deadline|closes?|apply (?:by|before)|till|until|valid up ?to|in force (?:till|until))\b[^.]{0,40}\b(20(?:1\d|2[0-5]))\b/i
+function endDateQuotes(guide: EnrichedGuide): string[] {
+  const sentences = strings({ ...guide, references: [], faqs: guide.faqs.map(f => f.answer) })
+    .flatMap(t => t.split(/(?<=[.!?])\s+/))
+    .map(t => t.replace(/^Source listing:\s*/i, '').replace(/\s*[—-]\s*confirm the current window.*$/i, '').replace(/\s+/g, ' ').trim())
+    .filter(t => STALE_DATE.test(t))
+    .map(t => {
+      if (t.length <= 220) return t
+      // Keep the date in view: cut from shortly before the matched clause.
+      const at = t.search(STALE_DATE)
+      const start = Math.max(0, at - 60)
+      const clipped = t.slice(start, start + 217).trim()
+      return `${start > 0 ? '…' : ''}${clipped}${start + 217 < t.length ? '…' : ''}`
+    })
+  return [...new Set(sentences)].slice(0, 2)
+}
+if (withLinks) {
+  const checkedOn = new Date().toISOString().slice(0, 10)
+  const due: Record<string, { checkedOn: string; endDateQuotes?: string[]; deadOfficialLink?: string; deadLinks: number; totalLinks: number }> = {}
+  for (const g of ALL_GUIDES) {
+    const quotes = endDateQuotes(g)
+    const primary = g.references[0]?.url
+    const deadOfficialLink = primary && brokenUrls.has(primary) ? primary : undefined
+    if (!quotes.length && !deadOfficialLink) continue
+    due[guidePath(g)] = {
+      checkedOn,
+      ...(quotes.length ? { endDateQuotes: quotes } : {}),
+      ...(deadOfficialLink ? { deadOfficialLink } : {}),
+      deadLinks: g.references.filter(r => brokenUrls.has(r.url)).length,
+      totalLinks: g.references.length,
+    }
+  }
+  writeFileSync('src/lib/enriched/verification-due.json', JSON.stringify(due, null, 2) + '\n')
+  console.log(`verification-due: ${Object.keys(due).length} guides (end date passed: ${Object.values(due).filter(d => d.endDateQuotes).length}, dead official link: ${Object.values(due).filter(d => d.deadOfficialLink).length})`)
+}
+
 const byRule = new Map<string, Finding[]>()
 for (const f of findings) byRule.set(f.rule, [...(byRule.get(f.rule) ?? []), f])
 const affected = new Set(findings.filter(f => f.severity === 'error').map(f => f.path))
