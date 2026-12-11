@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createClient } from '@/lib/supabase/server'
+import { createPublicReadClient } from '@/lib/supabase/public'
 import { WINDOW_FALLBACK } from '../display'
 import { AUTHORITY_FALLBACK, BENEFIT_FALLBACK, DESCRIPTION_FALLBACK, getPublishedOpportunity, PROCESSING_FALLBACK } from '../published'
 
-vi.mock('@/lib/supabase/server', () => ({ createClient: vi.fn() }))
+// Public catalog reads go through the cookie-free client so the routes
+// stay prerenderable; mock that, not the cookie-bound server client.
+vi.mock('@/lib/supabase/public', () => ({ createPublicReadClient: vi.fn() }))
 vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: vi.fn() }))
 
 const full: Record<string, unknown> = {
@@ -32,7 +34,7 @@ function clientFor(rows: Record<string, unknown>) {
       }
       return builder
     },
-  } as unknown as Awaited<ReturnType<typeof createClient>>
+  } as unknown as ReturnType<typeof createPublicReadClient>
 }
 
 afterEach(() => {
@@ -41,7 +43,7 @@ afterEach(() => {
 
 describe('the source label of a scheme', () => {
   it('always begins "Official source", even when unreviewed records are being shown', async () => {
-    vi.mocked(createClient).mockResolvedValue(clientFor(full))
+    vi.mocked(createPublicReadClient).mockReturnValue(clientFor(full))
     for (const beta of ['false', 'true']) {
       vi.stubEnv('CATALOG_RESEARCH_BETA', beta)
       const opportunity = await getPublishedOpportunity('a-scheme')
@@ -54,7 +56,7 @@ describe('the fixed words a thin record falls back to', () => {
   // The scheme page hides these instead of showing them as if they were the record's own words, so
   // the page and the record must read the same strings: the page imports them, never copies them.
   it('are the ones a record with nothing to say really gets', async () => {
-    vi.mocked(createClient).mockResolvedValue(clientFor(thin))
+    vi.mocked(createPublicReadClient).mockReturnValue(clientFor(thin))
     const opportunity = await getPublishedOpportunity('a-scheme')
     expect(opportunity).toMatchObject({
       authority: AUTHORITY_FALLBACK,
@@ -66,7 +68,7 @@ describe('the fixed words a thin record falls back to', () => {
   })
 
   it('are not what a record that does say something gets', async () => {
-    vi.mocked(createClient).mockResolvedValue(clientFor(full))
+    vi.mocked(createPublicReadClient).mockReturnValue(clientFor(full))
     const opportunity = await getPublishedOpportunity('a-scheme')
     expect(opportunity?.authority).not.toBe(AUTHORITY_FALLBACK)
     expect(opportunity?.description).not.toBe(DESCRIPTION_FALLBACK)

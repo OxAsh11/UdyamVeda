@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Clock3, FileText, Landmark, ShieldCheck } from 'lucide-react'
@@ -16,11 +17,27 @@ import { EnrichedGuideArticle } from '@/components/marketing/enriched-guide-arti
 import { guideCanonicalPath } from '@/lib/enriched/pilot-guides'
 import { findGuide } from '@/lib/enriched/guides'
 
-export const revalidate = 300
+// Scheme text changes on review, not by the minute; an hour keeps crawlers
+// on CDN-cached HTML instead of re-triggering a render every 5 minutes
+// across ~1,900 URLs. Publishing still lands within one window.
+export const revalidate = 3600
 
 type PageProps = { params: Promise<{ scope: string; authority: string; scheme: string }> }
 
-async function resolveRecord({ scope, authority, scheme }: { scope: string; authority: string; scheme: string }) {
+// NOTE: generateStaticParams is deliberately NOT used here yet. Prerendering
+// all ~1,900 scheme + guide URLs is the right end state, but resolveRecord
+// below calls searchPublishedOpportunities(), which fetches the WHOLE
+// 1,094-record catalog on every page (and the related-schemes block fetches
+// it again). At build that is ~1,900 full-catalog reads and every page
+// exceeds the 60s limit. Fix that N+1 first, then add generateStaticParams
+// back. Until then these render on demand and are ISR-cached per the
+// revalidate above, which is what the crawlability fix needed.
+/**
+ * `cache()` dedupes this within a request: generateMetadata and the page body
+ * both resolve the same record, and these are Supabase calls rather than
+ * `fetch`, so nothing else would collapse them.
+ */
+const resolveRecord = cache(async function resolveRecord({ scope, authority, scheme }: { scope: string; authority: string; scheme: string }) {
   const requested = `/schemes/${scope}/${authority}/${scheme}`
   const direct = await getPublishedOpportunity(scheme)
   if (direct) {
@@ -44,7 +61,7 @@ async function resolveRecord({ scope, authority, scheme }: { scope: string; auth
   }
   const detail = await getPublishedOpportunity(found.id)
   return { record: detail, redirectTo: null as string | null }
-}
+})
 
 export async function generateMetadata({ params }: PageProps) {
   const p = await params

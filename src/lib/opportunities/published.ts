@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server'
+import { createPublicReadClient } from '@/lib/supabase/public'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { verificationStatusFor } from './freshness'
 import { isInternalNote, windowLabel } from './display'
@@ -103,8 +103,6 @@ function catalogStatuses() {
 }
 
 async function createCatalogReadClient() {
-  const sessionClient = await createClient()
-
   // Research Beta is an explicitly labelled, read-only server path. The
   // public Supabase policies intentionally expose approved rows only, so the
   // server uses the service-role client to read in_review rows when this mode
@@ -114,7 +112,12 @@ async function createCatalogReadClient() {
     return createAdminClient()
   }
 
-  return sessionClient
+  // Cookie-free anon client: the catalog read is public data, and touching
+  // cookies() here would opt every public scheme/guide/hub URL into dynamic
+  // rendering (shipping `no-store` and killing ISR + CDN caching). RLS scopes
+  // anon to published rows, so the result is identical for anonymous
+  // visitors and crawlers. See src/lib/supabase/public.ts.
+  return createPublicReadClient()
 }
 
 async function fallbackCatalog(query?: string, type?: string, coverage?: string, limit?: number): Promise<PublishedCatalogResult> {

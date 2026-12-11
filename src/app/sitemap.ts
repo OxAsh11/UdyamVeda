@@ -12,7 +12,13 @@ import { ALL_GUIDES, guidePath } from '@/lib/enriched/guides'
 // searchPublishedOpportunities reads via cookies(), so this route renders
 // per-request rather than at build time — fresh scheme URLs appear within
 // one revalidate window of publication.
-export const revalidate = 3600
+// Rendered per request, never prerendered at build. This route now throws
+// when the catalog is unavailable (see the guard below), and prerendering it
+// would turn a transient Supabase outage into a failed deploy. A sitemap is
+// fetched by crawlers, not users, so computing it per request is cheap; and
+// at runtime a 5xx is exactly right — Google retries and keeps the last good
+// copy instead of being told 1,000+ URLs vanished.
+export const dynamic = 'force-dynamic'
 
 const STATIC_ROUTES: Array<{ path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }> = [
   { path: '/', priority: 1, changeFrequency: 'weekly' },
@@ -69,8 +75,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   }
 
-  try {
+  // Do NOT swallow a catalog failure here. searchPublishedOpportunities
+  // catches internally and returns `availability: 'unavailable'` with no
+  // items rather than throwing, so a transient Supabase blip used to emit a
+  // 200 sitemap that had silently lost every scheme and hub URL (~1,100 of
+  // them). Telling a crawler those URLs are gone is far worse than briefly
+  // serving no sitemap: on a 5xx, Google retries and keeps the last good
+  // copy.
+  {
     const catalog = await searchPublishedOpportunities()
+    if (catalog.availability === 'unavailable') {
+      throw new Error(
+        `sitemap: catalog unavailable (source: ${catalog.source}) — refusing to emit a sitemap missing every scheme and hub URL`,
+      )
+    }
     for (const record of catalog.items) {
       entries.push({
         url: absoluteUrl(schemeCanonicalPath(record)),
@@ -94,8 +112,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.7,
       })
     }
-  } catch {
-    // Sitemap still ships static + resource URLs if the catalog is unreachable.
   }
 
   // Guide-only hubs (states/authorities with guides but no curated records).
