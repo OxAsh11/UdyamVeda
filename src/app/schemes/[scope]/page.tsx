@@ -13,7 +13,19 @@ import { OPPORTUNITY_GROUPS } from '@/lib/opportunities/taxonomy'
 import { guideCanonicalPath } from '@/lib/enriched/pilot-guides'
 import { guidesForScope } from '@/lib/enriched/guides'
 
-export const revalidate = 300
+export const revalidate = 3600
+
+/**
+ * Empty on purpose. Per the Next 16 docs, a dynamic segment must export
+ * generateStaticParams (or force-static) to be ISR-cached at runtime;
+ * without it every visit is a fresh server render, cookies or not.
+ * Returning [] renders nothing at build (so no full-catalog reads that time
+ * out) and caches each path on its first visit for `revalidate` seconds.
+ */
+export async function generateStaticParams() {
+  return []
+}
+
 
 type PageProps = { params: Promise<{ scope: string }> }
 

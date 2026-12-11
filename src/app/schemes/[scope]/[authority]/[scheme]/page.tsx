@@ -22,16 +22,24 @@ import { findGuide } from '@/lib/enriched/guides'
 // across ~1,900 URLs. Publishing still lands within one window.
 export const revalidate = 3600
 
+/**
+ * Empty on purpose. Per the Next 16 docs, a dynamic segment must export
+ * generateStaticParams (or force-static) to be ISR-cached at runtime;
+ * without it every visit is a fresh server render, cookies or not.
+ * Returning [] renders nothing at build (so no full-catalog reads that time
+ * out) and caches each path on its first visit for `revalidate` seconds.
+ */
+export async function generateStaticParams() {
+  return []
+}
+
+
 type PageProps = { params: Promise<{ scope: string; authority: string; scheme: string }> }
 
-// NOTE: generateStaticParams is deliberately NOT used here yet. Prerendering
-// all ~1,900 scheme + guide URLs is the right end state, but resolveRecord
-// below calls searchPublishedOpportunities(), which fetches the WHOLE
-// 272-record published catalog (5 PostgREST round trips) on every page (and the related-schemes block fetches
-// it again). At build that is ~1,900 full-catalog reads and every page
-// exceeds the 60s limit. Fix that N+1 first, then add generateStaticParams
-// back. Until then these render on demand and are ISR-cached per the
-// revalidate above, which is what the crawlability fix needed.
+// Prerendering every URL at BUILD is still blocked on the full-catalog read
+// in resolveRecord (issue C3: 5 PostgREST round trips per page). The empty
+// generateStaticParams above sidesteps that: nothing renders at build, and
+// each URL is ISR-cached on its first visit.
 /**
  * `cache()` dedupes this within a request: generateMetadata and the page body
  * both resolve the same record, and these are Supabase calls rather than
