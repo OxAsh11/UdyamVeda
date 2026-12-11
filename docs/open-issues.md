@@ -20,8 +20,8 @@ the Severity column, not by the code.
 | --- | --- | --- | --- |
 | **C1** | Public SEO surface was dynamically rendered and uncacheable | FIXED 11 Dec | P0 |
 | **C2** | Sitemap silently dropped every scheme and hub URL on a catalog blip | FIXED 11 Dec | P0 |
-| **C3** | Every scheme and guide page fetches the whole catalog, twice | OPEN | P1 |
-| **C4** | No `generateStaticParams` on any public dynamic route | FIXED 11 Dec (runtime ISR; build-time prerender still needs C3) | P1 |
+| **C3** | Every scheme and guide page fetches the whole catalog, twice | FIXED 11 Dec — shared data cache, 1h, tag `published-catalog` | P1 |
+| **C4** | No `generateStaticParams` on any public dynamic route | FIXED 11 Dec (runtime ISR); build-time prerender now unblocked by C3 | P1 |
 | **C5** | Guide pages hit the database they do not need | FIXED 11 Dec (4s deadline) | P2 |
 | **C6** | `revalidate` was 300 across the SEO surface | FIXED 11 Dec | P2 |
 | **D1** | `authorities` RLS omits two statuses that `opportunities` allows | OPEN | P1 |
@@ -120,7 +120,18 @@ Fix applied: `src/app/sitemap.ts` now checks `availability` and throws, and is
 transient outage into a failed deploy. A 5xx makes Google retry and keep the
 last good copy.
 
-### C3 · Every scheme and guide page fetches the whole catalog, twice — `OPEN` · P1
+### C3 · Every scheme and guide page fetches the whole catalog, twice — `FIXED` · P1
+
+**Fixed 11 Dec 2026.** The unfiltered `searchPublishedOpportunities()` now
+goes through `unstable_cache` (key `published-catalog/v1`, revalidate 3600 s,
+tag `PUBLISHED_CATALOG_TAG`). Only an available result is stored; an outage
+throws inside the cached function so the next caller retries. Filtered and
+limited reads bypass it. Measured locally on a production build: first page
+3.2 s (pays the ~2 s catalog read), next hub page 0.18 s. Payload 378 KB,
+under the 2 MB data-cache item limit. Each route bundle gets its own entry
+(Next keys on the compiled function text), so the sitemap holds a second copy:
+at most one read per bundle per hour. After a catalog migration, pages show
+the change within the hour, or call `revalidateTag('published-catalog')`.
 
 `resolveRecord` calls `searchPublishedOpportunities()` with no filter, and the
 related-schemes block in

@@ -4,6 +4,7 @@ import { verificationStatusFor } from './freshness'
 import { isInternalNote, windowLabel } from './display'
 import type { OpportunityDetail, OpportunitySummary, OpportunityType } from './types'
 import { schemePathInfo } from './canonical-path'
+import { unstable_cache } from 'next/cache'
 
 type DatabaseOpportunity = {
   id: string
@@ -236,7 +237,59 @@ function mapPublishedOpportunity(
   }
 }
 
+// --- Shared cache for the full catalog read (C3) ---------------------------
+// Every public scheme, guide, hub and category page, plus the sitemap, reads
+// the whole published catalog (272 rows, ~380 KB, 5 PostgREST round trips,
+// ~2 s). Uncached, a build or a burst of crawler hits repeats that per page.
+// The no-argument read is identical for every caller, so it goes through
+// Next's data cache: read once, reused across requests, pages and builds,
+// refreshed hourly (matching the pages' ISR window) or on demand with
+// revalidateTag(PUBLISHED_CATALOG_TAG).
+//
+// Only an *available* result is cached: an outage throws inside the cached
+// function, so nothing is stored and the next caller retries.
+export const PUBLISHED_CATALOG_TAG = 'published-catalog'
+const CATALOG_CACHE_SECONDS = 3600
+const UNAVAILABLE = Symbol('catalog-unavailable')
+
+type UnavailableSignal = { [UNAVAILABLE]: PublishedCatalogResult }
+
+const readFullCatalogCached = unstable_cache(
+  // researchBeta is an argument so the two modes never share an entry.
+  async (_researchBeta: boolean): Promise<PublishedCatalogResult> => {
+    const result = await readPublishedCatalog()
+    if (result.availability !== 'available') throw { [UNAVAILABLE]: result } satisfies UnavailableSignal
+    return result
+  },
+  ['published-catalog', 'v1'],
+  { revalidate: CATALOG_CACHE_SECONDS, tags: [PUBLISHED_CATALOG_TAG] },
+)
+
+function isUnavailableSignal(error: unknown): error is UnavailableSignal {
+  return typeof error === 'object' && error !== null && UNAVAILABLE in error
+}
+
+/** unstable_cache needs Next's incremental cache; scripts and tests run without it. */
+function isMissingIncrementalCache(error: unknown): boolean {
+  return error instanceof Error && error.message.includes('incrementalCache missing')
+}
+
+async function readFullCatalog(): Promise<PublishedCatalogResult> {
+  try {
+    return await readFullCatalogCached(researchBetaEnabled())
+  } catch (error) {
+    if (isUnavailableSignal(error)) return error[UNAVAILABLE]
+    if (isMissingIncrementalCache(error)) return readPublishedCatalog()
+    return fallbackCatalog()
+  }
+}
+
 export async function searchPublishedOpportunities(query?: string, type?: string, coverage?: string, limit?: number) {
+  const unfiltered = !query?.trim() && (!type || type === 'all') && (!coverage || coverage === 'all') && !boundedLimit(limit)
+  return unfiltered ? readFullCatalog() : readPublishedCatalog(query, type, coverage, limit)
+}
+
+async function readPublishedCatalog(query?: string, type?: string, coverage?: string, limit?: number): Promise<PublishedCatalogResult> {
   try {
     const supabase = await createCatalogReadClient()
     const resultLimit = boundedLimit(limit)
