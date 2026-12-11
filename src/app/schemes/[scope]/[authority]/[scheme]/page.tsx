@@ -27,7 +27,7 @@ type PageProps = { params: Promise<{ scope: string; authority: string; scheme: s
 // NOTE: generateStaticParams is deliberately NOT used here yet. Prerendering
 // all ~1,900 scheme + guide URLs is the right end state, but resolveRecord
 // below calls searchPublishedOpportunities(), which fetches the WHOLE
-// 1,094-record catalog on every page (and the related-schemes block fetches
+// 272-record published catalog (5 PostgREST round trips) on every page (and the related-schemes block fetches
 // it again). At build that is ~1,900 full-catalog reads and every page
 // exceeds the 60s limit. Fix that N+1 first, then add generateStaticParams
 // back. Until then these render on demand and are ISR-cached per the
@@ -63,9 +63,37 @@ const resolveRecord = cache(async function resolveRecord({ scope, authority, sch
   return { record: detail, redirectTo: null as string | null }
 })
 
+type Resolved = { record: Awaited<ReturnType<typeof getPublishedOpportunity>>; redirectTo: string | null }
+
+// How long a GUIDE page waits on the catalog before giving up on it.
+const GUIDE_CATALOG_DEADLINE_MS = 4000
+
+/**
+ * The page-level resolver. For a URL that has a committed guide (822 of
+ * them, all in JSON), the catalog is consulted only so a reviewed record on
+ * the same URL keeps precedence — but it is given a deadline. If Supabase is
+ * slow or down, the guide is served instead of the page hanging until the
+ * 60s function limit and returning zero bytes to the crawler, which is what
+ * happened on 11 Dec. Non-guide URLs behave exactly as before.
+ */
+const resolveForPage = cache(async function resolveForPage(p: { scope: string; authority: string; scheme: string }): Promise<Resolved> {
+  const guide = findGuide(`/schemes/${p.scope}/${p.authority}/${p.scheme}`)
+  if (!guide) return resolveRecord(p)
+  const fallback: Resolved = { record: null, redirectTo: null }
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const deadline = new Promise<Resolved>(resolve => {
+    timer = setTimeout(() => resolve(fallback), GUIDE_CATALOG_DEADLINE_MS)
+  })
+  try {
+    return await Promise.race([resolveRecord(p).catch(() => fallback), deadline])
+  } finally {
+    if (timer) clearTimeout(timer)
+  }
+})
+
 export async function generateMetadata({ params }: PageProps) {
   const p = await params
-  const resolved = await resolveRecord(p)
+  const resolved = await resolveForPage(p)
   const record = resolved.record
   if (!record) {
     const guide = findGuide(`/schemes/${p.scope}/${p.authority}/${p.scheme}`)
@@ -96,7 +124,7 @@ function asTextArray(value: unknown): string[] {
 
 export default async function SchemeDetailPage({ params }: PageProps) {
   const p = await params
-  const resolved = await resolveRecord(p)
+  const resolved = await resolveForPage(p)
   if (!resolved.record) {
     // Phase 3 enriched pilot guides share the same canonical URL space;
     // reviewed catalog records above always take precedence.
