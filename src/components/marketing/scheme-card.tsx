@@ -4,6 +4,7 @@ import { BENEFIT_TYPE_LABELS, OPPORTUNITY_GROUPS, opportunityGroup } from '@/lib
 import { schemeCanonicalPath } from '@/lib/opportunities/canonical-path'
 import { humanize } from '@/lib/opportunities/display'
 import type { OpportunitySummary } from '@/lib/opportunities/types'
+import { guidePath, type EnrichedGuide } from '@/lib/enriched/guides'
 
 export function statusBadge(status: OpportunitySummary['status']) {
   if (status === 'active') return { label: 'Open', tone: 'open' }
@@ -46,3 +47,28 @@ export function SchemeCard({ record }: { record: OpportunitySummary }) {
     </article>
   )
 }
+
+export function GuideCard({ guide }: { guide: EnrichedGuide }) {
+  return (
+    <article className='vv-resource-card vv-scheme-card vv-scheme-open'>
+      <div className='vv-resource-card-top'>
+        <span className='vv-card-type'>{guide.categoryLabel}</span>
+        <span className='vv-scheme-badge vv-scheme-badge-open'>In-depth guide</span>
+      </div>
+      <Link href={guidePath(guide)} className='vv-card-title'>{guide.shortName}</Link>
+      <p className='vv-card-summary'>{guide.summary}</p>
+      <div className='vv-card-tags'>
+        <span>{guide.applicationMode}</span>
+        <span>{guide.scopeLabel}</span>
+      </div>
+      <div className='vv-card-meta'>
+        <span><Landmark size={13} /> {guide.authorityLabel}</span>
+      </div>
+      <div className='vv-card-source'>
+        <span className='vv-source-dot' />
+        Explained from official source listing
+      </div>
+    </article>
+  )
+}
+
