@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cadenceWindowMs, isSourceDue } from '../cadence'
+import { MAX_SOURCES_PER_RUN, cadenceWindowMs, isSourceDue, selectDueSources } from '../cadence'
 
 const NOW = new Date('2026-12-09T02:00:00Z')
 const daysAgo = (days: number) => new Date(NOW.getTime() - days * 24 * 60 * 60 * 1000).toISOString()
@@ -51,5 +51,41 @@ describe('isSourceDue', () => {
   it('treats unknown cadence as monthly', () => {
     expect(isSourceDue(daysAgo(10), 'whenever', NOW)).toBe(false)
     expect(isSourceDue(daysAgo(40), null, NOW)).toBe(true)
+  })
+})
+
+describe('selectDueSources', () => {
+  const row = (id: string, last: string | null) => ({ id, last_checked_at: last })
+
+  it('caps a large never-checked bucket at MAX_SOURCES_PER_RUN', () => {
+    const bucket = Array.from({ length: 436 }, (_, i) => row('s' + i, null))
+    const { selected, dueTotal } = selectDueSources(bucket, 'weekly', NOW)
+    expect(MAX_SOURCES_PER_RUN).toBe(50)
+    expect(dueTotal).toBe(436)
+    expect(selected).toHaveLength(50)
+    expect(selected[0].id).toBe('s0')
+  })
+
+  it('puts never-checked first, then oldest-checked, and skips sources not due', () => {
+    const sources = [
+      row('fresh', daysAgo(1)),
+      row('old', daysAgo(40)),
+      row('never', null),
+      row('older', daysAgo(90)),
+      row('bad-date', 'not-a-date'),
+    ]
+    const { selected, dueTotal } = selectDueSources(sources, 'weekly', NOW, 10)
+    expect(dueTotal).toBe(4)
+    expect(selected.map(s => s.id)).toEqual(['never', 'bad-date', 'older', 'old'])
+  })
+
+  it('honours an explicit limit, including zero', () => {
+    const sources = [row('a', null), row('b', null), row('c', null)]
+    expect(selectDueSources(sources, 'daily', NOW, 2).selected.map(s => s.id)).toEqual(['a', 'b'])
+    expect(selectDueSources(sources, 'daily', NOW, 0).selected).toEqual([])
+  })
+
+  it('returns nothing when nothing is due', () => {
+    expect(selectDueSources([row('a', daysAgo(1))], 'weekly', NOW)).toEqual({ selected: [], dueTotal: 0 })
   })
 })

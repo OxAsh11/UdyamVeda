@@ -6,7 +6,7 @@ import { extractOpportunityDrafts, extractionModel } from './extractor'
 import { validateOpportunityDraft } from '@/lib/opportunities/validation'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { stablePayloadHash } from './idempotency'
-import { isSourceDue } from './cadence'
+import { selectDueSources } from './cadence'
 
 function textValue(value: unknown) {
   return typeof value === 'string' && value.trim() ? value.trim() : null
@@ -339,17 +339,20 @@ async function queueSourcesForCadence(cadence: string) {
     .eq('cadence', cadence)
   if (error) throw new Error('Unable to load ' + cadence + ' catalog sources: ' + error.message)
   // Only queue sources whose last recorded check is older than the cadence
-  // window (or never recorded). Without this, every cycle re-scrapes the
-  // entire cadence bucket and burns provider credits for no signal.
-  const now = new Date()
-  const due = (sources ?? []).filter(source => isSourceDue(source.last_checked_at, cadence, now))
-  if (!due.length) return { cadence, queued: 0, skippedNotDue: sources?.length ?? 0, eventIds: [] as string[] }
+  // window (or never recorded), never-checked and oldest first, and at most
+  // MAX_SOURCES_PER_RUN per tick: each queued source costs one Firecrawl
+  // scrape, so a large never-checked bucket drains across runs instead of
+  // spending the month's credits in one go.
+  const total = sources?.length ?? 0
+  const { selected, dueTotal } = selectDueSources(sources ?? [], cadence, new Date())
+  const base = { cadence, queued: selected.length, dueTotal, deferred: dueTotal - selected.length, skippedNotDue: total - dueTotal }
+  if (!selected.length) return { ...base, eventIds: [] as string[] }
 
-  const result = await inngest.send(due.map(source => ({
+  const result = await inngest.send(selected.map(source => ({
     name: 'catalog/source.refresh.requested',
     data: { sourceId: source.id, url: source.url, requestedBy: 'system:scheduler' },
   })))
-  return { cadence, queued: due.length, skippedNotDue: (sources?.length ?? 0) - due.length, eventIds: result.ids }
+  return { ...base, eventIds: result.ids }
 }
 
 export const scheduleDailyCatalogSources = inngest.createFunction(
