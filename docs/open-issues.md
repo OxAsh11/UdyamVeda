@@ -21,9 +21,9 @@ the Severity column, not by the code.
 | **C1** | Public SEO surface was dynamically rendered and uncacheable | FIXED 11 Dec | P0 |
 | **C2** | Sitemap silently dropped every scheme and hub URL on a catalog blip | FIXED 11 Dec | P0 |
 | **C3** | Every scheme and guide page fetches the whole catalog, twice | OPEN | P1 |
-| **C4** | No `generateStaticParams` on any public dynamic route | BLOCKED on C3 | P1 |
-| **C5** | Guide pages hit the database they do not need | OPEN | P2 |
-| **C6** | `revalidate` was 300 across the SEO surface | PARTLY FIXED 11 Dec | P2 |
+| **C4** | No `generateStaticParams` on any public dynamic route | FIXED 11 Dec (runtime ISR; build-time prerender still needs C3) | P1 |
+| **C5** | Guide pages hit the database they do not need | FIXED 11 Dec (4s deadline) | P2 |
+| **C6** | `revalidate` was 300 across the SEO surface | FIXED 11 Dec | P2 |
 | **D1** | `authorities` RLS omits two statuses that `opportunities` allows | OPEN | P1 |
 | **D2** | 12 closed records remain portal-blocked | OPEN | P2 |
 | **D3** | Freshness decay with no automation | OPEN | P2 |
@@ -34,15 +34,30 @@ the Severity column, not by the code.
 | **G1** | `htmlToText` is called but never defined | OPEN | P1 |
 | **G2** | Promotion run is stalled | OPEN | P1 |
 | **G3** | Tracker CSV holds a raw multi-line traceback | OPEN | P2 |
-| **O1** | Legal surface is not deployed | OPEN | P1 |
+| **O1** | Legal surface is not deployed | OPEN — ready, needs `main` deploy | P1 |
 | **O3** | Renamed slugs 404 with no alias | OPEN | P2 |
-| **O4** | Supabase REST layer stuck — site down for crawlers (was also O2) | OPEN | **P0 LIVE** |
+| **O4** | Supabase REST layer stuck — site down for crawlers (was also O2) | RESOLVED 11 Dec by project restart — watch for recurrence | P0 |
 | **V1** | Three competing design systems | OPEN | P1 |
 | **V2** | Colour carries no meaning on the public surface | OPEN | P1 |
 | **V3** | `.vv-eyebrow` fails contrast | OPEN | P1 |
 | **V4** | Display typography is too extreme to read | OPEN | P2 |
 | **V5** | Vertical rhythm costs a lot of scrolling | OPEN | P2 |
 | **V6** | Glass and blur cost mobile frames | OPEN | P2 |
+
+
+**Deploy status, 11 Dec 16:15.** Fixes C1, C2, C4, C5, C6 are on
+`area1-onboarding` (`de49b0d`), with a green `next build`. They are **not live
+until `main` is updated** — production still serves the old code, so
+`udyamveda.in` still ships `no-store` on scheme pages until then.
+
+**O4 outcome.** `notify pgrst, 'reload schema'` did not clear it. A full
+project restart did (dashboard → Settings → General → Restart project; the
+"Fast database reboot" option only restarts Postgres, which was healthy).
+After restart: 272-row catalog read 0.88s (was 503 after 120s), `/schemes`
+200, live sitemap back to 1,367 URLs including all 10 categories. Root cause
+is unknown — no connection exhaustion (14/60). If `PGRST002` returns, restart
+first, then raise it with Supabase support. Note the dashboard banner:
+**scheduled Supabase maintenance 15 Dec 19:45–20:45.**
 
 Groups: **C** crawlability · **F** freshness automation · **G** guide promotion · **O** deployment and operations · **D** data integrity · **V** design.
 
