@@ -29,7 +29,7 @@ the Severity column, not by the code.
 | **D3** | Freshness decay with no automation | OPEN | P2 |
 | **F1** | Cadence backfill migration never applied | OPEN | P0 |
 | **F2** | Crons have never run | OPEN | P0 |
-| **F3** | No per-run cap in `queueSourcesForCadence` | FIXED in branch — 50 per run, needs `main` deploy | P0 (dated) |
+| **F3** | No per-run cap in `queueSourcesForCadence` | FIXED — 50 per run, live on `main` (`4d236b6`) | P0 (dated) |
 | **F4** | Backfill's first two `UPDATE`s are no-ops | OPEN | P2 |
 | **G1** | `htmlToText` is called but never defined | OPEN | P1 |
 | **G2** | Promotion run is stalled | OPEN | P1 |
@@ -194,7 +194,7 @@ production. This was the one check that could not be made from the CLI
 Net effect: nothing re-verifies anything. The 91% fresh figure decays with no
 process behind it.
 
-### F3 · No per-run cap in `queueSourcesForCadence` — `FIXED` (branch) · P0 (dated)
+### F3 · No per-run cap in `queueSourcesForCadence` — `FIXED` · P0 (dated)
 
 `src/lib/ingest/functions.ts` sends one event per due source in a single
 `inngest.send(due.map(...))`, each triggering a Firecrawl scrape. With F1
