@@ -34,7 +34,7 @@ the Severity column, not by the code.
 | **G1** | `htmlToText` is called but never defined | OPEN | P1 |
 | **G2** | Promotion run is stalled | OPEN | P1 |
 | **G3** | Tracker CSV holds a raw multi-line traceback | OPEN | P2 |
-| **O1** | Legal surface is not deployed | OPEN — ready, needs `main` deploy | P1 |
+| **O1** | Legal surface is not deployed | FIXED — live on `main` (`e1f81fa`), all four pages return 200 | P1 |
 | **O3** | Renamed slugs 404 with no alias | OPEN | P2 |
 | **O4** | Supabase REST layer stuck — site down for crawlers (was also O2) | RESOLVED 11 Dec by project restart — watch for recurrence | P0 |
 | **V1** | Three competing design systems | OPEN | P1 |
@@ -286,7 +286,7 @@ Verification: `GET /rest/v1/opportunities?select=id&limit=1` with the anon key
 should return 200 in well under a second. Then `/schemes` should answer, and
 on the second hit carry `X-Vercel-Cache: HIT` now that C1 is deployed.
 
-### O1 · Legal surface is not deployed — `OPEN` · P1
+### O1 · Legal surface is not deployed — `FIXED` · P1
 
 `origin/main` is 4 commits behind `origin/area1-onboarding`. Two of them are
 the legal pages (privacy, terms, disclaimer, cookies, grievance,
