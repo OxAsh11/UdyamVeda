@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_URL, absoluteUrl } from './site'
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteUrl } from './site'
 
 export const organizationId = `${SITE_URL}/#organization`
 export const websiteId = `${SITE_URL}/#website`
@@ -13,6 +13,16 @@ export function organizationGraph() {
         name: SITE_NAME,
         url: `${SITE_URL}/`,
         logo: absoluteUrl('/icons/icon.svg'),
+        description: SITE_DESCRIPTION,
+        areaServed: { '@type': 'Country', name: 'India' },
+        // How content is researched, reviewed and kept current (E-E-A-T trust signals).
+        publishingPrinciples: absoluteUrl('/methodology'),
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'customer support',
+          url: absoluteUrl('/grievance'),
+          availableLanguage: ['en-IN'],
+        },
       },
       {
         '@type': 'WebSite',

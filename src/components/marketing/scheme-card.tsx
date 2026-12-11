@@ -4,7 +4,7 @@ import { BENEFIT_TYPE_LABELS, OPPORTUNITY_GROUPS, opportunityGroup } from '@/lib
 import { schemeCanonicalPath } from '@/lib/opportunities/canonical-path'
 import { humanize } from '@/lib/opportunities/display'
 import type { OpportunitySummary } from '@/lib/opportunities/types'
-import { guidePath, type EnrichedGuide } from '@/lib/enriched/guides'
+import { guideDescription, guidePath, type EnrichedGuide } from '@/lib/enriched/guides'
 
 export function statusBadge(status: OpportunitySummary['status']) {
   if (status === 'active') return { label: 'Open', tone: 'open' }
@@ -56,7 +56,7 @@ export function GuideCard({ guide }: { guide: EnrichedGuide }) {
         <span className='vv-scheme-badge vv-scheme-badge-open'>In-depth guide</span>
       </div>
       <Link href={guidePath(guide)} className='vv-card-title'>{guide.shortName}</Link>
-      <p className='vv-card-summary'>{guide.summary}</p>
+      <p className='vv-card-summary'>{guideDescription(guide)}</p>
       <div className='vv-card-tags'>
         <span>{guide.applicationMode}</span>
         <span>{guide.scopeLabel}</span>

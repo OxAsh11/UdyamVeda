@@ -4,12 +4,12 @@ import './globals.css'
 import { Toaster } from '@/components/ui/sonner'
 import { JsonLd } from '@/components/seo/json-ld'
 import { CookieConsentBanner, GoogleTagManagerGate } from '@/components/consent/cookie-consent'
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/seo/site'
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@/lib/seo/site'
 import { organizationGraph } from '@/lib/seo/structured-data'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'Udyam Veda — clearer paths for Indian businesses', template: '%s · Udyam Veda' },
+  title: { default: SITE_TITLE, template: '%s · Udyam Veda' },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
   openGraph: {
-    title: 'Udyam Veda — clearer paths for Indian businesses',
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     siteName: SITE_NAME,
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Udyam Veda — clearer paths for Indian businesses',
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
   manifest: '/manifest.json',

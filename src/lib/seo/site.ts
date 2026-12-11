@@ -5,7 +5,8 @@ const siteHost = process.env.NEXT_PUBLIC_SITE_HOST || 'udyamveda.in'
 export const SITE_URL: string = (process.env.NEXT_PUBLIC_SITE_URL || `https://${siteHost}`).replace(/\/$/, '')
 export const SITE_NAME = 'Udyam Veda'
 export const SITE_DESCRIPTION =
-  'Find trusted government resources, practical business guides, and fresh signals for your next move.'
+  'Find government schemes, loans, subsidies and grants your Indian business may qualify for — each linked to its official source, with the date it was last checked.'
+export const SITE_TITLE = 'Udyam Veda — government schemes for Indian businesses, source-linked'
 
 /**
  * Thin editorial and collection pages (~150-200 words each: /blogs, /news,

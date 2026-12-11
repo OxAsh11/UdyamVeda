@@ -19,9 +19,22 @@ const TERM_CORRECTIONS: Array<[RegExp, string]> = [
   [/\bDIPP registration\b/g, 'DPIIT (formerly DIPP) recognition'],
 ]
 
+// Registrations replaced by Udyam Registration (1 Jul 2020): Udyog Aadhaar
+// (UAM) and, before it, Entrepreneurs Memorandum Part II (EM-II). State
+// guidelines still list them, which is faithful to the source, so the text
+// stays and the first mention is annotated, unless the same text already
+// mentions Udyam. The Industrial Entrepreneur Memorandum (IEM) is a different,
+// still-current filing for large units and is never touched.
+const REPLACED_BY_UDYAM = /\bUdyog\s+Aadhaa?r(?:\s+Memorandum)?\b|(?<!Industrial\s)\bEntrepreneurs?'?\s+Memorandum(?:[-\s]*\(?(?:Part[-\s]*)?(?:I\/II|II|2)\)?(?![a-z]))?|\bEM-?II\b/i
+
+function annotateUdyam(text: string): string {
+  if (/\bUdyam\b/i.test(text)) return text
+  return text.replace(REPLACED_BY_UDYAM, match => `${match} (now Udyam Registration)`)
+}
+
 function correctText<T>(value: T): T {
   if (typeof value === 'string') {
-    return TERM_CORRECTIONS.reduce<string>((text, [pattern, replacement]) => text.replace(pattern, replacement), value) as T
+    return annotateUdyam(TERM_CORRECTIONS.reduce<string>((text, [pattern, replacement]) => text.replace(pattern, replacement), value)) as T
   }
   if (Array.isArray(value)) return value.map(correctText) as T
   if (value && typeof value === 'object') {
@@ -79,6 +92,27 @@ export function guideVerificationDue(guide: EnrichedGuide): VerificationDue | nu
   if (!due) return null
   if (guide.sourceCheckedOn && guide.sourceCheckedOn > due.checkedOn) return null
   return due
+}
+
+// Some generated batches give many sibling schemes one policy-level summary
+// (e.g. 16 Aatmanirbhar Gujarat components). Identical descriptions read as
+// templated pages to search engines and as noise in scheme lists, so those
+// guides describe themselves by full name plus their own first benefit.
+const SUMMARY_COUNTS = new Map<string, number>()
+for (const guide of ALL_GUIDES) SUMMARY_COUNTS.set(guide.summary.trim(), (SUMMARY_COUNTS.get(guide.summary.trim()) ?? 0) + 1)
+
+function firstSentence(text: string | undefined): string {
+  const clean = (text ?? '').replace(/\s+/g, ' ').trim().replace(/:$/, '')
+  const match = clean.match(/^.{20,}?[.!?](?=\s|$)/)
+  return (match ? match[0] : clean).trim()
+}
+
+/** Card, meta and structured-data description; unique per guide where the summary is not. */
+export function guideDescription(guide: EnrichedGuide): string {
+  if ((SUMMARY_COUNTS.get(guide.summary.trim()) ?? 0) <= 1) return guide.summary
+  const row = guide.benefitTable?.[0]
+  const benefit = firstSentence(row ? [row.benefit, row.amount].filter(Boolean).join(' — ') : guide.benefits[0])
+  return benefit ? `${guide.name}: ${benefit}` : guide.name
 }
 
 export function guidePath(guide: EnrichedGuide): string {

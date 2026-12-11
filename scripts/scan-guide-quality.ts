@@ -9,7 +9,7 @@
  * before a guide is edited.
  */
 import { writeFileSync } from 'node:fs'
-import { ALL_GUIDES, guidePath, type EnrichedGuide } from '../src/lib/enriched/guides'
+import { ALL_GUIDES, guideDescription, guidePath, type EnrichedGuide } from '../src/lib/enriched/guides'
 
 type Severity = 'error' | 'warn'
 type Finding = { path: string; guide: string; rule: string; severity: Severity; detail: string }
@@ -77,19 +77,27 @@ function textFindings(guide: EnrichedGuide): Finding[] {
 
   // Copy-paste inside one guide: the same long sentence twice.
   const seen = new Map<string, number>()
-  for (const sentence of texts.flatMap(t => t.split(/(?<=[.!?])\s+/)).map(s => s.trim()).filter(s => s.length > 60)) {
+  // Model what the page renders (enriched-guide-article.tsx), not every data
+  // field: whoShouldConsider/cautions are fallbacks, and the self-check drops
+  // lines the fit checks already show.
+  const norm = (t: string) => t.replace(/\s+/g, ' ').trim().toLowerCase()
+  const fit = guide.fitChecks ?? guide.whoShouldConsider
+  const selfCheck = guide.eligibility.slice(0, 4).filter(item => !new Set(fit.map(norm)).has(norm(item)))
+  const rendered = strings([fit, guide.notFitChecks ?? guide.cautions, selfCheck, guide.whatItIs, guide.benefitTable?.length ? guide.benefitTable.map(r => r.benefit) : guide.benefits, guide.eligibility, guide.cautions, guide.faqs.map(f => f.answer), (guide.keyFacts ?? []).map(k => k.value)])
+  for (const sentence of rendered.flatMap(t => t.split(/(?<=[.!?])\s+/)).map(s => s.trim()).filter(s => s.length > 60)) {
     seen.set(sentence, (seen.get(sentence) ?? 0) + 1)
   }
   for (const [sentence, count] of seen) if (count > 2) push('repeated-sentence', 'warn', `×${count}: ${sentence.slice(0, 110)}…`)
   return found
 }
 
-// Cross-guide boilerplate: identical summaries signal templated, low-value pages.
+// Cross-guide boilerplate: identical descriptions (what search results and
+// scheme cards show) signal templated, low-value pages.
 function duplicateSummaries(): Finding[] {
   const bySummary = new Map<string, EnrichedGuide[]>()
-  for (const g of ALL_GUIDES) bySummary.set(g.summary.trim(), [...(bySummary.get(g.summary.trim()) ?? []), g])
+  for (const g of ALL_GUIDES) bySummary.set(guideDescription(g).trim(), [...(bySummary.get(guideDescription(g).trim()) ?? []), g])
   return [...bySummary].filter(([, gs]) => gs.length > 1).flatMap(([summary, gs]) =>
-    gs.map(g => ({ path: guidePath(g), guide: g.shortName, rule: 'duplicate-summary', severity: 'warn' as Severity, detail: `same summary as ${gs.length - 1} other guide(s): "${summary.slice(0, 90)}…"` })))
+    gs.map(g => ({ path: guidePath(g), guide: g.shortName, rule: 'duplicate-description', severity: 'warn' as Severity, detail: `same summary as ${gs.length - 1} other guide(s): "${summary.slice(0, 90)}…"` })))
 }
 
 type LinkResult = { url: string; status: number | null; outcome: 'ok' | 'broken' | 'unreachable'; note?: string }

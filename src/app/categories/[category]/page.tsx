@@ -11,7 +11,7 @@ import { categoryKeyFromSlug, categorySlug, groupByScope } from '@/lib/opportuni
 import { schemeCanonicalPath } from '@/lib/opportunities/canonical-path'
 import { OPPORTUNITY_GROUPS, opportunityGroup } from '@/lib/opportunities/taxonomy'
 import { guideCanonicalPath } from '@/lib/enriched/pilot-guides'
-import { guidesForCategory } from '@/lib/enriched/guides'
+import { guideDescription, guidesForCategory } from '@/lib/enriched/guides'
 
 export const revalidate = 3600
 
@@ -115,7 +115,7 @@ export default async function CategoryPage({ params }: PageProps) {
                       <span className="vv-scheme-badge vv-scheme-badge-open">Guide</span>
                     </div>
                     <Link href={guideCanonicalPath(guide)} className="vv-card-title">{guide.shortName}</Link>
-                    <p className="vv-card-summary">{guide.summary}</p>
+                    <p className="vv-card-summary">{guideDescription(guide)}</p>
                     <div className="vv-card-meta"><span><Landmark size={13} /> {guide.authorityLabel}</span></div>
                   </article>
                 ))}

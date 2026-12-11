@@ -4,7 +4,7 @@ import { SectionEyebrow, SiteShell } from '@/components/marketing/site-shell'
 import { JsonLd } from '@/components/seo/json-ld'
 import { breadcrumbGraph, faqGraph, webPageGraph } from '@/lib/seo/structured-data'
 import { guideCanonicalPath, type EnrichedGuide } from '@/lib/enriched/pilot-guides'
-import { guideSourceCheckedOn, guideVerificationDue, type VerificationDue } from '@/lib/enriched/guides'
+import { guideDescription, guideSourceCheckedOn, guideVerificationDue, type VerificationDue } from '@/lib/enriched/guides'
 import { categorySlug } from '@/lib/opportunities/hubs'
 
 function Block({ eyebrow, children }: { eyebrow: string; children: React.ReactNode }) {
@@ -74,7 +74,12 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
   const firstReference = guide.references[0]
   const fitChecks = guide.fitChecks ?? guide.whoShouldConsider
   const notFitChecks = guide.notFitChecks ?? guide.cautions
-  const selfCheck = guide.eligibility.slice(0, 4)
+  // The self-check used to repeat the first eligibility lines, which the
+  // fit checks above usually already show, so a line appeared three times
+  // per page. Keep only lines not already shown; hide the block if none are.
+  const normalise = (text: string) => text.replace(/\s+/g, ' ').trim().toLowerCase()
+  const shownAbove = new Set(fitChecks.map(normalise))
+  const selfCheck = guide.eligibility.slice(0, 4).filter(item => !shownAbove.has(normalise(item)))
   const checkedOn = guideSourceCheckedOn(guide)
   const verificationDue = guideVerificationDue(guide)
 
@@ -93,7 +98,7 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
         data={webPageGraph({
           path: canonicalPath,
           name: guide.shortName,
-          description: guide.summary,
+          description: guideDescription(guide),
           dateModified: checkedOn,
         })}
       />
@@ -145,15 +150,17 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
               </ul>
             </Block>
 
-            <Block eyebrow="Eligibility self-check">
-              <p className="vv-scheme-lead" style={{ marginBottom: 12 }}>
-                Tick these mentally against your situation. This is a self-check from the scheme’s stated criteria —
-                the official guidelines remain the final word.
-              </p>
-              <ul className="vv-scheme-checklist vv-selfcheck-list">
-                {selfCheck.map((item, i) => <li key={i}>{item}</li>)}
-              </ul>
-            </Block>
+            {selfCheck.length > 0 && (
+              <Block eyebrow="Eligibility self-check">
+                <p className="vv-scheme-lead" style={{ marginBottom: 12 }}>
+                  Tick these mentally against your situation. This is a self-check from the scheme’s stated criteria —
+                  the official guidelines remain the final word.
+                </p>
+                <ul className="vv-scheme-checklist vv-selfcheck-list">
+                  {selfCheck.map((item, i) => <li key={i}>{item}</li>)}
+                </ul>
+              </Block>
+            )}
 
             <Block eyebrow="What it is">
               {guide.whatItIs.map(paragraph => (
@@ -185,6 +192,11 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
             </Block>
 
             <Block eyebrow="Who can apply">
+              {selfCheck.length === 0 && (
+                <p className="vv-scheme-lead" style={{ marginBottom: 12 }}>
+                  The scheme’s stated criteria, in full. The official guidelines remain the final word.
+                </p>
+              )}
               <BulletList items={guide.eligibility} />
             </Block>
 

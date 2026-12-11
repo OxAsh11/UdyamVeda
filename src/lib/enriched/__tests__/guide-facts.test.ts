@@ -40,3 +40,19 @@ describe('verification-due notices', async () => {
     expect(guideVerificationDue({ ...guide, sourceCheckedOn: '2099-01-01' })).toBeNull()
   })
 })
+
+describe('registration and description hygiene', async () => {
+  const { guideDescription } = await import('../guides')
+
+  it('annotates replaced registrations after the full name, never IEM', () => {
+    const text = ALL_GUIDES.map(guide => JSON.stringify(guide)).join('\n')
+    expect(text).not.toMatch(/\(now Udyam Registration\)[-\s]*(?:Part\b|II\b|Ii\b|I\/II\b)/)
+    expect(text).not.toMatch(/Industrial Entrepreneurs? Memorandum \(now Udyam/)
+    expect(text).not.toMatch(/\(now Udyam Registration\) \(now Udyam Registration\)/)
+  })
+
+  it('gives every guide a distinct description', () => {
+    const descriptions = ALL_GUIDES.map(guideDescription)
+    expect(new Set(descriptions).size).toBe(descriptions.length)
+  })
+})

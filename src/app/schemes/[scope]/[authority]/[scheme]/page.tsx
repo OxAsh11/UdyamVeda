@@ -15,7 +15,7 @@ import { pageMetadata } from '@/lib/seo/site'
 import { breadcrumbGraph, faqGraph, webPageGraph } from '@/lib/seo/structured-data'
 import { EnrichedGuideArticle } from '@/components/marketing/enriched-guide-article'
 import { guideCanonicalPath } from '@/lib/enriched/pilot-guides'
-import { findGuide } from '@/lib/enriched/guides'
+import { findGuide, guideDescription } from '@/lib/enriched/guides'
 
 // Scheme text changes on review, not by the minute; an hour keeps crawlers
 // on CDN-cached HTML instead of re-triggering a render every 5 minutes
@@ -108,7 +108,7 @@ export async function generateMetadata({ params }: PageProps) {
     if (guide) {
       return pageMetadata({
         title: guide.shortName,
-        description: guide.summary,
+        description: guideDescription(guide),
         path: guideCanonicalPath(guide),
         type: 'article',
       })
