@@ -11,8 +11,42 @@ about user or crawler impact, not effort.
 
 Status: `OPEN`, `FIXED 11 Dec`, `BLOCKED`.
 
----
+## Index
 
+The letter is only a grouping; the number has no priority meaning. Sort by
+the Severity column, not by the code.
+
+| Code | Issue | Status | Severity |
+| --- | --- | --- | --- |
+| **C1** | Public SEO surface was dynamically rendered and uncacheable | FIXED 11 Dec | P0 |
+| **C2** | Sitemap silently dropped every scheme and hub URL on a catalog blip | FIXED 11 Dec | P0 |
+| **C3** | Every scheme and guide page fetches the whole catalog, twice | OPEN | P1 |
+| **C4** | No `generateStaticParams` on any public dynamic route | BLOCKED on C3 | P1 |
+| **C5** | Guide pages hit the database they do not need | OPEN | P2 |
+| **C6** | `revalidate` was 300 across the SEO surface | PARTLY FIXED 11 Dec | P2 |
+| **D1** | `authorities` RLS omits two statuses that `opportunities` allows | OPEN | P1 |
+| **D2** | 12 closed records remain portal-blocked | OPEN | P2 |
+| **D3** | Freshness decay with no automation | OPEN | P2 |
+| **F1** | Cadence backfill migration never applied | OPEN | P0 |
+| **F2** | Crons have never run | OPEN | P0 |
+| **F3** | No per-run cap in `queueSourcesForCadence` | OPEN | P0 (dated) |
+| **F4** | Backfill's first two `UPDATE`s are no-ops | OPEN | P2 |
+| **G1** | `htmlToText` is called but never defined | OPEN | P1 |
+| **G2** | Promotion run is stalled | OPEN | P1 |
+| **G3** | Tracker CSV holds a raw multi-line traceback | OPEN | P2 |
+| **O1** | Legal surface is not deployed | OPEN | P1 |
+| **O3** | Renamed slugs 404 with no alias | OPEN | P2 |
+| **O4** | Supabase REST layer stuck — site down for crawlers (was also O2) | OPEN | **P0 LIVE** |
+| **V1** | Three competing design systems | OPEN | P1 |
+| **V2** | Colour carries no meaning on the public surface | OPEN | P1 |
+| **V3** | `.vv-eyebrow` fails contrast | OPEN | P1 |
+| **V4** | Display typography is too extreme to read | OPEN | P2 |
+| **V5** | Vertical rhythm costs a lot of scrolling | OPEN | P2 |
+| **V6** | Glass and blur cost mobile frames | OPEN | P2 |
+
+Groups: **C** crawlability · **F** freshness automation · **G** guide promotion · **O** deployment and operations · **D** data integrity · **V** design.
+
+---
 ## Crawlability and rendering
 
 ### C1 · Public SEO surface was dynamically rendered and uncacheable — `FIXED 11 Dec` · P0
@@ -193,7 +227,9 @@ Truncate `last_error` to one line on write.
 
 ## Deployment and operations
 
-### O4 · Supabase REST layer (PostgREST) is degraded — `OPEN` · P0
+### O4 · Supabase REST layer stuck — the site is down for crawlers — `OPEN` · P0 LIVE
+
+*(Absorbs what was listed separately as O2, "Supabase instance instability" — same root cause, so it is one issue, not two.)*
 
 Measured 11 Dec. A plain `select` of 272 rows with **no** `.in()` list, over
 PostgREST with the anon key, took **120s and returned 503**. Earlier calls
@@ -209,8 +245,31 @@ live sitemap (C2), and the 60s build-prerender timeouts attributed to C3.
 Everything public reads through PostgREST, so while it is degraded the site
 is effectively down for crawlers.
 
-Check instance size, pooler mode (transaction vs session) and connection
-limits. The crons in F1–F3 would add 436 scrapes in one burst on top of this.
+**Narrowed down, 14:3x on 11 Dec.** It is NOT connection exhaustion:
+`pg_stat_activity` shows **14 of 60** connections used, 1 active, 0
+idle-in-transaction, nothing waiting on a lock. Postgres answers instantly
+over the pooler. So PostgREST's own schema cache is stuck — `PGRST002` is
+literally "Could not query the database for the schema cache".
+
+By then `https://udyamveda.in/schemes` had gone from 26.8s to **fully down**:
+status 000, 70s, zero bytes. A guide page fetched as Googlebot also returned
+zero bytes in 60s, even though its content is committed JSON (see C5).
+
+Remedy, cheapest first:
+
+1. `notify pgrst, 'reload schema'` over SQL — the documented PostgREST
+   schema-cache reload. Non-destructive, no data change. Needs an explicit
+   confirmation to run from an agent session.
+2. If that does not clear it, restart the project: Supabase dashboard →
+   Project Settings → General → Restart project. Roughly a minute of downtime.
+3. Check compute size and whether the instance is at its ceiling, and read
+   the PostgREST logs for the window where it began failing.
+4. Check `status.supabase.com` for a regional incident before assuming it is
+   project-specific.
+
+Verification: `GET /rest/v1/opportunities?select=id&limit=1` with the anon key
+should return 200 in well under a second. Then `/schemes` should answer, and
+on the second hit carry `X-Vercel-Cache: HIT` now that C1 is deployed.
 
 ### O1 · Legal surface is not deployed — `OPEN` · P1
 
@@ -219,14 +278,6 @@ the legal pages (privacy, terms, disclaimer, cookies, grievance,
 accessibility) and the `ashish@udyamveda.in` contact/grievance email. A
 published grievance contact is a compliance surface, so this matters more
 than ordinary merge lag.
-
-### O2 · Supabase instance instability — `OPEN` · P1
-
-Three independent failures during this audit: pooler `Connection terminated
-unexpectedly` (twice, on `db query`), and PostgREST returning `504 upstream
-request timeout` plus `503 PGRST002 Could not query the database for the
-schema cache`. C2 existed because of exactly this class of failure. Worth
-checking instance size and pooler mode before the crons add load.
 
 ### O3 · Renamed slugs 404 with no alias — `OPEN` · P2
 
