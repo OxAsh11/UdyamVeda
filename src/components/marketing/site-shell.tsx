@@ -54,6 +54,15 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <Link href="/news">News & updates</Link>
             <Link href="/methodology">Our methodology</Link>
           </div>
+          <div>
+            <p className="vv-footer-label">Legal</p>
+            <Link href="/privacy">Privacy Policy</Link>
+            <Link href="/terms">Terms of Use</Link>
+            <Link href="/disclaimer">Disclaimer</Link>
+            <Link href="/cookies">Cookie Policy</Link>
+            <Link href="/grievance">Grievance Redressal</Link>
+            <Link href="/accessibility">Accessibility</Link>
+          </div>
           <div className="vv-footer-note">
             <ShieldCheck size={18} />
             <p>Every source is dated and linked. Official authorities remain the final source for eligibility and application decisions.</p>

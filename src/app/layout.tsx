@@ -3,6 +3,7 @@ import Script from 'next/script'
 import './globals.css'
 import { Toaster } from '@/components/ui/sonner'
 import { JsonLd } from '@/components/seo/json-ld'
+import { CookieConsentBanner, GoogleTagManagerGate } from '@/components/consent/cookie-consent'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/seo/site'
 import { organizationGraph } from '@/lib/seo/structured-data'
 
@@ -47,18 +48,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-IN" className="h-full antialiased">
       <body className="min-h-full">
         <JsonLd data={organizationGraph()} />
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-WJ93JJFV"
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          />
-        </noscript>
         {children}
         <Toaster />
-        <Script id="gtm-init" strategy="afterInteractive">{`window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());`}</Script>
-        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-WJ93JJFV" strategy="afterInteractive" />
+        <GoogleTagManagerGate />
+        <CookieConsentBanner />
         <Script id="service-worker" strategy="afterInteractive">{`if ('serviceWorker' in navigator) { window.addEventListener('load', async function() { const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1'; if (isLocal) { const registrations = await navigator.serviceWorker.getRegistrations(); await Promise.all(registrations.map(function(registration) { return registration.unregister(); })); const cacheKeys = await caches.keys(); await Promise.all(cacheKeys.map(function(key) { return caches.delete(key); })); return; } navigator.serviceWorker.register('/sw.js').catch(function() {}); }); }`}</Script>
       </body>
     </html>
