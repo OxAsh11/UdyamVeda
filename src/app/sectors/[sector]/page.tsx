@@ -4,10 +4,10 @@ import { ArrowLeft, ArrowUpRight, BarChart3, CloudSun, Fish, Landmark, Snowflake
 import { notFound } from 'next/navigation'
 import { SiteShell, SectionEyebrow } from '@/components/marketing/site-shell'
 import { RESOURCES } from '@/lib/marketing/resources'
-import { pageMetadata } from '@/lib/seo/site'
+import { INDEX_THIN_COLLECTIONS, pageMetadata } from '@/lib/seo/site'
 
 export function generateStaticParams() { return [{ sector: 'fisheries' }] }
-export async function generateMetadata({ params }: { params: Promise<{ sector: string }> }): Promise<Metadata> { const sector = (await params).sector; return sector === 'fisheries' ? pageMetadata({ title: 'Fisheries sector preview', description: 'A sector intelligence view for fishing and seafood businesses.', path: '/sectors/fisheries' }) : pageMetadata({ title: 'Sector not found', path: `/sectors/${sector}`, noindex: true }) }
+export async function generateMetadata({ params }: { params: Promise<{ sector: string }> }): Promise<Metadata> { const sector = (await params).sector; return sector === 'fisheries' ? pageMetadata({ title: 'Fisheries sector preview', description: 'A sector intelligence view for fishing and seafood businesses.', path: '/sectors/fisheries', noindex: !INDEX_THIN_COLLECTIONS }) : pageMetadata({ title: 'Sector not found', path: `/sectors/${sector}`, noindex: true }) }
 
 export default async function SectorPage({ params }: { params: Promise<{ sector: string }> }) {
   const { sector } = await params

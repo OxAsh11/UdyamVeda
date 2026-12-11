@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import { SiteShell, SectionEyebrow } from '@/components/marketing/site-shell'
 import { getResource, RESOURCES } from '@/lib/marketing/resources'
 import { JsonLd } from '@/components/seo/json-ld'
-import { pageMetadata } from '@/lib/seo/site'
+import { INDEX_THIN_COLLECTIONS, pageMetadata } from '@/lib/seo/site'
 import { articleGraph, breadcrumbGraph } from '@/lib/seo/structured-data'
 
 export function generateStaticParams() { return RESOURCES.map(resource => ({ slug: resource.slug })) }
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const slug = (await params).slug
   const resource = getResource(slug)
   return resource
-    ? pageMetadata({ title: resource.title, description: resource.summary, path: `/resources/${slug}`, type: 'article', modifiedTime: resourceDateIso(resource.updated) })
+    ? pageMetadata({ title: resource.title, description: resource.summary, path: `/resources/${slug}`, type: 'article', modifiedTime: resourceDateIso(resource.updated), noindex: !INDEX_THIN_COLLECTIONS })
     : pageMetadata({ title: 'Resource not found', path: `/resources/${slug}`, noindex: true })
 }
 

@@ -4,6 +4,7 @@ import { SectionEyebrow, SiteShell } from '@/components/marketing/site-shell'
 import { JsonLd } from '@/components/seo/json-ld'
 import { breadcrumbGraph, faqGraph, webPageGraph } from '@/lib/seo/structured-data'
 import { guideCanonicalPath, type EnrichedGuide } from '@/lib/enriched/pilot-guides'
+import { guideSourceCheckedOn } from '@/lib/enriched/guides'
 import { categorySlug } from '@/lib/opportunities/hubs'
 
 function Block({ eyebrow, children }: { eyebrow: string; children: React.ReactNode }) {
@@ -31,12 +32,18 @@ function RowList({ items }: { items: string[] }) {
   )
 }
 
+function formatCheckedOn(iso: string): string {
+  const date = new Date(`${iso}T00:00:00Z`)
+  return Number.isNaN(date.getTime()) ? iso : date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+}
+
 export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
   const canonicalPath = guideCanonicalPath(guide)
   const firstReference = guide.references[0]
   const fitChecks = guide.fitChecks ?? guide.whoShouldConsider
   const notFitChecks = guide.notFitChecks ?? guide.cautions
   const selfCheck = guide.eligibility.slice(0, 4)
+  const checkedOn = guideSourceCheckedOn(guide)
 
   return (
     <SiteShell>
@@ -54,6 +61,7 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
           path: canonicalPath,
           name: guide.shortName,
           description: guide.summary,
+          dateModified: checkedOn,
         })}
       />
       {guide.faqs.length > 0 && <JsonLd data={faqGraph(guide.faqs)} />}
@@ -75,7 +83,7 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
               <div className="vv-hero-proof">
                 <span><CheckCircle2 size={15} /> {guide.categoryLabel}</span>
                 <span><ShieldCheck size={15} /> {guide.applicationMode}</span>
-                <span><Clock3 size={15} /> Source listing checked 10 Dec 2026</span>
+                <span><Clock3 size={15} /> Source listing checked <time dateTime={checkedOn}>{formatCheckedOn(checkedOn)}</time> · confirm on the official portal</span>
                 {(guide.keyFacts ?? []).map(fact => (
                   <span key={fact.label}><strong>{fact.label}:</strong>&nbsp;{fact.value}</span>
                 ))}

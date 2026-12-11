@@ -63,6 +63,8 @@ export type EnrichedGuide = {
   workedExample?: string[]
   /** Compare-with entries for close alternative schemes. */
   compareWith?: Array<{ title: string; path: string; points: string[] }>
+  /** ISO date (YYYY-MM-DD) the official source listing was last checked for this guide. */
+  sourceCheckedOn?: string
 }
 
 export function guideCanonicalPath(guide: EnrichedGuide): string {
@@ -223,7 +225,7 @@ export const PILOT_GUIDES: EnrichedGuide[] = [
       'A designed route from prototype to procurement under the Defence Acquisition Procedure’s iDEX category.',
     ],
     eligibility: [
-      'Startups as defined and recognised by DPIIT (now DIPP/DPIIT, Ministry of Commerce and Industry).',
+      'Startups recognised by DPIIT (formerly DIPP), Ministry of Commerce and Industry.',
       'Any Indian company incorporated under the Companies Act 1956/2013, primarily an MSME as defined under the MSME Act framework cited in the source listing.',
       'Individual innovators (including researchers and academics) may apply, but must form a startup before signing the SPARK grant agreement.',
       'Grant spending is expected to concentrate on R&D, prototyping, pilot implementation and market assessment. Under SPARK, at least 75% of the grant goes to prime costs and up to 25% to primary overheads; matching contribution rules (cash and in-kind) apply alongside.',

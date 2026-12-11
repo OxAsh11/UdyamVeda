@@ -7,6 +7,16 @@ export const SITE_NAME = 'Udyam Veda'
 export const SITE_DESCRIPTION =
   'Find trusted government resources, practical business guides, and fresh signals for your next move.'
 
+/**
+ * Thin editorial and collection pages (~150-200 words each: /blogs, /news,
+ * /insights, /resources and its articles, /government, /sectors/fisheries)
+ * are kept out of the index until they carry real depth. Google judges a
+ * site partly by its weakest indexed pages. Flip to true once each section
+ * has substantive content; sitemap.ts reads the same list.
+ */
+export const INDEX_THIN_COLLECTIONS = false
+export const THIN_COLLECTION_PATHS = ['/blogs', '/news', '/insights', '/resources', '/government', '/sectors/fisheries'] as const
+
 export function absoluteUrl(path: string): string {
   return path.startsWith('http') ? path : `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`
 }
