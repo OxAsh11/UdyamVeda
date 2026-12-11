@@ -38,7 +38,7 @@ export default function DisclaimerPage() {
             <p>Pages badged “Unverified listing” in the discovered section are mirrored from a public dataset for discovery only. They carry no eligibility assessment and must be verified against the official source before any action.</p>
 
             <h2>Availability</h2>
-            <p>We aim to keep information current and the service available, but we do not warrant uninterrupted access or error-free content. Corrections are welcome at <a href="mailto:support@udyamveda.in">support@udyamveda.in</a>.</p>
+            <p>We aim to keep information current and the service available, but we do not warrant uninterrupted access or error-free content. Corrections are welcome at <a href="mailto:ashish@udyamveda.in">ashish@udyamveda.in</a>.</p>
           </div>
         </div>
       </section>

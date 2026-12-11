@@ -29,7 +29,7 @@ export default function AccessibilityPage() {
             <p>Some older documents linked from scheme records (official PDFs published by third-party authorities) may not be fully accessible; the issuing authority remains responsible for those files. Dense data tables in the catalog are implemented as lists on small screens, but very long scheme detail pages can still be demanding on assistive technology.</p>
 
             <h2>Report a barrier</h2>
-            <p>If you hit an accessibility problem, tell us at <a href="mailto:support@udyamveda.in">support@udyamveda.in</a> with the page URL and what you were trying to do. We prioritise fixes that block access to content or core actions.</p>
+            <p>If you hit an accessibility problem, tell us at <a href="mailto:ashish@udyamveda.in">ashish@udyamveda.in</a> with the page URL and what you were trying to do. We prioritise fixes that block access to content or core actions.</p>
           </div>
         </div>
       </section>

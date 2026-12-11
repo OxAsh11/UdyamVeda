@@ -23,7 +23,7 @@ export default function GrievancePage() {
         <div className="vv-container">
           <div className="vv-about-copy">
             <h2>Contact the Grievance Officer</h2>
-            <p>Email: <a href="mailto:support@udyamveda.in"><Mail size={14} aria-hidden="true" /> support@udyamveda.in</a></p>
+            <p>Email: <a href="mailto:ashish@udyamveda.in"><Mail size={14} aria-hidden="true" /> ashish@udyamveda.in</a></p>
             <p>Please include: the page or scheme URL, what is wrong or what happened, and the outcome you are seeking. For privacy requests (access, correction, erasure), see the <a href="/privacy">Privacy Policy</a>.</p>
 
             <h2>How we respond</h2>

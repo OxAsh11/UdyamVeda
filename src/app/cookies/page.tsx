@@ -40,7 +40,7 @@ export default function CookiesPage() {
             <p>When you follow a link to an official portal (for example a ministry or bank site), that site’s own cookies and policies apply. We do not control third-party cookies and do not embed third-party advertising trackers.</p>
 
             <h2>Questions</h2>
-            <p>Write to <a href="mailto:support@udyamveda.in">support@udyamveda.in</a>. See also our <a href="/privacy">Privacy Policy</a>.</p>
+            <p>Write to <a href="mailto:ashish@udyamveda.in">ashish@udyamveda.in</a>. See also our <a href="/privacy">Privacy Policy</a>.</p>
           </div>
         </div>
       </section>

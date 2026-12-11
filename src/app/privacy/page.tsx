@@ -23,7 +23,7 @@ export default function PrivacyPage() {
         <div className="vv-container">
           <div className="vv-about-copy">
             <SectionEyebrow icon={FileText}>Who we are</SectionEyebrow>
-            <p>Udyam Veda (“we”, “us”) operates the public website at udyamveda.in and the product at app.udyamveda.in. This policy covers both. Questions about this policy or your data: <a href="mailto:support@udyamveda.in">support@udyamveda.in</a>.</p>
+            <p>Udyam Veda (“we”, “us”) operates the public website at udyamveda.in and the product at app.udyamveda.in. This policy covers both. Questions about this policy or your data: <a href="mailto:ashish@udyamveda.in">ashish@udyamveda.in</a>.</p>
 
             <h2>What we collect</h2>
             <p><strong>Account data.</strong> When you sign up, we store your email address and authentication credentials (managed by our auth provider, Supabase).</p>
@@ -41,14 +41,14 @@ export default function PrivacyPage() {
             <p>Account and onboarding data are kept while your account is active. Analytics data follows Google’s retention settings. You may ask us to delete your account and associated data at any time (see below); some records may be retained where legally required.</p>
 
             <h2>Your rights</h2>
-            <p>Subject to the Digital Personal Data Protection Act, 2023, you may request access to, correction of, or erasure of your personal data, and withdraw consent for analytics at any time via the Cookie Policy page. Write to <a href="mailto:support@udyamveda.in">support@udyamveda.in</a> — we respond within a reasonable time and confirm once action is complete.</p>
+            <p>Subject to the Digital Personal Data Protection Act, 2023, you may request access to, correction of, or erasure of your personal data, and withdraw consent for analytics at any time via the Cookie Policy page. Write to <a href="mailto:ashish@udyamveda.in">ashish@udyamveda.in</a> — we respond within a reasonable time and confirm once action is complete.</p>
 
             <h2>Security</h2>
             <p>Access to accounts is protected by authentication and encrypted transport (HTTPS). No system is perfectly secure; if we become aware of a breach affecting your data, we will act promptly and notify affected users as required by law.</p>
 
             <h2>Changes</h2>
             <p>If this policy changes materially, we will update this page and its date. Continued use after an update means you accept the revised policy.</p>
-            <p><BookOpen size={15} aria-hidden="true" /> See also our <a href="/terms">Terms of Use</a>, <a href="/disclaimer">Disclaimer</a> and <a href="/cookies">Cookie Policy</a>. Grievance contact: <a href="mailto:support@udyamveda.in"><Mail size={14} aria-hidden="true" /> support@udyamveda.in</a>.</p>
+            <p><BookOpen size={15} aria-hidden="true" /> See also our <a href="/terms">Terms of Use</a>, <a href="/disclaimer">Disclaimer</a> and <a href="/cookies">Cookie Policy</a>. Grievance contact: <a href="mailto:ashish@udyamveda.in"><Mail size={14} aria-hidden="true" /> ashish@udyamveda.in</a>.</p>
           </div>
         </div>
       </section>

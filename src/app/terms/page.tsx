@@ -26,7 +26,7 @@ export default function TermsPage() {
             <p>Udyam Veda is an information service that explains government schemes, licences and business programmes, and helps you assess which ones you may be eligible for. It is not a government portal, a bank, or a financial advisor. Eligibility is always decided by the concerned authority or lender.</p>
 
             <h2>Your account</h2>
-            <p>You are responsible for the accuracy of the information you provide and for keeping your credentials secure. Notify us promptly at <a href="mailto:support@udyamveda.in">support@udyamveda.in</a> if you suspect unauthorised access.</p>
+            <p>You are responsible for the accuracy of the information you provide and for keeping your credentials secure. Notify us promptly at <a href="mailto:ashish@udyamveda.in">ashish@udyamveda.in</a> if you suspect unauthorised access.</p>
 
             <h2>Acceptable use</h2>
             <p>Do not misuse the service: no unlawful use, no attempts to access other users’ accounts, no scraping or automated harvesting of the catalog beyond normal browsing, and no interference with the service’s operation. We may suspend accounts that breach these terms.</p>
@@ -44,7 +44,7 @@ export default function TermsPage() {
             <p>We may update these terms and will date the revision on this page. You may stop using the service at any time; account data handling on closure is described in the <a href="/privacy">Privacy Policy</a>.</p>
 
             <h2>Governing law</h2>
-            <p>These terms are governed by the laws of India. Questions: <a href="mailto:support@udyamveda.in">support@udyamveda.in</a> (see also <a href="/grievance">Grievance Redressal</a>).</p>
+            <p>These terms are governed by the laws of India. Questions: <a href="mailto:ashish@udyamveda.in">ashish@udyamveda.in</a> (see also <a href="/grievance">Grievance Redressal</a>).</p>
           </div>
         </div>
       </section>
