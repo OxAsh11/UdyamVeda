@@ -834,5 +834,202 @@
     ],
     "checkedOn": "2026-12-11",
     "family": "wb-tourism"
+  },
+  "/schemes/india/ministry-of-micro-small-and-medium-enterprises/single-point-registration-scheme": {
+    "checkedOn": "2026-12-11",
+    "family": "nsic",
+    "status": "still-listed",
+    "finding": "NSIC's website still describes the Single Point Registration Scheme, including free tender sets and EMD exemption for registered units. NSIC moved its pages, so the old links here have been replaced.",
+    "advice": "Check the current terms on the official page before applying; amounts and conditions can change.",
+    "evidence": [
+      {
+        "label": "NSIC: Single Point Registration Scheme",
+        "url": "https://www.nsic.co.in/Schemes/SinglePointRegistration"
+      }
+    ],
+    "replaceLinkPrefix": {
+      "from": "https://www.nsic.co.in/",
+      "to": "https://www.nsic.co.in/Schemes/SinglePointRegistration"
+    }
+  },
+  "/schemes/india/ministry-of-micro-small-and-medium-enterprises/consortia-and-tender-marketing-scheme": {
+    "checkedOn": "2026-12-11",
+    "family": "nsic",
+    "status": "still-listed",
+    "finding": "NSIC's website still describes the Consortia and Tender Marketing Scheme, with its current enlistment fees and service charges. The old scheme PDFs were removed, so the links here now point to that page.",
+    "advice": "Check the current terms on the official page before applying; amounts and conditions can change.",
+    "evidence": [
+      {
+        "label": "NSIC: Consortia & Tender Marketing",
+        "url": "https://www.nsic.co.in/Schemes/ConsortiaTenderMarketing"
+      }
+    ],
+    "replaceLinkPrefix": {
+      "from": "https://www.nsic.co.in/",
+      "to": "https://www.nsic.co.in/Schemes/ConsortiaTenderMarketing"
+    }
+  },
+  "/schemes/india/ministry-of-science-and-technology/industrial-r-and-d-promotion-programme-recognition-of-in-house-r-and-d-units": {
+    "checkedOn": "2026-12-11",
+    "family": "dsir",
+    "status": "still-listed",
+    "finding": "DSIR's scheme list still includes Recognition of in-house R&D Units (RDI). The 2015 guidelines PDF linked here was removed; DSIR's scheme page carries the current guidelines.",
+    "advice": "Check the current terms on the official page before applying; amounts and conditions can change.",
+    "evidence": [
+      {
+        "label": "DSIR: Recognition of in-house R&D Units",
+        "url": "https://www.dsir.gov.in/offerings/schemes-and-services/details/recognition-of-in-house-rd-units-rdi-AjM0ETMtQWa"
+      },
+      {
+        "label": "DSIR schemes and services",
+        "url": "https://www.dsir.gov.in/offerings/schemes-and-services"
+      }
+    ],
+    "replaceLinkPrefix": {
+      "from": "https://dsir.gov.in/sites/",
+      "to": "https://www.dsir.gov.in/offerings/schemes-and-services/details/recognition-of-in-house-rd-units-rdi-AjM0ETMtQWa"
+    }
+  },
+  "/schemes/india/ministry-of-science-and-technology/prism-promoting-innovations-in-individuals-start-ups-and-msmes-category-1-proof-of": {
+    "checkedOn": "2026-12-11",
+    "family": "dsir",
+    "status": "still-listed",
+    "finding": "DSIR's scheme list still includes PRISM (Promoting Innovations in Individuals, Start-ups and MSMEs). The 2019 guidance PDF linked here was removed, so the link now points to DSIR's scheme list.",
+    "advice": "Check the current terms on the official page before applying; amounts and conditions can change.",
+    "evidence": [
+      {
+        "label": "DSIR schemes and services",
+        "url": "https://www.dsir.gov.in/offerings/schemes-and-services"
+      }
+    ],
+    "replaceLinkPrefix": {
+      "from": "https://www.dsir.gov.in/sites/",
+      "to": "https://www.dsir.gov.in/offerings/schemes-and-services"
+    }
+  },
+  "/schemes/india/ministry-of-social-justice-and-empowerment/credit-based-schemes-for-sc-term-loan-tl": {
+    "checkedOn": "2026-12-11",
+    "family": "nsfdc",
+    "status": "still-listed",
+    "finding": "NSFDC's scheme page still lists the Term Loan for units costing more than ₹1.40 lakh and up to ₹50 lakh. The link here now points to that page.",
+    "advice": "Apply through your state channelising agency; NSFDC does not lend directly. Check the current terms on the official page before applying; amounts and conditions can change.",
+    "evidence": [
+      {
+        "label": "NSFDC: loan schemes",
+        "url": "https://nsfdc.nic.in/scheme"
+      }
+    ],
+    "replaceLinkPrefix": {
+      "from": "https://nsfdc.nic.in/en/schemes/",
+      "to": "https://nsfdc.nic.in/scheme"
+    }
+  },
+  "/schemes/india/ministry-of-fisheries-animal-husbandry-and-dairying/sub-mission-on-breed-development-of-livestock-and-poultry": {
+    "checkedOn": "2026-12-11",
+    "family": "dahd-nlm",
+    "status": "still-listed",
+    "finding": "The National Livestock Mission application portal is live and links its operational guidelines. DAHD republished the guidelines in April 2026, so the old 2023 PDF links here now point to the current document.",
+    "advice": "Unit sizes and subsidy ceilings changed between guideline versions. Check the current guidelines before planning a project. Check the current terms on the official page before applying; amounts and conditions can change.",
+    "evidence": [
+      {
+        "label": "NLM portal: operational guidelines",
+        "url": "https://nlm.udyamimitra.in/Home/OperationalGuidelines"
+      },
+      {
+        "label": "DAHD: NLM operational guidelines (2026)",
+        "url": "https://www.dahd.gov.in/static/uploads/2026/04/646d8392917491a43e1ce4686613d661.pdf"
+      }
+    ],
+    "replaceLinkPrefix": {
+      "from": "https://www.dahd.gov.in/sites/default/files/",
+      "to": "https://www.dahd.gov.in/static/uploads/2026/04/646d8392917491a43e1ce4686613d661.pdf",
+      "pdfTo": "https://www.dahd.gov.in/static/uploads/2026/04/646d8392917491a43e1ce4686613d661.pdf"
+    }
+  },
+  "/schemes/india/ministry-of-fisheries-animal-husbandry-and-dairying/national-livestock-mission-promotion-of-piggery-entrepreneur": {
+    "checkedOn": "2026-12-11",
+    "family": "dahd-nlm",
+    "status": "still-listed",
+    "finding": "The National Livestock Mission application portal is live and links its operational guidelines. DAHD republished the guidelines in April 2026, so the old 2023 PDF links here now point to the current document.",
+    "advice": "Unit sizes and subsidy ceilings changed between guideline versions. Check the current guidelines before planning a project. Check the current terms on the official page before applying; amounts and conditions can change.",
+    "evidence": [
+      {
+        "label": "NLM portal: operational guidelines",
+        "url": "https://nlm.udyamimitra.in/Home/OperationalGuidelines"
+      },
+      {
+        "label": "DAHD: NLM operational guidelines (2026)",
+        "url": "https://www.dahd.gov.in/static/uploads/2026/04/646d8392917491a43e1ce4686613d661.pdf"
+      }
+    ],
+    "replaceLinkPrefix": {
+      "from": "https://www.dahd.gov.in/sites/default/files/",
+      "to": "https://www.dahd.gov.in/static/uploads/2026/04/646d8392917491a43e1ce4686613d661.pdf",
+      "pdfTo": "https://www.dahd.gov.in/static/uploads/2026/04/646d8392917491a43e1ce4686613d661.pdf"
+    }
+  },
+  "/schemes/india/ministry-of-fisheries-animal-husbandry-and-dairying/national-livestock-mission-genetic-improvement-of-pig-breeds-establishment-of-pig-semen": {
+    "checkedOn": "2026-12-11",
+    "family": "dahd-nlm",
+    "status": "still-listed",
+    "finding": "The National Livestock Mission application portal is live and links its operational guidelines. DAHD republished the guidelines in April 2026, so the old 2023 PDF links here now point to the current document.",
+    "advice": "Unit sizes and subsidy ceilings changed between guideline versions. Check the current guidelines before planning a project. Check the current terms on the official page before applying; amounts and conditions can change.",
+    "evidence": [
+      {
+        "label": "NLM portal: operational guidelines",
+        "url": "https://nlm.udyamimitra.in/Home/OperationalGuidelines"
+      },
+      {
+        "label": "DAHD: NLM operational guidelines (2026)",
+        "url": "https://www.dahd.gov.in/static/uploads/2026/04/646d8392917491a43e1ce4686613d661.pdf"
+      }
+    ],
+    "replaceLinkPrefix": {
+      "from": "https://www.dahd.gov.in/sites/default/files/",
+      "to": "https://www.dahd.gov.in/static/uploads/2026/04/646d8392917491a43e1ce4686613d661.pdf",
+      "pdfTo": "https://www.dahd.gov.in/static/uploads/2026/04/646d8392917491a43e1ce4686613d661.pdf"
+    }
+  },
+  "/schemes/maharashtra/social-justice-and-special-assistance-department/long-term-loan-to-sc-co-op-spinning-mills-under-special-component-plan": {
+    "checkedOn": "2026-12-11",
+    "family": "maharashtra-sjsa",
+    "status": "still-listed",
+    "finding": "Maharashtra's Social Justice department still lists this scheme (Long-term loan to SC co-operative spinning mills) under Economic Upliftment. Its website was reorganised, so the link here now points to the scheme's current page.",
+    "advice": "Check the current terms on the official page before applying; amounts and conditions can change.",
+    "evidence": [
+      {
+        "label": "Maharashtra SJSA: Long-term loan to SC co-operative spinning mills",
+        "url": "https://sjsa.maharashtra.gov.in/en/scheme/long-term-loan-to-sc-co-op-spinning-mills-under-special-component-plan/"
+      },
+      {
+        "label": "Maharashtra SJSA: Economic Upliftment schemes",
+        "url": "https://sjsa.maharashtra.gov.in/en/provider/economic-upliftment/"
+      }
+    ],
+    "replaceLinkPrefix": {
+      "from": "https://sjsa.maharashtra.gov.in/en/scheme-category/economic-upliftment",
+      "to": "https://sjsa.maharashtra.gov.in/en/scheme/long-term-loan-to-sc-co-op-spinning-mills-under-special-component-plan/"
+    }
+  },
+  "/schemes/maharashtra/social-justice-and-special-assistance-department/providing-mini-tractor-and-its-sub-parts-to-the-self-help-group-of-scheduled-castes": {
+    "checkedOn": "2026-12-11",
+    "family": "maharashtra-sjsa",
+    "status": "still-listed",
+    "finding": "Maharashtra's Social Justice department still lists this scheme (Financial assistance for mini tractor to self-help groups) under Economic Upliftment. Its website was reorganised, so the link here now points to the scheme's current page.",
+    "advice": "Check the current terms on the official page before applying; amounts and conditions can change.",
+    "evidence": [
+      {
+        "label": "Maharashtra SJSA: Financial assistance for mini tractor to self-help groups",
+        "url": "https://sjsa.maharashtra.gov.in/en/scheme/financial-assistance-for-mini-tractor-to-self-help-groups/"
+      },
+      {
+        "label": "Maharashtra SJSA: Economic Upliftment schemes",
+        "url": "https://sjsa.maharashtra.gov.in/en/provider/economic-upliftment/"
+      }
+    ],
+    "replaceLinkPrefix": {
+      "from": "https://sjsa.maharashtra.gov.in/en/scheme-category/economic-upliftment",
+      "to": "https://sjsa.maharashtra.gov.in/en/scheme/financial-assistance-for-mini-tractor-to-self-help-groups/"
+    }
   }
 }

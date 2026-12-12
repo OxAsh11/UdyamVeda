@@ -66,7 +66,9 @@ describe('official-source rechecks', async () => {
     for (const [path, entry] of Object.entries(rechecks)) {
       expect(paths.has(path)).toBe(true)
       expect(entry.evidence.length).toBeGreaterThan(0)
-      for (const item of entry.evidence) expect(item.url).toMatch(/^https:\/\/[^/]+\.gov\.in\//)
+      // Government domains, plus the official sites of central PSUs and portals
+      // that do not use .gov.in (NSIC, the SIDBI-run NLM portal).
+      for (const item of entry.evidence) expect(item.url).toMatch(/^https:\/\/(?:[^/]+\.(?:gov|nic)\.in|www\.nsic\.co\.in|nlm\.udyamimitra\.in)\//)
       if (entry.endedOn) expect(entry.endedOn < entry.checkedOn).toBe(true)
     }
   })
@@ -81,11 +83,13 @@ describe('official-source rechecks', async () => {
 
 describe('moved department links', async () => {
   const { guidePath } = await import('../guides')
-  const rechecks = (await import('../guide-rechecks.json')).default as Record<string, { replaceLinkPrefix?: { from: string } }>
+  const rechecks = (await import('../guide-rechecks.json')).default as Record<string, { replaceLinkPrefix?: { from: string; to: string; pdfTo?: string } }>
   it('no rechecked guide still links to the dead host', () => {
     for (const guide of ALL_GUIDES) {
-      const from = rechecks[guidePath(guide)]?.replaceLinkPrefix?.from
-      if (from) expect(guide.references.some(ref => ref.url.startsWith(from))).toBe(false)
+      const swap = rechecks[guidePath(guide)]?.replaceLinkPrefix
+      if (!swap) continue
+      const targets = new Set([swap.to, swap.pdfTo])
+      expect(guide.references.some(ref => ref.url.startsWith(swap.from) && !targets.has(ref.url))).toBe(false)
     }
   })
 })
