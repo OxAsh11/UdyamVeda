@@ -250,3 +250,8 @@
   .pt-doc-body, .pt-doc-head, .pt-hero { gap: 28px; }
   .pt-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Notice headings sit inside the coloured box */
+.pt-notice h2 { margin: 0; font-family: var(--pt-f-sans); font-size: 16px; font-weight: 700; color: inherit; }
+.pt-notice-body p, .pt-notice-body li { color: var(--pt-body); }
+.pt-doc-main .pt-table td { font-family: var(--pt-f-sans); }

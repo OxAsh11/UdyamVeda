@@ -8,6 +8,8 @@ import { ALL_GUIDES, guidePath } from '@/lib/enriched/guides'
 import { PILOT_GUIDES } from '@/lib/enriched/pilot-guides'
 import { BLOGS } from '@/lib/marketing/resources'
 import { categoryArt, scopeCounts } from '@/lib/marketing/patra'
+import { categorySlug } from '@/lib/opportunities/hubs'
+import type { OpportunityGroup } from '@/lib/opportunities/taxonomy'
 
 const GUIDE_COUNT = ALL_GUIDES.length
 const COUNTS = scopeCounts(ALL_GUIDES)
@@ -49,7 +51,7 @@ export default function Home() {
             </div>
             <div className="pt-quick">
               {QUICK.map(item => (
-                <Link key={item.key} href={`/schemes?category=${item.key}`}><i style={{ background: categoryArt(item.key).color }} />{item.label}</Link>
+                <Link key={item.key} href={`/categories/${categorySlug(item.key as OpportunityGroup)}`}><i style={{ background: categoryArt(item.key).color }} />{item.label}</Link>
               ))}
             </div>
           </div>
@@ -71,7 +73,7 @@ export default function Home() {
           <div className="pt-section-head"><h2 className="pt-h2" id="by-category">By category <span className="pt-deva" lang="hi">श्रेणी</span></h2><Link href="/categories">All categories</Link></div>
           <div className="pt-cat-grid">
             {CATEGORIES.map(category => (
-              <Link key={category.key} href={`/schemes?category=${category.key}`} style={{ borderTopColor: categoryArt(category.key).color }}>
+              <Link key={category.key} href={`/categories/${categorySlug(category.key as OpportunityGroup)}`} style={{ borderTopColor: categoryArt(category.key).color }}>
                 <CategoryArt categoryKey={category.key} />
                 <span><strong>{category.label}</strong><small>{category.count} guides</small></span>
               </Link>
