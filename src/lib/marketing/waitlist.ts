@@ -15,3 +15,8 @@ export const WAITLIST_FORM_URL =
   process.env.NEXT_PUBLIC_WAITLIST_FORM_URL?.trim() || WAITLIST_FORM_PLACEHOLDER
 
 export const WAITLIST_CTA_LABEL = 'Join the waitlist'
+
+// The on-site waitlist pop-up (waitlist-dialog.tsx). Turned off by the owner on
+// 13 Dec 2026 until the data-use consent wording is settled; while off, every
+// "Join the waitlist" button opens the Google Form above in a new tab.
+export const WAITLIST_POPUP_ENABLED = false

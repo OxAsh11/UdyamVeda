@@ -2,7 +2,7 @@
 
 import { ArrowRight } from 'lucide-react'
 import type { MouseEvent } from 'react'
-import { WAITLIST_CTA_LABEL, WAITLIST_FORM_URL } from '@/lib/marketing/waitlist'
+import { WAITLIST_CTA_LABEL, WAITLIST_FORM_URL, WAITLIST_POPUP_ENABLED } from '@/lib/marketing/waitlist'
 
 /** Fired by any waitlist button; the one WaitlistDialog on the page opens. */
 export const WAITLIST_OPEN_EVENT = 'uv:waitlist-open'
@@ -28,6 +28,7 @@ const VARIANT_CLASS: Record<NonNullable<WaitlistLinkProps['variant']>, string> =
  */
 export function WaitlistLink({ variant = 'header', className, label = WAITLIST_CTA_LABEL }: WaitlistLinkProps) {
   const open = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!WAITLIST_POPUP_ENABLED) return
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
     if (document.documentElement.dataset.waitlistDialog !== 'ready') return
     event.preventDefault()
@@ -40,7 +41,7 @@ export function WaitlistLink({ variant = 'header', className, label = WAITLIST_C
       target="_blank"
       rel="noopener noreferrer"
       onClick={open}
-      aria-haspopup="dialog"
+      aria-haspopup={WAITLIST_POPUP_ENABLED ? 'dialog' : undefined}
     >
       {label} <ArrowRight size={variant === 'text' ? 16 : 17} aria-hidden="true" />
     </a>

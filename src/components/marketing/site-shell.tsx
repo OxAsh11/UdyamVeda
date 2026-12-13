@@ -4,6 +4,7 @@ import { WaitlistLink } from '@/components/marketing/waitlist-cta'
 import { WaitlistDialog } from '@/components/marketing/waitlist-dialog'
 import { ALL_GUIDES } from '@/lib/enriched/guides'
 import { scopeCounts } from '@/lib/marketing/patra'
+import { WAITLIST_POPUP_ENABLED } from '@/lib/marketing/waitlist'
 
 const navItems = [
   { href: '/schemes', label: 'Schemes' },
@@ -49,7 +50,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         </nav>
       </header>
       <main>{children}</main>
-      <WaitlistDialog />
+      {WAITLIST_POPUP_ENABLED && <WaitlistDialog />}
       <footer className="pt-footer">
         <div className="pt-wrap">
           <div className="pt-footer-grid">
