@@ -1,16 +1,136 @@
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, BarChart3, Building2, CheckCircle2, Compass, FileCheck2, Landmark, Sparkles, Waves } from 'lucide-react'
-import { ResourceCard, SignalCard } from '@/components/marketing/resource-card'
-import { SectionEyebrow, SiteShell } from '@/components/marketing/site-shell'
-import { BLOGS, GOVERNMENT_RESOURCES, INSIGHTS, NEWS } from '@/lib/marketing/resources'
+import { WaitlistLink } from '@/components/marketing/waitlist-cta'
+import { SiteShell } from '@/components/marketing/site-shell'
+import { CategoryArt } from '@/components/marketing/patra/category-art'
+import { BarChart, Keyword, Mark } from '@/components/marketing/patra/parts'
+import { StateMapLegend, StateTileMap } from '@/components/marketing/patra/state-tile-map'
+import { ALL_GUIDES, guidePath } from '@/lib/enriched/guides'
+import { PILOT_GUIDES } from '@/lib/enriched/pilot-guides'
+import { BLOGS } from '@/lib/marketing/resources'
+import { categoryArt, scopeCounts } from '@/lib/marketing/patra'
+
+const GUIDE_COUNT = ALL_GUIDES.length
+const COUNTS = scopeCounts(ALL_GUIDES)
+const SCOPE_SLUG = new Map(ALL_GUIDES.map(guide => [guide.scopeLabel, guide.scopeSlug]))
+const INDIA_WIDE = COUNTS.get('India') ?? 0
+
+const CATEGORIES = [...ALL_GUIDES.reduce((map, guide) => {
+  const entry = map.get(guide.categoryKey) ?? { key: guide.categoryKey, label: guide.categoryLabel, count: 0 }
+  entry.count += 1
+  return map.set(guide.categoryKey, entry)
+}, new Map<string, { key: string; label: string; count: number }>()).values()].sort((a, b) => b.count - a.count)
+
+const QUICK = [
+  { key: 'loan_credit', label: 'Loans for a new unit' },
+  { key: 'subsidy_incentive', label: 'Subsidies for machinery' },
+  { key: 'registration_compliance', label: 'Registering an MSME' },
+]
+
+// Featured, not "recent": guides carry no publish date. These are the
+// hand-written pilot guides, the richest in the catalogue.
+const LEAD = PILOT_GUIDES.find(guide => guide.myschemeSlug === 'idex') ?? PILOT_GUIDES[0]
+const SIDE = ['aa', 'ttdf', 'aogeusy']
+  .map(slug => PILOT_GUIDES.find(guide => guide.myschemeSlug === slug))
+  .filter((guide): guide is NonNullable<typeof guide> => Boolean(guide))
 
 export default function Home() {
-  return <SiteShell>
-    <section className="vv-home-hero"><div className="vv-container vv-hero-grid-layout"><div className="vv-hero-copy"><SectionEyebrow>India’s business resource layer</SectionEyebrow><h1>Make the next business move with <span>better context.</span></h1><p>Udyam Veda brings government support, practical business knowledge, and sector signals into one clearer place — every claim traced to its official source.</p><div className="vv-hero-actions"><Link prefetch={false} className="vv-button vv-button-primary" href="/start">Check what you qualify for <ArrowRight size={17} /></Link><Link className="vv-text-link" href="/schemes">Browse all source-linked schemes <ArrowUpRight size={16} /></Link><Link className="vv-text-link" href="/methodology">How we build trust <ArrowUpRight size={16} /></Link></div><div className="vv-hero-proof"><span><CheckCircle2 size={15} /> Source-linked</span><span><CheckCircle2 size={15} /> Plain-language</span><span><CheckCircle2 size={15} /> Built for action</span></div></div><div className="vv-hero-board" aria-label="Udyam Veda resource preview"><div className="vv-board-top"><span className="vv-board-kicker">Your resource compass</span><span className="vv-live-pill"><i /> Updated today</span></div><div className="vv-board-greeting"><p>Good morning, founder</p><h2>What are you working on?</h2></div><div className="vv-board-objectives"><Link href="/schemes"><Landmark size={19} /><span>Find government support</span><ArrowUpRight size={15} /></Link><Link href="/blogs"><FileCheck2 size={19} /><span>Get the process right</span><ArrowUpRight size={15} /></Link><Link href="/insights"><BarChart3 size={19} /><span>Read the market signal</span><ArrowUpRight size={15} /></Link></div><div className="vv-board-footer"><span><Sparkles size={15} /> Personalised pathways are coming next</span><span className="vv-board-count">187</span></div></div></div></section>
-    <section className="vv-section vv-section-tight"><div className="vv-container"><div className="vv-section-heading"><div><SectionEyebrow icon={Compass}>Start with your objective</SectionEyebrow><h2>One place to find your next step.</h2></div><Link className="vv-text-link" href="/resources">See all resources <ArrowUpRight size={16} /></Link></div><div className="vv-objective-grid"><Link href="/schemes" className="vv-objective-card vv-objective-orange"><Landmark size={23} /><strong>Find support</strong><span>Source-linked schemes, grants, and programmes</span><ArrowUpRight size={17} /></Link><Link href="/blogs" className="vv-objective-card vv-objective-blue"><FileCheck2 size={23} /><strong>Get compliant</strong><span>Guides for registrations, licences, and filings</span><ArrowUpRight size={17} /></Link><Link href="/insights" className="vv-objective-card vv-objective-teal"><BarChart3 size={23} /><strong>Read the signal</strong><span>Market intelligence with source and date</span><ArrowUpRight size={17} /></Link><Link href="/sectors/fisheries" className="vv-objective-card vv-objective-violet"><Waves size={23} /><strong>Explore a sector</strong><span>Relevant pathways for real business contexts</span><ArrowUpRight size={17} /></Link></div></div></section>
-    <section className="vv-section vv-tint-section"><div className="vv-container"><div className="vv-section-heading"><div><SectionEyebrow icon={Landmark}>Government, made easier to navigate</SectionEyebrow><h2>Start from the official doorway.</h2></div><Link className="vv-text-link" href="/government">Browse government resources <ArrowUpRight size={16} /></Link></div><div className="vv-featured-grid">{GOVERNMENT_RESOURCES.slice(0, 3).map(resource => <ResourceCard key={resource.slug} resource={resource} />)}</div></div></section>
-    <section className="vv-section"><div className="vv-container"><div className="vv-section-heading"><div><SectionEyebrow icon={Sparkles}>Fresh context</SectionEyebrow><h2>Signals worth a closer look.</h2></div><Link className="vv-text-link" href="/news">See the latest <ArrowUpRight size={16} /></Link></div><div className="vv-signal-grid">{[...NEWS, ...INSIGHTS].map(resource => <SignalCard key={resource.slug} resource={resource} />)}</div></div></section>
-    <section className="vv-section vv-editorial-section"><div className="vv-container vv-editorial-layout"><div className="vv-editorial-intro"><SectionEyebrow icon={Building2}>The useful read</SectionEyebrow><h2>Good information should help you do something.</h2><p>Our guides explain the decision behind the form, the authority behind the programme, and the action that comes next.</p><Link className="vv-button vv-button-dark" href="/blogs">Read blogs & guides <ArrowRight size={17} /></Link></div><div className="vv-editorial-list">{BLOGS.map((resource, index) => <Link href={`/resources/${resource.slug}`} key={resource.slug}><span>0{index + 1}</span><div><strong>{resource.title}</strong><small>{resource.audience} · {resource.updated}</small></div><ArrowUpRight size={17} /></Link>)}</div></div></section>
-    <section className="vv-closing"><div className="vv-container vv-closing-inner"><div><SectionEyebrow>Build your own resource map</SectionEyebrow><h2>Start with a question. Leave with a path.</h2></div><Link className="vv-button vv-button-light" href="/resources">Explore Udyam Veda <ArrowRight size={17} /></Link></div></section>
-  </SiteShell>
+  const lead = categoryArt(LEAD.categoryKey)
+  return (
+    <SiteShell>
+      <div className="pt-wrap">
+        <section className="pt-hero">
+          <div className="pt-hero-copy">
+            <p className="pt-kicker">For India’s small businesses</p>
+            <h1 className="pt-h1 pt-h1-home">Every government scheme for your business, <Mark>in plain words</Mark>.</h1>
+            <p className="pt-lede">Who it is for, what you get and how to apply. Every guide is <Keyword>checked against the official source</Keyword> and dated.</p>
+            <div className="pt-actions">
+              <WaitlistLink className="pt-btn" />
+              <Link href="/schemes" className="pt-link">or browse all {GUIDE_COUNT} guides</Link>
+            </div>
+            <div className="pt-quick">
+              {QUICK.map(item => (
+                <Link key={item.key} href={`/schemes?category=${item.key}`}><i style={{ background: categoryArt(item.key).color }} />{item.label}</Link>
+              ))}
+            </div>
+          </div>
+          <aside className="pt-hero-map" aria-labelledby="by-state">
+            <div className="pt-hero-map-head">
+              <h2 id="by-state">Schemes by state <span className="pt-deva" lang="hi">राज्य</span></h2>
+              <Link href="/schemes" style={{ fontSize: 14 }}>All states</Link>
+            </div>
+            <StateTileMap size="large" counts={COUNTS} hrefFor={label => {
+              const slug = SCOPE_SLUG.get(label)
+              return slug ? `/schemes/${slug}` : null
+            }} />
+            <StateMapLegend />
+            <p className="pt-small" style={{ margin: 0 }}>Each square is a state or UT, roughly where it sits on the map. India-wide schemes ({INDIA_WIDE}) apply everywhere.</p>
+          </aside>
+        </section>
+
+        <section className="pt-section" aria-labelledby="by-category">
+          <div className="pt-section-head"><h2 className="pt-h2" id="by-category">By category <span className="pt-deva" lang="hi">श्रेणी</span></h2><Link href="/categories">All categories</Link></div>
+          <div className="pt-cat-grid">
+            {CATEGORIES.map(category => (
+              <Link key={category.key} href={`/schemes?category=${category.key}`} style={{ borderTopColor: categoryArt(category.key).color }}>
+                <CategoryArt categoryKey={category.key} />
+                <span><strong>{category.label}</strong><small>{category.count} guides</small></span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="pt-section" aria-labelledby="featured">
+          <div className="pt-section-head"><h2 className="pt-h2" id="featured">Featured guides</h2><Link href="/schemes">All guides</Link></div>
+          <div className="pt-featured">
+            <article className="pt-lead">
+              <div className="pt-lead-copy">
+                <p className="pt-mini-kicker" style={{ margin: 0, color: lead.color }}>{LEAD.categoryLabel} · {LEAD.ministry}</p>
+                <h3><Link className="pt-headline-link" href={guidePath(LEAD)}>{LEAD.shortName}: {LEAD.name}</Link></h3>
+                <p className="pt-lede" style={{ fontSize: 16.5 }}>{LEAD.summary}</p>
+              </div>
+              <BarChart chart={LEAD.chart} color={lead.color} />
+            </article>
+            <div className="pt-side-list">
+              {SIDE.map(guide => (
+                <article key={guide.myschemeSlug} className="pt-side-item">
+                  <CategoryArt categoryKey={guide.categoryKey} size={44} />
+                  <div>
+                    <p className="pt-mini-kicker" style={{ margin: 0, color: categoryArt(guide.categoryKey).color }}>{guide.categoryLabel}</p>
+                    <h3><Link className="pt-headline-link" href={guidePath(guide)}>{guide.shortName}</Link></h3>
+                    <p className="pt-small" style={{ margin: '4px 0 0' }}>{guide.ministry}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="pt-section" style={{ display: 'flex', flexWrap: 'wrap', gap: 36, borderBottom: 0 }} aria-labelledby="reads">
+          <div style={{ flex: '2 1 480px' }}>
+            <div className="pt-section-head"><h2 className="pt-h2" id="reads">Guides &amp; blogs <span className="pt-deva" lang="hi">लेख</span></h2><Link href="/blogs">All articles</Link></div>
+            <div className="pt-read-grid">
+              {BLOGS.map(resource => {
+                const art = categoryArt(resource.categoryKey)
+                return (
+                  <Link key={resource.slug} href={`/resources/${resource.slug}`}>
+                    <div className="pt-cover" style={{ background: art.tint }}>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- editor photos come from varied hosts */}
+                      {resource.image ? <img src={resource.image.src} alt={resource.image.alt} /> : <CategoryArt categoryKey={resource.categoryKey} size={72} />}
+                    </div>
+                    <span className="pt-mini-kicker" style={{ color: art.color }}>{resource.type} · {resource.updated}</span>
+                    <strong>{resource.title}</strong>
+                  </Link>
+                )
+              })}
+            </div>
+          </div>
+          <div className="pt-panel" style={{ flex: '1 1 280px', alignSelf: 'flex-start' }}>
+            <h2>How we check</h2>
+            <p>Every guide names its <Keyword>official source</Keyword> and the date we last checked it. The government authority has the final word.</p>
+            <Link href="/methodology" className="pt-link" style={{ fontSize: 14.5 }}>Read our method</Link>
+          </div>
+        </section>
+      </div>
+    </SiteShell>
+  )
 }

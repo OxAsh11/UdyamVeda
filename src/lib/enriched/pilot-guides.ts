@@ -17,6 +17,8 @@
 // name-token dedupe matcher missed both, so they are documented here
 // instead of duplicated.
 
+import type { GuideChart } from '@/lib/marketing/patra'
+
 export type EnrichedGuide = {
   myschemeSlug: string
   name: string
@@ -65,6 +67,8 @@ export type EnrichedGuide = {
   compareWith?: Array<{ title: string; path: string; points: string[] }>
   /** ISO date (YYYY-MM-DD) the official source listing was last checked for this guide. */
   sourceCheckedOn?: string
+  /** Editor-entered chart (never derived from prose). Checked by isValidChart. */
+  chart?: GuideChart
 }
 
 export function guideCanonicalPath(guide: EnrichedGuide): string {
@@ -249,6 +253,17 @@ export const PILOT_GUIDES: EnrichedGuide[] = [
       { title: 'Test, induct, procure', description: 'Promising solutions are tested with defence users and can progress toward procurement under the iDEX category of the Defence Acquisition Procedure.' },
     ],
     applicationMode: 'Online (via challenge calls)',
+    chart: {
+      caption: 'A ₹1.5 crore project, paid in five parts',
+      unit: '₹ lakh',
+      bars: [
+        { label: 'Part 1', value: 15 },
+        { label: 'Part 2', value: 30 },
+        { label: 'Part 3', value: 45 },
+        { label: 'Part 4', value: 45 },
+        { label: 'Part 5', value: 15 },
+      ],
+    },
     faqs: [
       { question: 'Does iDEX invest equity or give loans?', answer: 'No. iDEX provides milestone-based grants under the SPARK framework for defence-relevant innovative products, per its published guidelines.' },
       { question: 'How large can a grant be?', answer: 'Up to ₹1.5 crore under SPARK for most projects, and up to ₹10 crore in iDEX Prime cases, subject to project costing and matching contribution.' },

@@ -12,6 +12,10 @@ export type Resource = {
   source: string
   sourceUrl: string
   accent: 'orange' | 'teal' | 'violet' | 'blue'
+  /** Picks the Patra category colour and drawing (see src/lib/marketing/patra.ts). */
+  categoryKey?: string
+  /** A real photo we have rights to, with a credit. Falls back to the category drawing. */
+  image?: { src: string; alt: string; credit: string }
   tags: string[]
   detail: string
   bullets: string[]
@@ -20,6 +24,7 @@ export type Resource = {
 export const RESOURCES: Resource[] = [
   {
     slug: 'udyam-registration-start-here',
+    categoryKey: 'registration_compliance',
     title: 'Udyam Registration: the first clean step for an MSME',
     type: 'Guide',
     category: 'blogs',
@@ -36,6 +41,7 @@ export const RESOURCES: Resource[] = [
   },
   {
     slug: 'startup-india-recognition',
+    categoryKey: 'enterprise_support',
     title: 'Startup India: recognition and the support landscape',
     type: 'Government portal',
     category: 'government',
@@ -52,6 +58,7 @@ export const RESOURCES: Resource[] = [
   },
   {
     slug: 'mudra-credit-pathways',
+    categoryKey: 'loan_credit',
     title: 'Understanding the MUDRA credit pathways',
     type: 'Scheme & support',
     category: 'government',
@@ -68,6 +75,7 @@ export const RESOURCES: Resource[] = [
   },
   {
     slug: 'women-entrepreneurship-platform',
+    categoryKey: 'incubation',
     title: 'Women Entrepreneurship Platform: find the right doorway',
     type: 'Government portal',
     category: 'government',
@@ -84,6 +92,7 @@ export const RESOURCES: Resource[] = [
   },
   {
     slug: 'the-small-business-compliance-stack',
+    categoryKey: 'registration_compliance',
     title: 'The small-business compliance stack, explained',
     type: 'Guide',
     category: 'blogs',
@@ -100,6 +109,7 @@ export const RESOURCES: Resource[] = [
   },
   {
     slug: 'policy-watch-msme-digital-readiness',
+    categoryKey: 'enterprise_support',
     title: 'Policy watch: what digital readiness changes for MSMEs',
     type: 'News & update',
     category: 'news',
@@ -116,6 +126,7 @@ export const RESOURCES: Resource[] = [
   },
   {
     slug: 'fisheries-signal-board',
+    categoryKey: 'market_access',
     title: 'Fisheries signal board: prices, advisories, and routes to support',
     type: 'Report & signal',
     category: 'insights',
@@ -132,6 +143,7 @@ export const RESOURCES: Resource[] = [
   },
   {
     slug: 'state-business-portals',
+    categoryKey: 'registration_compliance',
     title: 'State business portals: build a local starting map',
     type: 'Government portal',
     category: 'government',

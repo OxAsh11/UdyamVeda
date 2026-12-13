@@ -42,6 +42,12 @@ describe('Patra category art', () => {
 })
 
 describe('Patra chart validation', () => {
+  it('every guide chart an editor has entered is valid', () => {
+    const charted = ALL_GUIDES.filter(guide => guide.chart)
+    expect(charted.length).toBeGreaterThan(0)
+    for (const guide of charted) expect(isValidChart(guide.chart), guide.shortName).toBe(true)
+  })
+
   const ok = { caption: 'Paid in parts', unit: '₹ lakh', bars: [{ label: 'Part 1', value: 15 }] }
   it('accepts a chart with positive numbers and a unit', () => {
     expect(isValidChart(ok)).toBe(true)
