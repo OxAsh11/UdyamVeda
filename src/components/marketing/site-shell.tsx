@@ -1,23 +1,28 @@
 import Link from 'next/link'
-import { ArrowUpRight, BookOpen, Compass, ShieldCheck } from 'lucide-react'
-
-const APP_URL = process.env.NEXT_PUBLIC_APP_HOST
-  ? `https://${process.env.NEXT_PUBLIC_APP_HOST}`
-  : 'https://app.udyamveda.in'
+import { BookOpen, Compass, Search } from 'lucide-react'
+import { WaitlistLink } from '@/components/marketing/waitlist-cta'
+import { ALL_GUIDES } from '@/lib/enriched/guides'
+import { scopeCounts } from '@/lib/marketing/patra'
 
 const navItems = [
   { href: '/schemes', label: 'Schemes' },
-  { href: '/resources', label: 'Resources' },
-  { href: '/government', label: 'Government' },
+  { href: '/categories', label: 'By category' },
+  { href: '/blogs', label: 'Guides & blogs' },
+  { href: '/news', label: 'News' },
+  { href: '/government', label: 'Government portals' },
   { href: '/insights', label: 'Insights' },
-  { href: '/methodology', label: 'Methodology' },
+  { href: '/methodology', label: 'How we check' },
+  { href: '/about', label: 'About' },
 ]
+
+const GUIDE_COUNT = ALL_GUIDES.length
+const STATE_COUNT = [...scopeCounts(ALL_GUIDES).keys()].filter(label => label !== 'India').length
 
 export function BrandMark() {
   return (
-    <Link href="/" className="vv-brand" aria-label="Udyam Veda home">
-      <span className="vv-brand-mark" aria-hidden="true"><span>V</span></span>
-      <span><strong>Udyam</strong><em>Veda</em></span>
+    <Link href="/" className="pt-logo" aria-label="Udyam Veda home">
+      {/* eslint-disable-next-line @next/next/no-img-element -- static SVG logo; next/image adds nothing for a vector */}
+      <img src="/brand/udyamveda-logo-horizontal.svg" alt="UdyamVeda उद्यमवेद" width={201} height={44} />
     </Link>
   )
 }
@@ -25,50 +30,59 @@ export function BrandMark() {
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="vv-site min-h-screen">
-      <header className="vv-header">
-        <div className="vv-container vv-header-inner">
-          <BrandMark />
-          <nav className="vv-nav" aria-label="Primary navigation">
-            {navItems.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}
-          </nav>
-          <a href={`${APP_URL}/login`} className="vv-header-cta">Open the app <ArrowUpRight size={15} /></a>
+      <header className="pt-wrap">
+        <div className="pt-strip">
+          <span>{GUIDE_COUNT} scheme guides · {STATE_COUNT} states and UTs · every guide linked to its official source</span>
+          <WaitlistLink variant="text" />
         </div>
+        <div className="pt-masthead">
+          <BrandMark />
+          <form className="pt-search" action="/schemes" method="get" role="search">
+            <label htmlFor="site-search" className="sr-only">Search schemes</label>
+            <input id="site-search" type="search" name="q" placeholder="Search schemes, ministries, states" />
+            <button type="submit" aria-label="Search"><Search size={18} /></button>
+          </form>
+        </div>
+        <nav className="pt-nav" aria-label="Primary navigation">
+          {navItems.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}
+        </nav>
       </header>
       <main>{children}</main>
-      <footer className="vv-footer">
-        <div className="vv-container vv-footer-grid">
-          <div>
-            <BrandMark />
-            <p className="vv-footer-copy">Clearer paths through India’s business ecosystem.</p>
+      <footer className="pt-footer">
+        <div className="pt-wrap">
+          <div className="pt-footer-grid">
+            <div>
+              <BrandMark />
+              <p className="pt-small" style={{ margin: '6px 0 0', maxWidth: 300 }}>Government schemes for Indian businesses, in plain words. The official authority always has the final word.</p>
+              <WaitlistLink variant="text" />
+            </div>
+            <div>
+              <p className="pt-footer-label">Explore</p>
+              <Link href="/schemes">All schemes</Link>
+              <Link href="/categories">Scheme categories</Link>
+              <Link href="/resources">Resource library</Link>
+              <Link href="/government">Government portals</Link>
+              <Link href="/insights">Market intelligence</Link>
+            </div>
+            <div>
+              <p className="pt-footer-label">Learn</p>
+              <Link href="/blogs">Guides &amp; blogs</Link>
+              <Link href="/news">News &amp; updates</Link>
+              <Link href="/methodology">How we check</Link>
+              <Link href="/about">About us</Link>
+            </div>
+            <div>
+              <p className="pt-footer-label">Legal</p>
+              <Link href="/privacy">Privacy Policy</Link>
+              <Link href="/terms">Terms of Use</Link>
+              <Link href="/disclaimer">Disclaimer</Link>
+              <Link href="/cookies">Cookie Policy</Link>
+              <Link href="/grievance">Grievance Redressal</Link>
+              <Link href="/accessibility">Accessibility</Link>
+            </div>
           </div>
-          <div>
-            <p className="vv-footer-label">Explore</p>
-            <Link href="/resources">Resource library</Link>
-            <Link href="/categories">Scheme categories</Link>
-            <Link href="/government">Government portals</Link>
-            <Link href="/insights">Market intelligence</Link>
-          </div>
-          <div>
-            <p className="vv-footer-label">Learn</p>
-            <Link href="/blogs">Blogs & guides</Link>
-            <Link href="/news">News & updates</Link>
-            <Link href="/methodology">Our methodology</Link>
-          </div>
-          <div>
-            <p className="vv-footer-label">Legal</p>
-            <Link href="/privacy">Privacy Policy</Link>
-            <Link href="/terms">Terms of Use</Link>
-            <Link href="/disclaimer">Disclaimer</Link>
-            <Link href="/cookies">Cookie Policy</Link>
-            <Link href="/grievance">Grievance Redressal</Link>
-            <Link href="/accessibility">Accessibility</Link>
-          </div>
-          <div className="vv-footer-note">
-            <ShieldCheck size={18} />
-            <p>Every source is dated and linked. Official authorities remain the final source for eligibility and application decisions.</p>
-          </div>
+          <div className="pt-footer-bottom"><span>© 2026 Udyam Veda</span><span>Every source is dated and linked.</span></div>
         </div>
-        <div className="vv-container vv-footer-bottom"><span>© 2026 Udyam Veda</span><span>Built for founders, operators, and local businesses.</span></div>
       </footer>
     </div>
   )
