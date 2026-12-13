@@ -4,7 +4,7 @@ import { SiteShell } from '@/components/marketing/site-shell'
 import { WaitlistLink } from '@/components/marketing/waitlist-cta'
 import { CategoryArt } from '@/components/marketing/patra/category-art'
 import { BarChart, Mark, NumberedHeading, StepsDiagram } from '@/components/marketing/patra/parts'
-import { StateTileMap } from '@/components/marketing/patra/state-tile-map'
+import { IndiaMap } from '@/components/marketing/patra/india-map'
 import { JsonLd } from '@/components/seo/json-ld'
 import { breadcrumbGraph, faqGraph, webPageGraph } from '@/lib/seo/structured-data'
 import { guideCanonicalPath, type EnrichedGuide } from '@/lib/enriched/pilot-guides'
@@ -303,7 +303,7 @@ export function EnrichedGuideArticle({ guide }: { guide: EnrichedGuide }) {
           <aside className="pt-doc-side">
             <div className="pt-side-block">
               <h2>Where it applies</h2>
-              <StateTileMap size="mini" highlight={guide.scopeLabel === 'India' ? 'all' : guide.scopeLabel} />
+              <IndiaMap size="mini" highlight={guide.scopeLabel === 'India' ? 'all' : guide.scopeLabel} />
               <p className="pt-small" style={{ margin: 0 }}>{guide.scopeLabel === 'India' ? 'All of India: every state and UT.' : `${guide.scopeLabel} only.`}</p>
             </div>
             <div className="pt-side-block">

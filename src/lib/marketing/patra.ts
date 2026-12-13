@@ -35,55 +35,85 @@ export function categoryArt(categoryKey: string | undefined): CategoryArt {
   return (categoryKey && BY_CATEGORY[categoryKey]) || CATEGORY_FALLBACK
 }
 
-export type StateSquare = { code: string; label: string; col: number; row: number }
+export type StateEntry = { code: string; label: string }
 
 /**
- * Each state or UT as one square, roughly where it sits on the map of India
- * (8 columns × 7 rows). Labels match the catalogue's scopeLabel spelling.
+ * Every state and UT, with the two-letter code the India map uses.
+ * Labels match the catalogue's scopeLabel spelling.
  */
-export const STATE_GRID: StateSquare[] = [
-  { code: 'JK', label: 'Jammu and Kashmir', col: 2, row: 0 },
-  { code: 'LA', label: 'Ladakh', col: 3, row: 0 },
-  { code: 'PB', label: 'Punjab', col: 1, row: 1 },
-  { code: 'HP', label: 'Himachal Pradesh', col: 2, row: 1 },
-  { code: 'UK', label: 'Uttarakhand', col: 3, row: 1 },
-  { code: 'CH', label: 'Chandigarh', col: 0, row: 1 },
-  { code: 'RJ', label: 'Rajasthan', col: 1, row: 2 },
-  { code: 'HR', label: 'Haryana', col: 2, row: 2 },
-  { code: 'DL', label: 'Delhi', col: 3, row: 2 },
-  { code: 'UP', label: 'Uttar Pradesh', col: 4, row: 2 },
-  { code: 'SK', label: 'Sikkim', col: 6, row: 2 },
-  { code: 'AR', label: 'Arunachal Pradesh', col: 7, row: 2 },
-  { code: 'GJ', label: 'Gujarat', col: 0, row: 3 },
-  { code: 'MP', label: 'Madhya Pradesh', col: 2, row: 3 },
-  { code: 'CG', label: 'Chhattisgarh', col: 3, row: 3 },
-  { code: 'JH', label: 'Jharkhand', col: 4, row: 3 },
-  { code: 'BR', label: 'Bihar', col: 5, row: 3 },
-  { code: 'AS', label: 'Assam', col: 6, row: 3 },
-  { code: 'NL', label: 'Nagaland', col: 7, row: 3 },
-  { code: 'DD', label: 'Dadra & Nagar Haveli and Daman & Diu', col: 0, row: 4 },
-  { code: 'MH', label: 'Maharashtra', col: 1, row: 4 },
-  { code: 'TS', label: 'Telangana', col: 2, row: 4 },
-  { code: 'OD', label: 'Odisha', col: 4, row: 4 },
-  { code: 'WB', label: 'West Bengal', col: 5, row: 4 },
-  { code: 'ML', label: 'Meghalaya', col: 6, row: 4 },
-  { code: 'MN', label: 'Manipur', col: 7, row: 4 },
-  { code: 'GA', label: 'Goa', col: 1, row: 5 },
-  { code: 'KA', label: 'Karnataka', col: 2, row: 5 },
-  { code: 'AP', label: 'Andhra Pradesh', col: 3, row: 5 },
-  { code: 'TR', label: 'Tripura', col: 6, row: 5 },
-  { code: 'MZ', label: 'Mizoram', col: 7, row: 5 },
-  { code: 'LD', label: 'Lakshadweep', col: 1, row: 6 },
-  { code: 'KL', label: 'Kerala', col: 2, row: 6 },
-  { code: 'TN', label: 'Tamil Nadu', col: 3, row: 6 },
-  { code: 'PY', label: 'Puducherry', col: 4, row: 6 },
-  { code: 'AN', label: 'Andaman and Nicobar Islands', col: 6, row: 6 },
+export const STATES: StateEntry[] = [
+  { code: 'JK', label: 'Jammu and Kashmir' },
+  { code: 'LA', label: 'Ladakh' },
+  { code: 'PB', label: 'Punjab' },
+  { code: 'HP', label: 'Himachal Pradesh' },
+  { code: 'UK', label: 'Uttarakhand' },
+  { code: 'CH', label: 'Chandigarh' },
+  { code: 'RJ', label: 'Rajasthan' },
+  { code: 'HR', label: 'Haryana' },
+  { code: 'DL', label: 'Delhi' },
+  { code: 'UP', label: 'Uttar Pradesh' },
+  { code: 'SK', label: 'Sikkim' },
+  { code: 'AR', label: 'Arunachal Pradesh' },
+  { code: 'GJ', label: 'Gujarat' },
+  { code: 'MP', label: 'Madhya Pradesh' },
+  { code: 'CG', label: 'Chhattisgarh' },
+  { code: 'JH', label: 'Jharkhand' },
+  { code: 'BR', label: 'Bihar' },
+  { code: 'AS', label: 'Assam' },
+  { code: 'NL', label: 'Nagaland' },
+  { code: 'DD', label: 'Dadra & Nagar Haveli and Daman & Diu' },
+  { code: 'MH', label: 'Maharashtra' },
+  { code: 'TS', label: 'Telangana' },
+  { code: 'OD', label: 'Odisha' },
+  { code: 'WB', label: 'West Bengal' },
+  { code: 'ML', label: 'Meghalaya' },
+  { code: 'MN', label: 'Manipur' },
+  { code: 'GA', label: 'Goa' },
+  { code: 'KA', label: 'Karnataka' },
+  { code: 'AP', label: 'Andhra Pradesh' },
+  { code: 'TR', label: 'Tripura' },
+  { code: 'MZ', label: 'Mizoram' },
+  { code: 'LD', label: 'Lakshadweep' },
+  { code: 'KL', label: 'Kerala' },
+  { code: 'TN', label: 'Tamil Nadu' },
+  { code: 'PY', label: 'Puducherry' },
+  { code: 'AN', label: 'Andaman and Nicobar Islands' },
 ]
 
 export function scopeCounts(guides: ReadonlyArray<{ scopeLabel: string }>): Map<string, number> {
   const counts = new Map<string, number>()
   for (const guide of guides) counts.set(guide.scopeLabel, (counts.get(guide.scopeLabel) ?? 0) + 1)
   return counts
+}
+
+export type StateStat = { total: number; byType: Array<{ key: string; count: number }> }
+
+/** Guides per state, with their types ranked most first (ties by key). */
+export function stateMapStats(guides: ReadonlyArray<{ scopeLabel: string; categoryKey: string }>): Map<string, StateStat> {
+  const tallies = new Map<string, Map<string, number>>()
+  for (const guide of guides) {
+    const byType = tallies.get(guide.scopeLabel) ?? new Map<string, number>()
+    byType.set(guide.categoryKey, (byType.get(guide.categoryKey) ?? 0) + 1)
+    tallies.set(guide.scopeLabel, byType)
+  }
+  return new Map([...tallies].map(([label, byType]) => {
+    const ranked = [...byType].map(([key, count]) => ({ key, count })).sort((a, b) => b.count - a.count || a.key.localeCompare(b.key))
+    return [label, { total: ranked.reduce((sum, type) => sum + type.count, 0), byType: ranked }]
+  }))
+}
+
+/** Short type names for the map's hover label. */
+export const CATEGORY_SHORT: Record<string, string> = {
+  subsidy_incentive: 'Subsidies',
+  grant: 'Grants',
+  enterprise_support: 'Tech & support',
+  loan_credit: 'Loans',
+  market_access: 'Market access',
+  skills: 'Skills',
+  registration_compliance: 'Registration',
+  tax: 'Tax',
+  incubation: 'Incubation',
+  equity: 'Equity',
 }
 
 /** Editor-entered chart for a guide. Never derived from prose. */

@@ -3,18 +3,18 @@ import { WaitlistLink } from '@/components/marketing/waitlist-cta'
 import { SiteShell } from '@/components/marketing/site-shell'
 import { CategoryArt } from '@/components/marketing/patra/category-art'
 import { BarChart, Keyword, Mark } from '@/components/marketing/patra/parts'
-import { StateMapLegend, StateTileMap } from '@/components/marketing/patra/state-tile-map'
+import { IndiaMap, StateMapLegend } from '@/components/marketing/patra/india-map'
 import { ALL_GUIDES, guidePath } from '@/lib/enriched/guides'
 import { PILOT_GUIDES } from '@/lib/enriched/pilot-guides'
 import { BLOGS } from '@/lib/marketing/resources'
-import { categoryArt, scopeCounts } from '@/lib/marketing/patra'
+import { categoryArt, stateMapStats } from '@/lib/marketing/patra'
 import { categorySlug } from '@/lib/opportunities/hubs'
 import type { OpportunityGroup } from '@/lib/opportunities/taxonomy'
 
 const GUIDE_COUNT = ALL_GUIDES.length
-const COUNTS = scopeCounts(ALL_GUIDES)
+const STATS = stateMapStats(ALL_GUIDES)
 const SCOPE_SLUG = new Map(ALL_GUIDES.map(guide => [guide.scopeLabel, guide.scopeSlug]))
-const INDIA_WIDE = COUNTS.get('India') ?? 0
+const INDIA_WIDE = STATS.get('India')?.total ?? 0
 
 const CATEGORIES = [...ALL_GUIDES.reduce((map, guide) => {
   const entry = map.get(guide.categoryKey) ?? { key: guide.categoryKey, label: guide.categoryLabel, count: 0 }
@@ -60,12 +60,12 @@ export default function Home() {
               <h2 id="by-state">Schemes by state <span className="pt-deva" lang="hi">राज्य</span></h2>
               <Link href="/schemes" style={{ fontSize: 14 }}>All states</Link>
             </div>
-            <StateTileMap size="large" counts={COUNTS} hrefFor={label => {
+            <IndiaMap size="large" stats={STATS} hrefFor={label => {
               const slug = SCOPE_SLUG.get(label)
               return slug ? `/schemes/${slug}` : null
             }} />
             <StateMapLegend />
-            <p className="pt-small" style={{ margin: 0 }}>Each square is a state or UT, roughly where it sits on the map. India-wide schemes ({INDIA_WIDE}) apply everywhere.</p>
+            <p className="pt-small" style={{ margin: 0 }}>Hover or tap a state to see its guides. India-wide schemes ({INDIA_WIDE}) apply everywhere.</p>
           </aside>
         </section>
 

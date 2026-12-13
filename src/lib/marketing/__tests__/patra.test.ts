@@ -1,17 +1,32 @@
 import { describe, expect, it } from 'vitest'
 import { ALL_GUIDES } from '@/lib/enriched/guides'
-import { CATEGORY_FALLBACK, STATE_GRID, categoryArt, isValidChart, scopeCounts } from '../patra'
+import { CATEGORY_FALLBACK, CATEGORY_SHORT, STATES, categoryArt, isValidChart, scopeCounts, stateMapStats } from '../patra'
+import { INDIA_MAP } from '../india-map'
 
-describe('Patra state grid', () => {
-  it('has a square for every state or UT that has a guide', () => {
-    const labels = new Set(STATE_GRID.map(square => square.label))
+describe('Patra states and the India map', () => {
+  it('lists every state or UT that has a guide', () => {
+    const labels = new Set(STATES.map(state => state.label))
     const missing = [...new Set(ALL_GUIDES.map(guide => guide.scopeLabel))].filter(label => label !== 'India' && !labels.has(label))
     expect(missing).toEqual([])
   })
 
-  it('never puts two squares in the same place', () => {
-    const cells = STATE_GRID.map(square => `${square.col},${square.row}`)
-    expect(new Set(cells).size).toBe(cells.length)
+  it('has all 36 states and UTs, each with a unique code', () => {
+    expect(STATES).toHaveLength(36)
+    expect(new Set(STATES.map(state => state.code)).size).toBe(36)
+  })
+
+  it('draws every state or UT as an outline or a dot', () => {
+    const drawn = new Set([...INDIA_MAP.shapes.map(shape => shape.code), ...Object.keys(INDIA_MAP.markers)])
+    expect(STATES.filter(state => !drawn.has(state.code)).map(state => state.code)).toEqual([])
+  })
+
+  it('draws nothing it cannot name, apart from the disputed patches', () => {
+    const codes = new Set(STATES.map(state => state.code))
+    expect(INDIA_MAP.shapes.filter(shape => shape.code !== 'XX' && !codes.has(shape.code))).toEqual([])
+  })
+
+  it('keeps the outline small enough to inline in a page', () => {
+    expect(JSON.stringify(INDIA_MAP).length).toBeLessThan(70_000)
   })
 
   it('counts guides per scope', () => {
@@ -19,6 +34,22 @@ describe('Patra state grid', () => {
     expect(counts.get('Goa')).toBe(2)
     expect(counts.get('India')).toBe(1)
     expect(counts.get('Kerala')).toBeUndefined()
+  })
+
+  it('totals guides per state and ranks their types, most first', () => {
+    const stats = stateMapStats([
+      { scopeLabel: 'Goa', categoryKey: 'grant' },
+      { scopeLabel: 'Goa', categoryKey: 'loan_credit' },
+      { scopeLabel: 'Goa', categoryKey: 'loan_credit' },
+      { scopeLabel: 'Kerala', categoryKey: 'tax' },
+    ])
+    expect(stats.get('Goa')).toEqual({ total: 3, byType: [{ key: 'loan_credit', count: 2 }, { key: 'grant', count: 1 }] })
+    expect(stats.get('Kerala')?.total).toBe(1)
+    expect(stats.get('Bihar')).toBeUndefined()
+  })
+
+  it('has a short hover name for every catalogue category', () => {
+    for (const key of new Set(ALL_GUIDES.map(guide => guide.categoryKey))) expect(CATEGORY_SHORT[key], key).toBeTruthy()
   })
 })
 
