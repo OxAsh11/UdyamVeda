@@ -1,0 +1,34 @@
+import type { GuideContentOverlay, GuideContentOverlayMap } from './schema'
+import type { EnrichedGuide } from '../pilot-guides'
+import batchP01 from './batch-p01.json'
+import batchG01 from './batch-g-01.json'
+
+// Batch overlay JSON files are imported statically here as they are created.
+// Keep this list ordered by batch number; first matching key wins (should be unique).
+const BATCH_OVERLAYS: GuideContentOverlayMap[] = [
+  batchP01 as GuideContentOverlayMap,
+  batchG01 as GuideContentOverlayMap,
+]
+
+const MERGED: GuideContentOverlayMap = Object.assign({}, ...BATCH_OVERLAYS)
+
+function guideCanonicalPath(guide: Pick<EnrichedGuide, 'scopeSlug' | 'authoritySlug' | 'pathSlug'>): string {
+  return `/schemes/${guide.scopeSlug}/${guide.authoritySlug}/${guide.pathSlug}`
+}
+
+export function getOverlayForGuide(guide: EnrichedGuide): GuideContentOverlay | undefined {
+  return MERGED[guideCanonicalPath(guide)]
+}
+
+export function getOverlayForPath(canonicalPath: string): GuideContentOverlay | undefined {
+  return MERGED[canonicalPath]
+}
+
+export function getAllOverlays(): GuideContentOverlayMap {
+  return MERGED
+}
+
+export function overlayCount(): number {
+  return Object.keys(MERGED).length
+}
+

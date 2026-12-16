@@ -1,0 +1,19 @@
+# Source snapshot: Mission on Integrated Development of Horticulture- NHM and HMNEH
+
+- Slug: midh
+- Canonical path: /schemes/india/ministry-of-agriculture-and-farmers-welfare/mission-on-integrated-development-of-horticulture-nhm-and-hmneh
+- Captured: 2026-12-17
+- URL: https://storage.googleapis.com/midh-suraksha-bucket/pdf/midhGuidelines/midh%28English%29.pdf?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=midh-suraksha-bucket%40s-0-000236-34.iam.gserviceaccount.com%2F20260603%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260603T113230Z&X-Goog-Expires=604800&X-Goog-SignedHeaders=host&X-Goog-Signature=8f06592c0b5f36c133a75fbaee951536df4ffb2df9c54952d94495880187e3dc7b8e644ee0928ad4815d37f545b084f1deb10b9107c501878f23da8774be1d191c01799c078f3d24659876bb22ea31a7bf0a053229f368811d4abf548746cc8b20349a4e25b217cb76b757f3bf813627ddef393ce0f20372a7fda5171525eb2c509ae1a7c4fc48498d560e912cf10538c0d6c25d1489e6b347a1e209631cb64809e64503ca39e94b633fccccaeac86a0fe72c566229e8eba681bdf8e3772402b185938dca019ddff92961c2ce4b76a87e8afd217cd052f39e2e1d02721aa5b021743072e1c7c2409b196feb61ad2ca51e8c5dde9fdc8afb59f5d4cba859c1f9c
+- Ref title: Guidelines
+- HTTP status: 400
+- Content-Type: application/xml; charset=utf-8
+- SHA256: 4e3d591201eb0b271a5652725de91ea76f79aaa57d9699914fc11852c3d7ad4e
+- Status: pdf-not-parsed
+
+## Extracted text (truncated)
+
+[PDF binary captured metadata only; not parsed in this pass]
+URL: https://storage.googleapis.com/midh-suraksha-bucket/pdf/midhGuidelines/midh%28English%29.pdf?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=midh-suraksha-bucket%40s-0-000236-34.iam.gserviceaccount.com%2F20260603%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260603T113230Z&X-Goog-Expires=604800&X-Goog-SignedHeaders=host&X-Goog-Signature=8f06592c0b5f36c133a75fbaee951536df4ffb2df9c54952d94495880187e3dc7b8e644ee0928ad4815d37f545b084f1deb10b9107c501878f23da8774be1d191c01799c078f3d24659876bb22ea31a7bf0a053229f368811d4abf548746cc8b20349a4e25b217cb76b757f3bf813627ddef393ce0f20372a7fda5171525eb2c509ae1a7c4fc48498d560e912cf10538c0d6c25d1489e6b347a1e209631cb64809e64503ca39e94b633fccccaeac86a0fe72c566229e8eba681bdf8e3772402b185938dca019ddff92961c2ce4b76a87e8afd217cd052f39e2e1d02721aa5b021743072e1c7c2409b196feb61ad2ca51e8c5dde9fdc8afb59f5d4cba859c1f9c
+Bytes: 222
+SHA256: 4e3d591201eb0b271a5652725de91ea76f79aaa57d9699914fc11852c3d7ad4e
+
