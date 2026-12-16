@@ -1,0 +1,22 @@
+// Drawn icons for activities and situations: one flat style, light from the right.
+export type ArtKey = 'fish' | 'hen' | 'food' | 'make' | 'shop' | 'serv' | 'tech' | 'q' | 'register' | 'stuck' | 'machine' | 'gov'
+
+const ART: Record<ArtKey, string> = {
+  fish: '<ellipse cx="24" cy="32" rx="22" ry="7" fill="#2D7FA6" opacity=".35"/><path d="M8 20c6-8 18-10 26-4l7-5v18l-7-5c-8 6-20 4-26-4z" fill="#2D7FA6"/><path d="M8 20c6 8 18 10 26 4" fill="#1f5f80"/><circle cx="16" cy="18" r="1.6" fill="#F5E9DA"/>',
+  hen: '<ellipse cx="24" cy="36" rx="16" ry="3" fill="#3B2A20" opacity=".15"/><path d="M14 30c-6-4-6-14 2-18 4-2 9-1 12 2l3-6 3 4 4 1-4 4c3 9-2 15-10 15z" fill="#F5E9DA" stroke="#3B2A20" stroke-width="1.5"/><path d="M29 8l2-4 2 4z" fill="#B4492A"/><path d="M14 22c4 4 10 4 14 0" fill="#E8D8C0"/><circle cx="29" cy="12" r="1.3" fill="#3B2A20"/><path d="M36 13l4 1-4 2z" fill="#C98500"/>',
+  food: '<ellipse cx="24" cy="36" rx="15" ry="3" fill="#3B2A20" opacity=".15"/><rect x="12" y="12" width="24" height="23" rx="4" fill="#B4492A"/><rect x="12" y="12" width="9" height="23" rx="4" fill="#8f3820"/><rect x="10" y="7" width="28" height="7" rx="2" fill="#3B2A20"/><rect x="16" y="19" width="16" height="9" rx="2" fill="#F5E9DA"/>',
+  make: '<ellipse cx="24" cy="37" rx="20" ry="3" fill="#3B2A20" opacity=".15"/><path d="M4 36V20l10 6v-6l10 6v-6l10 6V10h8v26z" fill="#7a6555"/><path d="M34 10h8v26h-8z" fill="#5c4a3d"/><rect x="9" y="29" width="5" height="7" fill="#F7D774"/><rect x="19" y="29" width="5" height="7" fill="#F7D774"/><path d="M36 6c2-3 5-3 6 0" stroke="#bba892" stroke-width="2" fill="none"/>',
+  shop: '<ellipse cx="24" cy="37" rx="19" ry="3" fill="#3B2A20" opacity=".15"/><rect x="8" y="16" width="32" height="20" fill="#FFFBF5" stroke="#3B2A20" stroke-width="1.5"/><path d="M5 16l4-9h30l4 9z" fill="#B4492A"/><path d="M13 7l-2 9M21 7l-1 9M27 7l1 9M35 7l2 9" stroke="#F5E9DA" stroke-width="2"/><rect x="19" y="24" width="10" height="12" fill="#3E7D3A"/>',
+  serv: '<ellipse cx="24" cy="37" rx="15" ry="3" fill="#3B2A20" opacity=".15"/><circle cx="24" cy="12" r="7" fill="#a0694a"/><path d="M17 10c1-6 13-6 14 0-3-2-11-2-14 0z" fill="#3B2A20"/><path d="M10 36c1-10 6-14 14-14s13 4 14 14z" fill="#2D7FA6"/><path d="M21 22l3 6 3-6z" fill="#F5E9DA"/>',
+  tech: '<ellipse cx="24" cy="37" rx="19" ry="3" fill="#3B2A20" opacity=".15"/><rect x="9" y="8" width="30" height="20" rx="2" fill="#3B2A20"/><rect x="12" y="11" width="24" height="14" fill="#2D7FA6"/><path d="M14 22l5-5 4 3 6-6 5 4" stroke="#F7D774" stroke-width="2" fill="none"/><path d="M5 30h38l-3 5H8z" fill="#7a6555"/>',
+  q: '<ellipse cx="24" cy="37" rx="13" ry="3" fill="#3B2A20" opacity=".15"/><circle cx="24" cy="19" r="15" fill="#3E7D3A"/><path d="M19 15a5 5 0 1 1 7 4.5c-1.5.8-2 2-2 3.5" stroke="#F5E9DA" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="28" r="1.8" fill="#F5E9DA"/>',
+  register: '<ellipse cx="24" cy="37" rx="17" ry="3" fill="#3B2A20" opacity=".15"/><rect x="12" y="5" width="24" height="30" rx="3" fill="#FFFBF5" stroke="#3B2A20" stroke-width="1.5"/><path d="M17 13h14M17 19h14M17 25h7" stroke="#7a6555" stroke-width="2"/><circle cx="33" cy="29" r="7" fill="#3E7D3A"/><path d="M29.5 29l2.5 2.5 4.5-5" stroke="#F5E9DA" stroke-width="2" fill="none"/>',
+  stuck: '<ellipse cx="24" cy="37" rx="17" ry="3" fill="#3B2A20" opacity=".15"/><circle cx="24" cy="20" r="15" fill="#FFFBF5" stroke="#3B2A20" stroke-width="1.5"/><path d="M24 11v9l6 4" stroke="#B4492A" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+  machine: '<ellipse cx="24" cy="37" rx="17" ry="3" fill="#3B2A20" opacity=".15"/><path d="M8 34V14h14v8h18v12z" fill="#2D7FA6"/><circle cx="15" cy="21" r="4" fill="#F5E9DA"/><rect x="26" y="15" width="10" height="7" fill="#7a6555"/><path d="M31 15V7" stroke="#3B2A20" stroke-width="2"/><rect x="6" y="34" width="36" height="3" fill="#3B2A20"/>',
+  gov: '<ellipse cx="24" cy="37" rx="17" ry="3" fill="#3B2A20" opacity=".15"/><path d="M8 16h32l-3 20H11z" fill="#B4492A"/><path d="M17 16v-3a7 7 0 0 1 14 0v3" stroke="#3B2A20" stroke-width="2" fill="none"/><path d="M18 26l4 4 8-8" stroke="#F5E9DA" stroke-width="2.5" fill="none"/>',
+}
+
+export function ActivityArt({ art, className = 'pt-tile-art' }: { art: ArtKey; className?: string }) {
+  // Static markup from the table above; no user input reaches it.
+  return <svg viewBox="0 0 48 40" className={className} aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: ART[art] }} />
+}

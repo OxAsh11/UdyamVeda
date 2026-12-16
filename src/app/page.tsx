@@ -5,6 +5,7 @@ import { CategoryArt } from '@/components/marketing/patra/category-art'
 import { BarChart, Keyword, Mark } from '@/components/marketing/patra/parts'
 import { IndiaMap, StateMapLegend } from '@/components/marketing/patra/india-map'
 import { ALL_GUIDES, guidePath } from '@/lib/enriched/guides'
+import { ActivityArt, type ArtKey } from '@/components/marketing/finder/activity-art'
 import { PILOT_GUIDES } from '@/lib/enriched/pilot-guides'
 import { BLOGS } from '@/lib/marketing/resources'
 import { categoryArt, stateMapStats } from '@/lib/marketing/patra'
@@ -22,10 +23,20 @@ const CATEGORIES = [...ALL_GUIDES.reduce((map, guide) => {
   return map.set(guide.categoryKey, entry)
 }, new Map<string, { key: string; label: string; count: number }>()).values()].sort((a, b) => b.count - a.count)
 
-const QUICK = [
-  { key: 'loan_credit', label: 'Loans for a new unit' },
-  { key: 'subsidy_incentive', label: 'Subsidies for machinery' },
-  { key: 'registration_compliance', label: 'Registering an MSME' },
+const QUICK: Array<{ key: string; label: string; art: ArtKey }> = [
+  { key: 'loan_credit', label: 'Loans for a new unit', art: 'shop' },
+  { key: 'subsidy_incentive', label: 'Subsidies for machinery', art: 'machine' },
+  { key: 'registration_compliance', label: 'Registering an MSME', art: 'register' },
+]
+
+// Each opens the scheme list searched for that word.
+const ACTIVITIES: Array<{ label: string; q: string; art: ArtKey }> = [
+  { label: 'Fish farming', q: 'fish', art: 'fish' },
+  { label: 'Poultry & livestock', q: 'poultry', art: 'hen' },
+  { label: 'Food processing', q: 'food processing', art: 'food' },
+  { label: 'Making things', q: 'manufactur', art: 'make' },
+  { label: 'Services', q: 'service', art: 'serv' },
+  { label: 'Tech startup', q: 'startup', art: 'tech' },
 ]
 
 // Featured, not "recent": guides carry no publish date. These are the
@@ -39,8 +50,8 @@ export default function Home() {
   const lead = categoryArt(LEAD.categoryKey)
   return (
     <SiteShell>
-      <div className="pt-wrap">
-        <section className="pt-hero">
+      <div className="pt-home-band">
+        <section className="pt-hero pt-wrap">
           <div className="pt-hero-copy">
             <p className="pt-kicker">For India’s small businesses</p>
             <h1 className="pt-h1 pt-h1-home">Every government scheme for your business, <Mark>in plain words</Mark>.</h1>
@@ -51,9 +62,15 @@ export default function Home() {
             </div>
             <div className="pt-quick">
               {QUICK.map(item => (
-                <Link key={item.key} href={`/categories/${categorySlug(item.key as OpportunityGroup)}`}><i style={{ background: categoryArt(item.key).color }} />{item.label}</Link>
+                <Link key={item.key} href={`/categories/${categorySlug(item.key as OpportunityGroup)}`}><ActivityArt art={item.art} className="pt-art-small" />{item.label}</Link>
               ))}
             </div>
+            <h2 className="pt-run" id="you-run">What do you run?</h2>
+            <ul className="pt-activities" aria-labelledby="you-run">
+              {ACTIVITIES.map(activity => (
+                <li key={activity.q}><Link href={`/schemes?q=${encodeURIComponent(activity.q)}`}><ActivityArt art={activity.art} />{activity.label}</Link></li>
+              ))}
+            </ul>
           </div>
           <aside className="pt-hero-map" aria-labelledby="by-state">
             <div className="pt-hero-map-head">
@@ -68,6 +85,9 @@ export default function Home() {
             <p className="pt-small" style={{ margin: 0 }}>Hover or tap a state to see its guides. India-wide schemes ({INDIA_WIDE}) apply everywhere.</p>
           </aside>
         </section>
+      </div>
+
+      <div className="pt-wrap">
 
         <section className="pt-section" aria-labelledby="by-category">
           <div className="pt-section-head"><h2 className="pt-h2" id="by-category">By category <span className="pt-deva" lang="hi">श्रेणी</span></h2><Link href="/categories">All categories</Link></div>
