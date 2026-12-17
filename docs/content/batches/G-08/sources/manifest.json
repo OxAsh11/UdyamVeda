@@ -1,0 +1,260 @@
+{
+  "batch": "G-08",
+  "capturedAt": "2026-12-17",
+  "items": [
+    {
+      "slug": "cds-g",
+      "pathSlug": "cluster-development-scheme",
+      "name": "Cluster Development Scheme",
+      "url": "https://cottage.gujarat.gov.in/Home-242566262A74-214079-282472242566-3F2E72",
+      "refTitle": "Guidelines",
+      "status": "captured",
+      "hash": "7b19aee25d03b914e540e2d3bb35382544ee640742e25bd8807c1e370fbd52f9",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "dtaiss",
+      "pathSlug": "dattopant-thengadi-artisan-interest-subsidy-scheme",
+      "name": "Dattopant Thengadi Artisan Interest Subsidy Scheme",
+      "url": "https://cottage.gujarat.gov.in/Home-28247221713D-214079-282472242566-282472",
+      "refTitle": "Guidelines",
+      "status": "captured",
+      "hash": "989902a8e9b034330b52d90d0d3760c74fe519222409f8bb1baa1937865b5c54",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "bauuyisms",
+      "pathSlug": "dr-babasaheb-ambedkar-udyog-uday-yojana-assistance-for-interest-subsidy-manufacturing",
+      "name": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance for Interest Subsidy (Manufacturing Sector)",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/2-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bauuyisss",
+      "pathSlug": "dr-babasaheb-ambedkar-udyog-uday-yojana-assistance-for-interest-subsidy-service-sector",
+      "name": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance for Interest Subsidy (Service Sector)",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/2-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bauuyapcc",
+      "pathSlug": "dr-babasaheb-ambedkar-udyog-uday-yojana-assistance-for-power-connection-charges",
+      "name": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance for Power Connection Charges",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/2-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bauuyaqc",
+      "pathSlug": "dr-babasaheb-ambedkar-udyog-uday-yojana-assistance-for-quality-certification",
+      "name": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance for Quality Certification",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/2-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bauuysme",
+      "pathSlug": "dr-babasaheb-ambedkar-udyog-uday-yojana-assistance-for-raising-capital-through-sme",
+      "name": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance for Raising Capital through SME Exchange",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/2-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bauuyata",
+      "pathSlug": "dr-babasaheb-ambedkar-udyog-uday-yojana-assistance-for-technology-acquisition",
+      "name": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance for Technology Acquisition",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/2-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bauuyict",
+      "pathSlug": "dr-babasaheb-ambedkar-udyog-uday-yojana-assistance-in-implementation-of-information-and",
+      "name": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance in Implementation of Information and Communication Technology (ICT)",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/2-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bauuyarmse",
+      "pathSlug": "dr-babasaheb-ambedkar-udyog-uday-yojana-assistance-in-rent-to-mses",
+      "name": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance in Rent to MSEs",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/2-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bauuycis",
+      "pathSlug": "dr-babasaheb-ambedkar-udyog-uday-yojana-assistance-of-capital-investment-subsidy",
+      "name": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance of Capital Investment Subsidy",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/2-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bauuyabii",
+      "pathSlug": "dr-babasaheb-ambedkar-udyog-uday-yojana-assistance-to-basic-industrial-infrastructure",
+      "name": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance to basic industrial infrastructure (Water, Gas and Approach Road)",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/2-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bauuyadmse",
+      "pathSlug": "dr-babasaheb-ambedkar-udyog-uday-yojana-assistance-to-gidc-for-developing-multi-storied",
+      "name": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance to GIDC for Developing Multi-Storied Shed in Estates",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/2-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bauuyadp",
+      "pathSlug": "dr-babasaheb-ambedkar-udyog-uday-yojana-assistance-to-micro-and-small-enterprises-mse-of",
+      "name": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance to Micro and Small Enterprises (MSE) of SC/ST for Plot Developed by GIDC",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/2-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bauuysdpd",
+      "pathSlug": "dr-babasaheb-ambedkar-udyog-uday-yojana-assistance-to-mses-for-shed-developed-by-private",
+      "name": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance to MSEs for Shed Developed by Private Developer",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/2-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bauuyammpe",
+      "pathSlug": "dr-babasaheb-ambedkar-udyog-uday-yojana-assistance-to-msme-manufacturing-sector",
+      "name": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance to MSME Manufacturing Sector Participation in the Exhibition (National and International)",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/2-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bauuyseat",
+      "pathSlug": "dr-babasaheb-ambedkar-udyog-uday-yojana-assistance-to-special-entrepreneurship-degree",
+      "name": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance to Special Entrepreneurship Degree Approach Training with 360 Promoters/ with Mentoring Support and Sustenance Allowance for Entrepreneurs",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/2-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bauuyzed",
+      "pathSlug": "dr-babasaheb-ambedkar-udyog-uday-yojana-financial-support-to-msmes-in-zed-certification",
+      "name": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Financial Support to MSMEs in ZED Certification",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/2-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "faitfci",
+      "pathSlug": "financial-assistance-to-industrial-parks-assistance-on-fixed-capital-investment",
+      "name": "Financial Assistance to Industrial Parks: Assistance on Fixed Capital Investment",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/11-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "faitif",
+      "pathSlug": "financial-assistance-to-industrial-parks-infrastructure-facilities",
+      "name": "Financial Assistance to Industrial Parks: Infrastructure Facilities",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/11-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "faitsd",
+      "pathSlug": "financial-assistance-to-industrial-parks-stamp-duty",
+      "name": "Financial Assistance to Industrial Parks: Stamp Duty",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/11-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "gtpaqc",
+      "pathSlug": "gujarat-textile-policy-assistance-for-quality-certification",
+      "name": "Gujarat Textile Policy: Assistance for Quality Certification",
+      "url": "https://ic.gujarat.gov.in/documents/pagecontent/Gujarat%20Textile%20Policy_2024.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "gtpascew",
+      "pathSlug": "gujarat-textile-policy-assistance-for-saving-in-consumption-of-energy-and-water",
+      "name": "Gujarat Textile Policy: Assistance for Saving in Consumption of Energy and Water",
+      "url": "https://ic.gujarat.gov.in/documents/pagecontent/Gujarat%20Textile%20Policy_2024.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "gtpata",
+      "pathSlug": "gujarat-textile-policy-assistance-for-technology-acquisition",
+      "name": "Gujarat Textile Policy: Assistance for Technology Acquisition",
+      "url": "https://ic.gujarat.gov.in/documents/pagecontent/Gujarat%20Textile%20Policy_2024.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "gtpasjw",
+      "pathSlug": "gujarat-textile-policy-assistance-to-shg-for-job-work",
+      "name": "Gujarat Textile Policy: Assistance to SHG for Job Work",
+      "url": "https://ic.gujarat.gov.in/documents/pagecontent/Gujarat%20Textile%20Policy_2024.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    }
+  ]
+}
