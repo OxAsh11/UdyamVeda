@@ -1,0 +1,270 @@
+{
+  "batch": "G-09",
+  "capturedAt": "2026-12-17",
+  "items": [
+    {
+      "slug": "gtpasjliu",
+      "pathSlug": "gujarat-textile-policy-assistance-to-shg-for-job-work-fiscal-incentives-to-labour",
+      "name": "Gujarat Textile Policy: Assistance to SHG for Job Work (Fiscal Incentives to Labour Intensive Unit)",
+      "url": "https://ic.gujarat.gov.in/documents/pagecontent/Gujarat%20Textile%20Policy_2024.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "gtccs",
+      "pathSlug": "gujarat-textile-policy-capital-subsidy",
+      "name": "Gujarat Textile Policy: Capital Subsidy",
+      "url": "https://ic.gujarat.gov.in/documents/pagecontent/Gujarat%20Textile%20Policy_2024.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "gtccsliu",
+      "pathSlug": "gujarat-textile-policy-capital-subsidy-fiscal-incentives-to-labour-intensive-unit",
+      "name": "Gujarat Textile Policy: Capital Subsidy (Fiscal Incentives to Labour Intensive Unit)",
+      "url": "https://ic.gujarat.gov.in/documents/pagecontent/Gujarat%20Textile%20Policy_2024.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "gtcis",
+      "pathSlug": "gujarat-textile-policy-interest-subsidy",
+      "name": "Gujarat Textile Policy: Interest Subsidy",
+      "url": "https://ic.gujarat.gov.in/documents/pagecontent/Gujarat%20Textile%20Policy_2024.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "gtcisliu",
+      "pathSlug": "gujarat-textile-policy-interest-subsidy-fiscal-incentives-to-labour-intensive-unit",
+      "name": "Gujarat Textile Policy: Interest Subsidy (Fiscal Incentives to Labour Intensive Unit)",
+      "url": "https://ic.gujarat.gov.in/documents/pagecontent/Gujarat%20Textile%20Policy_2024.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "gtppa",
+      "pathSlug": "gujarat-textile-policy-payroll-assistance",
+      "name": "Gujarat Textile Policy: Payroll Assistance",
+      "url": "https://ic.gujarat.gov.in/documents/pagecontent/Gujarat%20Textile%20Policy_2024.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "gtcpaliu",
+      "pathSlug": "gujarat-textile-policy-payroll-assistance-fiscal-incentives-to-labour-intensive-unit",
+      "name": "Gujarat Textile Policy: Payroll Assistance (Fiscal Incentives to Labour Intensive Unit)",
+      "url": "https://ic.gujarat.gov.in/documents/pagecontent/Gujarat%20Textile%20Policy_2024.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "gtppts",
+      "pathSlug": "gujarat-textile-policy-power-tariff-subsidy",
+      "name": "Gujarat Textile Policy: Power Tariff Subsidy",
+      "url": "https://ic.gujarat.gov.in/documents/pagecontent/Gujarat%20Textile%20Policy_2024.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "gtcptsliu",
+      "pathSlug": "gujarat-textile-policy-power-tariff-subsidy-fiscal-incentives-to-labour-intensive-unit",
+      "name": "Gujarat Textile Policy: Power Tariff Subsidy (Fiscal Incentives to Labour Intensive Unit)",
+      "url": "https://ic.gujarat.gov.in/documents/pagecontent/Gujarat%20Textile%20Policy_2024.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "hmp",
+      "pathSlug": "handicraft-mela-participation",
+      "name": "Handicraft Mela Participation",
+      "url": "https://craftofgujarat.gujarat.gov.in/Documents/SubDeal__2025-2-13_96.pdf",
+      "refTitle": "Guidelines And Application Form",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "hrs-g",
+      "pathSlug": "handicraft-rebate-scheme",
+      "name": "Handicraft Rebate Scheme",
+      "url": "https://e-kutir.gujarat.gov.in/index.aspx?ServiceID=7",
+      "refTitle": "Guidelines [e-Kutir]",
+      "status": "captured",
+      "hash": "bb796afa6bcbca2a74bba7b08e93e145e35db898940d0d8df81ee83662c13a5c",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "hrs-g2",
+      "pathSlug": "handloom-rebate-scheme",
+      "name": "Handloom Rebate Scheme",
+      "url": "https://e-kutir.gujarat.gov.in/index.aspx?ServiceID=9",
+      "refTitle": "Guidelines [e-Kutir]",
+      "status": "captured",
+      "hash": "5d4546f1fbcf9a6734c086af7cb80c5feb24ebefea73b6fa429441c820be7636",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "jgvy",
+      "pathSlug": "jyoti-gramodyog-vikas-yojana",
+      "name": "Jyoti Gramodyog Vikas Yojana",
+      "url": "https://cottage.gujarat.gov.in/Home-5E25723F2E72-214079-282472242566-242566",
+      "refTitle": "Guidelines [Commissioner Of Cottage & Rural Industries]",
+      "status": "captured",
+      "hash": "d652df9316ce017b0805827509e9162a66e24db16d79ba840117852a1c602814",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "mky-gujarat",
+      "pathSlug": "manav-kalyan-yojana",
+      "name": "Manav Kalyan Yojana",
+      "url": "https://e-kutir.gujarat.gov.in/index.aspx?ServiceID=2",
+      "refTitle": "Guidelines [e-Kutir]",
+      "status": "captured",
+      "hash": "ebc93e94f58973dc6b44b33c57ff6d647af488dcd3c657c7b83b44791a55bea6",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "mdameni",
+      "pathSlug": "market-development-assistance-to-msmes-assistance-to-msme-manufacturing-sector",
+      "name": "Market Development Assistance to MSMEs: Assistance to MSME Manufacturing Sector Participation in the Exhibition (National and International)",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/5-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "mdameao",
+      "pathSlug": "market-development-assistance-to-msmes-assistance-to-organizers-for-organizing-industrial",
+      "name": "Market Development Assistance to MSMEs: Assistance to Organizers for Organizing Industrial Exhibitions in Gujarat",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/5-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "mgpss",
+      "pathSlug": "mill-gate-price-subsidy-scheme",
+      "name": "Mill Gate Price Subsidy Scheme",
+      "url": "https://cottage.gujarat.gov.in/Home-214079242566-282472214079-282472214079-282472214079",
+      "refTitle": "Guidelines [Commissioner Of Cottage & Rural Industries]",
+      "status": "captured",
+      "hash": "7f44a34e69ba5cd1821e76f06daeaa82a538a282253136541248152f2c3c2184",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "ncls",
+      "pathSlug": "new-charkha-loom-scheme",
+      "name": "New Charkha-Loom Scheme",
+      "url": "https://ifp.gujarat.gov.in/DIGIGOV/StaticAttachment?AttachmentFileName=/pdf/IncentiveDetails/11_Incentives_for_Cottage_and_Rural_Industries.pdf",
+      "refTitle": "Guidelines [INCENTIVES FOR COTTAGE AND RURAL INDUSTRIES]",
+      "status": "pdf-not-parsed",
+      "hash": "604721e1984d03d9087425c297e53634c765e198061125a4aaa0de2c54160c7f",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "pltgpa-eek",
+      "pathSlug": "providing-latest-technology-to-group-of-pottery-artisans-energy-efficient-kiln",
+      "name": "Providing Latest Technology to Group of Pottery Artisans (Energy Efficient Kiln)",
+      "url": "https://e-kutir.gujarat.gov.in/index.aspx?ServiceID=15",
+      "refTitle": "Guidelines [e-Kutir]",
+      "status": "captured",
+      "hash": "0a8f00cf2243e1287f2a20f42662c290160940b6d894a14b4ab226c1f818505d",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "sfafii",
+      "pathSlug": "scheme-for-assistance-for-industrial-infrastructure",
+      "name": "Scheme for Assistance for Industrial Infrastructure",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/10-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sarderd",
+      "pathSlug": "scheme-for-assistance-for-research-and-development-activities-assistance-to-establish",
+      "name": "Scheme for assistance for Research & Development Activities: Assistance to Establish Research & Development/Product Development Centre",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/8-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sfasisd",
+      "pathSlug": "scheme-for-assistance-for-start-ups-innovation-assistance-for-skill-development",
+      "name": "Scheme for assistance for Start Ups/ Innovation: Assistance for Skill Development",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/13-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sfasiepap",
+      "pathSlug": "scheme-for-assistance-for-start-ups-innovation-assistance-to-enroll-and-participate-for",
+      "name": "Scheme for assistance for Start Ups/ Innovation: Assistance to Enroll and Participate for Acceleration Program",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/13-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sfasiis",
+      "pathSlug": "scheme-for-assistance-for-start-ups-innovation-interest-subsidy",
+      "name": "Scheme for assistance for Start Ups/ Innovation: Interest Subsidy",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/13-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sfasipsf",
+      "pathSlug": "scheme-for-assistance-for-start-ups-innovation-pre-series-a-funding",
+      "name": "Scheme for assistance for Start Ups/ Innovation: Pre- Series A Funding",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/13-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    }
+  ]
+}
