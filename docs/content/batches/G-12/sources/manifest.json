@@ -1,0 +1,260 @@
+{
+  "batch": "G-12",
+  "capturedAt": "2026-12-17",
+  "items": [
+    {
+      "slug": "msggvn",
+      "pathSlug": "micro-finance-gopalak-nigam",
+      "name": "MICRO FINANCE (Gopalak Nigam)",
+      "url": "https://sje.gujarat.gov.in/ggvn/Schemes/1561",
+      "refTitle": "Guidelines Link",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "mfgntdnt",
+      "pathSlug": "micro-finance-scheme-gndtdc",
+      "name": "Micro Finance Scheme (GNDTDC)",
+      "url": "https://sje.gujarat.gov.in/gntdnt/Micro-Finance",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "mfsfshg",
+      "pathSlug": "micro-finance-scheme-for-self-help-groups-gtkvn",
+      "name": "Micro Finance Scheme for Self Help Groups (GTKVN)",
+      "url": "https://sje.gujarat.gov.in/gtkvn/Schemes/1452?lang=English",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "mfs-shg",
+      "pathSlug": "microcredit-finance-scheme-self-help-groups-daadc",
+      "name": "Microcredit Finance Scheme- Self Help Groups (DAADC)",
+      "url": "https://sje.gujarat.gov.in/gapb/assets/downloads/micro_fincial_2020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "mfcvs",
+      "pathSlug": "mobile-food-court-van-daadc",
+      "name": "Mobile Food Court Van (DAADC)",
+      "url": "https://sje.gujarat.gov.in/gapb/assets/downloads/mobile_food_2020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "nsywgntdnt",
+      "pathSlug": "new-swarnim-yojana-for-women-only-gntdnt",
+      "name": "New Swarnim Yojana (for women only) GNTDNT",
+      "url": "https://sje.gujarat.gov.in/gntdnt/New-Swarnima-Yojana",
+      "refTitle": "Official Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "nssggvn",
+      "pathSlug": "new-swarnima-gopalak-nigam",
+      "name": "NEW SWARNIMA (Gopalak Nigam)",
+      "url": "https://sje.gujarat.gov.in/ggvn/Schemes/1565",
+      "refTitle": "Official Link",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "nsygtkdc",
+      "pathSlug": "new-swarnima-yojana-for-women-gtkvn",
+      "name": "New Swarnima Yojana for Women (GTKVN)",
+      "url": "https://sje.gujarat.gov.in/gtkvn/Schemes/1448?lang=English",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "pgtkvn",
+      "pathSlug": "pashu-palan-yojana-gtkvn",
+      "name": "Pashu Palan Yojana (GTKVN)",
+      "url": "https://mariyojana.gujarat.gov.in/Schemeatoz.aspx",
+      "refTitle": "Guidelines",
+      "status": "captured",
+      "hash": "6e6002da0645426cb4e9c9b26d026c1c414c3753df890811870ece681798d6a8",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "ssboscbpbs",
+      "pathSlug": "scheme-for-small-business-owners-of-scheduled-castes-to-buy-a-place-of-business-shop",
+      "name": "Scheme for Small Business Owners of Scheduled Castes to Buy a Place of Business/Shop",
+      "url": "https://sje.gujarat.gov.in/assets/downloads/SCSP_202021_09072021.pdf",
+      "refTitle": "Scheme Details (Page No. 87)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sesnvmly",
+      "pathSlug": "self-employment-scheme-nana-vyavasay-mate-loan-yojana",
+      "name": "Self-Employment Scheme: Nana Vyavasay Mate Loan Yojana",
+      "url": "https://gueedc.gujarat.gov.in/self-employment-scheme-2.html",
+      "refTitle": "Guidelines 1",
+      "status": "captured",
+      "hash": "750712d24acc130beff227d4198f09a8ffaa0bd2d918fef4040aff835be2398a",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html"
+    },
+    {
+      "slug": "sestltf",
+      "pathSlug": "self-employment-scheme-transport-logistics-travels-food-court-wyaaj-sahaay",
+      "name": "Self-Employment Scheme: Transport/ Logistics/ Travels/ Food Court Wyaaj Sahaay",
+      "url": "https://gueedc.gujarat.gov.in/self-employment-scheme-1.html",
+      "refTitle": "Guidelines 1",
+      "status": "captured",
+      "hash": "55c8da84db29ac829ced96ef20b3f21e047613cbdc5a4029bbe1530c57341809",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html"
+    },
+    {
+      "slug": "vlsy",
+      "pathSlug": "self-employment-scheme-vahan-loan-sahay-yojana",
+      "name": "Self-Employment Scheme: Vahan Loan Sahay Yojana",
+      "url": "https://gueedc.gujarat.gov.in/self-employment-scheme-1.html",
+      "refTitle": "Guidelines 1",
+      "status": "captured",
+      "hash": "55c8da84db29ac829ced96ef20b3f21e047613cbdc5a4029bbe1530c57341809",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html"
+    },
+    {
+      "slug": "mfsgbcdc",
+      "pathSlug": "small-business-gbcdc",
+      "name": "Small Business (GBCDC)",
+      "url": "https://mariyojana.gujarat.gov.in/Schemeatoz.aspx",
+      "refTitle": "Guidelines",
+      "status": "captured",
+      "hash": "7e4ba216590d32862738f7556121a739144c7d2000f8fb1982d4d2da615019f7",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "sbsggvn",
+      "pathSlug": "small-business-scheme-gujarat-gopalak-vikas-nigam",
+      "name": "Small Business Scheme (Gujarat Gopalak Vikas Nigam)",
+      "url": "https://sje.gujarat.gov.in/ggvn/scheme/nana-dhandha-scheme",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "ssls-m",
+      "pathSlug": "small-scale-lending-scheme-microfinance",
+      "name": "Small Scale Lending Scheme (Microfinance)",
+      "url": "https://sje.gujarat.gov.in/ggvn/Schemes/1561?lang=English",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sssgbcdc",
+      "pathSlug": "swayam-saksham-yojana-gbcdc",
+      "name": "Swayam Saksham Yojana (GBCDC)",
+      "url": "https://sje.gujarat.gov.in/gbcdc/Schemes/1460?lang=English",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sssgtkdc",
+      "pathSlug": "swayam-saksham-yojana-gtkvn",
+      "name": "Swayam Saksham Yojana (GTKVN)",
+      "url": "https://sje.gujarat.gov.in/gtkvn/Schemes/1456?lang=English",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "tlgntdnt",
+      "pathSlug": "term-loan-scheme-gndtdc",
+      "name": "Term Loan Scheme (GNDTDC)",
+      "url": "https://sje.gujarat.gov.in/gntdnt/Term-loan",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "dcs-tl",
+      "pathSlug": "term-loan-scheme-gskvn",
+      "name": "Term Loan Scheme (GSKVN)",
+      "url": "https://sje.gujarat.gov.in/gskvn/assets/downloads/01_dhiran_yojna.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "tlsbgtkvn",
+      "pathSlug": "term-loan-scheme-gtkvn",
+      "name": "Term Loan Scheme (GTKVN)",
+      "url": "https://sje.gujarat.gov.in/gtkvn/Schemes/1454?lang=English",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "6islbse",
+      "pathSlug": "6-interest-subsidy-on-loans-taken-through-banks-up-to-a-limit-of-rs-5-lakh-for-self",
+      "name": "6% Interest Subsidy on Loans taken through Banks up to a Limit of Rs.5 Lakh for Self-Employment",
+      "url": "https://mariyojana.gujarat.gov.in/MoreDetails.aspx",
+      "refTitle": "Guidelines",
+      "status": "captured",
+      "hash": "a9b5022174999cd500d9975e7f19698a4524332bdb7d3e2739c8ce2104c036b1",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "somnk",
+      "pathSlug": "mukhyamantri-nahri-kendra",
+      "name": "Mukhyamantri Nahri Kendra",
+      "url": "https://adijatinigam.gujarat.gov.in/assets/downloads/SchemesDetailsofGTDC08102024.pdf",
+      "refTitle": "Guidelines (Page No. 23)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sesg",
+      "pathSlug": "self-employment-scheme-gujarat",
+      "name": "Self Employment Scheme Gujarat",
+      "url": "https://mariyojana.gujarat.gov.in/MoreDetails.aspx",
+      "refTitle": "Guidelines",
+      "status": "captured",
+      "hash": "a394cd66249ada7060f91bbadeecb8b1e24821488e5f6c68bb5100f489d579b1",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    }
+  ]
+}
