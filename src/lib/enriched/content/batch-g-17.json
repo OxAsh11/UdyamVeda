@@ -954,9 +954,14 @@
       "Interest Subsidy Scheme, 2017 provides interest support for eligible Goa units as per notified scheme terms."
     ],
     "keyTerms": [
-      "interest subsidy",
-      "Goa",
-      "2017 scheme"
+      {
+        "term": "Interest subsidy",
+        "definition": "Support on eligible loan interest as notified for the scheme."
+      },
+      {
+        "term": "Eligible unit",
+        "definition": "A Goa unit that meets the scheme notification conditions."
+      }
     ],
     "headlineBenefit": "30%",
     "benefitsDetail": "Confirm the subsidy rate, cap, and eligible loan types from the official notification.",
