@@ -31,6 +31,7 @@ import batchG27 from './batch-g-27.json'
 import batchG28 from './batch-g-28.json'
 import batchG29 from './batch-g-29.json'
 import batchG30 from './batch-g-30.json'
+import batchG31 from './batch-g-31.json'
 
 // Batch overlay JSON files are imported statically here as they are created.
 // Keep this list ordered by batch number; first matching key wins (should be unique).
@@ -66,6 +67,7 @@ const BATCH_OVERLAYS: GuideContentOverlayMap[] = [
   batchG28 as GuideContentOverlayMap,
   batchG29 as GuideContentOverlayMap,
   batchG30 as GuideContentOverlayMap,
+  batchG31 as GuideContentOverlayMap,
 ]
 
 const MERGED: GuideContentOverlayMap = Object.assign({}, ...BATCH_OVERLAYS)
