@@ -1,0 +1,264 @@
+{
+  "batch": "G-19",
+  "capturedAt": "2026-12-17",
+  "items": [
+    {
+      "slug": "lpt-gbocwwb",
+      "pathSlug": "loan-for-the-purchase-of-tools-gbocwwb",
+      "name": "Loan for the Purchase of Tools (GBOCWWB)",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2016/05/schemesofbocw-dated-08-09-2015.pdf",
+      "refTitle": "Guidelines",
+      "status": "pdf-not-parsed",
+      "hash": "aad3b8d05dd7401c51850576923fd64ab399e6c9416b8a76425b14a8b59d4433",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "spctgitidsde",
+      "pathSlug": "scheme-for-providing-counseling-to-the-trainees-of-government-industrial-training",
+      "name": "Scheme for Providing Counseling to the Trainees of Government Industrial Training Institutes at Directorate of Skill Development & Entrepreneurship",
+      "url": "https://goaprintingpress.gov.in/downloads/2223/2223-51-SI-OG-0.pdf",
+      "refTitle": "Scheme Guidelines",
+      "status": "pdf-not-parsed",
+      "hash": "71becc9cdb370c92242326684c2d81af740ae27178511548de2e5c7f87102ccc",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "sstvsielwccrr",
+      "pathSlug": "scheme-for-supply-of-tv-sets-to-industrial-establishments-labour-welfare-centres-clubs",
+      "name": "Scheme for Supply of TV Sets to Industrial Establishments/Labour Welfare Centres/Clubs/Recreation Rooms",
+      "url": "https://labour.goa.gov.in/wp-content/uploads/2020/07/SCHEME-4-converted.pdf",
+      "refTitle": "Guidelines & Application Form",
+      "status": "pdf-not-parsed",
+      "hash": "b8bfd5e985df40b5679067dc943a4833fbd5d7ff60bdd0d53aff0589612b0bb2",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "sgmfapetobmp",
+      "pathSlug": "scheme-to-grant-monthly-financial-assistance-to-the-persons-engaged-in-traditional",
+      "name": "Scheme to Grant Monthly Financial Assistance to the Persons Engaged in Traditional Occupations/Businesses including Motorcycle Pilots",
+      "url": "https://www.goaprintingpress.gov.in/downloads/1213/1213-38-SI-OG.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "tdp-mdtlhv",
+      "pathSlug": "tribals-development-plan-motor-driving-training-light-and-heavy-vehicles",
+      "name": "Tribals Development Plan: Motor Driving Training [Light & Heavy Vehicles]",
+      "url": "https://goaprintingpress.gov.in/downloads/0607/0607-45-SI-OG.pdf",
+      "refTitle": "Guidelines",
+      "status": "pdf-not-parsed",
+      "hash": "203211b028b7650eabc3836c5395a43ee0c9d3f6d59d813c2dd874e385cfad07",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "tdp-ptt",
+      "pathSlug": "tribals-development-plan-purchase-of-tourist-taxi",
+      "name": "Tribals Development Plan: Purchase of Tourist Taxi",
+      "url": "https://goaprintingpress.gov.in/downloads/0607/0607-45-SI-OG.pdf",
+      "refTitle": "Guidelines",
+      "status": "pdf-not-parsed",
+      "hash": "203211b028b7650eabc3836c5395a43ee0c9d3f6d59d813c2dd874e385cfad07",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "tdp-tccp",
+      "pathSlug": "tribals-development-plan-tea-coffee-and-coconut-parlor",
+      "name": "Tribals Development Plan: Tea/Coffee And Coconut Parlor",
+      "url": "https://goaprintingpress.gov.in/downloads/0607/0607-45-SI-OG.pdf",
+      "refTitle": "Guidelines",
+      "status": "pdf-not-parsed",
+      "hash": "203211b028b7650eabc3836c5395a43ee0c9d3f6d59d813c2dd874e385cfad07",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "tgcs",
+      "pathSlug": "tourist-guide-certification-scheme",
+      "name": "Tourist Guide Certification Scheme",
+      "url": "https://goaprintingpress.gov.in/downloads/2223/2223-6-SI-OG-0.pdf",
+      "refTitle": "Guidelines",
+      "status": "pdf-not-parsed",
+      "hash": "7c5a111bf24c5f63a3c64fa8822dbf910960e97975c576f5893c8d1fb638a864",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "gtvtswsawwws",
+      "pathSlug": "goa-technical-vocational-training-to-sex-workers-and-sexually-abused-women-scheme-2013",
+      "name": "Goa (Technical/ Vocational Training To Sex Workers And Sexually Abused Women) Scheme, 2013 (PRABHAT)",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2022/08/DWCD-Citizen-Charter-1.pdf",
+      "refTitle": "Citizen's Charter",
+      "status": "pdf-not-parsed",
+      "hash": "d7963b44e2b8a465d8b38d4be9647eec9be9bf37560e4506baaaba4fc0a41b90",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "giaspfammwshg",
+      "pathSlug": "grant-in-aid-scheme-to-provide-financial-assistance-to-the-mahila-mandals-women-s-self",
+      "name": "Grant-in-Aid Scheme To Provide Financial Assistance To The Mahila Mandals/ Women’s Self-help Groups (SWAWLAMBHAN)",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2022/08/DWCD-Citizen-Charter-1.pdf",
+      "refTitle": "Guidelines",
+      "status": "pdf-not-parsed",
+      "hash": "d7963b44e2b8a465d8b38d4be9647eec9be9bf37560e4506baaaba4fc0a41b90",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "aikmkue",
+      "pathSlug": "akhil-bhartiya-kisan-mela-and-krishi-udyog-pradarshani",
+      "name": "Akhil Bhartiya Kisan Mela and Krishi Udyog Pradarshani",
+      "url": "https://uk.gov.in/department92/library_file/file-30-01-2025-04-25-16.pdf",
+      "refTitle": "Guidelines (Page No. 188)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "acuk",
+      "pathSlug": "allotment-of-canteens",
+      "name": "Allotment of Canteens",
+      "url": "https://uk.gov.in/department92/library_file/file-30-01-2025-04-25-16.pdf",
+      "refTitle": "Guidelines (Page No. 167)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "acg",
+      "pathSlug": "allotment-of-commercial-godown",
+      "name": "Allotment of Commercial Godown",
+      "url": "https://uk.gov.in/department92/library_file/file-30-01-2025-04-25-16.pdf",
+      "refTitle": "Guidelines (Page No. 168)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "acsuk",
+      "pathSlug": "allotment-of-commercial-shops",
+      "name": "Allotment of Commercial Shops",
+      "url": "https://uk.gov.in/department92/library_file/file-30-01-2025-04-25-16.pdf",
+      "refTitle": "Guidelines (Page No. 167)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "asfm",
+      "pathSlug": "allotment-of-shops-in-kisan-bazaar",
+      "name": "Allotment of Shops in Kisan Bazaar",
+      "url": "https://uk.gov.in/department92/library_file/file-30-01-2025-04-25-16.pdf",
+      "refTitle": "Guidelines (Page No. 167)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "tpedb",
+      "pathSlug": "training-programme-for-entrepreneurship-development-in-biotechnology",
+      "name": "Training Programme for Entrepreneurship Development in Biotechnology",
+      "url": "https://uk.gov.in/department92/library_file/file-04-12-2023-06-02-23.pdf",
+      "refTitle": "Guidelines (Page No. 125)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "dduskky",
+      "pathSlug": "deen-dayal-upadhyaya-sahkarita-kisan-kalyan-yojana",
+      "name": "Deen Dayal Upadhyaya Sahkarita Kisan Kalyan Yojana",
+      "url": "https://uk.gov.in/department92/library_file/file-04-12-2023-06-02-23.pdf",
+      "refTitle": "Guidelines (Page No. 188)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "erky",
+      "pathSlug": "e-rickshaw-kalyan-yojana",
+      "name": "E-Rickshaw Kalyan Yojana",
+      "url": "https://uk.gov.in/department92/library_file/file-04-12-2023-06-02-23.pdf",
+      "refTitle": "Guidelines (Page No. 190)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "mcty",
+      "pathSlug": "motorcycle-taxi-yojana",
+      "name": "Motorcycle Taxi Yojana",
+      "url": "https://uk.gov.in/department92/library_file/file-04-12-2023-06-02-23.pdf",
+      "refTitle": "Guidelines (Page No. 189)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "mddpu",
+      "pathSlug": "mahila-dairy-vikas-pariyojana-uttarakhand",
+      "name": "Mahila Dairy Vikas Pariyojana - Uttarakhand",
+      "url": "https://uk.gov.in/department92/library_file/file-30-01-2025-04-25-16.pdf",
+      "refTitle": "Guidelines (Page No. 201)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bpy",
+      "pathSlug": "bhed-palan-yojana",
+      "name": "Bhed Palan Yojana",
+      "url": "https://uk.gov.in/department92/library_file/file-04-12-2023-06-02-23.pdf",
+      "refTitle": "Guidelines (Page No. 236)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bmf",
+      "pathSlug": "breed-multiplication-farms-uttarakhand-livestock-development-board",
+      "name": "Breed Multiplication Farms - Uttarakhand Livestock Development Board",
+      "url": "https://uk.gov.in/department92/library_file/file-30-01-2025-04-25-16.pdf",
+      "refTitle": "Guidelines (Page No. 196)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "ebfuk",
+      "pathSlug": "establishment-of-broiler-farms",
+      "name": "Establishment of Broiler Farms",
+      "url": "https://uk.gov.in/department92/library_file/file-04-12-2023-06-02-23.pdf",
+      "refTitle": "Guidelines (Page No. 237)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "mbp",
+      "pathSlug": "mahila-bakri-palan",
+      "name": "Mahila Bakri Palan",
+      "url": "https://uk.gov.in/department92/library_file/file-04-12-2023-06-02-23.pdf",
+      "refTitle": "Guidelines (Page No. 237)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    }
+  ]
+}
