@@ -103,6 +103,26 @@ function countGuide(g, ov) {
   return n
 }
 
+function countOverlayOnly(ov){
+  let n = 0
+  n += words(ov?.shortAnswer)
+  n += words(ov?.aliases)
+  n += words(ov?.introduction)
+  n += words(ov?.keyTerms)
+  n += words(ov?.headlineBenefit)
+  n += words(ov?.benefitsDetail)
+  n += words(ov?.eligibilityDetail)
+  n += words(ov?.applicationDetail)
+  n += words(ov?.documentsNotes)
+  n += words(ov?.feesTimelineExtra)
+  n += words(ov?.afterApplyExtra)
+  n += wordsObjArr(ov?.faqsExtra, ['question','answer'])
+  n += wordsObjArr(ov?.compareWith || [], ['title','points'])
+  n += (ov?.compareWith || []).reduce((m,c)=>m+wordsArr(c.points),0)
+  n += words(ov?.contact)
+  return n
+}
+
 const rows = guides.slice(0, limit).map(g => {
   const pathKey = `/schemes/${g.scopeSlug}/${g.authoritySlug}/${g.pathSlug}`
   const ov = overlays[pathKey]
@@ -122,6 +142,32 @@ const rows = guides.slice(0, limit).map(g => {
   if (!g.steps || g.steps.length === 0) issues.push('no_steps')
   return { slug: g.myschemeSlug, pathSlug: g.pathSlug, scope: g.scopeSlug, authority: g.authoritySlug, words: wc, faqs, hasContact, hasOverlay: !!ov, issues }
 }).filter(Boolean)
+
+// Overlay-only rows (e.g. reviewed batches) when a batch filter is active.
+if (batchSlugs) {
+  const seen = new Set(rows.map(r => r.slug))
+  const seenPath = new Set(rows.map(r => r.pathSlug))
+  for (const [pathKey, ov] of Object.entries(overlays)) {
+    const slug = pathKey.split('/').pop()
+    if (!slug) continue
+    if (!batchSlugs.has(slug) && !batchSlugs.has(`reviewed:${slug}`)) continue
+    if (seen.has(slug) || seenPath.has(slug)) continue
+    // try matching by reviewed: prefix in tracker ids
+    const trackerIdMatch = [...batchSlugs].find(id => id === slug || id === `reviewed:${slug}` || id.replace(/^reviewed:/,'') === slug)
+    if (!trackerIdMatch) continue
+    const wc = countOverlayOnly(ov)
+    const faqs = (ov?.faqsExtra || []).length
+    const hasContact = !!(ov?.contact && Object.values(ov.contact).some(Boolean))
+    const issues = []
+    if (wc < 1500) issues.push('under_1500')
+    if (wc > 2000) issues.push('over_2000')
+    if (faqs < 8) issues.push(`faqs_${faqs}`)
+    if (!hasContact) issues.push('no_contact')
+    if (!ov?.shortAnswer) issues.push('no_shortAnswer')
+    const parts = pathKey.split('/').filter(Boolean) // schemes, scope, authority, slug
+    rows.push({ slug, pathSlug: slug, scope: parts[1]||'', authority: parts[2]||'', words: wc, faqs, hasContact, hasOverlay: true, issues, overlayOnly: true })
+  }
+}
 
 const summary = {
   total: rows.length,
