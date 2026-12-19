@@ -1,0 +1,231 @@
+{
+  "batch": "R-03",
+  "capturedAt": "2026-12-19T11:00:28.512Z",
+  "items": [
+    {
+      "slug": "prip-component-b-industry-startup-rd-projects",
+      "scheme": "PRIP Component B - Industry, Startup and MSME Pharma-MedTech R&D Projects",
+      "authority": "Department of Pharmaceuticals",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "production-linked-incentive-bulk-drugs-ksm-di-api",
+      "scheme": "Production Linked Incentive Scheme for Bulk Drugs (KSMs, DIs and APIs)",
+      "authority": "Department of Pharmaceuticals",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "production-linked-incentive-pharmaceuticals",
+      "scheme": "Production Linked Incentive Scheme for Pharmaceuticals",
+      "authority": "Department of Pharmaceuticals",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "production-linked-incentive-medical-devices",
+      "scheme": "Production Linked Incentive Scheme for Promoting Domestic Manufacturing of Medical Devices",
+      "authority": "Department of Pharmaceuticals",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "promotion-of-medical-device-parks",
+      "scheme": "Promotion of Medical Device Parks",
+      "authority": "Department of Pharmaceuticals",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "smdi-capacity-building-skill-development-medical-devices",
+      "scheme": "SMDI - Capacity Building and Skill Development for Medical Devices",
+      "authority": "Department of Pharmaceuticals",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "smdi-common-facilities-medical-device-clusters",
+      "scheme": "SMDI - Common Facilities for Medical Device Clusters",
+      "authority": "Department of Pharmaceuticals",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "smdi-marginal-investment-reducing-import-dependence",
+      "scheme": "SMDI - Marginal Investment Scheme for Reducing Import Dependence",
+      "authority": "Department of Pharmaceuticals",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "smdi-medical-device-clinical-studies-support",
+      "scheme": "SMDI - Medical Device Clinical Studies Support Scheme",
+      "authority": "Department of Pharmaceuticals",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "smdi-medical-device-promotion-scheme",
+      "scheme": "SMDI - Medical Device Promotion Scheme",
+      "authority": "Department of Pharmaceuticals",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "india-post-franchise-outlet",
+      "scheme": "India Post Franchise Outlet",
+      "authority": "Department of Posts - India Post Franchise Scheme",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "india-post-postal-agent",
+      "scheme": "India Post Postal Agent",
+      "authority": "Department of Posts - India Post Franchise Scheme",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "dst-nidhi-entrepreneur-in-residence-fellowship",
+      "scheme": "NIDHI Entrepreneur-in-Residence (EIR) Fellowship",
+      "authority": "Department of Science and Technology",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "national-quantum-mission-startup-support",
+      "scheme": "National Quantum Mission Startup Support",
+      "authority": "Department of Science and Technology - National Quantum Mission",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "nidhi-prayas-2-0",
+      "scheme": "NIDHI PRAYAS 2.0",
+      "authority": "Department of Science and Technology - NIDHI PRAYAS",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "dst-nidhi-centres-of-excellence",
+      "scheme": "NIDHI Centres of Excellence (NIDHI-CoE)",
+      "authority": "Department of Science and Technology - NIDHI",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "dst-nidhi-seed-support-program",
+      "scheme": "NIDHI Seed Support Program (NIDHI-SSP)",
+      "authority": "Department of Science and Technology - NIDHI",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "dst-technology-business-incubator",
+      "scheme": "DST Technology Business Incubator (TBI)",
+      "authority": "Department of Science and Technology - Technology Business Incubator",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "dsir-prism-innovation-support",
+      "scheme": "DSIR PRISM Innovation Support for Individuals, Start-ups and MSMEs",
+      "authority": "Department of Scientific and Industrial Research",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "dot-telecom-testing-certification-reimbursement-startups-mses",
+      "scheme": "Reimbursement of Testing and Certification Charges for Telecom Start-ups and MSEs",
+      "authority": "Department of Telecommunications - Telecom Engineering Centre",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "digital-communication-innovation-square-dcis",
+      "scheme": "Digital Communication Innovation Square (DCIS)",
+      "authority": "Department of Telecommunications",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "production-linked-incentive-telecom-networking-products",
+      "scheme": "Production Linked Incentive Scheme for Telecom and Networking Products",
+      "authority": "Department of Telecommunications",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "importer-exporter-code-iec",
+      "scheme": "Importer Exporter Code (IEC)",
+      "authority": "Directorate General of Foreign Trade",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "dgft-export-promotion-capital-goods-epcg",
+      "scheme": "Export Promotion Capital Goods (EPCG) Scheme",
+      "authority": "Directorate General of Foreign Trade - EPCG",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "bharat-startup-grand-challenge",
+      "scheme": "Bharat Startup Grand Challenge",
+      "authority": "DPIIT - Startup India",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    }
+  ]
+}
