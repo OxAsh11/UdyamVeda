@@ -1,0 +1,231 @@
+{
+  "batch": "R-04",
+  "capturedAt": "2026-12-19T11:30:44.788Z",
+  "items": [
+    {
+      "slug": "national-startup-awards",
+      "scheme": "National Startup Awards",
+      "authority": "DPIIT - Startup India",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "epfo-establishment-registration",
+      "scheme": "EPFO Establishment Registration and Employer Compliance",
+      "authority": "Employees' Provident Fund Organisation",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "esic-employer-registration",
+      "scheme": "ESIC Employer Registration",
+      "authority": "Employees' State Insurance Corporation",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "fssai-food-business-registration-licensing",
+      "scheme": "FSSAI Food Business Registration or Licence",
+      "authority": "Food Safety and Standards Authority of India",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "gst-registration",
+      "scheme": "GST Registration",
+      "authority": "Goods and Services Tax Network",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "gem-startup-runway-public-procurement",
+      "scheme": "GeM Startup Runway",
+      "authority": "Government e-Marketplace",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "pan-tan-allocation-readiness",
+      "scheme": "PAN and TAN Allocation Readiness",
+      "authority": "Income Tax Department and Ministry of Corporate Affairs",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "incentive-scheme-foreign-films-official-coproduction-india",
+      "scheme": "Incentive Scheme for Production of Foreign Films in India and Official Co-productions",
+      "authority": "India Cine Hub - Foreign Film Incentive",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "antariksh-venture-capital-fund",
+      "scheme": "Antariksh Venture Capital Fund (AVCF)",
+      "authority": "Indian National Space Promotion and Authorisation Centre",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "in-space-seed-fund",
+      "scheme": "IN-SPACe Seed Fund Scheme",
+      "authority": "Indian National Space Promotion and Authorisation Centre",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "prime-ministers-employment-generation-programme",
+      "scheme": "Prime Minister's Employment Generation Programme",
+      "authority": "Khadi and Village Industries Commission",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "startup-accelerator-meity-samridh",
+      "scheme": "Startup Accelerator of MeitY for Product Innovation, Development and Growth (SAMRIDH)",
+      "authority": "MeitY Startup Hub - SAMRIDH",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "ayush-super-speciality-hospital-day-care-infrastructure",
+      "scheme": "AYUSH Super-Speciality Hospital and Day-Care Centre Infrastructure Support",
+      "authority": "Ministry of AYUSH",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "moca-production-linked-incentive-drones-components-closed",
+      "scheme": "Production Linked Incentive Scheme for Drones and Drone Components (Closed)",
+      "authority": "Ministry of Civil Aviation - Drone PLI",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "ministry-of-coal-surface-coal-lignite-gasification",
+      "scheme": "Scheme for Promotion of Surface Coal/Lignite Gasification Projects (2026 RFP)",
+      "authority": "Ministry of Coal - Surface Coal/Lignite Gasification",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "company-incorporation-spice-plus",
+      "scheme": "Company Incorporation through SPICe+",
+      "authority": "Ministry of Corporate Affairs",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "financial-assistance-allied-cultural-activities",
+      "scheme": "Financial Assistance for Allied Cultural Activities",
+      "authority": "Ministry of Culture - Allied Cultural Activities",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "financial-assistance-building-grants-studio-theatres",
+      "scheme": "Financial Assistance for Building Grants including Studio Theatres",
+      "authority": "Ministry of Culture - Building Grants including Studio Theatres",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "cultural-function-and-production-grant-cfpg",
+      "scheme": "Cultural Function and Production Grant (CFPG)",
+      "authority": "Ministry of Culture - Cultural Function and Production Grant",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "financial-assistance-cultural-organizations-national-presence",
+      "scheme": "Financial Assistance to Cultural Organizations with National Presence",
+      "authority": "Ministry of Culture - Cultural Organizations with National Presence",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "financial-assistance-tagore-cultural-complexes",
+      "scheme": "Financial Assistance for Tagore Cultural Complexes (TCC)",
+      "authority": "Ministry of Culture - Tagore Cultural Complexes",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "meity-genesis-gen-next-support-for-innovative-startups",
+      "scheme": "GEN-NEXT Support for Innovative Startups (GENESIS)",
+      "authority": "Ministry of Electronics and Information Technology - GENESIS",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "production-linked-incentive-2-it-hardware",
+      "scheme": "Production Linked Incentive Scheme 2.0 for IT Hardware",
+      "authority": "Ministry of Electronics and Information Technology - IPHW Division",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "chips-to-startup-c2s",
+      "scheme": "Chips to Startup (C2S) Programme",
+      "authority": "Ministry of Electronics and Information Technology",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "design-linked-incentive-semiconductor-design",
+      "scheme": "Design Linked Incentive (DLI) Scheme",
+      "authority": "Ministry of Electronics and Information Technology",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    }
+  ]
+}
