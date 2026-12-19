@@ -1,0 +1,231 @@
+{
+  "batch": "R-05",
+  "capturedAt": "2026-12-19T11:33:24.943Z",
+  "items": [
+    {
+      "slug": "meity-tide-2-incubation-centres",
+      "scheme": "MeitY TIDE 2.0 Incubation Centres",
+      "authority": "Ministry of Electronics and Information Technology - TIDE 2.0",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "technology-incubation-and-development-of-entrepreneurs-tide-2",
+      "scheme": "Technology Incubation and Development of Entrepreneurs (TIDE 2.0)",
+      "authority": "Ministry of Electronics and Information Technology - TIDE",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "moefcc-parivesh-environmental-clearance",
+      "scheme": "MoEFCC Environmental Clearance through PARIVESH",
+      "authority": "Ministry of Environment, Forest and Climate Change - Environmental Impact Assessment",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "pm-formalisation-micro-food-processing-enterprises",
+      "scheme": "Pradhan Mantri Formalisation of Micro Food Processing Enterprises (PMFME)",
+      "authority": "Ministry of Food Processing Industries - PMFME",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "mofpi-agro-processing-cluster-pmksy",
+      "scheme": "Creation of Infrastructure for Agro Processing Clusters (APC)",
+      "authority": "Ministry of Food Processing Industries - PMKSY",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "mofpi-cefppc-food-processing-preservation-capacities-pmksy",
+      "scheme": "Creation/Expansion of Food Processing and Preservation Capacities (CEFPPC)",
+      "authority": "Ministry of Food Processing Industries - PMKSY",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "mofpi-integrated-cold-chain-value-addition-pmksy",
+      "scheme": "Integrated Cold Chain and Value Addition Infrastructure (PMKSY)",
+      "authority": "Ministry of Food Processing Industries - PMKSY",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "mhi-pm-e-drive-ev-public-charging-stations",
+      "scheme": "PM E-DRIVE: EV Public Charging Station deployment support",
+      "authority": "Ministry of Heavy Industries",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "production-linked-incentive-automobile-auto-components",
+      "scheme": "Production Linked Incentive Scheme for Automobile and Auto Component Industry",
+      "authority": "Ministry of Heavy Industries",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "mohua-pm-ebus-sewa-ppp-urban-transport-access",
+      "scheme": "PM-eBus Sewa: PPP Urban Electric Bus and Mobility Procurement Access",
+      "authority": "Ministry of Housing and Urban Affairs",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "pm-street-vendors-atmanirbhar-nidhi-pm-svanidhi",
+      "scheme": "Prime Minister Street Vendors AtmaNirbhar Nidhi (PM SVANidhi)",
+      "authority": "Ministry of Housing and Urban Affairs - PM SVANidhi",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "pm-viksit-bharat-rozgar-yojana-part-a-first-timers",
+      "scheme": "Pradhan Mantri Viksit Bharat Rozgar Yojana - Part A First-Time Employees",
+      "authority": "Ministry of Labour and Employment",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "pm-viksit-bharat-rozgar-yojana-part-b-employer-incentive",
+      "scheme": "Pradhan Mantri Viksit Bharat Rozgar Yojana - Part B Employer Incentive",
+      "authority": "Ministry of Labour and Employment",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "aspire-innovation-rural-industry-entrepreneurship",
+      "scheme": "A Scheme for Promoting Innovation, Rural Industry and Entrepreneurship (ASPIRE)",
+      "authority": "Ministry of Micro, Small and Medium Enterprises - ASPIRE",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "assistance-to-training-institutions-ati",
+      "scheme": "Assistance to Training Institutions (ATI)",
+      "authority": "Ministry of Micro, Small and Medium Enterprises - ATI",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "entrepreneurship-and-skill-development-programme-esdp",
+      "scheme": "Entrepreneurship and Skill Development Programme (ESDP)",
+      "authority": "Ministry of Micro, Small and Medium Enterprises - Development Commissioner",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "micro-and-small-enterprises-cluster-development-programme",
+      "scheme": "Micro and Small Enterprises Cluster Development Programme (MSE-CDP)",
+      "authority": "Ministry of Micro, Small and Medium Enterprises - Development Commissioner",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "msme-technology-centres-tool-rooms-extension-centres",
+      "scheme": "MSME Technology Centres, Tool Rooms and Extension Centres",
+      "authority": "Ministry of Micro, Small and Medium Enterprises - Development Commissioner",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "msme-international-cooperation-scheme",
+      "scheme": "International Cooperation (IC) Scheme",
+      "authority": "Ministry of Micro, Small and Medium Enterprises - International Cooperation",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "khadi-gramodyog-vikas-yojana",
+      "scheme": "Khadi Gramodyog Vikas Yojana (KGVY)",
+      "authority": "Ministry of Micro, Small and Medium Enterprises - Khadi and Village Industries Commission",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "msme-competitive-lean-scheme",
+      "scheme": "MSME Competitive (LEAN) Scheme",
+      "authority": "Ministry of Micro, Small and Medium Enterprises - MSME Competitive LEAN",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "msme-samadhaan-delayed-payment-assistance",
+      "scheme": "MSME Samadhaan - Delayed Payment Assistance",
+      "authority": "Ministry of Micro, Small and Medium Enterprises - MSME Samadhaan",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "national-scheduled-caste-scheduled-tribe-hub",
+      "scheme": "National Scheduled Caste and Scheduled Tribe Hub (NSSH)",
+      "authority": "Ministry of Micro, Small and Medium Enterprises - National SC-ST Hub",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "pm-vishwakarma",
+      "scheme": "PM Vishwakarma",
+      "authority": "Ministry of Micro, Small and Medium Enterprises - PM Vishwakarma",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "msme-promotion-north-eastern-region-sikkim-infrastructure",
+      "scheme": "Promotion of MSMEs in North Eastern Region and Sikkim",
+      "authority": "Ministry of Micro, Small and Medium Enterprises - Promotion of MSMEs in NER and Sikkim",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    }
+  ]
+}
