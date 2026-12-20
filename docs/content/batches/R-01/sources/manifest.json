@@ -1,0 +1,231 @@
+{
+  "batch": "R-01",
+  "capturedAt": "2026-12-19T06:32:06.853Z",
+  "items": [
+    {
+      "slug": "apeda-bharati-export-enablement-acceleration",
+      "scheme": "APEDA BHARATI Export Enablement Acceleration",
+      "authority": "Agricultural and Processed Food Products Export Development Authority",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "atal-incubation-centres",
+      "scheme": "Atal Incubation Centres (AIC)",
+      "authority": "Atal Innovation Mission - NITI Aayog",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "birac-bionest-incubation-support",
+      "scheme": "BIRAC BioNEST Incubation Support",
+      "authority": "Biotechnology Industry Research Assistance Council - BioNEST",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "biotechnology-ignition-grant-big",
+      "scheme": "Biotechnology Ignition Grant (BIG)",
+      "authority": "Biotechnology Industry Research Assistance Council",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "birac-ace-fund-biotech-fund-of-funds",
+      "scheme": "BIRAC AcE Fund (Accelerating Entrepreneurs)",
+      "authority": "Biotechnology Industry Research Assistance Council",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "birac-bipp-biotechnology-industry-partnership-programme",
+      "scheme": "BIRAC Biotechnology Industry Partnership Programme (BIPP)",
+      "authority": "Biotechnology Industry Research Assistance Council",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "birac-sbiri-small-business-innovation-research-initiative",
+      "scheme": "BIRAC Small Business Innovation Research Initiative (SBIRI)",
+      "authority": "Biotechnology Industry Research Assistance Council",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "birac-eyuva-student-research-innovation",
+      "scheme": "E-YUVA - Empowering Youth for Undertaking Value Added Innovative Translational Research",
+      "authority": "Biotechnology Industry Research Assistance Council",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "birac-leap-fund-biotech-startup-equity",
+      "scheme": "LEAP Fund - Launching Entrepreneurial Driven Affordable Products Fund",
+      "authority": "Biotechnology Industry Research Assistance Council",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "birac-pace-academic-research-conversion-to-enterprise",
+      "scheme": "PACE - Promoting Academic Research Conversion to Enterprise",
+      "authority": "Biotechnology Industry Research Assistance Council",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "birac-seed-fund-biotech-startup-equity",
+      "scheme": "SEED Fund - Sustainable Entrepreneurship and Enterprise Development Fund",
+      "authority": "Biotechnology Industry Research Assistance Council",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "birac-sitare-student-innovation",
+      "scheme": "SITARE — Students Innovations for Translation and Advancement of Research Explorations",
+      "authority": "Biotechnology Industry Research Assistance Council",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "bis-crs-electronics-it-registration",
+      "scheme": "BIS Compulsory Registration Scheme (CRS) for Electronics and IT Products",
+      "authority": "Bureau of Indian Standards - Compulsory Registration Scheme",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "bis-fmcs-foreign-manufacturer-licence",
+      "scheme": "BIS Foreign Manufacturers Certification Scheme (FMCS)",
+      "authority": "Bureau of Indian Standards - Foreign Manufacturers Certification Scheme",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "bis-hallmarking-jeweller-registration",
+      "scheme": "BIS Registration of Jewellers for Sale of Hallmarked Gold and Silver Articles",
+      "authority": "Bureau of Indian Standards - Hallmarking",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "cpcb-e-waste-epr-producer-registration",
+      "scheme": "CPCB E-Waste Extended Producer Responsibility Registration",
+      "authority": "Central Pollution Control Board - E-Waste EPR",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "cpcb-plastic-packaging-epr-registration",
+      "scheme": "CPCB Plastic Packaging Extended Producer Responsibility Registration",
+      "authority": "Central Pollution Control Board - Plastic Packaging EPR",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "coir-vikas-yojana",
+      "scheme": "Coir Vikas Yojana (CVY)",
+      "authority": "Coir Board - Ministry of Micro, Small and Medium Enterprises",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "credit-enhancement-guarantee-sc",
+      "scheme": "Credit Enhancement Guarantee Scheme for Scheduled Castes",
+      "authority": "Credit Enhancement Guarantee Scheme for Scheduled Castes",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "credit-guarantee-scheme-cgtmse",
+      "scheme": "Credit Guarantee Scheme for Micro and Small Enterprises",
+      "authority": "Credit Guarantee Fund Trust for Micro and Small Enterprises",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "startup-village-entrepreneurship-programme",
+      "scheme": "Start-up Village Entrepreneurship Programme (SVEP)",
+      "authority": "DAY-NRLM - Start-up Village Entrepreneurship Programme",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "idex-aditi-critical-technologies",
+      "scheme": "iDEX ADITI Critical and Strategic Defence Technologies",
+      "authority": "Defence Innovation Organisation - ADITI",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "idex-open-challenge-2026",
+      "scheme": "iDEX Open Challenge 2026",
+      "authority": "Defence Innovation Organisation - iDEX",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "drdo-technology-development-fund-startup-msme",
+      "scheme": "DRDO Technology Development Fund (TDF) for Startups and MSMEs",
+      "authority": "Defence Research and Development Organisation - Technology Development Fund",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "dpiit-startup-recognition",
+      "scheme": "DPIIT Startup Recognition",
+      "authority": "Department for Promotion of Industry and Internal Trade",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    }
+  ]
+}

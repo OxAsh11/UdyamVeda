@@ -1,0 +1,272 @@
+{
+  "batch": "G-11",
+  "capturedAt": "2026-12-17",
+  "items": [
+    {
+      "slug": "sfailfis",
+      "pathSlug": "scheme-for-financial-assistance-to-integrated-logistics-facilities-interest-subsidy",
+      "name": "Scheme for Financial Assistance to Integrated Logistics Facilities: Interest Subsidy",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2024/Revised_Gui_eline_for_the_%20Scheme_for_Financial_Assistance_to_Integrated_Logistics_Facilities.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sfailfrsd",
+      "pathSlug": "scheme-for-financial-assistance-to-integrated-logistics-facilities-reimbursement-of-stamp",
+      "name": "Scheme for Financial Assistance to Integrated Logistics Facilities: Reimbursement of Stamp Duty",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2024/Revised_Gui_eline_for_the_%20Scheme_for_Financial_Assistance_to_Integrated_Logistics_Facilities.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "saceicbspv",
+      "pathSlug": "scheme-of-assistance-for-common-environment-infrastructure-common-boiler-project-by-spv",
+      "name": "Scheme of Assistance for Common Environment Infrastructure: Common Boiler Project by SPV Constituted by Minimum 10 MSMEs",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/12-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "saceieif",
+      "pathSlug": "scheme-of-assistance-for-common-environment-infrastructure-financial-assistance-for",
+      "name": "Scheme of Assistance for Common Environment Infrastructure: Financial Assistance for Common Environmental Infrastructure Facilities",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/12-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "saceidge",
+      "pathSlug": "scheme-of-assistance-for-common-environment-infrastructure-scheme-for-development-of",
+      "name": "Scheme of Assistance for Common Environment Infrastructure: Scheme for Development of Green Estate",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/12-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "saceiasre",
+      "pathSlug": "scheme-of-assistance-for-common-environment-infrastructure-scheme-of-assistance-for",
+      "name": "Scheme of Assistance for Common Environment Infrastructure: Scheme of Assistance for Strengthening the Regulation and Environmental Compliance",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/12-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "saepegp",
+      "pathSlug": "scheme-of-assistance-for-environment-protection-measures-scheme-for-assistance-2",
+      "name": "Scheme of Assistance for Environment Protection Measures: Scheme for assistance to encouraging Green Practices and Environmental Audit to MSMEs",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/7-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "saepaep",
+      "pathSlug": "scheme-of-assistance-for-environment-protection-measures-scheme-for-assistance-to",
+      "name": "Scheme of Assistance for Environment Protection Measures: Scheme for assistance to Environment Management",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/7-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sfasisssis",
+      "pathSlug": "scheme-or-assistance-for-start-ups-innovation-assistance-to-startups-having-a-significant",
+      "name": "Scheme or assistance for Start Ups/ Innovation: Assistance to Startups having a Significant Impact on Society",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/13-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "taspa",
+      "pathSlug": "tool-assistance-scheme-for-pottery-artisans",
+      "name": "Tool Assistance Scheme for Pottery Artisans",
+      "url": "https://e-kutir.gujarat.gov.in/index.aspx?ServiceID=14",
+      "refTitle": "Guidelines",
+      "status": "captured",
+      "hash": "0a6b7004a5bd16b0426b0b868d77865d28f2e5a0690031ab801dd9a3b3e4264f",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "vkvvs-swas",
+      "pathSlug": "vishesh-katan-vankari-and-vanat-sahay-spinning-and-weaving-assistance-scheme",
+      "name": "Vishesh Katan, Vankari & Vanat Sahay (Spinning & Weaving Assistance Scheme)",
+      "url": "https://e-kutir.gujarat.gov.in/index.aspx?HodID=2",
+      "refTitle": "Guidelines [e-Kutir]",
+      "status": "captured",
+      "hash": "d8fbaab02e41ba58c8e6e5d8ee857918fc4fba9ddeabbe46694cb374146eb1e7",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "skvk2",
+      "pathSlug": "saksham-kvk-2-0",
+      "name": "SAKSHAM - KVK 2.0",
+      "url": "https://skills.gujarat.gov.in/writereaddata/Portal/Images/pdf/Saksham-KVK-2-0-Draft-Guidelines-v1.pdf",
+      "refTitle": "Guidelines",
+      "status": "pdf-not-parsed",
+      "hash": "ec09fa2baa75b09eb57857a88b25f2398e0c539d9ccdd59d3e0bebb531310747",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "bsg",
+      "pathSlug": "bankable-scheme",
+      "name": "Bankable Scheme",
+      "url": "https://sje.gujarat.gov.in/gscdc/bankebal-scheme?lang=English",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "dfsbnsfdc",
+      "pathSlug": "direct-finance-scheme-by-nsfdc-gscdc",
+      "name": "Direct Finance Scheme by NSFDC (GSCDC)",
+      "url": "https://mariyojana.gujarat.gov.in/Schemeatoz.aspx",
+      "refTitle": "Guidelines",
+      "status": "captured",
+      "hash": "890712daa1dd1c775e5423c0250d519da9a9fc129c8439881f576d04cf3fe481",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "sbsdaadc",
+      "pathSlug": "loan-for-small-businesses-daadc",
+      "name": "Loan for Small Businesses (DAADC)",
+      "url": "https://sje.gujarat.gov.in/gapb/assets/downloads/Different_small_29092023.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "msygntdnt",
+      "pathSlug": "mahila-samriddhi-yojana-for-women-only-gntdnt",
+      "name": "Mahila Samriddhi Yojana (for women only) GNTDNT",
+      "url": "https://sje.gujarat.gov.in/gntdnt/Women-affluence-scheme",
+      "refTitle": "Official Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "msygtkdc",
+      "pathSlug": "mahila-samriddhi-yojana-gtkvn",
+      "name": "Mahila Samriddhi Yojana (GTKVN)",
+      "url": "https://sje.gujarat.gov.in/gtkvn/Schemes/1450?lang=English",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "msgbcdc",
+      "pathSlug": "mahila-samruddhi-gujarat-backward-caste-development-corporation",
+      "name": "Mahila Samruddhi (Gujarat Backward Caste Development Corporation)",
+      "url": "https://sje.gujarat.gov.in/gbcdc/Schemes/1456",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "msydaadc",
+      "pathSlug": "mahila-samruddhi-yojana-daadc",
+      "name": "Mahila Samruddhi Yojana (DAADC)",
+      "url": "https://sje.gujarat.gov.in/gapb/assets/downloads/mahila_samrudhi_2020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "msygskvn",
+      "pathSlug": "mahila-samruddhi-yojana-gskvn",
+      "name": "Mahila Samruddhi Yojana (GSKVN)",
+      "url": "https://esamajkalyan.gujarat.gov.in/index.aspx?ServiceID=vH7d/5UjC3X2jzzkMD0xuA==",
+      "refTitle": "Guidelines",
+      "status": "captured",
+      "hash": "3bf5feb3950beb38153de8d7d87f7e01ac33ce5db964ff94b0b75d5870aefe4f",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "msyggvn",
+      "pathSlug": "mahila-samrudhhi-yojana-gujarat-gopalak-vikas-nigam",
+      "name": "Mahila Samrudhhi Yojana (Gujarat Gopalak Vikas Nigam)",
+      "url": "https://sje.gujarat.gov.in/ggvn/Schemes/1563?lang=English",
+      "refTitle": "Official Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "mgy",
+      "pathSlug": "manav-garima-yojana",
+      "name": "Manav Garima Yojana",
+      "url": "https://sje.gujarat.gov.in/assets/downloads/SCSP_202021_09072021.pdf",
+      "refTitle": "Scheme Details (Page No. 97)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "manavgarimaminorityguj",
+      "pathSlug": "manav-garima-yojana-dcw-minority",
+      "name": "Manav Garima Yojana DCW (Minority)",
+      "url": "https://mariyojana.gujarat.gov.in/Schemeatoz.aspx",
+      "refTitle": "Guidelines (S.No. 326)",
+      "status": "captured",
+      "hash": "b4c3aa2fa6a14b29485c2448cf6de3ad5e60d827315c828b55d9eb9e7e69df95",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "manavgarimandguj",
+      "pathSlug": "manav-garima-yojna-nt-dnt",
+      "name": "Manav Garima Yojna (NT DNT)",
+      "url": "https://mariyojana.gujarat.gov.in/Schemeatoz.aspx",
+      "refTitle": "Guidelines (S.No. 327)",
+      "status": "captured",
+      "hash": "bbba81acf383c3ef6f99f51ea3e7b89e6dc332ddb8a4087c9043859b57b6db84",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "manavgarimaguj",
+      "pathSlug": "manav-garima-yojna-scw-ebc",
+      "name": "Manav Garima Yojna SCW (EBC)",
+      "url": "https://mariyojana.gujarat.gov.in/Schemeatoz.aspx",
+      "refTitle": "Guidelines (S.No. 325)",
+      "status": "captured",
+      "hash": "baa0e728bd94037abfcfeeabd3e2c9c9aebfc0c43ad217f7402444ea909193f4",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    }
+  ]
+}

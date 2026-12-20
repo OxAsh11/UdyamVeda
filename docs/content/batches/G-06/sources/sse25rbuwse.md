@@ -1,0 +1,19 @@
+# Source snapshot: Subsidy Scheme On Establishment Of 25 R.I.R. Birds' Unit For Weaker Section
+
+- Slug: sse25rbuwse
+- Canonical path: /schemes/gujarat/agriculture-farmers-welfare-and-cooperation-department/subsidy-scheme-on-establishment-of-25-r-i-r-birds-unit-for-weaker-section
+- Captured: 2026-12-17
+- URL: https://doah.gujarat.gov.in/Images/animalhusbandary/pdf/1-po-eng-1818.pdf
+- Ref title: Guideline
+- HTTP status: 404
+- Content-Type: text/plain
+- SHA256: ad3584a8d830e90490779ca89b691f7f30db2e4008f6cbb470788d7029127304
+- Status: pdf-not-parsed
+
+## Extracted text (truncated)
+
+[PDF binary captured metadata only; not parsed in this pass]
+URL: https://doah.gujarat.gov.in/Images/animalhusbandary/pdf/1-po-eng-1818.pdf
+Bytes: 527
+SHA256: ad3584a8d830e90490779ca89b691f7f30db2e4008f6cbb470788d7029127304
+

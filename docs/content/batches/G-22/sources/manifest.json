@@ -1,0 +1,272 @@
+{
+  "batch": "G-22",
+  "capturedAt": "2026-12-17",
+  "items": [
+    {
+      "slug": "daynulsepuk",
+      "pathSlug": "deen-dayal-antyodaya-yojana-national-urban-livelihoods-mission-day-nulm-self-employment",
+      "name": "Deen Dayal Antyodaya Yojana - National Urban Livelihoods Mission (DAY-NULM): Self-Employment Programme – Uttarakhand",
+      "url": "https://uk.gov.in/department92/library_file/file-30-01-2025-04-25-16.pdf",
+      "refTitle": "Guidelines (Page No. 222)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "daynulmshguk",
+      "pathSlug": "deen-dayal-antyodaya-yojana-national-urban-livelihoods-mission-day-nulm-self-help-group",
+      "name": "Deen Dayal Antyodaya Yojana - National Urban Livelihoods Mission (DAY-NULM): Self-Help Group - Uttarakhand",
+      "url": "https://uk.gov.in/department92/library_file/file-30-01-2025-04-25-16.pdf",
+      "refTitle": "Guidelines (Page No. 222)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "pissuk",
+      "pathSlug": "personal-interest-subsidy-scheme",
+      "name": "Personal Interest Subsidy Scheme",
+      "url": "http://www.ukvib.org/details.php?pgID=sb_9",
+      "refTitle": "Guidelines",
+      "status": "captured",
+      "hash": "19b3ddb72329aa041d7b8a570b20c18c26d34baef8b4349e66670e06fb31edac",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "chc",
+      "pathSlug": "credit-linked-subsidy-scheme-for-rural-entrepreneurs-to-set-up-custom-hiring-centres-chc",
+      "name": "Credit Linked Subsidy Scheme for Rural Entrepreneurs to set up Custom Hiring Centres (CHC) of Farm Machinery",
+      "url": "https://matirkatha.net/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBa1lDIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--6e05a52aaf58b7fbfa749a5d71be15309a5101ea/FMS_Operational%20Guidelines_2024_25.pdf?disposition=attachment",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "fmh",
+      "pathSlug": "farm-machinery-bank-fmb-farm-machinery-hub-fmh",
+      "name": "Farm Machinery Bank (FMB)/Farm Machinery Hub (FMH)",
+      "url": "https://matirkatha.net/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBa1lDIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--6e05a52aaf58b7fbfa749a5d71be15309a5101ea/FMS_Operational%20Guidelines_2024_25.pdf?disposition=attachment",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "fssm",
+      "pathSlug": "financial-support-scheme-for-farm-mechanization-fssm",
+      "name": "Financial Support Scheme for Farm Mechanization (FSSM)",
+      "url": "https://matirkatha.net/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBa1lDIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--6e05a52aaf58b7fbfa749a5d71be15309a5101ea/FMS_Operational%20Guidelines_2024_25.pdf?disposition=attachment",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "ota-sfi",
+      "pathSlug": "one-time-assistance-to-small-and-marginal-farmers-for-purchase-of-small-farm-implements",
+      "name": "One Time Assistance to Small and Marginal Farmers for Purchase of Small Farm Implements (OTA-SFI)",
+      "url": "https://matirkatha.net/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBa1lDIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--6e05a52aaf58b7fbfa749a5d71be15309a5101ea/FMS_Operational%20Guidelines_2024_25.pdf?disposition=attachment",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "tpgftcw",
+      "pathSlug": "tool-purchase-grant-for-the-construction-workers",
+      "name": "Tool Purchase Grant for the Construction Workers",
+      "url": "https://wblc.gov.in/sites/default/files/ckfinder/userfiles/images/BOCW.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bis",
+      "pathSlug": "banglashree-for-micro-small-and-medium-enterprises-interest-subsidy-on-term-loan-is",
+      "name": "Banglashree for Micro, Small and Medium Enterprises: Interest Subsidy on Term Loan (IS)",
+      "url": "https://silpasathi.wb.gov.in/read-bytea-file-all/aWQ%3D/MTU5/NDQ%3D/ZW9kYl9zdGF0aWNfcGFnZV9wZGZfbWFuYWdl/cGRmX2NvbnRlbnQ%3D/MDFfMTU0M19tc21ldF8xODAxMV8yMjA3MjAyMF9jb21wcmVzc2VkLnBkZg%3D%3D",
+      "refTitle": "Guidelines (Kolkata Gazette)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bmsmeps",
+      "pathSlug": "banglashree-for-micro-small-and-medium-enterprises-power-subsidy-ps",
+      "name": "Banglashree for Micro, Small and Medium Enterprises: Power Subsidy (PS)",
+      "url": "https://silpasathi.wb.gov.in/read-bytea-file-all/aWQ%3D/MTU5/NDQ%3D/ZW9kYl9zdGF0aWNfcGFnZV9wZGZfbWFuYWdl/cGRmX2NvbnRlbnQ%3D/MDFfMTU0M19tc21ldF8xODAxMV8yMjA3MjAyMF9jb21wcmVzc2VkLnBkZg%3D%3D",
+      "refTitle": "Guidelines (Kolkata Gazette)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "cis",
+      "pathSlug": "banglashree-for-micro-small-and-medium-enterprises-state-capital-investment-subsidy-cis",
+      "name": "Banglashree for Micro, Small and Medium Enterprises: State Capital Investment Subsidy (CIS)",
+      "url": "https://silpasathi.wb.gov.in/read-bytea-file-all/aWQ%3D/MTU5/NDQ%3D/ZW9kYl9zdGF0aWNfcGFnZV9wZGZfbWFuYWdl/cGRmX2NvbnRlbnQ%3D/MDFfMTU0M19tc21ldF8xODAxMV8yMjA3MjAyMF9jb21wcmVzc2VkLnBkZg%3D%3D",
+      "refTitle": "Guidelines (The Kolkata Gazette)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "ees",
+      "pathSlug": "banglashree-for-micro-small-and-medium-enterprises-subsidy-for-energy-efficiency-ees",
+      "name": "Banglashree for Micro, Small and Medium Enterprises: Subsidy for Energy Efficiency (EES)",
+      "url": "https://silpasathi.wb.gov.in/read-bytea-file-all/aWQ%3D/MTU5/NDQ%3D/ZW9kYl9zdGF0aWNfcGFnZV9wZGZfbWFuYWdl/cGRmX2NvbnRlbnQ%3D/MDFfMTU0M19tc21ldF8xODAxMV8yMjA3MjAyMF9jb21wcmVzc2VkLnBkZg%3D%3D",
+      "refTitle": "Guidelines (Kolkata Gazette)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bmsmeprs",
+      "pathSlug": "banglashree-for-micro-small-and-medium-enterprises-subsidy-for-patent-registration-prs",
+      "name": "Banglashree for Micro, Small and Medium Enterprises: Subsidy for Patent Registration (PRS)",
+      "url": "https://silpasathi.wb.gov.in/read-bytea-file-all/aWQ%3D/MTU5/NDQ%3D/ZW9kYl9zdGF0aWNfcGFnZV9wZGZfbWFuYWdl/cGRmX2NvbnRlbnQ%3D/MDFfMTU0M19tc21ldF8xODAxMV8yMjA3MjAyMF9jb21wcmVzc2VkLnBkZg%3D%3D",
+      "refTitle": "Guidelines (Kolkata Gazette)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bmsmesccs",
+      "pathSlug": "banglashree-for-micro-small-and-medium-enterprises-subsidy-for-standard-quality",
+      "name": "Banglashree for Micro, Small and Medium Enterprises: Subsidy for Standard Quality Compliance (SCCS)",
+      "url": "https://silpasathi.wb.gov.in/read-bytea-file-all/aWQ%3D/MTU5/NDQ%3D/ZW9kYl9zdGF0aWNfcGFnZV9wZGZfbWFuYWdl/cGRmX2NvbnRlbnQ%3D/MDFfMTU0M19tc21ldF8xODAxMV8yMjA3MjAyMF9jb21wcmVzc2VkLnBkZg%3D%3D",
+      "refTitle": "Guidelines (Kolkata Gazette)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bmsmesgst",
+      "pathSlug": "banglashree-for-micro-small-and-medium-enterprises-subsidy-for-state-goods-and-services",
+      "name": "Banglashree for Micro, Small and Medium Enterprises: Subsidy for State Goods and Services Tax (SGST)",
+      "url": "https://silpasathi.wb.gov.in/read-bytea-file-all/aWQ%3D/MTU5/NDQ%3D/ZW9kYl9zdGF0aWNfcGFnZV9wZGZfbWFuYWdl/cGRmX2NvbnRlbnQ%3D/MDFfMTU0M19tc21ldF8xODAxMV8yMjA3MjAyMF9jb21wcmVzc2VkLnBkZg%3D%3D",
+      "refTitle": "Guidelines (Kolkata Gazette)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bmsmewcs",
+      "pathSlug": "banglashree-for-micro-small-and-medium-enterprises-subsidy-for-water-conservation",
+      "name": "Banglashree for Micro, Small and Medium Enterprises: Subsidy for Water Conservation/Environment Compliance (WCS)",
+      "url": "https://silpasathi.wb.gov.in/read-bytea-file-all/aWQ%3D/MTU5/NDQ%3D/ZW9kYl9zdGF0aWNfcGFnZV9wZGZfbWFuYWdl/cGRmX2NvbnRlbnQ%3D/MDFfMTU0M19tc21ldF8xODAxMV8yMjA3MjAyMF9jb21wcmVzc2VkLnBkZg%3D%3D",
+      "refTitle": "Guidelines (Kolkata Gazette)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bmsmewwas",
+      "pathSlug": "banglashree-for-micro-small-and-medium-enterprises-subsidy-for-work-force-welfare",
+      "name": "Banglashree for Micro, Small and Medium Enterprises: Subsidy for Work Force Welfare Assistance (WWAS)",
+      "url": "https://silpasathi.wb.gov.in/read-bytea-file-all/aWQ%3D/MTU5/NDQ%3D/ZW9kYl9zdGF0aWNfcGFnZV9wZGZfbWFuYWdl/cGRmX2NvbnRlbnQ%3D/MDFfMTU0M19tc21ldF8xODAxMV8yMjA3MjAyMF9jb21wcmVzc2VkLnBkZg%3D%3D",
+      "refTitle": "Guidelines (Kolkata Gazette)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sdrfs",
+      "pathSlug": "banglashree-for-micro-small-and-medium-enterprises-subsidy-on-stamp-duty-and-registration",
+      "name": "Banglashree for Micro, Small and Medium Enterprises: Subsidy on Stamp Duty and Registration Fee (SDRFS)",
+      "url": "https://silpasathi.wb.gov.in/read-bytea-file-all/aWQ%3D/MTU5/NDQ%3D/ZW9kYl9zdGF0aWNfcGFnZV9wZGZfbWFuYWdl/cGRmX2NvbnRlbnQ%3D/MDFfMTU0M19tc21ldF8xODAxMV8yMjA3MjAyMF9jb21wcmVzc2VkLnBkZg%3D%3D",
+      "refTitle": "Guidelines (Kolkata Gazette)",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "ismpsistl",
+      "pathSlug": "incentive-scheme-for-msmes-in-powerloom-sector-interest-subsidy-on-term-loan",
+      "name": "Incentive Scheme for MSMEs in Powerloom Sector: Interest Subsidy on Term Loan",
+      "url": "https://wbmsmet.gov.in/home/download/YzA0YzdiMjc0YjAwYjBiMDgwYTRjYmRkOTU1MDY1NGQyNTNjM2YyYWYxMDRhNTkyYjRiMWI1YmVkZDYyOTZlN2YwNDc3ZDgwMDM5YzgxYjhmZWZiMWY2ODI0ZTNjYTUzMjU4N2YwYjViMjJiZTllZjAzYmM3NTRiZTY4ZDk0MTVjVmtvdlJCcjA0ZlpLYjZkbTlPQ0hyUTBaNGRuVzZZOXpHTlpGRkJwcUlZaDNwNXF0S01rSU4rTE5ZS3JCd3VKVmp5c1drM3hEb29QaHlXNit1Vy9CQT09",
+      "refTitle": "Guidelines (Kolkata Gazette)",
+      "status": "pdf-not-parsed",
+      "hash": "e2ded3d8e34bf043d046361b66cf71ba778115ce0f3913d051de078435f49823",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "ismpsscis",
+      "pathSlug": "incentive-scheme-for-msmes-in-powerloom-sector-state-capital-investment-subsidy",
+      "name": "Incentive Scheme for MSMEs in Powerloom Sector: State Capital Investment Subsidy",
+      "url": "https://wbmsmet.gov.in/home/download/YzA0YzdiMjc0YjAwYjBiMDgwYTRjYmRkOTU1MDY1NGQyNTNjM2YyYWYxMDRhNTkyYjRiMWI1YmVkZDYyOTZlN2YwNDc3ZDgwMDM5YzgxYjhmZWZiMWY2ODI0ZTNjYTUzMjU4N2YwYjViMjJiZTllZjAzYmM3NTRiZTY4ZDk0MTVjVmtvdlJCcjA0ZlpLYjZkbTlPQ0hyUTBaNGRuVzZZOXpHTlpGRkJwcUlZaDNwNXF0S01rSU4rTE5ZS3JCd3VKVmp5c1drM3hEb29QaHlXNit1Vy9CQT09",
+      "refTitle": "Guidelines (Kolkata Gazette)",
+      "status": "pdf-not-parsed",
+      "hash": "e2ded3d8e34bf043d046361b66cf71ba778115ce0f3913d051de078435f49823",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "ismpssee",
+      "pathSlug": "incentive-scheme-for-msmes-in-powerloom-sector-subsidy-for-energy-efficiency",
+      "name": "Incentive Scheme for MSMEs in Powerloom Sector: Subsidy for Energy Efficiency",
+      "url": "https://wbmsmet.gov.in/home/download/YzA0YzdiMjc0YjAwYjBiMDgwYTRjYmRkOTU1MDY1NGQyNTNjM2YyYWYxMDRhNTkyYjRiMWI1YmVkZDYyOTZlN2YwNDc3ZDgwMDM5YzgxYjhmZWZiMWY2ODI0ZTNjYTUzMjU4N2YwYjViMjJiZTllZjAzYmM3NTRiZTY4ZDk0MTVjVmtvdlJCcjA0ZlpLYjZkbTlPQ0hyUTBaNGRuVzZZOXpHTlpGRkJwcUlZaDNwNXF0S01rSU4rTE5ZS3JCd3VKVmp5c1drM3hEb29QaHlXNit1Vy9CQT09",
+      "refTitle": "Guidelines (Kolkata Gazette)",
+      "status": "pdf-not-parsed",
+      "hash": "e2ded3d8e34bf043d046361b66cf71ba778115ce0f3913d051de078435f49823",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "ismpsspr",
+      "pathSlug": "incentive-scheme-for-msmes-in-powerloom-sector-subsidy-for-patent-registration",
+      "name": "Incentive Scheme for MSMEs in Powerloom Sector: Subsidy for Patent Registration",
+      "url": "https://wbmsmet.gov.in/home/download/YzA0YzdiMjc0YjAwYjBiMDgwYTRjYmRkOTU1MDY1NGQyNTNjM2YyYWYxMDRhNTkyYjRiMWI1YmVkZDYyOTZlN2YwNDc3ZDgwMDM5YzgxYjhmZWZiMWY2ODI0ZTNjYTUzMjU4N2YwYjViMjJiZTllZjAzYmM3NTRiZTY4ZDk0MTVjVmtvdlJCcjA0ZlpLYjZkbTlPQ0hyUTBaNGRuVzZZOXpHTlpGRkJwcUlZaDNwNXF0S01rSU4rTE5ZS3JCd3VKVmp5c1drM3hEb29QaHlXNit1Vy9CQT09",
+      "refTitle": "Guidelines (Kolkata Gazette)",
+      "status": "pdf-not-parsed",
+      "hash": "e2ded3d8e34bf043d046361b66cf71ba778115ce0f3913d051de078435f49823",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "ismpsssqc",
+      "pathSlug": "incentive-scheme-for-msmes-in-powerloom-sector-subsidy-for-standard-quality-compliance",
+      "name": "Incentive Scheme for MSMEs in Powerloom Sector: Subsidy for Standard Quality Compliance",
+      "url": "https://wbmsmet.gov.in/home/download/YzA0YzdiMjc0YjAwYjBiMDgwYTRjYmRkOTU1MDY1NGQyNTNjM2YyYWYxMDRhNTkyYjRiMWI1YmVkZDYyOTZlN2YwNDc3ZDgwMDM5YzgxYjhmZWZiMWY2ODI0ZTNjYTUzMjU4N2YwYjViMjJiZTllZjAzYmM3NTRiZTY4ZDk0MTVjVmtvdlJCcjA0ZlpLYjZkbTlPQ0hyUTBaNGRuVzZZOXpHTlpGRkJwcUlZaDNwNXF0S01rSU4rTE5ZS3JCd3VKVmp5c1drM3hEb29QaHlXNit1Vy9CQT09",
+      "refTitle": "Guidelines (Kolkata Gazette)",
+      "status": "pdf-not-parsed",
+      "hash": "e2ded3d8e34bf043d046361b66cf71ba778115ce0f3913d051de078435f49823",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "ismpsswcec",
+      "pathSlug": "incentive-scheme-for-msmes-in-powerloom-sector-subsidy-for-water-conservation-environment",
+      "name": "Incentive Scheme for MSMEs in Powerloom Sector: Subsidy for Water Conservation/ Environment Compliance",
+      "url": "https://wbmsmet.gov.in/home/download/YzA0YzdiMjc0YjAwYjBiMDgwYTRjYmRkOTU1MDY1NGQyNTNjM2YyYWYxMDRhNTkyYjRiMWI1YmVkZDYyOTZlN2YwNDc3ZDgwMDM5YzgxYjhmZWZiMWY2ODI0ZTNjYTUzMjU4N2YwYjViMjJiZTllZjAzYmM3NTRiZTY4ZDk0MTVjVmtvdlJCcjA0ZlpLYjZkbTlPQ0hyUTBaNGRuVzZZOXpHTlpGRkJwcUlZaDNwNXF0S01rSU4rTE5ZS3JCd3VKVmp5c1drM3hEb29QaHlXNit1Vy9CQT09",
+      "refTitle": "Guidelines (Kolkata Gazette)",
+      "status": "pdf-not-parsed",
+      "hash": "e2ded3d8e34bf043d046361b66cf71ba778115ce0f3913d051de078435f49823",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "ismpsssd",
+      "pathSlug": "incentive-scheme-for-msmes-in-powerloom-sector-subsidy-on-stamp-duty-and-registration-fees",
+      "name": "Incentive Scheme for MSMEs in Powerloom Sector: Subsidy on Stamp Duty and Registration Fees",
+      "url": "https://wbmsmet.gov.in/home/download/YzA0YzdiMjc0YjAwYjBiMDgwYTRjYmRkOTU1MDY1NGQyNTNjM2YyYWYxMDRhNTkyYjRiMWI1YmVkZDYyOTZlN2YwNDc3ZDgwMDM5YzgxYjhmZWZiMWY2ODI0ZTNjYTUzMjU4N2YwYjViMjJiZTllZjAzYmM3NTRiZTY4ZDk0MTVjVmtvdlJCcjA0ZlpLYjZkbTlPQ0hyUTBaNGRuVzZZOXpHTlpGRkJwcUlZaDNwNXF0S01rSU4rTE5ZS3JCd3VKVmp5c1drM3hEb29QaHlXNit1Vy9CQT09",
+      "refTitle": "Guidelines (Kolkata Gazette)",
+      "status": "pdf-not-parsed",
+      "hash": "e2ded3d8e34bf043d046361b66cf71ba778115ce0f3913d051de078435f49823",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    }
+  ]
+}

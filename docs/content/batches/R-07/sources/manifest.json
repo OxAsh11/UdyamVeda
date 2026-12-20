@@ -1,0 +1,222 @@
+{
+  "batch": "R-07",
+  "capturedAt": "2026-12-19T11:39:25.613Z",
+  "items": [
+    {
+      "slug": "vcf-st-tribal-startups",
+      "scheme": "Venture Capital Fund for Scheduled Tribes (VCF-ST)",
+      "authority": "Ministry of Tribal Affairs - VCF-ST",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "agrisure-agri-fund-startups-rural-enterprises",
+      "scheme": "AgriSURE - Agri Fund for Start-ups & Rural Enterprises",
+      "authority": "NABVENTURES Limited / NABARD - AgriSURE Fund",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "ayushman-sahakar-cooperative-healthcare-support",
+      "scheme": "Ayushman Sahakar - Cooperative Healthcare and Health-Education Support",
+      "authority": "National Cooperative Development Corporation - Ayushman Sahakar",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "dairy-sahakar-cooperative-dairy-business-support",
+      "scheme": "Dairy Sahakar - Cooperative Dairy Business and Infrastructure Support",
+      "authority": "National Cooperative Development Corporation - Dairy Sahakar",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "nandini-sahakar-women-cooperative-enterprise-support",
+      "scheme": "Nandini Sahakar - Women Cooperative Enterprise and Credit Support",
+      "authority": "National Cooperative Development Corporation - Nandini Sahakar",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "yuva-sahakar-cooperative-enterprise-support-innovation",
+      "scheme": "Yuva Sahakar - Cooperative Enterprise Support and Innovation Scheme",
+      "authority": "National Cooperative Development Corporation - Yuva Sahakar",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "nmdfc-micro-finance-shg",
+      "scheme": "NMDFC Micro-Finance Scheme for Minority SHGs",
+      "authority": "National Minorities Development and Finance Corporation - Micro-Finance Scheme",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "nmdfc-term-loan-employment-venture",
+      "scheme": "NMDFC Term Loan Scheme for Employment-Generating Ventures",
+      "authority": "National Minorities Development and Finance Corporation - Term Loan Scheme",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "nmdfc-virasat-artisan-credit",
+      "scheme": "NMDFC Virasat Credit Scheme for Craftpersons",
+      "authority": "National Minorities Development and Finance Corporation - Virasat Scheme",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "special-credit-linked-capital-subsidy-scheme-sclcss",
+      "scheme": "Special Credit Linked Capital Subsidy Scheme (SCLCSS)",
+      "authority": "National SC-ST Hub - SCLCSS",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "nsfdc-income-generating-credit",
+      "scheme": "NSFDC Income-Generating Credit Schemes",
+      "authority": "National Scheduled Castes Finance and Development Corporation",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "nstfdc-term-loan-st-entrepreneurs",
+      "scheme": "NSTFDC Term Loan Scheme for Scheduled Tribe Entrepreneurs",
+      "authority": "National Scheduled Tribes Finance and Development Corporation - Term Loan Scheme",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "nstfdc-trifed-empanelled-artisan-credit",
+      "scheme": "NSTFDC Assistance for TRIFED-empanelled Tribal Artisans",
+      "authority": "National Scheduled Tribes Finance and Development Corporation - TRIFED Empanelled Artisan Assistance",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "nsic-consortia-and-tender-marketing-scheme",
+      "scheme": "NSIC Consortia & Tender Marketing Scheme",
+      "authority": "National Small Industries Corporation - Ministry of Micro, Small and Medium Enterprises",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "performance-and-credit-rating-scheme-for-micro-and-small-enterprises",
+      "scheme": "Performance and Credit Rating Scheme for Micro and Small Enterprises",
+      "authority": "National Small Industries Corporation - Ministry of Micro, Small and Medium Enterprises",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "nhdp-marketing-support-services-handicrafts",
+      "scheme": "National Handicrafts Development Programme - Marketing Support and Services",
+      "authority": "Office of Development Commissioner (Handicrafts) - NHDP",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "nhdp-skill-development-handicraft-sector",
+      "scheme": "National Handicrafts Development Programme - Skill Development in Handicraft Sector",
+      "authority": "Office of Development Commissioner (Handicrafts) - NHDP",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "msme-innovative-incubation-design-ipr",
+      "scheme": "MSME Innovative (Incubation, Design and IPR)",
+      "authority": "Office of the Development Commissioner (MSME) - Innovative",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "iitf-2026-pms-domestic-trade-fair",
+      "scheme": "IITF 2026 under Procurement and Marketing Support Scheme",
+      "authority": "Office of the Development Commissioner (MSME) - PMS",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "procurement-and-marketing-support-pms",
+      "scheme": "Procurement and Marketing Support (PMS) Scheme",
+      "authority": "Office of the Development Commissioner (MSME) - PMS",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "udyam-registration",
+      "scheme": "Udyam Registration",
+      "authority": "Office of the Development Commissioner",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "msme-sustainable-zed-certification",
+      "scheme": "MSME Sustainable (ZED) Certification",
+      "authority": "Office of the Development Commissioner (MSME) - ZED",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "technology-development-board-technology-commercialisation-finance",
+      "scheme": "Technology Development Board Technology Commercialisation Finance",
+      "authority": "Technology Development Board",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    },
+    {
+      "slug": "women-entrepreneurship-platform-wep",
+      "scheme": "Women Entrepreneurship Platform (WEP)",
+      "authority": "Women Entrepreneurship Platform",
+      "url": null,
+      "status": "no-source-url",
+      "hash": null,
+      "notes": "reviewed catalogue record has no source URL; manual source identification required"
+    }
+  ]
+}

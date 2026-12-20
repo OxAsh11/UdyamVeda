@@ -1,0 +1,282 @@
+{
+  "batch": "G-26",
+  "capturedAt": "2026-12-17",
+  "items": [
+    {
+      "slug": "tlsbc",
+      "pathSlug": "term-loan-scheme-for-backward-classes",
+      "name": "Term Loan Scheme for Backward Classes",
+      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=0xaoajvXsza%2fY5ALyvrFbA%3d%3d",
+      "refTitle": "Scheme Details",
+      "status": "captured",
+      "hash": "6fbb51c2d384f0f320170d2b24c879189c18e54e4ad25f55770fed8f4ccb1586",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "tls-cl1mc",
+      "pathSlug": "term-loan-scheme-credit-line-1-for-minority-community",
+      "name": "Term Loan Scheme- Credit Line 1 for Minority Community",
+      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=jWbCEEoVLEmLXAhDCCN2IA%3d%3d",
+      "refTitle": "Scheme Details",
+      "status": "captured",
+      "hash": "d6f5cf343f1653e53c8b3d1e5bd2d48275f65e4fcac7b3d381dd8617c44461be",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "tlscl2mc",
+      "pathSlug": "term-loan-scheme-credit-line-2-for-minority-community",
+      "name": "Term Loan Scheme- Credit Line 2 for Minority Community",
+      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=rs+oV%2fwCdjLfHSEq3vRWuw%3d%3d",
+      "refTitle": "Scheme Details",
+      "status": "captured",
+      "hash": "1962bc8b986de54dd767ceae3a54ab983b4a5a0593ff8c332923312bd614ef56",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "tlnskfdch",
+      "pathSlug": "term-loan-under-nskfdc-haryana",
+      "name": "Term Loan under NSKFDC- Haryana",
+      "url": "https://kms.saralharyana.nic.in/ViewDoc?Id=7ZZybZYK6WMjSsSNQ79gNA%3d%3d",
+      "refTitle": "Scheme Details",
+      "status": "captured",
+      "hash": "a92bd1f75d2535b1aa593fc2e0a4c55c6c6c5b9838c49a895b09627838f97106",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "tbsshsfdc",
+      "pathSlug": "trade-and-business-sector-scheme-hsfdc",
+      "name": "Trade and Business Sector Scheme (HSFDC)",
+      "url": "https://haryanascbc.gov.in/contribution-towards-share-capital-to-haryana-scheduled-castes-finance-development-corporation",
+      "refTitle": "HSFDC Details",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "bms",
+      "pathSlug": "bhargava-matching-scheme",
+      "name": "Bhargava Matching Scheme",
+      "url": "https://www.andhrabrahmin.ap.gov.in/bhargava/bhargava.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "cssu",
+      "pathSlug": "chanakya-scheme-for-swayam-upadhi",
+      "name": "Chanakya Scheme for Swayam Upadhi",
+      "url": "https://www.andhrabrahmin.ap.gov.in/chanakya/cs-sus1.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "csusme-to",
+      "pathSlug": "chanakya-swayam-upadhi-scheme-for-micro-entrepreneurship-transport-operator",
+      "name": "Chanakya Swayam Upadhi Scheme for Micro Entrepreneurship - Transport Operator",
+      "url": "https://andhrabrahmin.ap.gov.in/eGuide/Chanakya2022_23.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "swchwf",
+      "pathSlug": "scheme-for-wage-compensation-to-handloom-weaver-families",
+      "name": "Scheme for Wage Compensation to Handloom Weaver Families",
+      "url": "https://handlooms.ap.gov.in/documents/Thrift_Fund_G.O.125.pdf",
+      "refTitle": "Guidelines",
+      "status": "pdf-not-parsed",
+      "hash": "d2cf784bbd3d6f0a7db0da070172bb670fabe7c396ecc58048758ab686323fc7",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "smtwoc",
+      "pathSlug": "sanction-of-motorized-three-wheeler-to-orthopedically-challenged",
+      "name": "Sanction of Motorized Three Wheeler to Orthopedically Challenged",
+      "url": "https://apdascac.ap.gov.in/Schemes/motorized-three-wheelers/",
+      "refTitle": "Guidelines",
+      "status": "captured",
+      "hash": "74760677174ec547f9b90d4552c60e208e48270736d6e067d0e40c47f45733bc",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "apepc",
+      "pathSlug": "arunachal-pradesh-entrepreneurship-challenge",
+      "name": "Arunachal Pradesh Entrepreneurship Challenge",
+      "url": "https://www.arunachalplan.gov.in/arunachal-pradesh-entrepreneurship-development-programme/",
+      "refTitle": "Guidelines",
+      "status": "captured",
+      "hash": "98ccaeb862593ce9ed994ee4ed21a99860229806417095d194436a155c6fab17",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "ddusy",
+      "pathSlug": "deen-dayal-upadhyaya-swawlamban-yojana",
+      "name": "Deen Dayal Upadhyaya Swawlamban Yojana",
+      "url": "https://www.startup.arunachal.gov.in/fassets/pdf/DDUSY%20Guidelines.pdf",
+      "refTitle": "Scheme Implementation Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "cmswca",
+      "pathSlug": "chief-minister-s-scheme-for-wood-carving-artists",
+      "name": "Chief Minister’s Scheme For Wood Carving Artists",
+      "url": "https://ahvdd.arunachal.gov.in/pdf/eBook/Government%20Scheme%20Handbook.pdf",
+      "refTitle": "Guideline",
+      "status": "pdf-not-parsed",
+      "hash": "b8882c7596f9be6f852fdbe84bd075a4a2673e2db88a050b6a5f49a49c214e8a",
+      "note": "saved pdf-meta",
+      "httpStatus": 404,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "sddpsa",
+      "pathSlug": "swahid-dayal-das-panika-swaniyojan-achoni",
+      "name": "Swahid Dayal Das Panika Swaniyojan Achoni",
+      "url": "https://ttwd.assam.gov.in/",
+      "refTitle": "Scheme Guidelines",
+      "status": "captured",
+      "hash": "50f28dd25d5f93f0636ac50247fe048cb99ee3e40d21b9978d6a3aad078e2108",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "bdy",
+      "pathSlug": "bhraman-darshan-yojana",
+      "name": "Bhraman - Darshan Yojana",
+      "url": "https://fisheries.bihar.gov.in/docs/Bharmandarchan2425.pdf",
+      "refTitle": "Guidelines",
+      "status": "pdf-not-parsed",
+      "hash": "ea6bcb4d23ed9955b93b563f01581547c1e168cc19ce544b794cb24cce47761e",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "mmscvy",
+      "pathSlug": "mukhyamantri-samekit-chaur-vikas-yojana",
+      "name": "Mukhyamantri Samekit Chaur Vikas Yojana",
+      "url": "https://fisheries.bihar.gov.in/docs/chaur23-24.pdf",
+      "refTitle": "Guidelines",
+      "status": "pdf-not-parsed",
+      "hash": "c6bbace0325eac7c7bba1809c35930a87bac7ca4db12d0606ef6dd348317446e",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "bsp",
+      "pathSlug": "bihar-startup-policy",
+      "name": "Bihar Startup Policy",
+      "url": "https://startup.bihar.gov.in/static/media/Bihar%20Start%20Up%20Policy%202022%20-%20English.819a44b43dd8fb4ddf0d.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "mauyb",
+      "pathSlug": "mukhyamantri-alpasankhyak-udyami-yojana",
+      "name": "Mukhyamantri Alpasankhyak Udyami Yojana",
+      "url": "https://udyami.bihar.gov.in/pdf/MMUY%202024-25%20Selection%20Process%20&%20Guidelines.pdf",
+      "refTitle": "Guidelines 1",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "majajuy",
+      "pathSlug": "mukhyamantri-anusuchit-jati-anusuchit-janjati-udyami-yojana",
+      "name": "Mukhyamantri Anusuchit Jati / Anusuchit Janjati Udyami Yojana",
+      "url": "https://udyami.bihar.gov.in/pdf/MMUY%202024-25%20Selection%20Process%20&%20Guidelines.pdf",
+      "refTitle": "Guidelines 1",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "mapvuy",
+      "pathSlug": "mukhyamantri-ati-pichhada-varg-udyami-yojana",
+      "name": "Mukhyamantri Ati Pichhada Varg Udyami Yojana",
+      "url": "https://udyami.bihar.gov.in/pdf/MMUY%202024-25%20Selection%20Process%20&%20Guidelines.pdf",
+      "refTitle": "Guidelines 1",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "mmuyb",
+      "pathSlug": "mukhyamantri-mahila-udyami-yojana",
+      "name": "Mukhyamantri Mahila Udyami Yojana",
+      "url": "https://udyami.bihar.gov.in/pdf/MMUY%202024-25%20Selection%20Process%20&%20Guidelines.pdf",
+      "refTitle": "Guidelines 1",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "myuyb",
+      "pathSlug": "mukhyamantri-yuva-udyami-yojana",
+      "name": "Mukhyamantri Yuva Udyami Yojana",
+      "url": "https://udyami.bihar.gov.in/pdf/MMUY%202024-25%20Selection%20Process%20&%20Guidelines.pdf",
+      "refTitle": "Guidelines 1",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "marry",
+      "pathSlug": "mukhyamantri-alpsankhyak-rozgar-rinn-yojana",
+      "name": "Mukhyamantri Alpsankhyak Rozgar Rinn Yojana",
+      "url": "https://state.bihar.gov.in/cache/42/Schemes/MW-Rojgar-Wrin-Yojana.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sjy",
+      "pathSlug": "satat-jeevikoparjan-yojana-sjy",
+      "name": "Satat Jeevikoparjan Yojana (SJY)",
+      "url": "https://brlps.in/sjywebinar/img/Jeevika-SJY.pdf",
+      "refTitle": "Guidelines",
+      "status": "pdf-not-parsed",
+      "hash": "a5e46c4e6a634bf006a750630e94ef5fb8fcf1a498ac08f94cb75ded92a19a70",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "sgeds",
+      "pathSlug": "state-goat-entrepreneurship-development-scheme",
+      "name": "State Goat Entrepreneurship Development Scheme",
+      "url": "https://agriportal.cg.nic.in/ahd/state_schemes/2_Rajya_Bakri_Udhyamita_Vikas_Yojna.pdf",
+      "refTitle": "Guidelines",
+      "status": "pdf-not-parsed",
+      "hash": "79b12e489c3dbf2ab3524c4774906ab853c51206cd0dbce56f2ad0093c70a175",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    }
+  ]
+}

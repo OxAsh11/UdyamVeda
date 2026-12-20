@@ -1,0 +1,248 @@
+{
+  "batch": "G-33",
+  "capturedAt": "2026-12-17",
+  "items": [
+    {
+      "slug": "aabcs",
+      "pathSlug": "annal-ambedkar-business-champions-scheme",
+      "name": "Annal Ambedkar Business Champions Scheme",
+      "url": "https://cms.tn.gov.in/sites/default/files/go/msme_e_33_2023.pdf",
+      "refTitle": "Guideline",
+      "status": "pdf-not-parsed",
+      "hash": "55f7d9e99b8e2d4e0e193b2f0275501e6d9c1ebd29cadbea6a0da48a8587e3e0",
+      "note": "saved pdf-meta",
+      "httpStatus": 404,
+      "contentType": "text/html"
+    },
+    {
+      "slug": "beis",
+      "pathSlug": "back-ended-interest-subsidy-beis",
+      "name": "Back Ended Interest Subsidy (BEIS)",
+      "url": "https://www.msmetamilnadu.tn.gov.in/beis.php#chart-line",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "gs-tn",
+      "pathSlug": "generator-subsidy",
+      "name": "Generator Subsidy",
+      "url": "https://www.msmetamilnadu.tn.gov.in/generator-subsidy.php#chart-line",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "gqcrc",
+      "pathSlug": "grant-of-quality-certification-reimbursement-of-charges",
+      "name": "Grant of Quality Certification Reimbursement of Charges",
+      "url": "https://www.msmeonline.tn.gov.in/images/TN_Schemes_Booklet_Draft_09072022_v10.pdf",
+      "refTitle": "Compendium Of Schemes For MSMEs",
+      "status": "pdf-not-parsed",
+      "hash": "bd0e0368c2afe12cddeed5751be04f1262d0a7f851b35711aa7aabd60c012c66",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "ltpts",
+      "pathSlug": "low-tension-power-tariff-ltpt-subsidy",
+      "name": "Low Tension Power Tariff (LTPT) Subsidy",
+      "url": "https://www.msmeonline.tn.gov.in/incentives/html_cye_ltpt.php",
+      "refTitle": "Guidelines",
+      "status": "captured",
+      "hash": "e223869a06568fad10e1871721e4642d356edc5cb7b95d272b2d6ccdd7a30c12",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "megp",
+      "pathSlug": "migrants-employment-generation-programme",
+      "name": "Migrants Employment Generation Programme",
+      "url": "https://msmeonline.tn.gov.in/megp/pdf/MEGP_349.pdf",
+      "refTitle": "Guideline",
+      "status": "pdf-not-parsed",
+      "hash": "a60b805d07330047a860f4a8c725a3873d5f85df1237cae49b3da032d366d52a",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "msme-stes",
+      "pathSlug": "msme-skill-training-and-employment-scheme",
+      "name": "Msme Skill Training And Employment Scheme",
+      "url": "https://www.msmeonline.tn.gov.in/ammaskill/pdf/MSME_skill_training_scheme.pdf",
+      "refTitle": "Guideline",
+      "status": "pdf-not-parsed",
+      "hash": "504d9ccc01521c2f7a21c22341eb2d527b5ce3f65795eea09b54c42e19c4c11e",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "needs",
+      "pathSlug": "new-entrepreneur-cum-enterprise-development-scheme",
+      "name": "New Entrepreneur-cum-enterprise Development Scheme",
+      "url": "https://msmeonline.tn.gov.in/needs/needs_go.php?id=G.O%20&%20Guidelines#",
+      "refTitle": "Guideline",
+      "status": "captured",
+      "hash": "ff78406e3d77704b5a424ff8d116e9a825f91fdd227eeb16aac9311d12446360",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "ps-tn",
+      "pathSlug": "payroll-subsidy",
+      "name": "Payroll Subsidy",
+      "url": "https://www.msmetamilnadu.tn.gov.in/payroll.php#chart-line",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "peaceap",
+      "pathSlug": "promotion-of-energy-audit-and-conservation-of-energy-peace-awareness-programme",
+      "name": "Promotion of Energy Audit and Conservation of Energy (PEACE): Awareness Programme",
+      "url": "https://www.msmetamilnadu.tn.gov.in/pdf/G.O.Ms-No.37.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "peacedea",
+      "pathSlug": "promotion-of-energy-audit-and-conservation-of-energy-peace-detailed-energy-audit",
+      "name": "Promotion of Energy Audit and Conservation of Energy (PEACE): Detailed Energy Audit",
+      "url": "https://www.msmetamilnadu.tn.gov.in/pdf/G.O.Ms-No.37.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "peaceifiear",
+      "pathSlug": "promotion-of-energy-audit-and-conservation-of-energy-peace-incentive-for-implementing",
+      "name": "Promotion of Energy Audit and Conservation of Energy (PEACE): Incentive for Implementing Energy Audit Recommendations",
+      "url": "https://www.msmetamilnadu.tn.gov.in/pdf/G.O.Ms-No.37.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "peacetp",
+      "pathSlug": "promotion-of-energy-audit-and-conservation-of-energy-peace-training-programme",
+      "name": "Promotion of Energy Audit and Conservation of Energy (PEACE): Training Programme",
+      "url": "https://www.msmetamilnadu.tn.gov.in/pdf/G.O.Ms-No.37.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "rsdarc",
+      "pathSlug": "reimbursement-of-stamp-duty-and-registration-charges",
+      "name": "Reimbursement of Stamp Duty and Registration Charges",
+      "url": "https://www.msmeonline.tn.gov.in/incentives/html_cye_stamp.php",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "This operation was aborted"
+    },
+    {
+      "slug": "sfacfippr",
+      "pathSlug": "subsidy-for-asset-creation-for-intellectual-property-patent-registration",
+      "name": "Subsidy for Asset Creation for Intellectual Property: Patent Registration",
+      "url": "https://www.msmetamilnadu.tn.gov.in/pdf/G.O.Ms-No.37.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sacipsctmrgiia",
+      "pathSlug": "subsidy-for-asset-creation-for-intellectual-property-subsidy-on-the-cost-of-trade-mark",
+      "name": "Subsidy for Asset Creation for Intellectual Property: Subsidy on the Cost of Trade Mark Registration or Geographical Indications (GI) in India or Abroad",
+      "url": "https://www.msmetamilnadu.tn.gov.in/pdf/G.O.Ms-No.37.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sffrfse",
+      "pathSlug": "subsidy-for-fund-raising-from-sme-exchange",
+      "name": "Subsidy for Fund Raising from SME Exchange",
+      "url": "https://www.msmetamilnadu.tn.gov.in/new-schemes.php",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "uyegp",
+      "pathSlug": "unemployed-youth-employment-generation-programme",
+      "name": "Unemployed Youth Employment Generation Programme",
+      "url": "https://msmeonline.tn.gov.in/uyegp/pdf/uyegp_go_66.pdf",
+      "refTitle": "Order",
+      "status": "pdf-not-parsed",
+      "hash": "fd0ed87d6d5dd12ad64983ca97fcd5591d5dabb4cffc5d55cc6d81bf47a65012",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "slug": "btehabwodap",
+      "pathSlug": "behind-the-ear-hearing-aids-by-welfare-of-differently-abled-persons",
+      "name": "Behind the Ear Hearing Aids by Welfare of Differently Abled Persons",
+      "url": "https://cms.tn.gov.in/sites/default/files/documents/wda_e_cc_2022_23.pdf",
+      "refTitle": "Citizen's Charter (2022)",
+      "status": "pdf-not-parsed",
+      "hash": "55f7d9e99b8e2d4e0e193b2f0275501e6d9c1ebd29cadbea6a0da48a8587e3e0",
+      "note": "saved pdf-meta",
+      "httpStatus": 404,
+      "contentType": "text/html"
+    },
+    {
+      "slug": "fatngo",
+      "pathSlug": "financial-assistance-to-non-governmental-organisations",
+      "name": "Financial Assistance to Non Governmental Organisations",
+      "url": "https://cms.tn.gov.in/sites/default/files/documents/wda_e_cc_2022_23.pdf",
+      "refTitle": "Citizen's Charter (2022)",
+      "status": "pdf-not-parsed",
+      "hash": "55f7d9e99b8e2d4e0e193b2f0275501e6d9c1ebd29cadbea6a0da48a8587e3e0",
+      "note": "saved pdf-meta",
+      "httpStatus": 404,
+      "contentType": "text/html"
+    },
+    {
+      "slug": "mfal",
+      "pathSlug": "modular-functional-artificial-limbs",
+      "name": "Modular Functional Artificial Limbs",
+      "url": "https://cms.tn.gov.in/sites/default/files/documents/wda_e_cc_2022_23.pdf",
+      "refTitle": "Citizen's Charter (2022)",
+      "status": "pdf-not-parsed",
+      "hash": "55f7d9e99b8e2d4e0e193b2f0275501e6d9c1ebd29cadbea6a0da48a8587e3e0",
+      "note": "saved pdf-meta",
+      "httpStatus": 404,
+      "contentType": "text/html"
+    },
+    {
+      "slug": "scs",
+      "pathSlug": "self-certification-scheme",
+      "name": "Self-Certification Scheme",
+      "url": "https://labour.tripura.gov.in/sites/default/files/2024-05/Self-Certification%20Scheme-%20under%20various%20Labour%20Laws.pdf",
+      "refTitle": "Guidelines",
+      "status": "pdf-not-parsed",
+      "hash": "f7d5ac16b6804bf06588a3fbc1badab242844ae2546f0f241ac0e2a9c72e4d2a",
+      "note": "saved pdf-meta",
+      "httpStatus": 200,
+      "contentType": "application/pdf"
+    }
+  ]
+}

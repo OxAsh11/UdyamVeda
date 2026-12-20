@@ -1,0 +1,264 @@
+{
+  "batch": "G-14",
+  "capturedAt": "2026-12-17",
+  "items": [
+    {
+      "slug": "cisitites-mesifai",
+      "pathSlug": "capital-investment-subsidy-information-technology-it-information-technology-enabled",
+      "name": "\"Capital Investment Subsidy: Information Technology (IT) / Information Technology Enabled Services (ITES) Industries\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries\"",
+      "url": "https://industry.py.gov.in/sites/default/files/subsidy-g.o-2012.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "cisphpes-mesifai",
+      "pathSlug": "capital-investment-subsidy-physically-handicapped-persons-ex-servicemen-under-motivation",
+      "name": "\"Capital Investment Subsidy: Physically Handicapped Persons/ Ex-Servicemen\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries\"",
+      "url": "https://industry.py.gov.in/sites/default/files/subsidy-g.o-2012.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "cisscstwe-mesifai",
+      "pathSlug": "capital-investment-subsidy-sc-st-women-entrepreneurs-component-of-the-motivation-of",
+      "name": "\"Capital Investment Subsidy: SC/ST/Women Entrepreneurs\" Component of the \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries\" Scheme",
+      "url": "https://industry.py.gov.in/sites/default/files/subsidy-g.o-2012.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "ei-mesifai-vi",
+      "pathSlug": "employment-incentive-under-motivation-of-entrepreneurs-to-start-industries-and-fiscal",
+      "name": "\"Employment Incentive\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - Various Incentives\"",
+      "url": "https://industry.py.gov.in/sites/default/files/indsubsidy-g.o.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "ei-mesifai",
+      "pathSlug": "employment-incentive-under-motivation-of-entrepreneurs-to-start-industries-and-2",
+      "name": "\"Employment Incentive\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries\"",
+      "url": "https://industry.py.gov.in/sites/default/files/subsidy-g.o-2012.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "edpedp",
+      "pathSlug": "entrepreneureship-development-programme-edp-component-of-the-development-of-industries",
+      "name": "\"Entrepreneureship Development Programme (EDP)\" Component of the \"Development of Industries\" Scheme",
+      "url": "https://dic.py.gov.in/training",
+      "refTitle": "Guidelines",
+      "status": "captured",
+      "hash": "e529052b08ea973dc413b46a84d2306c35939e45073e1a7465b854c1c7b0049c",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "ecdhs",
+      "pathSlug": "exhibition-component-of-the-development-of-handicrafts-scheme",
+      "name": "\"Exhibition\" Component of the \"Development Of Handicrafts\" Scheme",
+      "url": "https://dic.py.gov.in/development-of-handicrafts",
+      "refTitle": "Guidelines",
+      "status": "captured",
+      "hash": "46668ee14b9fdcc25b4f677dfb3ffda5157613e0d4f05c416e72122b42300056",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "etftcacotdocs",
+      "pathSlug": "exposure-tour-for-the-coir-artisans-component-of-the-development-of-coir-scheme",
+      "name": "“Exposure Tour for the Coir Artisans” Component of the \"Development of Coir\" Scheme",
+      "url": "https://dic.py.gov.in/development-of-coir",
+      "refTitle": "Guidelines",
+      "status": "captured",
+      "hash": "55d5323f795efdb76d97ee62340d89a9ae3c22f3a5c4420ac3f46885dbaace23",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "gs-mesifai-vi",
+      "pathSlug": "generator-subsidy-under-motivation-of-entrepreneurs-to-start-industries-and-fiscal",
+      "name": "\"Generator Subsidy\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - Various Incentives\"",
+      "url": "https://industry.py.gov.in/sites/default/files/indsubsidy-g.o.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "gs-mesifai",
+      "pathSlug": "generator-subsidy-under-motivation-of-entrepreneurs-to-start-industries-and-2",
+      "name": "\"Generator Subsidy\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries\"",
+      "url": "https://industry.py.gov.in/sites/default/files/subsidy-g.o-2012.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "gefm-mesifai-sa-msme",
+      "pathSlug": "green-and-eco-friendly-measures-under-motivation-of-entrepreneurs-to-start-industries-and",
+      "name": "\"Green and Eco-Friendly Measures\" under “Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - State Awards to Micro, Small and Medium Enterprises”",
+      "url": "https://industry.py.gov.in/sites/default/files/state-award-go.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "ids-mesifa-cii",
+      "pathSlug": "infrastructure-development-subsidy-for-it-ites-under-motivation-of-entrepreneurs-to-start",
+      "name": "\"Infrastructure Development Subsidy (For IT/ITES)\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Capital Intensive Industries\"",
+      "url": "https://industry.py.gov.in/sites/default/files/indsubsidy-g.o.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "infs-mesifai",
+      "pathSlug": "infrastructure-subsidy-under-motivation-of-entrepreneurs-to-start-industries-and-fiscal",
+      "name": "\"Infrastructure Subsidy\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries\"",
+      "url": "https://industry.py.gov.in/sites/default/files/subsidy-g.o-2012.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "itpp-mesifai-sa-msme",
+      "pathSlug": "innovation-in-technology-product-or-process-under-motivation-of-entrepreneurs-to-start",
+      "name": "\"Innovation in Technology [Product (or) Process]\" under “Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - State Awards to Micro, Small and Medium Enterprises”",
+      "url": "https://industry.py.gov.in/sites/default/files/state-award-go.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "is-mesifai-vi",
+      "pathSlug": "interest-subsidy-for-micro-small-medium-and-large-new-industries-under-motivation-of",
+      "name": "\"Interest Subsidy (For Micro, Small, Medium and Large New Industries)\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - Various Incentives\"",
+      "url": "https://industry.py.gov.in/sites/default/files/indsubsidy-g.o.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "is-mesifai",
+      "pathSlug": "interest-subsidy-under-motivation-of-entrepreneurs-to-start-industries-and-fiscal",
+      "name": "\"Interest Subsidy\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries\"",
+      "url": "https://industry.py.gov.in/sites/default/files/subsidy-g.o-2012.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "mt-pudu",
+      "pathSlug": "management-training-component-of-the-development-of-industries-scheme",
+      "name": "\"Management Training\" Component of the \"Development of Industries\" Scheme",
+      "url": "https://dic.py.gov.in/training",
+      "refTitle": "Guidelines",
+      "status": "captured",
+      "hash": "fded1fdf6e4090e7cabf694109711cb44747c2161997be6f49d700bf365a50e0",
+      "note": "saved text",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "slug": "mdsa-mesifai-vi",
+      "pathSlug": "market-development-support-assistance-under-motivation-of-entrepreneurs-to-start",
+      "name": "\"Market Development Support Assistance\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - Various Incentives\"",
+      "url": "https://industry.py.gov.in/sites/default/files/indsubsidy-g.o.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "oay-mesifai-sa-msme",
+      "pathSlug": "outstanding-artisan-of-the-year-under-motivation-of-entrepreneurs-to-start-industries-and",
+      "name": "\"Outstanding Artisan of the Year\" under “Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - State Awards to Micro, Small and Medium Enterprises”",
+      "url": "https://industry.py.gov.in/sites/default/files/state-award-go.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "oe-mesifai-sa-msme",
+      "pathSlug": "outstanding-entrepreneur-under-motivation-of-entrepreneurs-to-start-industries-and-fiscal",
+      "name": "\"Outstanding Entrepreneur\" under “Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - State Awards to Micro, Small and Medium Enterprises”",
+      "url": "https://industry.py.gov.in/sites/default/files/state-award-go.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "oexp-mesifai-sa-msme",
+      "pathSlug": "outstanding-exporter-under-motivation-of-entrepreneurs-to-start-industries-and-fiscal",
+      "name": "\"Outstanding Exporter\" under “Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - State Awards to Micro, Small and Medium Enterprises”",
+      "url": "https://industry.py.gov.in/sites/default/files/state-award-go.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "oscste-mesifai-sa-msme",
+      "pathSlug": "outstanding-sc-st-entrepreneur-under-motivation-of-entrepreneurs-to-start-industries-and",
+      "name": "\"Outstanding SC/ST Entrepreneur\" under “Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - State Awards to Micro, Small and Medium Enterprises”",
+      "url": "https://industry.py.gov.in/sites/default/files/state-award-go.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "rs-mesifai",
+      "pathSlug": "rent-subsidy-under-motivation-of-entrepreneurs-to-start-industries-and-fiscal-assistance",
+      "name": "\"Rent Subsidy\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries\"",
+      "url": "https://industry.py.gov.in/sites/default/files/subsidy-g.o-2012.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sqc-mesifai-vi",
+      "pathSlug": "subsidy-for-quality-certification-under-motivation-of-entrepreneurs-to-start-industries",
+      "name": "\"Subsidy for Quality Certification\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - Various incentives\"",
+      "url": "https://industry.py.gov.in/sites/default/files/indsubsidy-g.o.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "spce-mesifa-cii",
+      "pathSlug": "subsidy-to-pollution-control-equipment-under-motivation-of-entrepreneurs-to-start",
+      "name": "\"Subsidy to Pollution Control Equipment\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Capital Intensive Industries\"",
+      "url": "https://industry.py.gov.in/sites/default/files/indsubsidy-g.o.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    }
+  ]
+}

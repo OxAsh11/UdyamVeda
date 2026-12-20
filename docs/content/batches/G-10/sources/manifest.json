@@ -1,0 +1,256 @@
+{
+  "batch": "G-10",
+  "capturedAt": "2026-12-17",
+  "items": [
+    {
+      "slug": "sfasiss",
+      "pathSlug": "scheme-for-assistance-for-start-ups-innovation-seed-support",
+      "name": "Scheme for assistance for Start Ups/ Innovation: Seed Support",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/13-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sfasisa",
+      "pathSlug": "scheme-for-assistance-for-start-ups-innovation-sustenance-allowance",
+      "name": "Scheme for assistance for Start Ups/ Innovation: Sustenance Allowance",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/13-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sfalp",
+      "pathSlug": "scheme-for-assistance-to-logistic-park",
+      "name": "Scheme for Assistance to Logistic Park",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/9-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "samsmeis",
+      "pathSlug": "scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-for-interest",
+      "name": "Scheme for Assistance to Micro, Small and Medium Enterprises (MSME): Assistance for Interest Subsidy (Manufacturing Sector)",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/3-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "samsmeisss",
+      "pathSlug": "scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-for-2",
+      "name": "Scheme for Assistance to Micro, Small and Medium Enterprises (MSME): Assistance for Interest Subsidy (Service Sector)",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/3-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "samsmeapr",
+      "pathSlug": "scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-for-patent",
+      "name": "Scheme for Assistance to Micro, Small and Medium Enterprises (MSME): Assistance for Patent Registration",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/3-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "samsmeapc",
+      "pathSlug": "scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-for-power",
+      "name": "Scheme for Assistance to Micro, Small and Medium Enterprises (MSME): Assistance for Power Connection Charges",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/3-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "aqc",
+      "pathSlug": "scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-for-quality",
+      "name": "Scheme for Assistance to Micro, Small and Medium Enterprises (MSME): Assistance for Quality Certification",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/3-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "samsmesme",
+      "pathSlug": "scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-for-raising",
+      "name": "Scheme for Assistance to Micro, Small and Medium Enterprises (MSME): Assistance for Raising Capital through SME Exchange",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/3-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "samsmecgt",
+      "pathSlug": "scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-for",
+      "name": "Scheme for Assistance to Micro, Small and Medium Enterprises (MSME): Assistance for Reimbursement of CGTMSE Fees",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/3-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "samsmeasc",
+      "pathSlug": "scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-for-saving-in",
+      "name": "Scheme for Assistance to Micro, Small and Medium Enterprises (MSME): Assistance for Saving in Consumption of Energy and Water",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/3-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "samsmeata",
+      "pathSlug": "scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-for-3",
+      "name": "Scheme for Assistance to Micro, Small and Medium Enterprises (MSME): Assistance for Technology Acquisition",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/3-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "samsmeict",
+      "pathSlug": "scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-in",
+      "name": "Scheme for Assistance to Micro, Small and Medium Enterprises (MSME): Assistance in Implementation of Information and Communication Technology (ICT)",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/3-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "samsmearm",
+      "pathSlug": "scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-in-rent-to",
+      "name": "Scheme for Assistance to Micro, Small and Medium Enterprises (MSME): Assistance in Rent to MSEs",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/3-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "samsmecis",
+      "pathSlug": "scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-assistance-of-capital",
+      "name": "Scheme for Assistance to Micro, Small and Medium Enterprises (MSME): Assistance of Capital Investment Subsidy (Manufacturing Sector)",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/3-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "samsmezed",
+      "pathSlug": "scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-financial-support-to",
+      "name": "Scheme for Assistance to Micro, Small and Medium Enterprises (MSME): Financial Support to MSMEs in ZED Certification",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/3-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "samsmerse",
+      "pathSlug": "scheme-for-assistance-to-micro-small-and-medium-enterprises-msme-rehabilitation-of-sick",
+      "name": "Scheme for Assistance to Micro, Small and Medium Enterprises (MSME): Rehabilitation of Sick Enterprises",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/3-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sfatm",
+      "pathSlug": "scheme-for-awards-to-msmes",
+      "name": "Scheme for Awards to MSMES",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/4-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "setcmstbc",
+      "pathSlug": "scheme-for-enhancement-of-technical-competence-and-manpower-scheme-of-financial",
+      "name": "Scheme for Enhancement of Technical Competence and Manpower: Scheme of Financial Assistance for Running Short-term Bridge Courses",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/15-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "setcmssdc",
+      "pathSlug": "scheme-for-enhancement-of-technical-competence-and-manpower-scheme-of-financial-2",
+      "name": "Scheme for Enhancement of Technical Competence and Manpower: Scheme of Financial Assistance for Setting-up of Specialized Skill Development Centers at Industry",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/15-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "setcmamsme",
+      "pathSlug": "scheme-for-enhancement-of-technical-competence-and-manpower-scheme-of-financial-3",
+      "name": "Scheme for Enhancement of Technical Competence and Manpower: Scheme of Financial Assistance for Skill Development to MSME Sector",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/15-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "setctfes",
+      "pathSlug": "scheme-for-enhancement-of-technical-competence-and-manpower-scheme-of-financial-4",
+      "name": "Scheme for Enhancement of Technical Competence and Manpower: Scheme of Financial Assistance for Tuition Fees for Enhancement of Skill",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/15-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "setcmsuc",
+      "pathSlug": "scheme-for-enhancement-of-technical-competence-and-manpower-skill-up-gradation-centers",
+      "name": "Scheme for Enhancement of Technical Competence and Manpower: Skill Up-gradation Centers (SUCs)",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2020/15-GR_02092020.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sfailfcs",
+      "pathSlug": "scheme-for-financial-assistance-to-integrated-logistics-facilities-capital-subsidy",
+      "name": "Scheme for Financial Assistance to Integrated Logistics Facilities: Capital Subsidy",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2024/Revised_Gui_eline_for_the_%20Scheme_for_Financial_Assistance_to_Integrated_Logistics_Facilities.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    },
+    {
+      "slug": "sfailfeed",
+      "pathSlug": "scheme-for-financial-assistance-to-integrated-logistics-facilities-exemption-of",
+      "name": "Scheme for Financial Assistance to Integrated Logistics Facilities: Exemption of Electricity Duty",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2024/Revised_Gui_eline_for_the_%20Scheme_for_Financial_Assistance_to_Integrated_Logistics_Facilities.pdf",
+      "refTitle": "Guidelines",
+      "status": "fetch-error",
+      "hash": null,
+      "note": "fetch failed"
+    }
+  ]
+}
