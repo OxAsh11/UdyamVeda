@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 test("scheme cards separate coverage and state with a readable middle dot", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/v2/en");
+  await expect(page.locator("[data-loading]")).toHaveCount(0);
   const bodyText = await page.locator("body").innerText();
 
   expect(bodyText).not.toContain("\uFFFD");
@@ -12,7 +13,8 @@ test("scheme cards separate coverage and state with a readable middle dot", asyn
 
 test("scheme details render structured source text instead of object placeholders", async ({ page }) => {
   for (const slug of ["ahst", "ahstc-dc", "atihcdohs"]) {
-    await page.goto(`/schemes/${slug}`);
+    await page.goto(`/v2/en/schemes/${slug}`);
+    await expect(page.locator("[data-loading]")).toHaveCount(0);
     const bodyText = await page.locator("body").innerText();
 
     expect(bodyText, slug).not.toContain("\uFFFD");

@@ -42,6 +42,9 @@ export async function handleV2(request: NextRequest): Promise<NextResponse> {
   const headers = new Headers(request.headers);
   headers.set('x-next-intl-locale', locale);
   const response = NextResponse.next({ request: { headers } });
+  if (request.cookies.get('NEXT_LOCALE')?.value !== locale) {
+    response.cookies.set('NEXT_LOCALE', locale, { path: '/', sameSite: 'lax', maxAge: 60 * 60 * 24 * 365 });
+  }
 
   if (!GUARDED.includes(segments[3])) return response;
 

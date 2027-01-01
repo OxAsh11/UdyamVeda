@@ -1,8 +1,16 @@
-import NextLink from "next/link";
-import type { ComponentProps } from "react";
-import { withBase } from "@/v2/lib/base-path";
+"use client";
 
-// next/link, but plain string hrefs to in-app paths get the /v2 prefix.
+import NextLink from "next/link";
+import { useLocale } from "next-intl";
+import type { ComponentProps } from "react";
+import { BASE_PATH, withBase } from "@/v2/lib/base-path";
+
+// next/link, but plain string hrefs to in-app paths get /v2/<locale> so they stay in the new app and the user's language.
 export default function Link({ href, ...props }: ComponentProps<typeof NextLink>) {
-  return <NextLink {...props} href={typeof href === "string" ? withBase(href) : href} />;
+  const locale = useLocale();
+  let target = href;
+  if (typeof href === "string" && href.startsWith("/") && !href.startsWith("//")) {
+    target = href === BASE_PATH || href.startsWith(`${BASE_PATH}/`) ? href : withBase(`/${locale}${href === "/" ? "" : href}`);
+  }
+  return <NextLink {...props} href={target} />;
 }

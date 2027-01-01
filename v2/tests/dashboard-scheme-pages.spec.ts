@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("dashboard shell provides modular scheme destinations and workspace discovery", async ({ page }) => {
-  await page.goto("/dashboard");
+  await page.goto("/v2/en/dashboard");
 
   const navigation = page.getByRole("navigation", { name: "Dashboard navigation" });
   for (const [label, href] of [
@@ -29,7 +29,7 @@ test("dashboard catalog routes show their modular view and retain the expected c
 
 test("dashboard scheme views keep the workspace navigation usable on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/dashboard/state-support");
+  await page.goto("/v2/en/dashboard/state-support");
 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.getByRole("button", { name: "Open dashboard menu" }).click();
@@ -67,13 +67,13 @@ test.describe("discover views (live data)", () => {
     expect(undated, "expected at least one scheme without a closing date").toBeTruthy();
 
     for (const view of ["cards", "list"] as const) {
-      await page.goto(`/en?view=${view}&q=${encodeURIComponent(dated.name)}`);
+      await page.goto(`/v2/en?view=${view}&q=${encodeURIComponent(dated.name)}`);
       await expect(page.getByRole("link", { name: view === "cards" ? "Cards" : "List" })).toHaveAttribute("aria-current", "page");
       await expect(page.getByRole("heading", { name: label(dated) }).first()).toBeVisible();
       await expect(page.getByText(/days? left|Closes today/).first()).toBeVisible();
     }
 
-    await page.goto(`/en?view=cards&q=${encodeURIComponent(undated.name)}`);
+    await page.goto(`/v2/en?view=cards&q=${encodeURIComponent(undated.name)}`);
     await expect(page.getByRole("heading", { name: label(undated) }).first()).toBeVisible();
     expect(await page.getByText(/days? left|Closes today|Closed/).count()).toBe(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
@@ -85,7 +85,7 @@ test.describe("discover views (live data)", () => {
 
   test("calendar view lists a stored closing date in its month and shows a plain empty month", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto("/en?view=calendar&month=1950-01");
+    await page.goto("/v2/en?view=calendar&month=1950-01");
     await expect(page.getByText("No listed opening or closing dates this month.")).toBeVisible();
     await expect(page.getByRole("link", { name: "Next month" })).toHaveAttribute("href", /month=1950-02/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
@@ -93,7 +93,7 @@ test.describe("discover views (live data)", () => {
     const [dated] = await pickSchemes(`closes_at=gte.${todayIST}&order=closes_at`);
     expect(dated, "expected at least one scheme with a future closing date").toBeTruthy();
     const month = dated.closes_at!.slice(0, 7);
-    await page.goto(`/en?view=calendar&month=${month}`);
+    await page.goto(`/v2/en?view=calendar&month=${month}`);
     await expect(page.getByRole("link", { name: label(dated) }).first()).toBeVisible();
     await page.setViewportSize({ width: 1280, height: 900 });
     await expect(page.getByRole("link", { name: label(dated) }).first()).toBeVisible();
@@ -102,12 +102,12 @@ test.describe("discover views (live data)", () => {
     // A stored opening date appears too, labelled "Opens", in its own month.
     const [opened] = await pickSchemes("opens_at=not.is.null&order=opens_at.desc");
     expect(opened, "expected at least one scheme with an opening date").toBeTruthy();
-    await page.goto(`/en?view=calendar&month=${opened.opens_at!.slice(0, 7)}`);
+    await page.goto(`/v2/en?view=calendar&month=${opened.opens_at!.slice(0, 7)}`);
     await expect(page.getByRole("link", { name: `Opens ${label(opened)}` }).first()).toBeVisible();
   });
 
   test("closing sort and deadline window return only dated, upcoming schemes", async ({ page }) => {
-    await page.goto("/en?sort=closing");
+    await page.goto("/v2/en?sort=closing");
     await expect(page.getByText(/Showing/).first()).toBeVisible();
     const withDeadline = page.getByText(/days? left|Closes today/);
     expect(await withDeadline.count()).toBeGreaterThan(0);
@@ -115,13 +115,13 @@ test.describe("discover views (live data)", () => {
 
     // Nothing in the data closes within 7 days of today only if no stored date falls in that window.
     const upcoming = await pickSchemes(`closes_at=gte.${todayIST}&closes_at=lte.${new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10)}`);
-    await page.goto("/en?deadline=7");
+    await page.goto("/v2/en?deadline=7");
     if (upcoming.length === 0) await expect(page.getByText("No schemes match these filters.")).toBeVisible();
     else await expect(page.getByText(/days? left|Closes today/).first()).toBeVisible();
   });
 
   test("topic filter keeps only schemes with that tag and survives hostile input", async ({ page }) => {
-    await page.goto("/en?topic=pension");
+    await page.goto("/v2/en?topic=pension");
     const count = await page.getByText(/^[\d,]+ schemes$/).first().textContent();
     expect(Number((count ?? "").replace(/[^\d]/g, ""))).toBeGreaterThan(0);
     expect(Number((count ?? "").replace(/[^\d]/g, ""))).toBeLessThan(4771);
