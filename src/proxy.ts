@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { handleV2, isBareLocalePath } from '@/v2/proxy'
 import { AUTH_REQUIRED } from '@/lib/auth/mode'
 import { safeNextPath } from '@/lib/auth/next-path'
 import { GTM_TOOLS_ENABLED, isGtmToolPath } from '@/lib/features/gtm'
@@ -26,7 +27,41 @@ function hostOf(request: NextRequest) {
   return host.split(':')[0].toLowerCase()
 }
 
+// When NEW_APP_DEFAULT=true the product entry points open the new app (served
+// under /v2) instead of this one. Unset the flag to restore the old behaviour.
+const NEW_APP_DEFAULT = process.env.NEW_APP_DEFAULT === 'true'
+const NEW_APP_LOCALE = process.env.NEW_APP_LOCALE || 'en'
+const NEW_APP_DASHBOARD_SECTIONS = new Set([
+  'applications', 'compliance', 'documents', 'grants', 'guides', 'loans',
+  'news', 'saved', 'schemes', 'settings', 'state-support',
+])
+const NEW_APP_ENTRY_PATHS = ['/login', '/signup', '/forgot-password', '/reset-password', '/onboarding']
+
+// Map an old product path to the matching new-app path, or null if it stays here.
+function newAppPathFor(pathname: string): string | null {
+  const prefix = `/v2/${NEW_APP_LOCALE}`
+  if (NEW_APP_ENTRY_PATHS.some(p => pathname === p || pathname.startsWith(`${p}/`))) return `${prefix}${pathname}`
+  if (pathname === '/dashboard') return `${prefix}/dashboard`
+  if (pathname.startsWith('/dashboard/')) {
+    const section = pathname.split('/')[2]
+    return NEW_APP_DASHBOARD_SECTIONS.has(section) ? `${prefix}${pathname}` : `${prefix}/dashboard`
+  }
+  return null
+}
+
 export async function proxy(request: NextRequest) {
+  // /v2 is the new app (own Supabase project, own auth). It is handled entirely by
+  // src/v2/proxy.ts and never touches this app's host split or session rules.
+  if (request.nextUrl.pathname === '/v2' || request.nextUrl.pathname.startsWith('/v2/')) {
+    return handleV2(request)
+  }
+  // Old-style /en/... URLs of the new app now live under /v2.
+  if (isBareLocalePath(request.nextUrl.pathname)) {
+    const url = request.nextUrl.clone()
+    url.pathname = `/v2${request.nextUrl.pathname}`
+    return NextResponse.redirect(url)
+  }
+
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(
@@ -58,6 +93,14 @@ export async function proxy(request: NextRequest) {
     const url = new URL(`https://${APP_HOST}${pathname}`)
     url.search = request.nextUrl.search
     return NextResponse.redirect(url)
+  }
+
+  // New app as the default product: send the old entry points to /v2. The
+  // website host already handed these paths to the app host above.
+  if (NEW_APP_DEFAULT && !onSiteHost) {
+    const target = newAppPathFor(pathname)
+    if (target) return NextResponse.redirect(new URL(target, request.url))
+    if (onAppHost && pathname === '/') return NextResponse.redirect(new URL(`/v2/${NEW_APP_LOCALE}/dashboard`, request.url))
   }
 
   // The app host's root opens the product; signed-out users then land on login.

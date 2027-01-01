@@ -3,8 +3,8 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import { fisher } from '@/lib/founder/__tests__/ready-founder'
 import { answerWordsFor, factLabelsOf } from '@/lib/founder/answers'
-import SchemesLoading from '@/app/(dashboard)/dashboard/schemes/loading'
-import SchemeLoading from '@/app/(dashboard)/dashboard/schemes/[slug]/loading'
+import SchemesLoading from '@/app/(site)/(dashboard)/dashboard/schemes/loading'
+import SchemeLoading from '@/app/(site)/(dashboard)/dashboard/schemes/[slug]/loading'
 import VerdictCard from '../VerdictCard'
 
 // Shows the props a link was given, which a plain render of a link would hide.

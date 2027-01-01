@@ -4,7 +4,7 @@ import path from 'node:path'
 const root = process.cwd()
 const search = fs.readFileSync(path.join(root, 'src/lib/opportunities/published.ts'), 'utf8')
 const route = fs.readFileSync(path.join(root, 'src/app/api/opportunities/route.ts'), 'utf8')
-const page = fs.readFileSync(path.join(root, 'src/app/(dashboard)/dashboard/schemes/page.tsx'), 'utf8')
+const page = fs.readFileSync(path.join(root, 'src/app/(site)/(dashboard)/dashboard/schemes/page.tsx'), 'utf8')
 const migration = fs.readFileSync(path.join(root, 'supabase/migrations/20260906290000_catalog_search.sql'), 'utf8')
 const runtimeSmoke = fs.readFileSync(path.join(root, 'scripts/catalog-public-runtime-smoke.mjs'), 'utf8')
 

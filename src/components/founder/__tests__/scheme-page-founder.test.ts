@@ -5,7 +5,7 @@ import { fisher } from '@/lib/founder/__tests__/ready-founder'
 import { loadFounderResults } from '@/lib/founder/load-results'
 import { getPublishedOpportunity } from '@/lib/opportunities/published'
 import type { OpportunityDetail } from '@/lib/opportunities/types'
-import SchemePage from '@/app/(dashboard)/dashboard/schemes/[slug]/page'
+import SchemePage from '@/app/(site)/(dashboard)/dashboard/schemes/[slug]/page'
 
 // A signed-in founder whose results are the real ones for a fish farmer in Jharkhand.
 vi.mock('@/lib/auth/mode', () => ({ AUTH_REQUIRED: true }))

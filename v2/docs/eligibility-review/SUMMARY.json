@@ -1,0 +1,291 @@
+{
+  "total_schemes": 4771,
+  "total_candidate_rows": 1920,
+  "counts_by_field": {
+    "founder_type": 1920
+  },
+  "founder_type_restriction_wording": {
+    "restricted": 56,
+    "mentioned": 1864,
+    "note": "restricted=true only when surrounding sentence contains only/exclusively/reserved for/limited to/restricted to/eligible:. All founder_type rows are BOOST-ONLY in matcher regardless; restriction_wording is for human review priority."
+  },
+  "note": "Conservative auto-extraction from stored scheme columns only. has_udyam/has_gst candidates REMOVED (mention != requirement). founder_type rows are BOOST candidates only (never exclusion). No rows inserted into scheme_eligibility.",
+  "spot_check_30": [
+    {
+      "scheme_slug": "ihs",
+      "field": "founder_type",
+      "value": "sc_st",
+      "restriction_wording": false,
+      "evidence_quote": "Scheduled Caste",
+      "evidence_source": "who_can_apply",
+      "surrounding_sentence": "The applicant should be studying in a government school in Madhya Pradesh. The applicant should be studying in class 1 to 12 or co"
+    },
+    {
+      "scheme_slug": "sfis",
+      "field": "founder_type",
+      "value": "sc_st",
+      "restriction_wording": false,
+      "evidence_quote": "Scheduled Caste",
+      "evidence_source": "who_can_apply",
+      "surrounding_sentence": "The applicant may belong to any caste category, including General, Scheduled Caste (SC), Scheduled Tribe (ST), Other Backward Class (OBC), or be a woman."
+    },
+    {
+      "scheme_slug": "rmfgp",
+      "field": "founder_type",
+      "value": "sc_st",
+      "restriction_wording": false,
+      "evidence_quote": "Scheduled Caste",
+      "evidence_source": "who_can_apply",
+      "surrounding_sentence": "He/She should represent any Micro and Small Enterprises (MSEs)."
+    },
+    {
+      "scheme_slug": "mmpyu",
+      "field": "founder_type",
+      "value": "woman",
+      "restriction_wording": false,
+      "evidence_quote": "Women",
+      "evidence_source": "description",
+      "surrounding_sentence": "The scheme aims to improve the health of pregnant and lactating women by providing nutritional food"
+    },
+    {
+      "scheme_slug": "fapnw",
+      "field": "founder_type",
+      "value": "woman",
+      "restriction_wording": false,
+      "evidence_quote": "Women",
+      "evidence_source": "description",
+      "surrounding_sentence": "The objective of the scheme is to provide social security by way of financial assistance to"
+    },
+    {
+      "scheme_slug": "iddpdaman",
+      "field": "founder_type",
+      "value": "sc_st",
+      "restriction_wording": false,
+      "evidence_quote": "Scheduled Caste",
+      "evidence_source": "who_can_apply",
+      "surrounding_sentence": "A higher subsidy rate is applicable for Scheduled Caste and Scheduled Tribe applicants."
+    },
+    {
+      "scheme_slug": "mmky",
+      "field": "founder_type",
+      "value": "woman",
+      "restriction_wording": false,
+      "evidence_quote": "women",
+      "evidence_source": "who_can_apply",
+      "surrounding_sentence": "Orphan girls/neglected girls and women, including inmates of Nari Niketan and former inmates of Balika Ashrams, with no regular source of income. Deserted/divorced women whose income does not exceed"
+    },
+    {
+      "scheme_slug": "km",
+      "field": "founder_type",
+      "value": "woman",
+      "restriction_wording": false,
+      "evidence_quote": "Female",
+      "evidence_source": "who_can_apply",
+      "surrounding_sentence": "There are no restrictions based on caste, religion, or gender."
+    },
+    {
+      "scheme_slug": "msk",
+      "field": "founder_type",
+      "value": "woman",
+      "restriction_wording": true,
+      "evidence_quote": "female",
+      "evidence_source": "who_can_apply",
+      "surrounding_sentence": "30% scholarships are reserved for female students."
+    },
+    {
+      "scheme_slug": "mfsfshg",
+      "field": "founder_type",
+      "value": "woman",
+      "restriction_wording": false,
+      "evidence_quote": "women",
+      "evidence_source": "description",
+      "surrounding_sentence": "The scheme aims to economically empower women from Thakor and Koli castes through self-employment opportunities via Self Help Groups (SHGs). Under this scheme, eligible members of SHGs receive a loan at lo"
+    },
+    {
+      "scheme_slug": "ipsasmerctse",
+      "field": "founder_type",
+      "value": "woman",
+      "restriction_wording": false,
+      "evidence_quote": "Women",
+      "evidence_source": "description",
+      "surrounding_sentence": "ncentives and assistance to the MSME Sector in order to nurture them and protect them from market vagaries thereby making them vibrant and successful, maximize Women participation in the business sector, reduce unemployment among the local residents and incentivize the industries to employ resident laborers etc."
+    },
+    {
+      "scheme_slug": "grsscgs",
+      "field": "founder_type",
+      "value": "sc_st",
+      "restriction_wording": false,
+      "evidence_quote": "Scheduled Caste",
+      "evidence_source": "who_can_apply",
+      "surrounding_sentence": "The concession envisaged under the scheme will be granted to Scheduled Ca"
+    },
+    {
+      "scheme_slug": "apdccstaspstc",
+      "field": "founder_type",
+      "value": "sc_st",
+      "restriction_wording": false,
+      "evidence_quote": "Scheduled Tribe",
+      "evidence_source": "who_can_apply",
+      "surrounding_sentence": "The beneficiary should have a minimum of five (5) animals of his/her own."
+    },
+    {
+      "scheme_slug": "msmsy",
+      "field": "founder_type",
+      "value": "woman",
+      "restriction_wording": false,
+      "evidence_quote": "women",
+      "evidence_source": "description",
+      "surrounding_sentence": "The main objective of this scheme is to provide grants to women of Scheduled Caste or Scheduled Tribe families living below the poverty line and provide them relief from tasks like collecting firewood for domestic purposes"
+    },
+    {
+      "scheme_slug": "shreshta-m2-ngoos",
+      "field": "founder_type",
+      "value": "woman",
+      "restriction_wording": false,
+      "evidence_quote": "female",
+      "evidence_source": "who_can_apply",
+      "surrounding_sentence": "The applicant must have female service staff, wardens and chowkidars for girls' residential schools with adequate security provisions. The applicant must have one toilet and bathroom for eve"
+    },
+    {
+      "scheme_slug": "vdy",
+      "field": "founder_type",
+      "value": "woman",
+      "restriction_wording": false,
+      "evidence_quote": "Women",
+      "evidence_source": "description",
+      "surrounding_sentence": "The Vahli Dikri Yojana, launched by the Women and Child Development Department under the Government of Gujarat, aims to empower girl children by providing financial assistance to their parents."
+    },
+    {
+      "scheme_slug": "aptmicsct",
+      "field": "founder_type",
+      "value": "sc_st",
+      "restriction_wording": false,
+      "evidence_quote": "Scheduled Caste",
+      "evidence_source": "who_can_apply",
+      "surrounding_sentence": "The applicant must belong to the Scheduled Caste or Scheduled Tribe community."
+    },
+    {
+      "scheme_slug": "pmmsyemrguj",
+      "field": "founder_type",
+      "value": "sc_st",
+      "restriction_wording": false,
+      "evidence_quote": "Scheduled Caste",
+      "evidence_source": "who_can_apply",
+      "surrounding_sentence": "All categories (General, Women, Scheduled Caste, and Scheduled Tribe) will receive benefits under the Inland Schemes. Scheduled Caste and Scheduled Tribe beneficiaries are required to have a Scheduled Caste/"
+    },
+    {
+      "scheme_slug": "csispwd",
+      "field": "founder_type",
+      "value": "differently_abled",
+      "restriction_wording": false,
+      "evidence_quote": "Persons with Disabilities",
+      "evidence_source": "description",
+      "surrounding_sentence": "The \"Civil Services Incentive Scheme for Persons with Disabilities\" scheme was started on 8th August 2008 by the Social Justice and Empowerment of Persons with Disabilities Department, Government of Madhya Pradesh."
+    },
+    {
+      "scheme_slug": "mmkvymp",
+      "field": "founder_type",
+      "value": "obc",
+      "restriction_wording": false,
+      "evidence_quote": "Other Backward Class",
+      "evidence_source": "who_can_apply",
+      "surrounding_sentence": "The applicant should belong to the General, Other Backward Class, Scheduled Caste, or Scheduled Tribe category. There are no income restrictions for receiving assistance under the scheme. The bride and groom should participa"
+    },
+    {
+      "scheme_slug": "serbpowerf",
+      "field": "founder_type",
+      "value": "woman",
+      "restriction_wording": false,
+      "evidence_quote": "Women",
+      "evidence_source": "description",
+      "surrounding_sentence": "SERB - POWER (Promoting Opportunities For Women in Exploratory Research) Fellowship was launched by the Department of Science & Technology, Government of India to mitigate gender disparity in science and eng"
+    },
+    {
+      "scheme_slug": "sbstspddsy",
+      "field": "founder_type",
+      "value": "differently_abled",
+      "restriction_wording": false,
+      "evidence_quote": "PwD",
+      "evidence_source": "who_can_apply",
+      "surrounding_sentence": "Unique Disability ID (UDID) registration under the Department of Empowerment of Persons with Disabilities (DEPwD), Ministry of Social Justice and Empowerment, Government of India, is mandatory for loan amounts of ₹15 lakhs and above. The applicant should have a Parivar Pe"
+    },
+    {
+      "scheme_slug": "wwhh",
+      "field": "founder_type",
+      "value": "woman",
+      "restriction_wording": false,
+      "evidence_quote": "Women",
+      "evidence_source": "description",
+      "surrounding_sentence": "The scheme \"Working Women Hostel\" by the Women and Child Development Department, Government of Haryana aims to provide secure, affordable, and conveniently located housing to employed w"
+    },
+    {
+      "scheme_slug": "nsycg",
+      "field": "founder_type",
+      "value": "woman",
+      "restriction_wording": false,
+      "evidence_quote": "Women",
+      "evidence_source": "description",
+      "surrounding_sentence": "Launched in 2014, the scheme \"Noni Suraksha Yojana\" by the Women and Child Development Department, Chhattisgarh Government, aims to address the declining child sex ratio and foster a positive societal attitude towards girls."
+    },
+    {
+      "scheme_slug": "ipsafmsme",
+      "field": "founder_type",
+      "value": "woman",
+      "restriction_wording": false,
+      "evidence_quote": "Women",
+      "evidence_source": "description",
+      "surrounding_sentence": "ncentives and assistance to the MSME Sector in order to nurture them and protect them from market vagaries thereby making them vibrant and successful, maximize Women participation in the business sector, reduce unemployment among the local residents and incentivize the industries to employ resident laborers etc."
+    },
+    {
+      "scheme_slug": "fiscmgs",
+      "field": "founder_type",
+      "value": "sc_st",
+      "restriction_wording": false,
+      "evidence_quote": "Scheduled Caste",
+      "evidence_source": "who_can_apply",
+      "surrounding_sentence": "The applicant must have secured a minimum of 80% marks in the HSLC examination held in 2025. The annual income of the applicant's pare"
+    },
+    {
+      "scheme_slug": "mns",
+      "field": "founder_type",
+      "value": "sc_st",
+      "restriction_wording": false,
+      "evidence_quote": "SC/ST",
+      "evidence_source": "description",
+      "surrounding_sentence": "All farmers are eligible to apply, with a target of 24% of the benefits flowing to SC/ST farmers and 20% to women farmers or women groups."
+    },
+    {
+      "scheme_slug": "pmmsyesrguj",
+      "field": "founder_type",
+      "value": "woman",
+      "restriction_wording": false,
+      "evidence_quote": "Women",
+      "evidence_source": "who_can_apply",
+      "surrounding_sentence": "All categories (General, Women, Scheduled Caste, and Scheduled Tribe) will receive benefits under the Inland Schemes. Scheduled Caste and Scheduled Tribe beneficiaries are required to have a"
+    },
+    {
+      "scheme_slug": "cmmsiscjl",
+      "field": "founder_type",
+      "value": "sc_st",
+      "restriction_wording": false,
+      "evidence_quote": "SC/ST",
+      "evidence_source": "who_can_apply",
+      "surrounding_sentence": "For SC/ST students, a relaxation of 5% is provided in both marks and attendance requirements. There is no income criterion for the parents/guardians of the student under"
+    },
+    {
+      "scheme_slug": "6islbse",
+      "field": "founder_type",
+      "value": "sc_st",
+      "restriction_wording": false,
+      "evidence_quote": "Scheduled Tribe",
+      "evidence_source": "who_can_apply",
+      "surrounding_sentence": "The applicant must have availed a bank loan for self-employment purposes."
+    }
+  ],
+  "skipped": [
+    "has_udyam/has_gst: rejected (mention not proof of requirement)",
+    "stage/employee_count/initial_capital: no reliable structured/text pattern extraction without risk of invention; left for manual review",
+    "state: handled deterministically from structured schemes.state in migration 20261220000004; no text-extracted state rows emitted",
+    "schemes with no matching evidence: no rows emitted"
+  ]
+}

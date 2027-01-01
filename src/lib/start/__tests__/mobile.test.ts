@@ -6,7 +6,7 @@ const source = (file: string) => fs.readFileSync(path.join(process.cwd(), file),
 
 describe('reading on a phone (PRD §13)', () => {
   it('lets people zoom, which the PRD requires up to 200%', () => {
-    const layout = source('src/app/layout.tsx')
+    const layout = source('src/app/(site)/layout.tsx')
     expect(layout).not.toMatch(/userScalable:\s*false/)
     expect(layout).not.toMatch(/maximumScale:\s*1\b/)
   })
@@ -14,6 +14,6 @@ describe('reading on a phone (PRD §13)', () => {
 
 describe('the website', () => {
   it('no longer quotes the old count of schemes', () => {
-    expect(source('src/app/page.tsx')).not.toMatch(/\b174\b/)
+    expect(source('src/app/(site)/page.tsx')).not.toMatch(/\b174\b/)
   })
 })

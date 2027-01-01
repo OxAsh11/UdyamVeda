@@ -1,4 +1,8 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+// next-intl powers the new app mounted at /v2 (src/v2).
+const withNextIntl = createNextIntlPlugin("./src/v2/i18n/request.ts");
 
 // Scheme slug renames: old slug -> current slug. Add an entry whenever a
 // slug changes so existing links keep working (308 permanent).
@@ -25,4 +29,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

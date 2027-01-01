@@ -3,7 +3,7 @@ import path from 'node:path'
 
 const root = process.cwd()
 const route = fs.readFileSync(path.join(root, 'src/app/api/admin/catalog/gate/route.ts'), 'utf8')
-const page = fs.readFileSync(path.join(root, 'src/app/admin/catalog/gate/page.tsx'), 'utf8')
+const page = fs.readFileSync(path.join(root, 'src/app/(site)/admin/catalog/gate/page.tsx'), 'utf8')
 const releaseChecks = fs.readFileSync(path.join(root, 'supabase/tests/catalog_release_checks.sql'), 'utf8')
 const auditMigration = fs.readFileSync(path.join(root, 'supabase/migrations/20260907180000_catalog_audit_quality_invariants.sql'), 'utf8')
 const auditSampleMigration = fs.readFileSync(path.join(root, 'supabase/migrations/20260907190000_catalog_audit_sample_items.sql'), 'utf8')

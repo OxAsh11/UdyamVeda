@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* The new app under /v2 has its own stylesheet; do not generate its classes here. */
+@source not "../../v2";
+@source not "../(v2)";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 

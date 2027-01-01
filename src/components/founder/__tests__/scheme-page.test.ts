@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { WINDOW_FALLBACK } from '@/lib/opportunities/display'
 import { AUTHORITY_FALLBACK, BENEFIT_FALLBACK, DESCRIPTION_FALLBACK, getPublishedOpportunity, PROCESSING_FALLBACK } from '@/lib/opportunities/published'
 import type { OpportunityDetail } from '@/lib/opportunities/types'
-import SchemePage from '@/app/(dashboard)/dashboard/schemes/[slug]/page'
+import SchemePage from '@/app/(site)/(dashboard)/dashboard/schemes/[slug]/page'
 
 // Nobody is signed in, so the page needs no database but the record itself.
 vi.mock('@/lib/auth/mode', () => ({ AUTH_REQUIRED: false }))

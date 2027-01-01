@@ -7,7 +7,7 @@ const migration = fs.readFileSync(path.join(root, 'supabase/migrations/202609064
 const publicationMigration = fs.readFileSync(path.join(root, 'supabase/migrations/20260906430000_catalog_publication_invariants.sql'), 'utf8')
 const idempotencyMigration = fs.readFileSync(path.join(root, 'supabase/migrations/20260908190000_catalog_review_task_idempotency.sql'), 'utf8')
 const checklistMigration = fs.readFileSync(path.join(root, 'supabase/migrations/20260908200000_catalog_review_checklist.sql'), 'utf8')
-const reviewPage = fs.readFileSync(path.join(root, 'src/app/admin/catalog/page.tsx'), 'utf8')
+const reviewPage = fs.readFileSync(path.join(root, 'src/app/(site)/admin/catalog/page.tsx'), 'utf8')
 
 function assert(condition, message) {
   if (!condition) throw new Error(`catalog review check failed: ${message}`)

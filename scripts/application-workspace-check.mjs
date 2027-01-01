@@ -4,7 +4,7 @@ import path from 'node:path'
 const root = process.cwd()
 const conciergeRoute = fs.readFileSync(path.join(root, 'src/app/api/concierge/route.ts'), 'utf8')
 const conciergeForm = fs.readFileSync(path.join(root, 'src/components/applications/ConciergeRequestForm.tsx'), 'utf8')
-const applicationPage = fs.readFileSync(path.join(root, 'src/app/(dashboard)/dashboard/applications/[id]/page.tsx'), 'utf8')
+const applicationPage = fs.readFileSync(path.join(root, 'src/app/(site)/(dashboard)/dashboard/applications/[id]/page.tsx'), 'utf8')
 const applicationRoute = fs.readFileSync(path.join(root, 'src/app/api/applications/[id]/route.ts'), 'utf8')
 const taskRoute = fs.readFileSync(path.join(root, 'src/app/api/applications/[id]/tasks/[taskId]/route.ts'), 'utf8')
 const taskMigration = fs.readFileSync(path.join(root, 'supabase/migrations/20260907200000_application_task_controls.sql'), 'utf8')

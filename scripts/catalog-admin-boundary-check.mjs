@@ -2,7 +2,7 @@ import fs from 'node:fs'
 
 const proxy = fs.readFileSync(new URL('../src/proxy.ts', import.meta.url), 'utf8')
 const reviewer = fs.readFileSync(new URL('../src/lib/catalog/reviewer.ts', import.meta.url), 'utf8')
-const login = fs.readFileSync(new URL('../src/app/(auth)/login/page.tsx', import.meta.url), 'utf8')
+const login = fs.readFileSync(new URL('../src/app/(site)/(auth)/login/page.tsx', import.meta.url), 'utf8')
 
 const assertions = [
   [proxy.includes("const isAdminPage = pathname === '/admin' || pathname.startsWith('/admin/')"), 'proxy must classify every admin page route'],

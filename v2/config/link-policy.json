@@ -1,0 +1,19 @@
+{
+  "_readme": "Single source of truth for outbound scheme links. Used by the app (read time), the sync scripts (before saving) and the weekly audit. blockedHosts: any link on these hosts (or their subdomains) is dropped. overrides: per scheme slug, replacement values for official_url / apply_url (null clears the link).",
+  "blockedHosts": [
+    "linkslotgacor.ro",
+    "missionstartupkarnataka.org",
+    "schemes.lidkar.com",
+    "sidico.in",
+    "hsfdc.org.in",
+    "cs.egovbihar.in",
+    "www.udyami.org.in",
+    "familyid.in",
+    "cmfreelabservicesassam.com",
+    "saboojsathi.webstep.in",
+    "www.npscra.nsdl.co.in",
+    "rgsry.co.in",
+    "mplivestock.org"
+  ],
+  "overrides": {}
+}

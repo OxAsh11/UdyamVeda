@@ -4,7 +4,7 @@ import path from 'node:path'
 const root = process.cwd()
 const route = fs.readFileSync(path.join(root, 'src', 'app', 'api', 'admin', 'catalog', 'source-failures', 'evidence', 'route.ts'), 'utf8')
 const sourceFailureRoute = fs.readFileSync(path.join(root, 'src', 'app', 'api', 'admin', 'catalog', 'source-failures', 'route.ts'), 'utf8')
-const page = fs.readFileSync(path.join(root, 'src', 'app', 'admin', 'catalog', 'source-failures', 'page.tsx'), 'utf8')
+const page = fs.readFileSync(path.join(root, 'src', 'app', '(site)', 'admin', 'catalog', 'source-failures', 'page.tsx'), 'utf8')
 const migration = fs.readFileSync(path.join(root, 'supabase', 'migrations', '20260909040000_catalog_manual_evidence_capture.sql'), 'utf8')
 
 function assert(condition, message) {

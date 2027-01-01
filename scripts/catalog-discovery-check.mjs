@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const route = fs.readFileSync(path.join(process.cwd(), 'src/app/api/admin/catalog/discoveries/route.ts'), 'utf8')
-const page = fs.readFileSync(path.join(process.cwd(), 'src/app/admin/catalog/discoveries/page.tsx'), 'utf8')
+const page = fs.readFileSync(path.join(process.cwd(), 'src/app/(site)/admin/catalog/discoveries/page.tsx'), 'utf8')
 const gate = fs.readFileSync(path.join(process.cwd(), 'src/app/api/admin/catalog/gate/route.ts'), 'utf8')
 const migration = fs.readFileSync(path.join(process.cwd(), 'supabase/migrations/20260906370000_catalog_discovery_status.sql'), 'utf8')
 

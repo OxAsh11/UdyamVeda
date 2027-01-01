@@ -11,16 +11,16 @@ const MIGRATED_FILES: string[] = [
   'src/components/ui/founder.tsx',
   'src/components/founder/VerdictCard.tsx',
   'src/lib/design/tones.ts',
-  'src/app/(dashboard)/dashboard/schemes/page.tsx',
+  'src/app/(site)/(dashboard)/dashboard/schemes/page.tsx',
   'src/components/founder/SchemesForYou.tsx',
   'src/components/founder/BrowseAll.tsx',
   'src/lib/founder/browse.ts',
   'src/lib/founder/text.ts',
-  'src/app/(dashboard)/dashboard/schemes/[slug]/page.tsx',
+  'src/app/(site)/(dashboard)/dashboard/schemes/[slug]/page.tsx',
   'src/components/founder/SchemeActions.tsx',
   'src/lib/founder/detail.ts',
-  'src/app/(dashboard)/dashboard/schemes/loading.tsx',
-  'src/app/(dashboard)/dashboard/schemes/[slug]/loading.tsx',
+  'src/app/(site)/(dashboard)/dashboard/schemes/loading.tsx',
+  'src/app/(site)/(dashboard)/dashboard/schemes/[slug]/loading.tsx',
 ]
 
 // Words a first-time founder should never see. Matched case-insensitively.
@@ -65,7 +65,7 @@ const THEME_TOKENS: string[] = [
 ]
 
 const read = (file: string) => fs.readFileSync(path.join(process.cwd(), file), 'utf8')
-const globals = read('src/app/globals.css')
+const globals = read('src/app/(site)/globals.css')
 
 // ---- colour maths -------------------------------------------------------
 
